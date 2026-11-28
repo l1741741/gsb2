@@ -20,6 +20,10 @@ data.json
 *.sqlite3
 tmp/
 
+# 色卡工具的本地运行产物（合成数据、校正输出、参数文件）
+tests/data/
+tests/output/
+
 # ---- 依赖与构建产物 ----
 node_modules/
 __pycache__/

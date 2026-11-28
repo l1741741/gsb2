@@ -1,0 +1,7 @@
+# 本地色卡校正工具的依赖。
+# 安装（代理做 TLS 拦截时加 --trusted-host）：
+#   python3 -m venv .venv
+#   .venv/bin/python -m pip install -r requirements.txt \
+#       --trusted-host pypi.org --trusted-host files.pythonhosted.org
+numpy>=2.0
+pillow>=11.0
