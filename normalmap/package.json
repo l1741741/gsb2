@@ -1,0 +1,12 @@
+{
+  "name": "gsb2-heightmap-normal-tool",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "离线高度图转法线贴图工具：实物尺度、平铺边界、双纵向约定、无数据点处理",
+  "scripts": {
+    "test": "node --test --test-concurrency=1",
+    "demo": "python3 -m http.server 4174",
+    "tool": "node src/cli.js"
+  }
+}

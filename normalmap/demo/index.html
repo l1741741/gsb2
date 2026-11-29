@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>高度图 → 法线贴图离线工具（实时预览）</title>
+    <style>
+      :root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; }
+      body { margin: 0; background: #101923; color: #e7eef4; }
+      main { width: min(1180px, calc(100vw - 32px)); margin: 0 auto; padding: 24px 0 48px; }
+      h1 { margin: 0 0 6px; font-size: 20px; font-weight: 600; }
+      p, label, li { font-size: 13px; color: #a9bac8; }
+      .panel { background: #16242f; border: 1px solid #2c4250; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+      label { display: flex; flex-direction: column; gap: 4px; }
+      input[type="number"], input[type="file"] { color: #e7eef4; background: #0e1a24; border: 1px solid #36505f; border-radius: 6px; padding: 7px 9px; font-size: 13px; }
+      button { background: #2f6f8f; color: #f2f8fb; border: 0; border-radius: 6px; padding: 8px 14px; font-size: 13px; cursor: pointer; }
+      button:hover { background: #3a86ab; }
+      .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .canvas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+      figure { margin: 0; background: #0e1a24; border: 1px solid #2c4250; border-radius: 8px; padding: 10px; }
+      figure canvas { width: 100%; height: auto; image-rendering: pixelated; display: block; background:
+        repeating-conic-gradient(#182a37 0% 25%, #13222d 0% 50%) 50% / 16px 16px; }
+      figcaption { margin-top: 8px; font-size: 12px; color: #8fa6b5; }
+      .status { font-family: ui-monospace, monospace; font-size: 12px; color: #9fd3e8; margin-top: 10px; }
+      code { color: #d7e8f0; }
+      .note { font-size: 12px; line-height: 1.7; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>高度图 → 法线贴图工具</h1>
+      <p>同一张高度图贴到不同尺寸物体上凹凸不同，是因为坡度取决于<strong>像素间距（实物尺寸 ÷ 像素数）</strong>，而不是灰度本身。请同时给出实物宽高与高度范围。</p>
+
+      <section class="panel">
+        <div class="row" style="justify-content: space-between;">
+          <label style="flex:1; min-width:260px;">
+            高度图 PNG（灰度/RGB 取亮度，Alpha&lt;128 视为无数据点）
+            <input type="file" id="file-input" accept="image/png">
+          </label>
+        </div>
+        <div class="grid" style="margin-top:14px;">
+          <label>实物宽（mm）<input type="number" id="size-width" value="300" step="1"></label>
+          <label>实物高（mm）<input type="number" id="size-height" value="150" step="1"></label>
+          <label>高度下限（mm）<input type="number" id="range-min" value="0" step="0.1"></label>
+          <label>高度上限（mm）<input type="number" id="range-max" value="12" step="0.1"></label>
+        </div>
+        <div class="row" style="margin-top:12px;">
+          <span style="font-size:13px;">边界处理：</span>
+          <label style="flex-direction:row;align-items:center;gap:6px;"><input type="radio" name="edge" value="tile" checked>环绕平铺 tile（重复铺贴）</label>
+          <label style="flex-direction:row;align-items:center;gap:6px;"><input type="radio" name="edge" value="clamp">夹边非平铺 clamp</label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="grid">
+          <label>光源方位角（0=上，顺时针）<input type="number" id="light-azimuth" value="315" min="0" max="360" step="15"></label>
+          <label>光源仰角（0=贴地，90=正上）<input type="number" id="light-elevation" value="45" min="0" max="90" step="5"></label>
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <button data-azimuth="0">上</button>
+          <button data-azimuth="90">右</button>
+          <button data-azimuth="180">下</button>
+          <button data-azimuth="270">左</button>
+          <button data-azimuth="315">左上(默认)</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="row">
+          <button id="export-gl">导出 GL 风格法线（Y 向上）</button>
+          <button id="export-dx">导出 DX 风格法线（Y 向下）</button>
+        </div>
+        <p class="note" style="margin-bottom:0;">
+          <code>GL</code>：X 右、Y 上、Z 外，适用 OpenGL / Blender GLSL / Unity / three.js / glTF。<br>
+          <code>DX</code>：X 右、Y 下、Z 外，适用 DirectX / Unreal 默认。两者仅 G（绿）通道符号相反，选错会导致凹凸反向。
+        </p>
+      </section>
+
+      <section class="canvas-grid">
+        <figure><canvas id="canvas-normal-gl"></canvas><figcaption>GL 法线贴图（R=X, G=Y上, B=Z）</figcaption></figure>
+        <figure><canvas id="canvas-normal-dx"></canvas><figcaption>DX 法线贴图（G 反相）</figcaption></figure>
+        <figure><canvas id="canvas-lit"></canvas><figcaption>当前光方向朗伯预览</figcaption></figure>
+        <figure><canvas id="canvas-seam-tile"></canvas><figcaption>tile 模式 3×3 铺贴（接缝连续）</figcaption></figure>
+        <figure><canvas id="canvas-seam-clamp"></canvas><figcaption>clamp 模式 3×3 铺贴（边缘假沟槽）</figcaption></figure>
+      </section>
+
+      <div class="status" id="status">请先选择一张高度图 PNG。</div>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
