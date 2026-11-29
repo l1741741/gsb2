@@ -1,0 +1,18 @@
+{
+  "name": "ducking-offline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline, dependency-free narration ducking for podcast editing. No speech recognition: narration intervals are supplied by the editor.",
+  "bin": {
+    "duck": "cli/duck.js"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "fixtures": "node cli/duck.js fixtures --out fixtures/audio",
+    "demo": "python3 -m http.server 4175"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

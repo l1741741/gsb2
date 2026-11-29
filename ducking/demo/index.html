@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>旁白闪避试听 — Offline Ducking Preview</title>
+    <style>
+      :root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; }
+      body { margin: 0; background: #0b141b; color: #e7eef4; }
+      main { width: min(1080px, calc(100vw - 32px)); margin: 24px auto 48px; }
+      h1 { font-size: 19px; margin: 0 0 6px; }
+      p.lead { margin: 0 0 18px; color: #9fb6c5; font-size: 13px; max-width: 78ch; }
+      section { border: 1px solid #243c4a; border-radius: 12px; padding: 16px; margin-bottom: 16px; background: #0f1a24; }
+      label { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: #cfe1ec; margin: 10px 0 4px; }
+      label output { font-variant-numeric: tabular-nums; color: #59d6ff; }
+      input[type=range] { width: 100%; accent-color: #59d6ff; }
+      .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px 18px; }
+      button { font: inherit; background: #173345; color: #e7eef4; border: 1px solid #2d556b; border-radius: 8px; padding: 9px 14px; cursor: pointer; }
+      button:hover { background: #1e455c; }
+      button.primary { background: #1f7a5c; border-color: #2ba378; }
+      .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+      canvas { display: block; width: 100%; height: auto; border-radius: 8px; background: #0c1822; }
+      table { border-collapse: collapse; font-size: 12.5px; width: 100%; }
+      th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid #1d3340; }
+      th { color: #9fb6c5; font-weight: 500; }
+      code { color: #8fe2ff; }
+      .status { color: #f0b429; font-size: 13px; }
+      .ok { color: #6fe0a8; }
+      .muted { color: #6f8796; }
+      #position { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px; font-size: 13px; }
+      #position div { background: #122433; border-radius: 7px; padding: 7px 10px; }
+      #position b { display: block; color: #9fb6c5; font-weight: 500; font-size: 11.5px; margin-bottom: 2px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>旁白闪避试听</h1>
+      <p class="lead">
+        本地离线，不做语音识别：底乐与旁白区间由你给定。试听窗口从整段任意位置开始，
+        面板同时显示「试听第几秒」与它对应的「整段导出第几秒」；改动参数后整段按同一
+        采样网格重算，所以试听听到的就是导出的那一小段。
+      </p>
+
+      <section>
+        <div class="row">
+          <div>
+            <label for="depth">下压深度 <output id="depthOut">-14.0 dB</output></label>
+            <input id="depth" type="range" min="-30" max="0" step="0.5" value="-14">
+          </div>
+          <div>
+            <label for="attack">攻击时间 <output id="attackOut">20 ms</output></label>
+            <input id="attack" type="range" min="0" max="300" step="5" value="20">
+          </div>
+          <div>
+            <label for="hold">保持时间 <output id="holdOut">250 ms</output></label>
+            <input id="hold" type="range" min="0" max="1000" step="10" value="250">
+          </div>
+          <div>
+            <label for="release">恢复时间 <output id="releaseOut">350 ms</output></label>
+            <input id="release" type="range" min="0" max="1500" step="10" value="350">
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="windowStart">试听起点（整段秒） <output id="windowStartOut">2.40 s</output></label>
+            <input id="windowStart" type="range" min="0" max="7.2" step="0.05" value="2.4">
+          </div>
+          <div>
+            <label for="windowLength">试听时长 <output id="windowLengthOut">1.20 s</output></label>
+            <input id="windowLength" type="range" min="0.2" max="3" step="0.1" value="1.2">
+          </div>
+        </div>
+        <div class="controls">
+          <button id="play" class="primary">▶ 试听这一段</button>
+          <button id="playMid" title="从当前下压区间正中起播">▶ 从区间中间起播</button>
+          <button id="stop">■ 停止</button>
+          <span id="status" class="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section>
+        <div id="position"></div>
+      </section>
+
+      <section>
+        <canvas id="plot" width="1040" height="260" aria-label="增益时间图"></canvas>
+        <p class="muted" id="plotNote" style="margin:10px 0 0;font-size:12.5px;"></p>
+      </section>
+
+      <section>
+        <table>
+          <thead><tr><th>区间</th><th>旁白开始</th><th>旁白结束</th><th>保持到</th><th>恢复到</th><th>经脉宽</th></tr></thead>
+          <tbody id="regions"></tbody>
+        </table>
+      </section>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
