@@ -3,21 +3,84 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Canvas Scene Renderer — Scene Preview</title>
+    <title>维修机器人 · 信号线协作练习</title>
     <style>
       :root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; }
-      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #101923; color: #e7eef4; }
-      main { width: min(960px, calc(100vw - 32px)); }
-      h1 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
-      p { margin: 0 0 16px; color: #a9bac8; font-size: 14px; }
+      body { margin: 0; min-height: 100vh; background: #101923; color: #e7eef4; }
+      main { width: min(1180px, calc(100vw - 32px)); margin: 0 auto; padding: 20px 0 32px; }
+      h1 { margin: 0 0 6px; font-size: 20px; font-weight: 600; }
+      p.lead { margin: 0 0 16px; color: #a9bac8; font-size: 14px; }
+      .layout { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
       canvas { display: block; width: 100%; height: auto; border: 1px solid #405462; border-radius: 10px; background: #132638; }
+      .panel { background: #152a3a; border: 1px solid #2c4657; border-radius: 10px; padding: 14px; }
+      .panel h2 { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: #cfe0ec; }
+      .stat { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; border-bottom: 1px solid #24404f; }
+      .stat:last-of-type { border-bottom: none; }
+      .stat b { font-variant-numeric: tabular-nums; }
+      .route { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.6; color: #b9cbd8; word-break: break-all; }
+      .buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+      button {
+        background: #21465c; color: #e7eef4; border: 1px solid #35607a; border-radius: 8px;
+        padding: 9px 0; font-size: 14px; cursor: pointer;
+      }
+      button:hover:not(:disabled) { background: #2a5a75; }
+      button:disabled { opacity: 0.4; cursor: not-allowed; }
+      button.wide { grid-column: span 3; }
+      .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .pad .spacer { visibility: hidden; }
+      .error { min-height: 20px; margin-top: 10px; font-size: 13px; color: #f2a39b; }
+      .win { margin-top: 10px; padding: 10px; border-radius: 8px; background: #1f4d3a; color: #b9f0d2; font-size: 14px; }
+      .levels { display: flex; gap: 8px; margin-top: 10px; }
+      .levels button { flex: 1; }
+      .hint { margin-top: 14px; font-size: 12px; color: #8fa6b5; line-height: 1.7; }
+      .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+      @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
     </style>
   </head>
   <body>
     <main>
-      <h1>Canvas Scene Renderer</h1>
-      <p>静态 2D 场景预览：场景树、局部变换、层级顺序与 Canvas 2D 绘制。</p>
-      <canvas id="scene" width="960" height="540" aria-label="夜色海湾场景预览"></canvas>
+      <h1>维修机器人 · 信号线协作练习</h1>
+      <p class="lead">两台机器人轮流行动；信号线只能沿格边走、在转角柱（金色方块）处折弯，不能穿墙。两台同时到达端子且线路连续才算接通。</p>
+      <div class="layout">
+        <canvas id="board" width="700" height="500" aria-label="机器人与信号线棋盘"></canvas>
+        <div class="panel">
+          <h2 id="level-name">关卡</h2>
+          <div class="stat"><span>回合数</span><b id="turn">0</b></div>
+          <div class="stat"><span>当前行动</span><b id="active">A</b></div>
+          <div class="stat"><span>已用线长 / 上限</span><b id="length">0 / 0</b></div>
+          <div class="stat"><span>A 端连接</span><b id="link-a">已连接</b></div>
+          <div class="stat"><span>B 端连接</span><b id="link-b">已连接</b></div>
+          <h2 style="margin-top:14px">当前实际走线</h2>
+          <div class="route" id="route"></div>
+          <div class="buttons">
+            <div class="pad">
+              <span class="spacer"></span>
+              <button data-dir="up">↑</button>
+              <span class="spacer"></span>
+              <button data-dir="left">←</button>
+              <button data-dir="down">↓</button>
+              <button data-dir="right">→</button>
+            </div>
+            <button class="wide" id="release">释放信号线（需在接线点）</button>
+            <button class="wide" id="reconnect">重新连接（需在接线点）</button>
+            <button id="undo">回退一步</button>
+            <button id="restart">重开本关</button>
+            <button id="replay">重放本局</button>
+          </div>
+          <div class="levels">
+            <button data-level="0">关卡 1</button>
+            <button data-level="1">关卡 2</button>
+          </div>
+          <div class="error" id="error"></div>
+          <div class="win" id="win" hidden>两端同时接通，过关！</div>
+          <div class="hint">
+            键盘：方向键 / WASD 移动当前机器人，Q 释放、E 重连、Z 回退、R 重开。<br>
+            <span class="dot" style="background:#ffd54f"></span>实线：两端连通
+            <span class="dot" style="background:#8fa6b5"></span>灰线：一端脱接<br>
+            非法动作（撞墙、超线长、非柱折弯等）不会落步，回合号不变。
+          </div>
+        </div>
+      </div>
     </main>
     <script type="module" src="./main.js"></script>
   </body>

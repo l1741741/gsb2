@@ -41,6 +41,9 @@ export class CanvasRenderer {
         case 'circle':
           this.#drawCircle(node);
           break;
+        case 'polyline':
+          this.#drawPolyline(node);
+          break;
         case 'sprite':
           this.#drawSprite(node);
           break;
@@ -86,6 +89,21 @@ export class CanvasRenderer {
       context.lineWidth = node.lineWidth;
       context.stroke();
     }
+  }
+
+  #drawPolyline(node) {
+    if (node.stroke === null || node.lineWidth === 0 || node.points.length < 2) return;
+    const context = this.context;
+    context.beginPath();
+    context.moveTo(node.points[0].x, node.points[0].y);
+    for (let i = 1; i < node.points.length; i += 1) {
+      context.lineTo(node.points[i].x, node.points[i].y);
+    }
+    context.strokeStyle = node.stroke;
+    context.lineWidth = node.lineWidth;
+    context.lineJoin = 'round';
+    context.lineCap = 'round';
+    context.stroke();
   }
 
   #drawSprite(node) {

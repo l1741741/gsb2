@@ -82,6 +82,24 @@ export function circle(options = {}) {
   };
 }
 
+export function polyline(options = {}) {
+  const { points } = options;
+  if (!Array.isArray(points) || points.length < 2) {
+    throw new TypeError('polyline points must be an array of at least two {x, y} points');
+  }
+  const normalized = points.map((point) => ({
+    x: finiteNumber(point.x, 'point.x'),
+    y: finiteNumber(point.y, 'point.y'),
+  }));
+  return {
+    type: 'polyline',
+    ...transform(options),
+    points: normalized,
+    stroke: options.stroke ?? null,
+    lineWidth: nonNegativeNumber(options.lineWidth ?? 2, 'lineWidth'),
+  };
+}
+
 export function sprite(options = {}) {
   if (!options.image) throw new TypeError('sprite image is required');
   if (options.width === undefined || options.height === undefined) {

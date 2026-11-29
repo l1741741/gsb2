@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { circle, group, rectangle, sprite } from '../src/scene.js';
+import { circle, group, polyline, rectangle, sprite } from '../src/scene.js';
 import { CanvasRenderer } from '../src/renderer.js';
 
 class RecordingContext {
@@ -50,6 +50,8 @@ class RecordingContext {
   strokeRect(x, y, width, height) { this.commands.push(['strokeRect', this.strokeStyle, x, y, width, height, this.lineWidth]); }
   beginPath() { this.commands.push(['beginPath']); }
   arc(x, y, radius, start, end) { this.commands.push(['arc', x, y, radius, start, end]); }
+  moveTo(x, y) { this.commands.push(['moveTo', x, y]); }
+  lineTo(x, y) { this.commands.push(['lineTo', x, y]); }
   fill() { this.commands.push(['fill', this.fillStyle, this.globalAlpha]); }
   stroke() { this.commands.push(['stroke', this.strokeStyle, this.lineWidth]); }
   drawImage(...args) { this.commands.push(['drawImage', ...args]); }
@@ -121,6 +123,22 @@ test('clears the requested viewport before drawing', () => {
   new CanvasRenderer(context).render(scene, { width: 400, height: 240 });
 
   assert.deepEqual(context.commands[0], ['clearRect', 0, 0, 400, 240]);
+});
+
+test('strokes a polyline through every declared point in order', () => {
+  const context = new RecordingContext();
+  const line = polyline({
+    points: [{ x: 1, y: 2 }, { x: 3, y: 2 }, { x: 3, y: 8 }],
+    stroke: '#fc0', lineWidth: 4,
+  });
+
+  new CanvasRenderer(context).render(line, { clear: false });
+
+  assert.deepEqual(
+    context.commands.filter(([name]) => name === 'moveTo' || name === 'lineTo'),
+    [['moveTo', 1, 2], ['lineTo', 3, 2], ['lineTo', 3, 8]],
+  );
+  assert.ok(context.commands.some(([name]) => name === 'stroke'));
 });
 
 test('rejects invalid dimensions and non-finite transforms', () => {
