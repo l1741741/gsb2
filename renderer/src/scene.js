@@ -106,3 +106,41 @@ export function sprite(options = {}) {
     height: nonNegativeNumber(options.height, 'height'),
   };
 }
+
+export function text(options = {}) {
+  if (typeof options.text !== 'string' || options.text.length === 0) {
+    throw new TypeError('text string is required');
+  }
+  return {
+    type: 'text',
+    ...transform(options),
+    text: options.text,
+    font: options.font ?? '12px sans-serif',
+    fill: options.fill ?? '#000000',
+    align: options.align ?? 'center',
+    baseline: options.baseline ?? 'middle',
+  };
+}
+
+export function polyline(options = {}) {
+  const { points } = options;
+  if (!Array.isArray(points) || points.length < 2) {
+    throw new TypeError('polyline points must be an array of at least 2 points');
+  }
+  const normalized = points.map((point) => ({
+    x: finiteNumber(point.x, 'point.x'),
+    y: finiteNumber(point.y, 'point.y'),
+  }));
+  const dash = options.dash === undefined || options.dash === null
+    ? null
+    : options.dash.map((value) => nonNegativeNumber(value, 'dash'));
+  return {
+    type: 'polyline',
+    ...transform(options),
+    points: normalized,
+    stroke: options.stroke ?? '#000000',
+    lineWidth: nonNegativeNumber(options.lineWidth ?? 1, 'lineWidth'),
+    close: options.close ?? false,
+    dash,
+  };
+}

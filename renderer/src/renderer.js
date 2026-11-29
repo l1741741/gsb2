@@ -44,6 +44,12 @@ export class CanvasRenderer {
         case 'sprite':
           this.#drawSprite(node);
           break;
+        case 'text':
+          this.#drawText(node);
+          break;
+        case 'polyline':
+          this.#drawPolyline(node);
+          break;
         default:
           throw new TypeError(`unsupported scene node type: ${node.type}`);
       }
@@ -95,5 +101,29 @@ export class CanvasRenderer {
     } else {
       this.context.drawImage(image, 0, 0, width, height);
     }
+  }
+
+  #drawText(node) {
+    const context = this.context;
+    context.font = node.font;
+    context.textAlign = node.align;
+    context.textBaseline = node.baseline;
+    context.fillStyle = node.fill;
+    context.fillText(node.text, 0, 0);
+  }
+
+  #drawPolyline(node) {
+    const context = this.context;
+    context.beginPath();
+    context.moveTo(node.points[0].x, node.points[0].y);
+    for (let index = 1; index < node.points.length; index += 1) {
+      context.lineTo(node.points[index].x, node.points[index].y);
+    }
+    if (node.close) context.closePath();
+    context.strokeStyle = node.stroke;
+    context.lineWidth = node.lineWidth;
+    if (node.dash) context.setLineDash(node.dash);
+    context.stroke();
+    if (node.dash) context.setLineDash([]);
   }
 }
