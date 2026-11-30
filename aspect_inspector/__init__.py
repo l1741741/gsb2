@@ -1,7 +1,21 @@
-"""离线画幅巡检工具：对比母版与转码交付文件的有效画面边界。
+"""Offline aspect-ratio inspection tool (pure stdlib + local ffmpeg)."""
 
-纯标准库实现，所有视频解码/滤镜均通过本机 ffmpeg/ffprobe 子进程完成，
-不访问网络、不修改输入素材。
-"""
+from __future__ import annotations
+
+from .analyze import AnalysisConfig, WindowReport, analyze_window
+from .ffmpeg_probe import VideoInfo, probe
+from .inspector import Difference, InspectionResult, Inspector, WindowSpec
+
+__all__ = [
+    "AnalysisConfig",
+    "WindowReport",
+    "analyze_window",
+    "VideoInfo",
+    "probe",
+    "Difference",
+    "InspectionResult",
+    "Inspector",
+    "WindowSpec",
+]
 
 __version__ = "1.0.0"
