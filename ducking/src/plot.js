@@ -1,124 +1,199 @@
-// Gain-over-time plot as a standalone SVG, so the CLI and the browser demo
-// share one visual definition of the ducking curve.
+// Gain-over-time plot. Two renderers share one column model so the CLI, the
+// SVG file and the browser demo all describe the same curve:
+//
+//   renderGainSvg  standalone SVG with attack/hold/release bands and an optional
+//                  highlighted audition window (absolute export coordinates)
+//   renderGainText compact terminal step plot
+//
+// The plot is always drawn against the full export timeline; a preview window is
+// an overlay, so its local seconds and the export seconds are shown together.
 
 import { linearToDb } from './envelope.js';
 
 const WIDTH = 960;
-const HEIGHT = 260;
-const PAD = { left: 56, right: 16, top: 24, bottom: 34 };
+const HEIGHT = 280;
+const PAD = { left: 58, right: 18, top: 40, bottom: 38 };
 
-function e(value) {
-  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function escapeXml(text) {
+  return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-function fmt(value, digits = 2) {
-  return Number(value).toFixed(digits);
+function fixed(value, digits = 2) {
+  if (!Number.isFinite(value)) return '0';
+  return value.toFixed(digits);
+}
+
+/**
+ * Nice tick step for a dB axis spanning [floorDb, 0].
+ */
+function dbTickStep(floorDb) {
+  const span = Math.abs(floorDb);
+  if (span <= 8) return 2;
+  if (span <= 18) return 3;
+  if (span <= 36) return 6;
+  return 12;
 }
 
 /**
  * @param {object} spec
- * @param {number} spec.duration        full timeline duration in seconds
- * @param {Array}  spec.columns         from envelopeColumns() (full timeline)
- * @param {number} spec.windowStart     preview window start, seconds
- * @param {number} spec.windowEnd       preview window end, seconds
- * @param {Array}  spec.segments        output of envelopeSegments()
- * @param {number} spec.floorDb         requested depth, for the y axis
+ * @param {number} spec.duration            full export duration (s)
+ * @param {Array}  spec.columns             output of envelopeColumns() over the whole export
+ * @param {Array}  [spec.segments]          output of envelopeSegments()
+ * @param {number} [spec.floorDb]           requested depth, controls the y axis
+ * @param {number} [spec.windowStart]       audition window start on the export (s)
+ * @param {number} [spec.windowEnd]         audition window end on the export (s)
+ * @param {string} [spec.title]
+ * @param {string} [spec.subtitle]
  */
-export function renderGainSvg({ duration, columns, windowStart, windowEnd, segments = [], floorDb = -24, title = 'Ducking gain' }) {
+export function renderGainSvg({
+  duration,
+  columns,
+  segments = [],
+  floorDb = -24,
+  windowStart = null,
+  windowEnd = null,
+  title = 'Ducking gain',
+  subtitle = '',
+}) {
+  const safeDuration = duration > 0 ? duration : 1;
   const minDb = Math.min(floorDb - 4, -6);
-  const x = (seconds) => PAD.left + (seconds / duration) * (WIDTH - PAD.left - PAD.right);
-  const y = (db) => PAD.top + (0 - db) / (0 - minDb) * (HEIGHT - PAD.top - PAD.bottom);
+  const step = dbTickStep(minDb);
+  const plotLeft = PAD.left;
+  const plotRight = WIDTH - PAD.right;
+  const plotTop = PAD.top;
+  const plotBottom = HEIGHT - PAD.bottom;
 
-  const axisLines = [];
-  for (let db = 0; db >= minDb; db -= 6) {
-    axisLines.push(
-      `<line x1="${PAD.left}" y1="${y(db).toFixed(1)}" x2="${WIDTH - PAD.right}" y2="${y(db).toFixed(1)}" class="axis"/>` +
-      `<text x="${PAD.left - 8}" y="${(y(db) + 4).toFixed(1)}" class="tick" text-anchor="end">${db} dB</text>`,
+  const x = (seconds) => plotLeft + (Math.min(Math.max(seconds, 0), safeDuration) / safeDuration) * (plotRight - plotLeft);
+  const y = (db) => plotTop + ((0 - Math.max(minDb, Math.min(0, db))) / (0 - minDb)) * (plotBottom - plotTop);
+
+  const grid = [];
+  for (let db = 0; db >= minDb - 1e-9; db -= step) {
+    grid.push(
+      `<line x1="${plotLeft}" y1="${fixed(y(db), 1)}" x2="${plotRight}" y2="${fixed(y(db), 1)}" class="grid"/>` +
+      `<text x="${plotLeft - 8}" y="${fixed(y(db) + 4, 1)}" class="tick" text-anchor="end">${db} dB</text>`,
     );
   }
-  const secondsStep = duration <= 12 ? 1 : duration <= 40 ? 5 : 10;
-  for (let s = 0; s <= duration; s += secondsStep) {
-    axisLines.push(
-      `<line x1="${x(s).toFixed(1)}" y1="${PAD.top}" x2="${x(s).toFixed(1)}" y2="${HEIGHT - PAD.bottom}" class="grid"/>` +
-      `<text x="${x(s).toFixed(1)}" y="${HEIGHT - PAD.bottom + 16}" class="tick" text-anchor="middle">${s}s</text>`,
+
+  const timeStep = pickTimeStep(safeDuration);
+  for (let s = 0; s <= safeDuration + 1e-9; s += timeStep) {
+    grid.push(
+      `<line x1="${fixed(x(s), 1)}" y1="${plotTop}" x2="${fixed(x(s), 1)}" y2="${plotBottom}" class="grid fade"/>` +
+      `<text x="${fixed(x(s), 1)}" y="${plotBottom + 16}" class="tick" text-anchor="middle">${fixed(s, s % 1 === 0 ? 0 : 2)}s</text>`,
     );
   }
 
-  // Gain curve: one polyline vertex per column, using the min dB in that column.
-  const path = columns.map((column) => `${x((column.start + column.end) / 2).toFixed(1)},${y(column.minDb).toFixed(1)}`).join(' ');
-  const windowRect = windowEnd > windowStart
-    ? `<rect x="${x(windowStart).toFixed(1)}" y="${PAD.top}" width="${Math.max(1, x(windowEnd) - x(windowStart)).toFixed(1)}" height="${HEIGHT - PAD.top - PAD.bottom}" class="window"/>`
+  // Attack / hold / release bands. Each kind gets its own class so the legend
+  // and the shape of the ducking gesture are separable at a glance.
+  const bands = segments.filter((segment) => segment.kind !== 'release' || segment.end > segment.start).map((segment) => {
+    const top = y(0);
+    const bottom = y(segment.kind === 'attack' ? segment.toDb : segment.kind === 'hold' ? segment.fromDb : segment.toDb);
+    const left = x(segment.start);
+    const right = x(segment.end);
+    return `<rect x="${fixed(left, 1)}" y="${fixed(Math.min(top, bottom), 1)}" width="${fixed(Math.max(1, right - left), 1)}" height="${fixed(Math.abs(top - bottom), 1)}" class="${segment.kind}"/>`;
+  }).join('\n  ');
+
+  // Curve vertices: one per column at the column midpoint. Using the minimum
+  // gain per column matches what the ear hears in that window.
+  const points = columns.map((column) => {
+    const middle = (column.start + column.end) / 2;
+    return `${fixed(x(middle), 1)},${fixed(y(column.minDb), 1)}`;
+  }).join(' ');
+
+  let windowRect = '';
+  let windowLabels = '';
+  if (windowStart != null && windowEnd != null && windowEnd > windowStart) {
+    const left = x(windowStart);
+    const right = x(windowEnd);
+    windowRect = `<rect x="${fixed(left, 1)}" y="${plotTop}" width="${fixed(Math.max(1, right - left), 1)}" height="${plotBottom - plotTop}" class="window"/>`;
+    windowLabels =
+      `<text x="${fixed(Math.min(left + 4, plotRight - 60), 1)}" y="${plotTop - 8}" class="window-label">试听 ${fixed(windowStart)}s</text>` +
+      `<text x="${fixed(Math.max(right - 4, plotLeft + 4), 1)}" y="${plotTop - 8}" class="window-label" text-anchor="end">${fixed(windowEnd)}s</text>`;
+  }
+
+  const legendItems = [
+    ['attack', '攻击 attack'],
+    ['hold', '保持 hold'],
+    ['release', '释放 release'],
+    ['window', '试听窗口'],
+  ];
+  const legend = legendItems.map(([className, label], index) => {
+    const lx = plotLeft + 8 + index * 132;
+    return `<rect x="${lx}" y="12" width="12" height="12" class="${className} legend"/><text x="${lx + 17}" y="22" class="tick">${escapeXml(label)}</text>`;
+  }).join('');
+
+  const windowNote = windowStart != null && windowEnd != null && windowEnd > windowStart
+    ? ` · 窗口在整段里的位置 ${fixed(windowStart)}s–${fixed(windowEnd)}s（窗口内第 t 秒 = 整段第 ${fixed(windowStart)}+t 秒）`
     : '';
 
-  const segmentRects = segments
-    .filter((segment) => segment.kind === 'attack' || segment.kind === 'hold')
-    .map((segment) => {
-      const top = y(0);
-      const bottom = y(segment.kind === 'attack' ? segment.toDb : segment.fromDb);
-      return `<rect x="${x(segment.start).toFixed(1)}" y="${Math.min(top, bottom).toFixed(1)}" width="${Math.max(1, x(segment.end) - x(segment.start)).toFixed(1)}" height="${Math.abs(top - bottom).toFixed(1)}" class="${segment.kind}"/>`;
-    })
-    .join('');
-
-  const legend = [
-    ['attack', '攻击'],
-    ['hold', '保持'],
-    ['window', '试听区间'],
-  ].map(([cls, label], i) => `<rect x="${PAD.left + 12 + i * 96}" y="10" width="12" height="12" class="${cls}"/><text x="${PAD.left + 29 + i * 96}" y="20" class="tick">${label}</text>`).join('');
-
-  const windowLabel = `试听 ${fmt(windowStart, 2)}s – ${fmt(windowEnd, 2)}s · 整段 0 – ${fmt(duration, 2)}s`;
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT + 22}" viewBox="0 0 ${WIDTH} ${HEIGHT + 22}" role="img" aria-label="${e(title)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="${escapeXml(title)}">
   <style>
-    .bg { fill: #0f1a24; }
-    .axis, .grid { stroke: #33505f; stroke-width: 1; vector-effect: non-scaling-stroke; }
-    .grid { stroke-dasharray: 2 4; opacity: .6; }
-    .tick { fill: #9fb6c5; font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .curve { fill: none; stroke: #59d6ff; stroke-width: 2; }
-    .attack { fill: #f0b429; opacity: .35; }
-    .hold { fill: #ff6b6b; opacity: .22; }
-    .window { fill: #59d6ff; opacity: .10; stroke: #59d6ff; stroke-width: 1; }
-    .caption { fill: #d7e6ef; font: 12px ui-sans-serif, system-ui, sans-serif; }
+    .bg { fill: #0e1720; }
+    .grid { stroke: #2b4757; stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .grid.fade { stroke-dasharray: 2 4; opacity: .55; }
+    .tick { fill: #9ab3c3; font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .curve { fill: none; stroke: #5ad1ff; stroke-width: 2.2; stroke-linejoin: round; }
+    .attack { fill: #f0b429; opacity: .38; }
+    .hold { fill: #ff6f61; opacity: .26; }
+    .release { fill: #7ee0a2; opacity: .22; }
+    .window { fill: #5ad1ff; opacity: .10; stroke: #5ad1ff; stroke-width: 1; }
+    .window-label { fill: #8fe4ff; font: 11px ui-monospace, Menlo, monospace; }
+    .title { fill: #e8f2f8; font: 600 13px ui-sans-serif, system-ui, sans-serif; }
+    .subtitle { fill: #93adbd; font: 11px ui-monospace, Menlo, monospace; }
+    .frame { fill: none; stroke: #2b4757; }
   </style>
-  <rect class="bg" width="${WIDTH}" height="${HEIGHT + 22}" rx="10"/>
-  ${axisLines.join('\n  ')}
-  ${windowRect}
-  ${segmentRects}
-  <polyline class="curve" points="${path}"/>
-  <rect x="${PAD.left}" y="${PAD.top}" width="${WIDTH - PAD.left - PAD.right}" height="${HEIGHT - PAD.top - PAD.bottom}" fill="none" stroke="#33505f"/>
-  <text x="${PAD.left}" y="${HEIGHT + 14}" class="caption">${e(windowLabel)}</text>
+  <rect class="bg" width="${WIDTH}" height="${HEIGHT}" rx="10"/>
+  <text x="${PAD.left}" y="22" class="title">${escapeXml(title)}</text>
   ${legend}
+  <text x="${WIDTH - PAD.right}" y="22" class="subtitle" text-anchor="end">${escapeXml(subtitle)}</text>
+  ${grid.join('\n  ')}
+  <rect class="frame" x="${plotLeft}" y="${plotTop}" width="${plotRight - plotLeft}" height="${plotBottom - plotTop}"/>
+  ${windowRect}
+  ${bands}
+  <polyline class="curve" points="${points}"/>
+  ${windowLabels}
+  <text x="${PAD.left}" y="${HEIGHT - 12}" class="subtitle">${escapeXml(`整段 0–${fixed(safeDuration)}s${windowNote}`)}</text>
 </svg>`;
 }
 
+function pickTimeStep(duration) {
+  if (duration <= 6) return 0.5;
+  if (duration <= 12) return 1;
+  if (duration <= 30) return 5;
+  if (duration <= 90) return 10;
+  if (duration <= 240) return 30;
+  return Math.ceil(duration / 8);
+}
+
 /**
- * Compact terminal gain plot: one column per time bucket across the whole
- * timeline, rows in 3 dB steps from 0 dB down to `floorDb`.
+ * Terminal step plot: `width` time buckets across the whole export, rows in
+ * `stepDb` steps from 0 dB down to `floorDb`. Each bucket shows the lowest gain
+ * in that span, which is the ducking a listener would notice.
  */
-export function renderGainText({ duration, columns, width = 64, floorDb = -24 }) {
-  const bucketCount = width;
+export function renderGainText({ duration, columns, width = 68, floorDb = -24, stepDb = 3 }) {
+  if (!columns.length || duration <= 0) return '(no timeline)';
+  const bucketCount = Math.max(8, width);
   const buckets = new Array(bucketCount).fill(Infinity);
   for (const column of columns) {
-    const bucket = Math.min(bucketCount - 1, Math.floor((column.start / duration) * bucketCount));
+    const bucket = Math.min(bucketCount - 1, Math.max(0, Math.floor((column.start / duration) * bucketCount)));
     if (column.minDb < buckets[bucket]) buckets[bucket] = column.minDb;
   }
-  const rows = [];
-  const stepDb = 3;
   const rowCount = Math.floor(-floorDb / stepDb) + 1;
-  // One '#' per bucket at the row nearest its lowest gain: a step plot.
   const marks = buckets.map((value) => {
     if (!Number.isFinite(value)) return 0;
     return Math.min(rowCount - 1, Math.max(0, Math.round(-value / stepDb)));
   });
-  for (let rowIndex = 0; rowIndex < rowCount; rowIndex += 1) {
-    let row = '';
-    for (const mark of marks) row += mark === rowIndex ? '#' : rowIndex < mark ? ':' : ' ';
-    const db = -rowIndex * stepDb;
-    rows.push(`${String(db).padStart(4)} dB |${row}|`);
+
+  const rows = [];
+  for (let row = 0; row < rowCount; row += 1) {
+    let line = '';
+    for (const mark of marks) line += mark === row ? '#' : row < mark ? ':' : ' ';
+    const db = -row * stepDb;
+    rows.push(`${String(db).padStart(4)} dB |${line}|`);
   }
-  const axis = `        +${'-'.repeat(bucketCount)}+`;
+  rows.push(`        +${'-'.repeat(bucketCount)}+`);
   const mid = Math.floor(bucketCount / 2);
-  const label = `${'0s'.padEnd(mid)}${`${fmt(duration, 1)}s`.padStart(bucketCount - mid)}`;
-  return [...rows, axis, `         ${label}`].join('\n');
+  rows.push(`         ${'0s'.padEnd(mid)}${`${fixed(duration, 1)}s`.padStart(bucketCount - mid)}`);
+  return rows.join('\n');
 }
 
 export { linearToDb };

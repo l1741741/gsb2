@@ -1,47 +1,61 @@
-// Browser demo: renders the same ducking mix as the CLI and lets you audition
-// any slice of the export timeline, including one that starts mid-duck.
+// Browser audition page. It imports the same renderer as the CLI and slices a
+// window out of the fully rendered export, so what you hear at a given local
+// second is exactly the export's gain at (offset + local second).
 //
-// It loads the committed fixture WAVs from ../fixtures/audio (regenerated with
-// `npm run fixtures`), renders the full timeline with
-// the shared render.js, and slices local windows out of that rendered mix. The
-// canvas plot shows the full timeline plus the audit window's absolute
-// position, so the local and export coordinates are visible together.
+// This file must stay browser-safe: no node: imports and no export.js / wav.js.
 
 import { parseWav } from '../src/wav-format.js';
-import { renderDucking, sliceForPreview } from '../src/render.js';
+import { renderDucking, sliceForPreview, previewMapping } from '../src/render.js';
 import { envelopeColumns, envelopeSegments, linearToDb } from '../src/envelope.js';
 
-const SCENARIO = {
-  narrationUrl: '../fixtures/audio/overlap-narration.wav',
-  bedUrl: '../fixtures/audio/overlap-bed.wav',
-  intervals: [
-    { start: 1.0, end: 2.0 },
-    { start: 1.6, end: 2.4 },
-    { start: 2.5, end: 3.0 },
-  ],
+const SCENARIOS = {
+  overlap: {
+    label: 'overlap 区间重叠',
+    narration: '../fixtures/audio/overlap-narration.wav',
+    bed: '../fixtures/audio/overlap-bed.wav',
+    intervals: [
+      { start: 1.0, end: 2.0 },
+      { start: 1.6, end: 2.4 },
+      { start: 2.5, end: 3.0 },
+    ],
+  },
+  phrases: {
+    label: 'phrases 短句停顿',
+    narration: '../fixtures/audio/phrases-narration.wav',
+    bed: '../fixtures/audio/phrases-bed.wav',
+    intervals: [
+      { start: 1.0, end: 1.4 },
+      { start: 1.52, end: 1.92 },
+      { start: 3.0, end: 3.4 },
+    ],
+  },
+  tail: {
+    label: 'tail 片尾恢复',
+    narration: '../fixtures/audio/tail-narration.wav',
+    bed: '../fixtures/audio/tail-bed.wav',
+    intervals: [
+      { start: 1.0, end: 2.2 },
+      { start: 2.6, end: 3.4 },
+    ],
+  },
 };
 
+const ids = ['scenario', 'which', 'inputNote', 'depth', 'attack', 'hold', 'release', 'depthOut', 'attackOut',
+  'holdOut', 'releaseOut', 'windowStart', 'windowLength', 'windowStartOut', 'windowLengthOut',
+  'play', 'playMid', 'stop', 'status', 'position', 'plot', 'plotNote', 'regions'];
+const els = Object.fromEntries(ids.map((id) => [id, document.getElementById(id)]));
+
 const state = {
+  narration: null,
+  bed: null,
   rendered: null,
   columns: null,
   segments: null,
   audioContext: null,
   source: null,
-  playing: null, // {offsetSeconds, duration}
+  playing: false,
+  lastWindow: null,
 };
-
-const els = {};
-for (const id of ['depth', 'attack', 'hold', 'release', 'windowStart', 'windowLength', 'depthOut', 'attackOut',
-  'holdOut', 'releaseOut', 'windowStartOut', 'windowLengthOut', 'play', 'playMid', 'stop', 'status',
-  'position', 'plot', 'plotNote', 'regions']) {
-  els[id] = document.getElementById(id);
-}
-
-async function loadTrack(url) {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-  return parseWav(new Uint8Array(await response.arrayBuffer()), url);
-}
 
 function options() {
   return {
@@ -52,26 +66,55 @@ function options() {
   };
 }
 
+function currentScenario() {
+  return SCENARIOS[els.scenario.value];
+}
+
+function setStatus(text, kind = 'status') {
+  els.status.textContent = text;
+  els.status.className = kind;
+}
+
+function exportDuration() {
+  return state.rendered ? state.rendered.timeline.duration : 8;
+}
+
 function windowRange() {
   const start = Number(els.windowStart.value);
   const length = Number(els.windowLength.value);
-  return { start, end: Math.min(state.rendered ? state.rendered.timeline.duration : 8, start + length) };
-}
-
-function setStatus(text, ok = false) {
-  els.status.textContent = text;
-  els.status.className = ok ? 'ok' : 'status';
+  const end = Math.min(exportDuration(), start + length);
+  return { start: Math.min(start, Math.max(0, exportDuration() - 0.1)), end };
 }
 
 function updateLabels() {
   const opts = options();
-  els.depthOut.value = `${opts.depthDb.toFixed(1)} dB`;
-  els.attackOut.value = `${(opts.attack * 1000).toFixed(0)} ms`;
-  els.holdOut.value = `${(opts.hold * 1000).toFixed(0)} ms`;
-  els.releaseOut.value = `${(opts.release * 1000).toFixed(0)} ms`;
   const range = windowRange();
+  els.depthOut.value = `${opts.depthDb.toFixed(1)} dB`;
+  els.attackOut.value = `${Math.round(opts.attack * 1000)} ms`;
+  els.holdOut.value = `${Math.round(opts.hold * 1000)} ms`;
+  els.releaseOut.value = `${Math.round(opts.release * 1000)} ms`;
   els.windowStartOut.value = `${range.start.toFixed(2)} s`;
-  els.windowLengthOut.value = `${(range.end - range.start).toFixed(2)} s`;
+  els.windowLengthOut.value = `${Math.max(0, range.end - range.start).toFixed(2)} s`;
+}
+
+async function loadTrack(url) {
+  const response = await fetch(url, { cache: 'no-store' });
+  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+  return parseWav(new Uint8Array(await response.arrayBuffer()), url);
+}
+
+async function loadScenario() {
+  const scenario = currentScenario();
+  setStatus(`载入 ${scenario.label} …`);
+  const [narration, bed] = await Promise.all([loadTrack(scenario.narration), loadTrack(scenario.bed)]);
+  state.narration = narration;
+  state.bed = bed;
+  els.inputNote.textContent =
+    `旁白 ${narration.duration.toFixed(3)} s / ${narration.channels} ch × ${narration.sampleRate} Hz · ` +
+    `底乐 ${bed.duration.toFixed(3)} s / ${bed.channels} ch → 导出 ${Math.max(narration.duration, bed.duration).toFixed(3)} s`;
+  els.windowStart.max = Math.max(0.1, Math.max(narration.duration, bed.duration) - 0.2).toFixed(2);
+  rerender();
+  setStatus('就绪：拖动参数或窗口，再点“试听这一段”。', 'ok');
 }
 
 function rerender() {
@@ -79,164 +122,196 @@ function rerender() {
   state.rendered = renderDucking({
     narration: state.narration,
     bed: state.bed,
-    intervals: SCENARIO.intervals,
+    intervals: currentScenario().intervals,
     options: options(),
   });
-  const duration = state.rendered.timeline.duration;
-  els.windowStart.max = Math.max(0, duration - 0.2).toFixed(2);
   state.columns = envelopeColumns(state.rendered.envelope, 0.01);
   state.segments = envelopeSegments(state.rendered.envelope);
+  clampWindowToTimeline();
   updateLabels();
-  drawPlot();
   fillRegions();
-  fillPosition();
+  drawPlot(state.lastWindow);
+  fillPosition(state.lastWindow);
+}
+
+function clampWindowToTimeline() {
+  const duration = exportDuration();
+  const start = Math.min(Number(els.windowStart.value), Math.max(0, duration - 0.1));
+  const length = Math.min(Number(els.windowLength.value), Math.max(0.1, duration - start));
+  els.windowStart.value = start.toFixed(2);
+  els.windowLength.value = length.toFixed(2);
 }
 
 function fillRegions() {
-  const timeline = state.rendered.timeline;
+  const { timeline } = state.rendered;
   els.regions.innerHTML = '';
   for (const region of timeline.regions) {
     const row = document.createElement('tr');
-    row.innerHTML = `
-      <td>${region.index}</td>
-      <td>${region.start.toFixed(3)} s</td>
-      <td>${region.end.toFixed(3)} s</td>
-      <td>${region.holdEndSeconds.toFixed(3)} s</td>
-      <td>${region.releaseEndSeconds.toFixed(3)} s</td>
-      <td>${timeline.merge.inputIntervals}→${timeline.merge.mergedByOverlap}→${timeline.merge.mergedWithHoldBridge}</td>`;
+    row.innerHTML = `<td>${region.index}</td>
+      <td>${region.start.toFixed(3)}</td><td>${region.end.toFixed(3)}</td>
+      <td>${region.holdEndSeconds.toFixed(3)}</td><td>${region.releaseEndSeconds.toFixed(3)}</td>
+      <td>${timeline.merge.inputIntervals} → ${timeline.merge.mergedByOverlap} → ${timeline.merge.mergedWithHoldBridge}</td>`;
     els.regions.append(row);
   }
-}
-
-function fillPosition(preview = null) {
-  const rendered = state.rendered;
-  const range = windowRange();
-  const overlay = preview ?? { startSeconds: range.start, endSeconds: range.end };
-  const startGainDb = linearToDb(gainAtIndex(rendered, Math.floor(overlay.startSeconds * rendered.sampleRate)));
-  const endFrame = Math.min(rendered.frames - 1, Math.floor(overlay.endSeconds * rendered.sampleRate));
-  const endGainDb = linearToDb(gainAtIndex(rendered, endFrame));
-  els.position.innerHTML = `
-    <div><b>试听起点 (preview s)</b>0.000 s</div>
-    <div><b>对应整段导出 (export s)</b>${overlay.startSeconds.toFixed(3)} s</div>
-    <div><b>试听中点 → 导出</b>${((overlay.endSeconds - overlay.startSeconds) / 2).toFixed(3)} s → ${((overlay.startSeconds + overlay.endSeconds) / 2).toFixed(3)} s</div>
-    <div><b>映射</b><code>preview + ${overlay.startSeconds.toFixed(3)} = export</code></div>
-    <div><b>起点增益</b>${startGainDb.toFixed(2)} dB</div>
-    <div><b>终点增益</b>${endGainDb.toFixed(2)} dB</div>
-    <div><b>整段导出</b>0 – ${rendered.timeline.duration.toFixed(3)} s · ${rendered.timeline.frames} 帧 @ ${rendered.timeline.sampleRate} Hz</div>`;
 }
 
 function gainAtIndex(rendered, frame) {
   return rendered.envelope.gains[Math.max(0, Math.min(rendered.frames - 1, frame))];
 }
 
-function drawPlot(preview = null) {
+function fillPosition(activeWindow) {
+  const rendered = state.rendered;
+  const range = activeWindow ?? windowRange();
+  const startFrame = Math.floor(range.start * rendered.sampleRate);
+  const endFrame = Math.min(rendered.frames - 1, Math.floor(range.end * rendered.sampleRate));
+  const startGain = linearToDb(gainAtIndex(rendered, startFrame));
+  const endGain = linearToDb(gainAtIndex(rendered, endFrame));
+  const middle = (range.start + range.end) / 2;
+  els.position.innerHTML = `
+    <div><b>试听第 0 秒 ↦ 整段</b>${range.start.toFixed(3)} s</div>
+    <div><b>试听中点 ↦ 整段</b>${((range.end - range.start) / 2).toFixed(3)} s ↦ ${middle.toFixed(3)} s</div>
+    <div><b>映射公式</b><code>preview + ${range.start.toFixed(3)} = export</code></div>
+    <div><b>起点增益</b>${startGain.toFixed(2)} dB</div>
+    <div><b>终点增益</b>${endGain.toFixed(2)} dB</div>
+    <div><b>整段导出</b>0 – ${rendered.timeline.duration.toFixed(3)} s · ${rendered.frames} 帧 @ ${rendered.sampleRate} Hz</div>`;
+}
+
+function drawPlot(activeWindow) {
   const canvas = els.plot;
-  const context = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d');
   const width = canvas.width;
   const height = canvas.height;
-  const pad = { left: 54, right: 14, top: 18, bottom: 30 };
-  context.clearRect(0, 0, width, height);
-  context.fillStyle = '#0c1822';
-  context.fillRect(0, 0, width, height);
+  const pad = { left: 58, right: 16, top: 20, bottom: 32 };
+  ctx.clearRect(0, 0, width, height);
+  ctx.fillStyle = '#0b1620';
+  ctx.fillRect(0, 0, width, height);
 
-  const duration = state.rendered.timeline.duration;
-  const opts = state.rendered.envelope.options;
+  const rendered = state.rendered;
+  if (!rendered) return;
+  const duration = rendered.timeline.duration;
+  const opts = rendered.envelope.options;
   const minDb = Math.min(opts.depthDb - 4, -6);
-  const x = (s) => pad.left + (s / duration) * (width - pad.left - pad.right);
-  const y = (db) => pad.top + (0 - db) / (0 - minDb) * (height - pad.top - pad.bottom);
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+  const x = (s) => pad.left + (Math.min(Math.max(s, 0), duration) / duration) * plotW;
+  const y = (db) => pad.top + ((0 - Math.max(minDb, Math.min(0, db))) / (0 - minDb)) * plotH;
 
-  context.strokeStyle = '#22394a';
-  context.fillStyle = '#8aa4b4';
-  context.font = '11px ui-monospace, Menlo, monospace';
-  context.lineWidth = 1;
-  for (let db = 0; db >= minDb; db -= 6) {
-    context.beginPath();
-    context.moveTo(pad.left, y(db));
-    context.lineTo(width - pad.right, y(db));
-    context.stroke();
-    context.fillText(`${db} dB`, 6, y(db) + 4);
+  ctx.font = '11px ui-monospace, Menlo, monospace';
+  ctx.lineWidth = 1;
+  for (let db = 0; db >= minDb - 1e-9; db -= 6) {
+    ctx.strokeStyle = '#22394a';
+    ctx.beginPath();
+    ctx.moveTo(pad.left, y(db));
+    ctx.lineTo(width - pad.right, y(db));
+    ctx.stroke();
+    ctx.fillStyle = '#8ba6b7';
+    ctx.fillText(`${db} dB`, 6, y(db) + 4);
   }
-  const step = duration <= 12 ? 1 : 5;
-  for (let s = 0; s <= duration; s += step) {
-    context.beginPath();
-    context.moveTo(x(s), pad.top);
-    context.lineTo(x(s), height - pad.bottom);
-    context.stroke();
-    context.fillText(`${s}s`, x(s) - 4, height - pad.bottom + 15);
+  const step = duration <= 10 ? 1 : 2;
+  for (let s = 0; s <= duration + 1e-9; s += step) {
+    ctx.strokeStyle = 'rgba(34,57,74,0.7)';
+    ctx.beginPath();
+    ctx.moveTo(x(s), pad.top);
+    ctx.lineTo(x(s), height - pad.bottom);
+    ctx.stroke();
+    ctx.fillStyle = '#8ba6b7';
+    ctx.fillText(`${s}s`, x(s) - 5, height - pad.bottom + 15);
   }
 
-  // Highlight the audition window on the full-timeline axis.
-  const window = preview ?? windowRange();
-  context.fillStyle = 'rgba(89,214,255,0.10)';
-  context.strokeStyle = 'rgba(89,214,255,0.9)';
-  context.fillRect(x(window.start), pad.top, Math.max(1, x(window.end) - x(window.start), 1), height - pad.top - pad.bottom);
-  context.strokeRect(x(window.start), pad.top, Math.max(1, x(window.end) - x(window.start)), height - pad.top - pad.bottom);
-
-  // Attack/hold shading.
+  // Attack / hold / release bands in export coordinates.
   for (const segment of state.segments) {
-    if (segment.kind === 'attack' || segment.kind === 'hold') {
-      context.fillStyle = segment.kind === 'attack' ? 'rgba(240,180,41,0.30)' : 'rgba(255,107,107,0.18)';
-      context.fillRect(x(segment.start), y(0), Math.max(1, x(segment.end) - x(segment.start)), y(segment.fromDb) - y(0));
-    }
+    const color = segment.kind === 'attack'
+      ? 'rgba(240,180,41,0.32)'
+      : segment.kind === 'hold' ? 'rgba(255,111,97,0.20)' : 'rgba(126,224,162,0.18)';
+    ctx.fillStyle = color;
+    const top = y(0);
+    const bottom = y(segment.kind === 'hold' ? segment.fromDb : segment.toDb);
+    ctx.fillRect(x(segment.start), Math.min(top, bottom), Math.max(1, x(segment.end) - x(segment.start)), Math.abs(top - bottom));
   }
+
+  // Audition window on the full-timeline axis.
+  const range = activeWindow ?? windowRange();
+  ctx.fillStyle = 'rgba(90,209,255,0.11)';
+  ctx.strokeStyle = 'rgba(90,209,255,0.9)';
+  ctx.fillRect(x(range.start), pad.top, Math.max(1, x(range.end) - x(range.start)), plotH);
+  ctx.strokeRect(x(range.start), pad.top, Math.max(1, x(range.end) - x(range.start)), plotH);
 
   // Gain curve.
-  context.strokeStyle = '#59d6ff';
-  context.lineWidth = 2;
-  context.beginPath();
+  ctx.strokeStyle = '#5ad1ff';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
   state.columns.forEach((column, index) => {
     const px = x((column.start + column.end) / 2);
     const py = y(column.minDb);
-    if (index === 0) context.moveTo(px, py);
-    else context.lineTo(px, py);
+    if (index === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
   });
-  context.stroke();
-  context.lineWidth = 1;
+  ctx.stroke();
 
-  // Preview edge markers with export coordinates.
-  context.fillStyle = '#8fe2ff';
-  context.fillText(`▶ ${window.start.toFixed(2)}s`, x(window.start) + 3, pad.top + 12);
-  if (window.end - window.start > 0.05) context.fillText(`${window.end.toFixed(2)}s`, Math.min(width - 42, x(window.end) - 34), pad.top + 12);
-  els.plotNote.textContent = `画的是整段 0–${duration.toFixed(2)} s 的增益；高亮框是试听窗口，左边界 ${window.start.toFixed(3)} s、右边界 ${window.end.toFixed(3)} s，起播位置即整段导出的同一位置。`;
+  ctx.fillStyle = '#8fe4ff';
+  ctx.fillText(`▶ ${range.start.toFixed(2)}s`, Math.min(x(range.start) + 4, width - 80), pad.top + 13);
+  if (range.end - range.start > 0.1) {
+    ctx.fillText(`${range.end.toFixed(2)}s`, Math.max(pad.left + 4, Math.min(width - 44, x(range.end) - 36)), pad.top + 13);
+  }
+  els.plotNote.textContent =
+    `横轴始终是整段 0–${duration.toFixed(2)} s；高亮框是试听窗口（整段 ${range.start.toFixed(3)}–${range.end.toFixed(3)} s）。` +
+    '窗口内第 t 秒听到的就是整段第 ' + `${range.start.toFixed(3)}+t` + ' 秒的增益。';
 }
 
-async function ensureAudio() {
+function ensureAudio() {
   if (!state.audioContext) {
-    state.audioContext = new AudioContext({ sampleRate: state.rendered.sampleRate });
-    state.source = state.audioContext.createBufferSource();
-    state.source.connect(state.audioContext.destination);
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    state.audioContext = new AudioContextClass({ sampleRate: state.rendered.sampleRate });
   }
-  if (state.audioContext.state === 'suspended') await state.audioContext.resume();
+  if (state.audioContext.state === 'suspended') state.audioContext.resume();
   return state.audioContext;
 }
 
 async function playRange(start, end) {
-  const context = await ensureAudio();
+  const rendered = state.rendered;
+  const preview = sliceForPreview(rendered, start, end);
+  const context = ensureAudio();
   if (state.source) {
     try { state.source.stop(); } catch { /* already stopped */ }
+    state.source = null;
   }
-  const preview = sliceForPreview(state.rendered, start, end);
+
+  // The audition can play either the mix or the processed bed. Both are on the
+  // same timeline; only the sample source differs.
+  const which = els.which.value;
+  // sliceForPreview returns the mix; for the bed we take the same frame window
+  // from the processed-bed buffer, so both options share one timeline.
+  const sourceData = which === 'bed' ? rendered.bedProcessed : rendered.mix;
+  const slice = sourceData.subarray(preview.startFrame * preview.channels, preview.endFrame * preview.channels);
+
   const buffer = context.createBuffer(preview.channels, preview.frames, preview.sampleRate);
-  for (let c = 0; c < preview.channels; c += 1) {
-    const channel = buffer.getChannelData(c);
-    for (let f = 0; f < preview.frames; f += 1) channel[f] = preview.data[f * preview.channels + c];
+  for (let channel = 0; channel < preview.channels; channel += 1) {
+    const target = buffer.getChannelData(channel);
+    for (let frame = 0; frame < preview.frames; frame += 1) target[frame] = slice[frame * preview.channels + channel];
   }
   const source = context.createBufferSource();
   source.buffer = buffer;
   source.connect(context.destination);
   state.source = source;
-  state.playing = preview;
+  state.playing = true;
   source.onended = () => {
-    state.playing = null;
-    setStatus('');
-    fillPosition(preview);
-    drawPlot(preview);
+    if (state.source === source) {
+      state.playing = false;
+      state.source = null;
+      setStatus('');
+    }
   };
   source.start();
-  fillPosition(preview);
-  drawPlot(preview);
-  const exportStart = preview.startSeconds;
-  setStatus(`正在试听：试听 0.000–${(preview.endSeconds - preview.startSeconds).toFixed(3)} s ＝ 整段导出 ${exportStart.toFixed(3)}–${preview.endSeconds.toFixed(3)} s`, true);
+
+  const mapping = previewMapping(preview);
+  state.lastWindow = { start: preview.startSeconds, end: preview.endSeconds };
+  fillPosition(state.lastWindow);
+  drawPlot(state.lastWindow);
+  setStatus(
+    `正在试听${which === 'bed' ? '处理过的底乐' : '混音'}：试听 0–${(preview.endSeconds - preview.startSeconds).toFixed(3)} s ` +
+    `= 整段 ${preview.startSeconds.toFixed(3)}–${preview.endSeconds.toFixed(3)} s；起点增益 ${mapping.startGain.previewFirstSampleDb.toFixed(2)} dB`,
+    'ok',
+  );
 }
 
 function play() {
@@ -245,36 +320,37 @@ function play() {
 }
 
 function playFromRegionMiddle() {
-  const region = state.rendered.timeline.regions[0];
-  if (!region) return setStatus('没有旁白区间');
+  const region = state.rendered?.timeline.regions[0];
+  if (!region) return setStatus('当前素材没有旁白区间');
   const middle = (region.start + region.end) / 2;
   const length = Number(els.windowLength.value);
-  const start = Math.min(middle, state.rendered.timeline.duration - 0.2);
-  const end = Math.min(state.rendered.timeline.duration, start + length);
-  els.windowStart.value = start.toFixed(2);
+  els.windowStart.value = middle.toFixed(2);
+  els.windowLength.value = length.toFixed(2);
+  clampWindowToTimeline();
   updateLabels();
-  playRange(start, end).catch((error) => setStatus(error.message));
+  const range = windowRange();
+  playRange(range.start, range.end).catch((error) => setStatus(error.message));
 }
 
 function stop() {
   if (state.source) {
     try { state.source.stop(); } catch { /* already stopped */ }
   }
-  state.playing = null;
+  state.source = null;
+  state.playing = false;
   setStatus('已停止');
+  state.lastWindow = null;
   fillPosition();
   drawPlot();
 }
 
 async function init() {
   try {
-    [state.narration, state.bed] = await Promise.all([loadTrack(SCENARIO.narrationUrl), loadTrack(SCENARIO.bedUrl)]);
+    await loadScenario();
   } catch (error) {
-    setStatus(`素材加载失败：${error.message}。先在 ducking/ 下运行 npm run fixtures 生成 demo/audio。`);
+    setStatus(`素材加载失败：${error.message}。先在 ducking/ 下运行 npm run fixtures。`);
     return;
   }
-  rerender();
-  setStatus('就绪：拖动参数或窗口，然后点“试听这一段”。', true);
 
   for (const id of ['depth', 'attack', 'hold', 'release']) {
     els[id].addEventListener('input', () => { updateLabels(); rerender(); });
@@ -282,6 +358,8 @@ async function init() {
   for (const id of ['windowStart', 'windowLength']) {
     els[id].addEventListener('input', () => { updateLabels(); drawPlot(); fillPosition(); });
   }
+  els.scenario.addEventListener('change', () => { stop(); loadScenario().catch((error) => setStatus(error.message)); });
+  els.which.addEventListener('change', () => { if (state.lastWindow) drawPlot(state.lastWindow); });
   els.play.addEventListener('click', play);
   els.playMid.addEventListener('click', playFromRegionMiddle);
   els.stop.addEventListener('click', stop);

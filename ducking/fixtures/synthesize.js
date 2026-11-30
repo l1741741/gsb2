@@ -1,38 +1,39 @@
-// Synthetic fixtures that make attack / hold / release and edge behaviour
-// visible both by listening and by numeric assertions.
+// Synthetic WAV fixtures for the ducking tool.
 //
-// The bed is a steady 220 Hz tone with slow amplitude pulsing, so any ducking
-// is directly audible as a volume change. The narration is a gated 1 kHz tone
-// (silent outside its intervals), so the "speech" exists only where the given
-// intervals say it does.
+// The bed is a 220 Hz tone with a slow amplitude pulse; the narration is a
+// gated 1 kHz tone that sounds only inside the supplied intervals. That makes
+// attack / hold / release audible by ear and measurable by RMS ratio in tests.
 //
-// Scenarios:
-//   overlap     three statements, two of which overlap; the merged ducking
-//               must dip once, not twice
-//   phrases     two short statements separated by a 0.12 s pause (shorter than
-//               the default hold) to show the hold bridging them
-//   tail        narration ends before the bed; the bed keeps playing, so the
-//               release must complete and the remaining bed must be un-ducked
+// Three scenarios, each different in length and channel count so the unequal-
+// input delivery rules are exercised by the fixtures themselves:
+//
+//   overlap   narration 8.0 s mono, bed 6.5 s stereo
+//             3 intervals, two overlapping; merged ducking must dip once
+//   phrases   narration 8.0 s mono, bed 8.5 s stereo
+//             two phrases 0.12 s apart (shorter than hold) plus a separate one;
+//             the pause must stay ducked, with no second dip
+//   tail      narration 5.0 s mono, bed 8.0 s stereo
+//             narration ends early; release must complete and the remaining bed
+//             must return to 0 dB
 
 import { encodeWav } from '../src/wav-format.js';
 
 export const FIXTURE_SAMPLE_RATE = 16000;
-export const FIXTURE_SECONDS = 8;
 
 export const NARRATION_INTERVALS = {
   overlap: [
     { start: 1.0, end: 2.0 },
-    { start: 1.6, end: 2.4 },   // overlaps the previous one
+    { start: 1.6, end: 2.4 }, // overlaps the previous statement
     { start: 2.5, end: 3.0 },
   ],
   phrases: [
     { start: 1.0, end: 1.4 },
-    { start: 1.52, end: 1.92 }, // 0.12 s pause, less than default hold 0.25 s
+    { start: 1.52, end: 1.92 }, // 0.12 s pause, shorter than hold 0.25 s
     { start: 3.0, end: 3.4 },
   ],
   tail: [
     { start: 1.0, end: 2.2 },
-    { start: 2.6, end: 3.4 },   // last statement ends at 3.4 s, bed runs to 8 s
+    { start: 2.6, end: 3.4 }, // last statement ends well before the bed does
   ],
 };
 
@@ -43,70 +44,85 @@ export const FIXTURE_OPTIONS = {
   release: 0.45,
 };
 
-/** Steady tone with a 1.5 s amplitude pulse, so the bed itself is recognisable. */
-export function buildBed({ seconds = FIXTURE_SECONDS, channels = 1, sampleRate = FIXTURE_SAMPLE_RATE } = {}) {
+// Per-scenario length and channel layout. Both tracks are 16 kHz so the shared
+// time axis is legal; lengths and channel counts differ on purpose.
+export const SCENARIO_LAYOUT = {
+  overlap: { narrationSeconds: 8.0, bedSeconds: 6.5, narrationChannels: 1, bedChannels: 2 },
+  phrases: { narrationSeconds: 8.0, bedSeconds: 8.5, narrationChannels: 1, bedChannels: 2 },
+  tail: { narrationSeconds: 5.0, bedSeconds: 8.0, narrationChannels: 1, bedChannels: 2 },
+};
+
+export const SCENARIOS = Object.keys(NARRATION_INTERVALS);
+
+/**
+ * Bed: 220 Hz with a 1.5 s amplitude pulse, so a wrong gain is visible as an
+ * amplitude change rather than confused with the tone itself. Multi-channel
+ * beds are detuned slightly per channel so a wrong up/down-mix is measurable.
+ */
+export function buildBed({ seconds, channels = 2, sampleRate = FIXTURE_SAMPLE_RATE } = {}) {
   const frames = Math.round(seconds * sampleRate);
-  const mono = new Float64Array(frames);
-  for (let f = 0; f < frames; f += 1) {
-    const t = f / sampleRate;
-    const pulse = 0.72 + 0.28 * Math.sin(2 * Math.PI * t / 1.5 - Math.PI / 2);
-    mono[f] = 0.62 * pulse * Math.sin(2 * Math.PI * 220 * t);
-  }
-  if (channels === 1) {
-    return { sampleRate, channels: 1, bitDepth: 16, encoding: 'int', frames, duration: seconds, data: mono };
-  }
   const data = new Float64Array(frames * channels);
-  for (let f = 0; f < frames; f += 1) {
-    for (let c = 0; c < channels; c += 1) {
-      // Slight per-channel detune, so a wrong up/down-mix is measurable.
-      data[f * channels + c] = mono[f] * (c % 2 === 0 ? 1 : 0.9);
+  for (let frame = 0; frame < frames; frame += 1) {
+    const t = frame / sampleRate;
+    const pulse = 0.72 + 0.28 * Math.sin((2 * Math.PI * t) / 1.5 - Math.PI / 2);
+    const tone = 0.62 * pulse * Math.sin((2 * Math.PI * 220 * t));
+    for (let channel = 0; channel < channels; channel += 1) {
+      data[frame * channels + channel] = tone * (channel % 2 === 0 ? 1 : 0.9);
     }
   }
-  return { sampleRate, channels, bitDepth: 16, encoding: 'int', frames, duration: seconds, data };
+  return trackFromData({ sampleRate, channels, frames, data });
 }
 
-/** Gated 1 kHz tone, non-zero exactly inside the intervals. */
-export function buildNarration(intervals, { seconds = FIXTURE_SECONDS, channels = 1, sampleRate = FIXTURE_SAMPLE_RATE } = {}) {
+/**
+ * Narration: gated 1 kHz tone, exactly zero outside the intervals. A 5 ms fade
+ * at each edge avoids a click at the fixture boundary.
+ */
+export function buildNarration(intervals, { seconds, channels = 1, sampleRate = FIXTURE_SAMPLE_RATE } = {}) {
   const frames = Math.round(seconds * sampleRate);
   const data = new Float64Array(frames * channels);
+  const fadeFrames = Math.max(1, Math.round(sampleRate * 0.005));
   for (const { start, end } of intervals) {
     const from = Math.max(0, Math.round(start * sampleRate));
     const to = Math.min(frames, Math.round(end * sampleRate));
-    for (let f = from; f < to; f += 1) {
-      // Short fade at both ends avoids clicks at the fixture boundary.
-      const edge = Math.min((f - from) / (sampleRate * 0.005), (to - f) / (sampleRate * 0.005), 1);
-      const value = 0.45 * edge * Math.sin(2 * Math.PI * 1000 * f / sampleRate);
-      for (let c = 0; c < channels; c += 1) data[f * channels + c] = value;
+    for (let frame = from; frame < to; frame += 1) {
+      const edge = Math.min((frame - from) / fadeFrames, (to - frame) / fadeFrames, 1);
+      const value = 0.45 * edge * Math.sin((2 * Math.PI * 1000 * frame) / sampleRate);
+      for (let channel = 0; channel < channels; channel += 1) data[frame * channels + channel] = value;
     }
   }
-  return { sampleRate, channels, bitDepth: 16, encoding: 'int', frames, duration: seconds, data };
+  return trackFromData({ sampleRate, channels, frames, data });
 }
 
-// Each scenario also differs in *length* between the tracks, so the unequal-
-// length delivery rule is exercised by the fixtures themselves:
-//   overlap  narration 8.0 s, bed 6.5 s   -> export 8.0 s, bed padded at the end
-//   phrases  narration 8.0 s, bed 8.5 s   -> export 8.5 s, narration padded
-//   tail     narration 5.0 s, bed 8.0 s   -> export 8.0 s, long bed-only tail
-export const SCENARIO_LAYOUT = {
-  overlap: { narrationSeconds: 8.0, bedSeconds: 6.5 },
-  phrases: { narrationSeconds: 8.0, bedSeconds: 8.5 },
-  tail: { narrationSeconds: 5.0, bedSeconds: 8.0 },
-};
+function trackFromData({ sampleRate, channels, frames, data }) {
+  return { sampleRate, channels, frames, duration: frames / sampleRate, data, bitDepth: 16, encoding: 'int' };
+}
 
 export function scenario(name) {
   const intervals = NARRATION_INTERVALS[name];
-  if (!intervals) throw new Error(`unknown fixture scenario: ${name}`);
   const layout = SCENARIO_LAYOUT[name];
+  if (!intervals || !layout) throw new Error(`unknown fixture scenario: ${name}`);
+  const narration = buildNarration(intervals, {
+    seconds: layout.narrationSeconds,
+    channels: layout.narrationChannels,
+  });
+  const bed = buildBed({ seconds: layout.bedSeconds, channels: layout.bedChannels });
   return {
     name,
     options: FIXTURE_OPTIONS,
     intervals,
     layout,
-    narration: buildNarration(intervals, { seconds: layout.narrationSeconds }),
-    // Stereo bed + mono narration, so the unequal-channel rule also runs.
-    bed: buildBed({ seconds: layout.bedSeconds, channels: 2 }),
-    exportSeconds: Math.max(layout.narrationSeconds, layout.bedSeconds),
+    narration,
+    bed,
+    exportSeconds: Math.max(narration.duration, bed.duration),
   };
 }
 
-export const SCENARIOS = Object.keys(NARRATION_INTERVALS);
+export function encodeTrack(track) {
+  return encodeWav({
+    sampleRate: track.sampleRate,
+    channels: track.channels,
+    bitDepth: track.bitDepth,
+    encoding: track.encoding,
+    data: track.data,
+  });
+}

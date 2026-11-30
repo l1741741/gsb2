@@ -1,8 +1,19 @@
-// Interval handling for narration regions.
+// Narration interval merging.
 //
-// Intervals are half-open [start, end) in seconds, can arrive in any order,
-// overlapping, touching, or empty. They are merged *before* envelope shaping so
-// that two overlapping statements never trigger two independent ducking dips.
+// Intervals are half-open [start, end) in seconds. They can arrive unsorted,
+// overlapping, touching or empty. Merging happens *before* envelope shaping so
+// that overlapping statements never produce two independent ducking dips.
+//
+// Two distinct merges are reported separately, because they answer different
+// questions:
+//
+//   - overlap merge: intervals that intersect or touch become one region;
+//   - hold bridge:   a pause of at most `hold` seconds between two regions also
+//                    becomes one region, so a short breath between phrases does
+//                    not release the bed and immediately duck it again.
+//
+// The CLI report shows both counts (input -> after overlap -> after bridge) so
+// the operator can see which rule fired.
 
 export class IntervalError extends Error {
   constructor(message) {
@@ -13,50 +24,50 @@ export class IntervalError extends Error {
 
 export const EPSILON = 1e-9;
 
-function finite(value, name) {
+function finiteNumber(value, name) {
   if (typeof value !== 'number' || !Number.isFinite(value)) {
     throw new IntervalError(`${name} must be a finite number of seconds`);
   }
   return value;
 }
 
+function normalisePair(interval, index) {
+  let start;
+  let end;
+  if (Array.isArray(interval)) {
+    if (interval.length !== 2) throw new IntervalError(`interval ${index} must be [start, end]`);
+    [start, end] = interval;
+  } else if (interval && typeof interval === 'object') {
+    ({ start, end } = interval);
+  } else {
+    throw new IntervalError(`interval ${index} must be {start, end} or [start, end]`);
+  }
+  finiteNumber(start, `interval ${index} start`);
+  finiteNumber(end, `interval ${index} end`);
+  if (end < start) throw new IntervalError(`interval ${index} ends before it starts (${start}..${end})`);
+  return { start, end };
+}
+
 /**
- * Merge [start, end) intervals. Overlapping or touching intervals always merge.
- * `bridge` additionally merges a gap when `next.start - last.end <= bridge`:
- * with `bridge = hold`, a pause shorter than the hold time keeps the bed down
- * instead of releasing and attacking again, so a short phrase never produces
- * two separate dips.
+ * Merge intervals into sorted, disjoint, non-empty regions.
  *
- * @param {Array<{start:number,end:number}>|Array<[number,number]>} intervals
- * @param {{bridge?:number}} [options]
- * @returns {Array<{start:number,end:number}>} sorted, disjoint, non-empty
+ * @param {Array<{start:number,end:number}|[number,number]>} intervals
+ * @param {{bridge?:number}} [options] bridge gap up to this many seconds
+ * @returns {Array<{start:number,end:number}>}
  */
 export function mergeIntervals(intervals, { bridge = 0 } = {}) {
   if (!Array.isArray(intervals)) throw new IntervalError('intervals must be an array');
   if (!Number.isFinite(bridge) || bridge < 0) throw new IntervalError('bridge must be a non-negative number');
-  const normalised = intervals.map((interval, index) => {
-    let start;
-    let end;
-    if (Array.isArray(interval)) {
-      [start, end] = interval;
-    } else if (interval && typeof interval === 'object') {
-      ({ start, end } = interval);
-    } else {
-      throw new IntervalError(`interval ${index} must be {start,end} or [start,end]`);
-    }
-    finite(start, `interval ${index} start`);
-    finite(end, `interval ${index} end`);
-    if (end < start) throw new IntervalError(`interval ${index} ends before it starts (${start}..${end})`);
-    return { start, end };
-  });
 
-  const nonEmpty = normalised.filter((interval) => interval.end - interval.start > EPSILON);
+  const nonEmpty = intervals
+    .map(normalisePair)
+    .filter((interval) => interval.end - interval.start > EPSILON);
   nonEmpty.sort((a, b) => a.start - b.start || a.end - b.end);
 
   const merged = [];
   for (const interval of nonEmpty) {
     const last = merged[merged.length - 1];
-    // Overlap, touch, or a pause no longer than `bridge` => one gesture.
+    // <= bridges touching intervals and pauses no longer than `bridge`.
     if (last && interval.start <= last.end + bridge + EPSILON) {
       if (interval.end > last.end) last.end = interval.end;
     } else {
@@ -67,24 +78,30 @@ export function mergeIntervals(intervals, { bridge = 0 } = {}) {
 }
 
 /**
- * Diagnostic view of what merging did, used in the CLI report.
- * The report below counts both overlap and bridged pauses as "shared".
+ * Diagnostic accounting for the report: how many intervals came in, how many
+ * survive the overlap merge, how many survive the hold bridge, and how much
+ * time each rule collapsed:
+ *
+ *   overlapSharedDuration  time covered by more than one input interval
+ *   bridgedGapDuration     pause time the hold bridge leaves ducked
  */
 export function describeMerges(intervals, { bridge = 0 } = {}) {
-  const input = intervals.length;
-  const inputDuration = intervals.reduce((sum, i) => {
-    const [s, e] = Array.isArray(i) ? i : [i.start, i.end];
-    return sum + Math.max(0, e - s);
-  }, 0);
-  const merged = mergeIntervals(intervals, { bridge });
-  const mergedDuration = merged.reduce((sum, i) => sum + (i.end - i.start), 0);
+  if (!Array.isArray(intervals)) throw new IntervalError('intervals must be an array');
+  const normalised = intervals.map(normalisePair);
+  const durationOf = (list) => list.reduce((sum, interval) => sum + Math.max(0, interval.end - interval.start), 0);
+  const inputDuration = durationOf(normalised);
+  const byOverlap = mergeIntervals(intervals);
+  const bridged = mergeIntervals(intervals, { bridge });
+  const overlapDuration = durationOf(byOverlap);
+  const mergedDuration = durationOf(bridged);
   return {
-    inputIntervals: input,
-    mergedIntervals: merged.length,
+    inputIntervals: normalised.length,
+    mergedByOverlap: byOverlap.length,
+    mergedWithHoldBridge: bridged.length,
     inputDuration,
     mergedDuration,
-    // Time counted twice by overlap plus pauses bridged by `hold`.
-    sharedDuration: Math.max(0, inputDuration - mergedDuration),
-    regions: merged,
+    overlapSharedDuration: Math.max(0, inputDuration - overlapDuration),
+    bridgedGapDuration: Math.max(0, mergedDuration - overlapDuration),
+    regions: bridged,
   };
 }
