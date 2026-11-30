@@ -1,0 +1,18 @@
+{
+  "name": "ice-warehouse",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "俯视溜冰搬运关卡：冰面滑行、推箱、重量开关与让开门，离线可玩的 TypeScript 演示",
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "node scripts/build.mjs",
+    "serve": "python3 -m http.server 4174 --directory dist",
+    "demo": "npm run build && npm run serve"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.0"
+  }
+}

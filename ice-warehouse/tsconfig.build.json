@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+    "declaration": false,
+    "sourceMap": false,
+    "outDir": "dist",
+    "types": []
+  },
+  "include": ["src/**/*.ts", "demo/**/*.ts"],
+  "exclude": ["tests/**/*.ts", "node_modules", "dist"]
+}

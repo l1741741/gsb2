@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>冰库搬运 · 离线演示</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hud">
+        <div class="hud-left">
+          <h1 id="level-name">冰库搬运</h1>
+          <p id="level-hint" class="hint"></p>
+        </div>
+        <div class="hud-right">
+          <div class="stat">回合 <span id="turn-count">0</span></div>
+          <div class="stat">关卡 <span id="level-index">1/2</span></div>
+          <div class="stat" id="status-pill">就绪</div>
+        </div>
+      </header>
+
+      <section class="stage">
+        <canvas id="board" width="640" height="560" aria-label="游戏棋盘"></canvas>
+        <div id="win-banner" class="win-banner hidden">
+          <strong>停靠完成！</strong>
+          <span>全部箱子已进入停靠格。</span>
+        </div>
+      </section>
+
+      <section class="controls">
+        <div class="dpad" role="group" aria-label="方向控制">
+          <button data-dir="up" class="dpad-btn up">↑</button>
+          <button data-dir="left" class="dpad-btn left">←</button>
+          <button data-dir="down" class="dpad-btn down">↓</button>
+          <button data-dir="right" class="dpad-btn right">→</button>
+        </div>
+        <div class="actions">
+          <button id="btn-undo" type="button">撤销 (Z)</button>
+          <button id="btn-restart" type="button">重开 (R)</button>
+          <button id="btn-replay" type="button">逐步回放 (P)</button>
+          <button id="btn-prev-level" type="button">上一关</button>
+          <button id="btn-next-level" type="button">下一关</button>
+        </div>
+      </section>
+
+      <section class="legend">
+        <span><i class="sw floor"></i>普通地面（滑入即停）</span>
+        <span><i class="sw ice"></i>冰面（保持滑行）</span>
+        <span><i class="sw bumper"></i>挡板（可进入并停住）</span>
+        <span><i class="sw plate"></i>开关板（重量触发）</span>
+        <span><i class="sw door"></i>门（关时如墙）</span>
+        <span><i class="sw goal"></i>停靠格</span>
+      </section>
+
+      <p class="footnote">
+        一次方向键 = 一个回合；停稳前不接受下一步。撤销恢复动作前完整状态（含门与开关）。
+        回放按固定逻辑节拍播放，与渲染帧率无关。全部资源本地化，可断网运行。
+      </p>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
