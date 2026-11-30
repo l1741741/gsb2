@@ -19,6 +19,11 @@ data.json
 *.sqlite
 *.sqlite3
 tmp/
+# looptuner 本地生成物(样例 WAV、会话、导出成品)
+samples/generated/
+looptuner_build/
+*.session.json
+*.session.json.tmp
 
 # ---- 依赖与构建产物 ----
 node_modules/
