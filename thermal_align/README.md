@@ -1,147 +1,86 @@
-# thermal_align — 红外/可见光对应点配准与叠图工具
+# thermal_align —— 红外 16 位热图与可见光图的对应点配准、叠图工具
 
-一个**纯本地、只依赖 numpy + Pillow** 的 Python 命令行工具。它不做任何自动
-特征提取，**只处理用户在点表中亲手给出的对应点**，把红外 16 位热图对齐到
-可见光参考图，并交付彩色叠图、对齐后的 16 位图和有效覆盖掩模。
-
-## 设计原则（对应需求）
-
-1. **输入与原值**：可见光普通 PNG、红外 **16 位灰度 PNG**、对应点表（CSV/TSV）。
-   热图读出后全程保持 `uint16` 原始热值，伪彩色和阈值只作用于预览副本。
-2. **显式失败，不静默错位**：仿射拟合覆盖旋转、缩放、平移、轻微倾斜（剪切）。
-   点数不足、近乎共线、条件数过大、矩阵退化或坏控制点时，带可读诊断直接失败，
-   **不产出任何错位文件**。
-3. **范围外与有效零值严格区分**：输出画布与可见光同尺寸。范围外像素在掩模中为
-   `False`，在 16 位图中写**哨兵值**（默认自动挑选热图中未出现的值，优先 65535）；
-   掩模为 `True` 的 `0` 才是真实采集到的零值。掩模是判定有效性的唯一权威。
-4. **热值范围只改预览**：`--vmin/--vmax` 仅决定伪彩归一化；`preview` 子命令可
-   反复重渲染，对齐 16 位图逐位不变（有 md5 测试守护）。
-5. **自带合成样例与独立检查**：`sample` 生成棋盘/角标样例，点表含 `fit` 与
-   `holdout` 两组；`holdout` 点不参与拟合，专门报告独立偏差。内置
-   `normal` / `no-overlap` / `bad-point` 三种场景。
-
-## 安装
-
-需要 Python 3.10+。建议用虚拟环境（仓库内 `.venv/` 已被 git 忽略）：
-
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-# 若处于 TLS 拦截代理后，可加：
-#   --trusted-host pypi.org --trusted-host files.pythonhosted.org
-```
-
-运行测试与命令时把仓库根目录加入 `PYTHONPATH`（无需安装包）：
-
-```sh
-export PYTHONPATH="$PWD"
-.venv/bin/python tests/run_tests.py
-```
-
-## 对应点表怎么填
-
-UTF-8 文本，逗号分隔（`.tsv` 后缀则按制表符分隔），`#` 注释、空行忽略，
-首行可以是表头。固定五列，可选第六列：
+纯 Python 标准库实现（不需要 numpy / Pillow），Python 3.8+ 直接运行。
+只使用用户给出的对应点做配准，不做任何自动特征匹配。
 
 ```
-label, vis_x, vis_y, ir_x, ir_y, use
-P01, 120, 88, 47.25, 31.10, fit
-P02, 400, 88, 196.40, 33.70, fit
-P03, 400, 360, 198.10, 174.20, holdout
+python3 thermal_align.py register --visible 可见光.png --thermal 热图16位.png \
+    --points 对应点.csv --out-dir 输出目录
+python3 thermal_align.py preview --visible 可见光.png \
+    --aligned 输出目录/aligned_u16.png --mask 输出目录/mask.png \
+    --tmin 29600 --tmax 31000 --out 新叠图.png
+python3 thermal_align.py selftest [--out-dir demo_out]
 ```
 
-**坐标约定（两张图一致）**：
+## 1. 输入与坐标填写约定
 
-- 单位是**像素**，原点在图像**左上角**；
-- `x` 沿列向右增大，`y` 沿行向下增大；允许小数（亚像素）；
-- `vis_x,vis_y` 填可见光图上的位置，`ir_x,ir_y` 填红外图上**同一个物理位置**；
-- 两列不要填反——填反通常表现为覆盖率为 0 的「无重叠」报错；
-- `use=fit`（默认）参与拟合；`use=holdout` 只做独立偏差检查、不参与拟合。
-  建议至少留 2~4 个散开的 holdout 点。
+- **可见光图**：普通 PNG（8/16 位灰度、RGB、RGBA 均可，调色板需先转换）。
+- **热图**：16 位灰度 PNG，**原始热值全程保留**，不做任何拉伸、不转 8 位
+  （8 位灰度图也能读，会警告并按 `<<8` 放大）。
+- **对应点表**：CSV，表头必须包含 `vis_x,vis_y,th_x,th_y`，可选 `name,use`：
 
-控制点请**散开覆盖画面、不要共线**；仿射至少需要 3 个不共线 fit 点，
-实际建议 8 个以上，坏点检测才有足够冗余。
-
-## 三个子命令
-
-### 1. 生成合成样例
-
-```sh
-.venv/bin/python -m thermal_align sample --out-dir sample_data --scenario normal
-# scenario: normal（正常）| no-overlap（无重叠）| bad-point（一个坏控制点）
+```csv
+name,vis_x,vis_y,th_x,th_y,use
+P01,523.5,187.0,131.2,44.8,fit
+P02,610.0,320.5,152.7,80.1,check
 ```
 
-### 2. 配准并导出全部产物
+  - `vis_x/vis_y`：该点在**可见光图**上的像素坐标；
+  - `th_x/th_y`：同一点在 **16 位热图**上的像素坐标；
+  - 坐标原点都在**各自图像左上角**，x 向右、y 向下，允许小数（亚像素）；
+  - `use=fit` 参与拟合（默认），`use=check` **不参与拟合**，只用于事后检查偏差。
 
-```sh
-.venv/bin/python -m thermal_align align \
-  --visible sample_data/visible_normal.png \
-  --thermal sample_data/thermal_normal.png \
-  --points  sample_data/points_normal.csv \
-  --out-dir output --name pair
-```
+## 2. 变换模型与异常诊断
 
-输出（`--name pair` 为前缀）：
+- 默认 `--model auto`：≥3 个拟合点用**仿射**（旋转 + 比例 + 轻微倾斜），
+  2 个点退化为**相似**（旋转 + 等比缩放）；也可显式指定。
+- 以下情况**拒绝出图**（退出码 2，不写出任何文件），并说明原因：
+  - 点位过少（相似 < 2 个、仿射 < 3 个）；
+  - 点位几乎重合或近乎共线（仿射无法稳定求解，会建议补点或改用相似模型）；
+  - 拟合残差超过容差 `--tol`（默认 3 px）：用留一法定位疑似误点，
+    报告会点名（如 `控制点 "P03" 疑似误点：残差 47.3 px，剔除后其余点最大残差仅 1.34 px`），
+    并给出处理方式（核对坐标 / `--drop P03` / 改 `use=check` / `--force` 强制继续）；
+  - 配准后两图**没有任何重叠**（会提示可能视场不重合或 vis/th 列填反）。
+- 报告同时列出每个拟合点的残差和**检查点（未参与拟合）的独立偏差**，
+  检查点超差会明确警告。报告打印在终端并保存为 `report.txt`。
+
+## 3. 输出（写到 `--out-dir`）
 
 | 文件 | 内容 |
-| --- | --- |
-| `pair_aligned_uint16.png` | 对齐到可见光画布的 **16 位**热图，范围外写哨兵值 |
-| `pair_coverage_mask.png`  | 8 位掩模，有效覆盖=255，范围外=0 |
-| `pair_overlay.png`        | 可见光 + 伪彩热图的彩色叠图 |
-| `pair_preview.png`        | 黑底伪彩预览 |
-| `pair_meta.json`          | 仿射参数、逐点残差、holdout 偏差、覆盖率、哨兵值等 |
+|---|---|
+| `aligned_u16.png` | 对齐到可见光图坐标系的 **16 位灰度热图**，原始热值 |
+| `mask.png` | 有效覆盖掩模：255 = 有效热值，0 = 热图覆盖范围外 |
+| `overlay.png` | 彩色叠图（铁红伪彩色，绿十字 = 拟合点，青十字 = 检查点） |
+| `report.txt` | 拟合矩阵、逐点残差、覆盖率等 |
 
-常用开关：`--vmin/--vmax`（仅预览热值范围）、`--alpha`（叠图透明度 0~1）、
-`--sentinel`（手动指定哨兵值）、`--drop-outliers`（自动剔除坏控制点后重拟合）。
+**掩模外的 0 不代表真实零值**：`aligned_u16.png` 在掩模为 0 的位置填 0 占位，
+下游使用必须连同 `mask.png` 一起判断，有效热值 = 掩模 255 处的值。
+重采样默认双线性；加 `--nearest` 可让输出严格等于原始采样值。
 
-### 3. 只调预览，不动对齐图
+## 4. 显示范围只影响预览
 
-```sh
-.venv/bin/python -m thermal_align preview \
-  --aligned output/pair_aligned_uint16.png \
-  --mask    output/pair_coverage_mask.png \
-  --meta    output/pair_meta.json \
-  --visible sample_data/visible_normal.png \
-  --output  output/pair_overlay_narrow.png \
-  --vmin 3000 --vmax 3500
-```
+`--tmin/--tmax/--alpha` 只决定叠图伪彩色的映射窗口。
+事后想换显示范围，用 `preview` 子命令直接基于已产出的
+`aligned_u16.png` + `mask.png` 重新出叠图——**对齐数据只读、绝不改写**
+（selftest 中有专门用例断言调整显示范围前后对齐文件字节不变）。
 
-`--mask` 给出时以掩模为准；不给掩模时按**哨兵值**推断范围外。哨兵值优先级：
-`--sentinel` 显式指定 > `--meta` 中 `meta.json` 记录的真实哨兵 > 默认 65535。
-注意 align 自动挑选的哨兵不一定是 65535，因此省略 `--mask` 时建议同时给 `--meta`，
-否则若真实哨兵不是 65535 会把有效像素误判成范围外。`--points` 在 preview 中
-仅用于留档、可省略。
-
-## 失败语义与退出码
-
-| 退出码 | 含义 |
-| --- | --- |
-| 0 | 成功 |
-| 2 | 输入错误（点表/图像无法读取、坐标非法） |
-| 3 | 配准失败（点数不足、共线、病态、坏控制点） |
-| 4 | 叠图失败（变换后完全无重叠等） |
-
-任何非 0 退出都**不会写出对齐文件**，避免把错位结果当成交付物。
-
-## 保原值与零值区分的验证
-
-- 重采样采用**最近邻**，不插值、不平均；测试断言对齐图有效区的取值集合是
-  源热值集合的子集。
-- 16 位 PNG 无损往返有单元测试（含 0 与 65535 边界值）。
-- `meta.json` 记录 `effective_zero_pixels`（掩模内真实零值个数）、
-  `outside_pixels`（范围外个数）与 `sentinel_value`。
-
-## 目录结构
+## 5. 自生成样例与自检
 
 ```
-thermal_align/
-  points.py    点表读写、坐标约定与校验
-  geometry.py  仿射拟合、共线/病态诊断、残差与坏点检测、holdout 偏差
-  imaging.py   16 位灰度 PNG / 普通 PNG 读写（保原值）
-  warp.py      最近邻重采样、覆盖掩模、哨兵选择
-  colormap.py  仅用于预览的铁红伪彩色
-  overlay.py   彩色叠图与可调热值范围（不改热值）
-  samplegen.py 棋盘/角标合成样例与三种场景
-  cli.py       命令行入口
-tests/         unittest 测试（28 个），tests/run_tests.py 运行
+python3 thermal_align.py selftest --out-dir demo_out
 ```
+
+- 生成棋盘格 + 彩色圆点角标的可见光图（800×600）和按已知变换
+  （旋转 4°、比例 1.9、轻微剪切、平移）采样的 400×300 十六位热图，
+  以及三份对应点 CSV，全部保留在输出目录，可直接拿去手动试 `register/preview`；
+- **clean**：8 个拟合点 + 7 个**未参与拟合**的检查点，断言检查点 RMSE < 2 px；
+- **badpoint**：一个拟合点被故意写错 35 px，断言工具点名该点并拒绝出图；
+- **nooverlap**：点位把热图映射到可见光画面之外，断言工具报“无重叠”并拒绝出图。
+
+## 文件结构
+
+- `thermal_align.py` —— 命令行入口（register / preview / selftest）
+- `geom.py` —— 对应点读取、最小二乘拟合、几何诊断
+- `imageops.py` —— 重采样、伪彩色、叠图
+- `pngio.py` —— 纯标准库 PNG 读写（8/16 位灰度、RGB）
+- `selftest.py` —— 样例生成与自检用例
