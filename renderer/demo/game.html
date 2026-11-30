@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>双机协作 · 共用信号线</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+        --bg: #081119;
+        --panel: #102532;
+        --panel-soft: #0d1f2a;
+        --ink: #e7eef4;
+        --muted: #93a7b4;
+        --a: #f2b23e;
+        --b: #4cc9c0;
+        --line: #24404f;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); }
+      main { width: min(1180px, calc(100vw - 32px)); margin: 0 auto; padding: 24px 0 48px; }
+      header h1 { margin: 0 0 6px; font-size: 20px; }
+      header p { margin: 0; color: var(--muted); font-size: 13px; }
+      .layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; margin-top: 18px; }
+      @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+      canvas { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #0d1b24; }
+      .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+      .panel + .panel { margin-top: 14px; }
+      .panel h2 { margin: 0 0 8px; font-size: 14px; letter-spacing: 0.02em; }
+      .panel p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+      .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+      button { font: inherit; color: var(--ink); background: #16364a; border: 1px solid #2c556b; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+      button:hover:not(:disabled) { background: #1d445c; }
+      button:disabled { opacity: 0.4; cursor: not-allowed; }
+      button.tab.active { background: #2a5c74; border-color: #4c8ca4; }
+      .pad { display: grid; gap: 8px; }
+      .dpad { display: grid; grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(3, 44px); gap: 6px; justify-content: center; margin: 6px 0 12px; }
+      .dpad button { padding: 0; }
+      .dpad .up { grid-area: 1 / 2; }
+      .dpad .left { grid-area: 2 / 1; }
+      .dpad .center { grid-area: 2 / 2; display: grid; place-items: center; color: var(--muted); font-size: 12px; }
+      .dpad .right { grid-area: 2 / 3; }
+      .dpad .down { grid-area: 3 / 2; }
+      .row { display: flex; gap: 8px; }
+      .row button { flex: 1; }
+      .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .stat { background: var(--panel-soft); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+      .stat span { display: block; color: var(--muted); font-size: 11px; }
+      .stat strong { font-size: 18px; font-variant-numeric: tabular-nums; }
+      .badge { display: inline-block; min-width: 24px; text-align: center; border-radius: 6px; padding: 1px 6px; font-size: 16px; }
+      .badge.a { background: rgba(242, 178, 62, 0.18); color: var(--a); }
+      .badge.b { background: rgba(76, 201, 192, 0.18); color: var(--b); }
+      .barTrack { height: 8px; border-radius: 999px; background: #0a1821; border: 1px solid var(--line); overflow: hidden; margin-top: 8px; }
+      .bar { height: 100%; width: 0; background: var(--b); transition: width 160ms ease; }
+      .bar.high { background: var(--a); }
+      .bar.full { background: #e2695b; }
+      .routes { display: grid; gap: 8px; font-size: 12px; }
+      .route { background: var(--panel-soft); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+      .route header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-weight: 600; }
+      .route code { display: block; color: var(--muted); word-break: break-all; line-height: 1.5; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .state { font-size: 11px; border-radius: 999px; padding: 1px 8px; border: 1px solid; }
+      .state.on { color: var(--b); border-color: var(--b); }
+      .state.off { color: var(--muted); border-color: var(--muted); }
+      #status { min-height: 40px; margin-top: 12px; font-size: 13px; color: var(--ink); background: var(--panel-soft); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+      #win { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: rgba(76, 201, 192, 0.12); border: 1px solid var(--b); color: #c9f3ef; font-size: 13px; }
+      .legend { display: flex; flex-wrap: wrap; gap: 10px 16px; color: var(--muted); font-size: 12px; margin-top: 10px; }
+      .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
+      .legend kbd { font-family: ui-monospace, Menlo, monospace; font-size: 11px; background: #0a1821; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+      .log { margin-top: 10px; background: var(--panel-soft); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 11px; color: var(--muted); }
+      .log span { display: block; margin-bottom: 4px; color: var(--ink); }
+      .log code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; line-height: 1.5; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>双机协作 · 共用信号线</h1>
+        <p>两台维修机器人轮流行动。共用一卷信号线，线缆只能沿走过的格子铺设；接上两端端子且线路连续才算完成。</p>
+      </header>
+
+      <div id="level-tabs" class="tabs" role="tablist" aria-label="关卡选择"></div>
+
+      <div class="layout">
+        <section aria-label="工位">
+          <canvas id="game" width="960" height="600" aria-label="维修工位棋盘"></canvas>
+          <div class="legend">
+            <span><i style="background:#f2b23e"></i>A 机器人 / 线缆</span>
+            <span><i style="background:#4cc9c0"></i>B 机器人 / 线缆</span>
+            <span><i style="background:#133f39;border:1px solid #4cc9c0"></i>接驳点（可释放/连接）</span>
+            <span><i style="background:#20313b;border:1px solid #3a5664"></i>立柱</span>
+            <span><i style="background:#d7e6ec"></i>墙（不可穿线）</span>
+            <span><kbd>WASD</kbd>/<kbd>方向键</kbd> 移动，<kbd>Q</kbd> 释放，<kbd>E</kbd> 连接，<kbd>U</kbd> 回退</span>
+          </div>
+        </section>
+
+        <aside>
+          <div class="panel">
+            <h2 id="level-title"></h2>
+            <p id="level-brief"></p>
+            <p id="level-hint" style="margin-top: 8px; color: #7f97a6;"></p>
+          </div>
+
+          <div class="panel">
+            <div class="stats">
+              <div class="stat"><span>回合</span><strong id="turn">0</strong></div>
+              <div class="stat"><span>当前行动</span><strong><span id="active" class="badge a">A</span></strong></div>
+              <div class="stat"><span>已用线长</span><strong id="cable">0 / 0</strong></div>
+              <div class="stat"><span>线路</span><strong style="font-size: 14px;" id="cable-state">连续</strong></div>
+            </div>
+            <div class="barTrack" role="progressbar" aria-label="已用线长" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="cable-bar" class="bar"></div></div>
+          </div>
+
+          <div class="panel pad">
+            <h2>行动</h2>
+            <div class="dpad">
+              <button type="button" class="up" data-direction="up" aria-label="上">↑</button>
+              <button type="button" class="left" data-direction="left" aria-label="左">←</button>
+              <div class="center">移动</div>
+              <button type="button" class="right" data-direction="right" aria-label="右">→</button>
+              <button type="button" class="down" data-direction="down" aria-label="下">↓</button>
+            </div>
+            <div class="row">
+              <button type="button" id="release" data-action="release">释放线缆 (Q)</button>
+              <button type="button" id="link" data-action="link">连接线缆 (E)</button>
+            </div>
+            <div class="row" style="margin-top: 8px;">
+              <button type="button" id="undo">回退一步 (U)</button>
+              <button type="button" id="restart">重开本关</button>
+            </div>
+            <div class="row" style="margin-top: 8px;">
+              <button type="button" id="replay">重放本关解法</button>
+            </div>
+            <div class="row" style="margin-top: 8px;">
+              <button type="button" id="replay-log">重放操作记录</button>
+              <button type="button" id="next-level">下一关</button>
+            </div>
+            <div class="log" aria-label="操作记录"><span id="log-count">0 步</span><code id="log-text"></code></div>
+            <div id="status" role="status" aria-live="polite"></div>
+            <div id="win" hidden></div>
+          </div>
+
+          <div class="panel">
+            <h2>当前实际走线</h2>
+            <div class="routes">
+              <div class="route">
+                <header><span style="color: var(--a);">机器人 A</span><span id="link-a" class="state on">已连接</span></header>
+                <code id="route-a"></code>
+              </div>
+              <div class="route">
+                <header><span style="color: var(--b);">机器人 B</span><span id="link-b" class="state on">已连接</span></header>
+                <code id="route-b"></code>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>

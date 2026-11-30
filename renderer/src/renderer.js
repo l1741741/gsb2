@@ -41,11 +41,11 @@ export class CanvasRenderer {
         case 'circle':
           this.#drawCircle(node);
           break;
-        case 'polyline':
-          this.#drawPolyline(node);
-          break;
         case 'sprite':
           this.#drawSprite(node);
+          break;
+        case 'line':
+          this.#drawLine(node);
           break;
         default:
           throw new TypeError(`unsupported scene node type: ${node.type}`);
@@ -91,18 +91,18 @@ export class CanvasRenderer {
     }
   }
 
-  #drawPolyline(node) {
-    if (node.stroke === null || node.lineWidth === 0 || node.points.length < 2) return;
+  #drawLine(node) {
+    if (node.stroke === null || node.lineWidth === 0) return;
     const context = this.context;
     context.beginPath();
     context.moveTo(node.points[0].x, node.points[0].y);
-    for (let i = 1; i < node.points.length; i += 1) {
-      context.lineTo(node.points[i].x, node.points[i].y);
+    for (let index = 1; index < node.points.length; index += 1) {
+      context.lineTo(node.points[index].x, node.points[index].y);
     }
     context.strokeStyle = node.stroke;
     context.lineWidth = node.lineWidth;
-    context.lineJoin = 'round';
-    context.lineCap = 'round';
+    context.lineCap = node.lineCap;
+    context.lineJoin = node.lineJoin;
     context.stroke();
   }
 

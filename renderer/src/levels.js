@@ -1,87 +1,106 @@
-// 关卡数据：所有坐标使用网格 [x, y]（列, 行）。
-// walls     障碍格：机器人不可进入，信号线也不能以其为路径顶点
-// posts     转角柱：信号线只允许在这些格点折弯（机器人可正常经过）
-// jacks     接线点：只允许在这里释放 / 重新连接信号线
-// terminals 端子：A、B 同时站上各自端子且线路仍连续即过关
-// maxLength 信号线最大可用长度（按格边计）
-export const LEVELS = [
-  {
-    id: 'pillar-detour',
-    name: '关卡 1 · 绕柱走线',
-    width: 9,
-    height: 7,
-    maxLength: 20,
-    // 中央上下两道墙封锁中段，两台机器人必须分别沿左右转角柱
-    // 绕到墙外侧的端子，线路在转角柱处折弯。
-    walls: [
-      [3, 1], [4, 1], [5, 1],
-      [3, 2], [4, 2], [5, 2],
-      [3, 4], [4, 4], [5, 4],
-      [3, 5], [4, 5], [5, 5],
-    ],
-    posts: [
-      [1, 3], [1, 0],
-      [7, 3], [7, 6],
-    ],
-    jacks: [[1, 3], [7, 3]],
-    starts: { A: [1, 3], B: [7, 3] },
-    terminals: { A: [4, 0], B: [4, 6] },
-  },
-  {
-    id: 'tight-line',
-    name: '关卡 2 · 限长与回收',
-    width: 9,
-    height: 7,
-    // 下半区被一道横墙（y=4）封住，只在 x=4 留门洞 (4,4)，门洞上下的
-    // (4,3)/(4,5) 是接线点。两台初始沿 y=3 走廊直线相连（线长 6，上限 7）。
-    // A 的端子在下半区 (4,6)、B 的端子在 (7,2)：任一机器人贪心向外延伸，
-    // 线长立刻打满 7，后续动作全部被拒。必须让另一台沿原路回收线长、
-    // 在转角柱处依次折弯，才能让两台同时到位。
-    // 也可在门洞接线点释放、徒手穿门、对侧重连，自由行走格与保留线不重叠。
-    maxLength: 7,
-    walls: [
-      [0, 4], [1, 4], [2, 4], [3, 4],
-      [5, 4], [6, 4], [7, 4], [8, 4],
-    ],
-    posts: [
-      [1, 3], [4, 3], [4, 4], [4, 5], [4, 6], [7, 3], [7, 1],
-    ],
-    jacks: [[4, 3], [4, 5]],
-    starts: { A: [1, 3], B: [7, 3] },
-    terminals: { A: [4, 6], B: [7, 2] },
-  },
-];
+// Two hand-tuned drills for the shared-signal maintenance game.
+//
+// Geometry notes:
+// - `blocked` cells are pillars; a robot can never enter them, and a cable
+//   can never pass through them.
+// - Walls are segments on cell boundaries, named by their own orientation:
+//   `{ axis: 'h', x, y }` lies between (x, y) and (x, y + 1);
+//   `{ axis: 'v', x, y }` lies between (x, y) and (x + 1, y).
+// - `terminals[0]` belongs to robot A, `terminals[1]` to robot B.
+// - Every cable is anchored at the release pad where its robot coupled it, so
+//   startA / startB must also appear in `releasePoints`.
 
-export function keyOf(cell) {
-  return `${cell[0]},${cell[1]}`;
+export const LEVELS = Object.freeze([
+  Object.freeze({
+    id: 'pillar-weave',
+    title: '绕柱布线',
+    brief: '一排立柱把中段封住，只留两处缺口；共用线缆刚好等于两段最优路线，一步都不能浪费。',
+    hint: '两台机器人分别从 x=2 和 x=4 的缺口穿过。走错一步就会超出线长，必须原路退回把线收回。',
+    width: 7,
+    height: 7,
+    startA: Object.freeze({ x: 0, y: 6 }),
+    startB: Object.freeze({ x: 6, y: 6 }),
+    terminals: Object.freeze([
+      Object.freeze({ x: 0, y: 0 }),
+      Object.freeze({ x: 6, y: 0 }),
+    ]),
+    releasePoints: Object.freeze([
+      Object.freeze({ x: 0, y: 6 }),
+      Object.freeze({ x: 6, y: 6 }),
+      Object.freeze({ x: 3, y: 6 }),
+    ]),
+    blocked: Object.freeze([
+      Object.freeze({ x: 0, y: 3 }),
+      Object.freeze({ x: 1, y: 3 }),
+      Object.freeze({ x: 3, y: 3 }),
+      Object.freeze({ x: 5, y: 3 }),
+      Object.freeze({ x: 6, y: 3 }),
+    ]),
+    walls: Object.freeze([]),
+    maxCableLength: 20,
+  }),
+  Object.freeze({
+    id: 'reel-and-reconnect',
+    title: '收线接驳',
+    brief: '直接走到端子的线缆远超预算；必须在半途的接驳点释放、重新连接，才能把线收回卷盘。',
+    hint: '两台都走到 y=2 的接驳点后先释放、再连接；最后一段各 4 格，恰好用满 8 格线缆。',
+    width: 7,
+    height: 6,
+    startA: Object.freeze({ x: 1, y: 5 }),
+    startB: Object.freeze({ x: 5, y: 5 }),
+    terminals: Object.freeze([
+      Object.freeze({ x: 1, y: 0 }),
+      Object.freeze({ x: 5, y: 0 }),
+    ]),
+    releasePoints: Object.freeze([
+      Object.freeze({ x: 1, y: 5 }),
+      Object.freeze({ x: 5, y: 5 }),
+      Object.freeze({ x: 1, y: 2 }),
+      Object.freeze({ x: 5, y: 2 }),
+    ]),
+    blocked: Object.freeze([
+      Object.freeze({ x: 3, y: 1 }),
+      Object.freeze({ x: 3, y: 2 }),
+      Object.freeze({ x: 3, y: 3 }),
+    ]),
+    walls: Object.freeze([
+      // Horizontal walls directly above each mid-course pad: the final leg
+      // cannot run straight up into a terminal, it must turn around the wall.
+      Object.freeze({ axis: 'h', x: 1, y: 1 }),
+      Object.freeze({ axis: 'h', x: 5, y: 1 }),
+    ]),
+    maxCableLength: 8,
+  }),
+]);
+
+export function getLevel(id) {
+  return LEVELS.find((level) => level.id === id) ?? null;
 }
 
-export function cellSet(cells) {
-  return new Set(cells.map(keyOf));
-}
-
-// 规整关卡：列表转集合，并做基本一致性校验，引擎与视图共用。
-export function normalizeLevel(level) {
-  const inside = (x, y) => x >= 0 && y >= 0 && x < level.width && y < level.height;
-  const check = (cell, label) => {
-    if (!Array.isArray(cell) || cell.length !== 2 || !inside(cell[0], cell[1])) {
-      throw new RangeError(`${label} cell out of board: ${cell}`);
+// Reference solutions. They are exercised by tests, used by the demo's
+// "重放本关解法" button, and double as documentation of the intended route.
+export const SOLUTIONS = Object.freeze({
+  'pillar-weave': Object.freeze((() => {
+    const a = ['up', 'up', 'right', 'right', 'up', 'up', 'left', 'left', 'up', 'up'];
+    const b = ['up', 'up', 'left', 'left', 'up', 'up', 'right', 'right', 'up', 'up'];
+    const commands = [];
+    for (let index = 0; index < a.length; index += 1) {
+      commands.push(Object.freeze({ robot: 'A', action: 'move', direction: a[index] }));
+      commands.push(Object.freeze({ robot: 'B', action: 'move', direction: b[index] }));
     }
-  };
-  level.walls.forEach((cell) => check(cell, 'wall'));
-  level.posts.forEach((cell) => check(cell, 'post'));
-  level.jacks.forEach((cell) => check(cell, 'jack'));
-  check(level.starts.A, 'start A');
-  check(level.starts.B, 'start B');
-  check(level.terminals.A, 'terminal A');
-  check(level.terminals.B, 'terminal B');
-  if (!Number.isInteger(level.maxLength) || level.maxLength < 1) {
-    throw new RangeError('maxLength must be a positive integer');
-  }
-  return {
-    ...level,
-    wallSet: cellSet(level.walls),
-    postSet: cellSet(level.posts),
-    jackSet: cellSet(level.jacks),
-  };
-}
+    return commands;
+  })()),
+  'reel-and-reconnect': Object.freeze([
+    ['A', 'move', 'up'], ['B', 'move', 'up'],
+    ['A', 'move', 'up'], ['B', 'move', 'up'],
+    ['A', 'move', 'up'], ['B', 'move', 'up'],
+    ['A', 'release', null], ['B', 'release', null],
+    ['A', 'link', null], ['B', 'link', null],
+    ['A', 'move', 'left'], ['B', 'move', 'right'],
+    ['A', 'move', 'up'], ['B', 'move', 'up'],
+    ['A', 'move', 'up'], ['B', 'move', 'up'],
+    ['A', 'move', 'right'], ['B', 'move', 'left'],
+  ].map(([robot, action, direction]) => Object.freeze(
+    direction === null ? { robot, action } : { robot, action, direction },
+  ))),
+});

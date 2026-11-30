@@ -82,21 +82,27 @@ export function circle(options = {}) {
   };
 }
 
-export function polyline(options = {}) {
-  const { points } = options;
+export function line(options = {}) {
+  const points = options.points;
   if (!Array.isArray(points) || points.length < 2) {
-    throw new TypeError('polyline points must be an array of at least two {x, y} points');
+    throw new TypeError('line points must be an array of at least two points');
   }
-  const normalized = points.map((point) => ({
-    x: finiteNumber(point.x, 'point.x'),
-    y: finiteNumber(point.y, 'point.y'),
-  }));
   return {
-    type: 'polyline',
+    type: 'line',
     ...transform(options),
-    points: normalized,
-    stroke: options.stroke ?? null,
-    lineWidth: nonNegativeNumber(options.lineWidth ?? 2, 'lineWidth'),
+    points: points.map((point, index) => {
+      if (!point || typeof point !== 'object') {
+        throw new TypeError(`line point ${index} must be an object`);
+      }
+      return {
+        x: finiteNumber(point.x, `points[${index}].x`),
+        y: finiteNumber(point.y, `points[${index}].y`),
+      };
+    }),
+    stroke: options.stroke ?? '#fff',
+    lineWidth: nonNegativeNumber(options.lineWidth ?? 1, 'lineWidth'),
+    lineCap: options.lineCap ?? 'butt',
+    lineJoin: options.lineJoin ?? 'miter',
   };
 }
 

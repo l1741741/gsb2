@@ -1,156 +1,45 @@
+import { circle, group, rectangle } from '../src/scene.js';
 import { CanvasRenderer } from '../src/renderer.js';
-import { applyAction, createInitialState, loadLevel, replay } from '../src/engine.js';
-import { buildScene, describeStatus } from '../src/view.js';
 
-const canvas = document.querySelector('#board');
+const canvas = document.querySelector('#scene');
 const context = canvas.getContext('2d');
 const renderer = new CanvasRenderer(context);
 
-const refs = {
-  levelName: document.querySelector('#level-name'),
-  turn: document.querySelector('#turn'),
-  active: document.querySelector('#active'),
-  length: document.querySelector('#length'),
-  linkA: document.querySelector('#link-a'),
-  linkB: document.querySelector('#link-b'),
-  route: document.querySelector('#route'),
-  error: document.querySelector('#error'),
-  win: document.querySelector('#win'),
-  release: document.querySelector('#release'),
-  reconnect: document.querySelector('#reconnect'),
-  undo: document.querySelector('#undo'),
-  replay: document.querySelector('#replay'),
-};
+const skyline = group({ x: 0, y: 0, zIndex: 1, children: [
+  rectangle({ width: 960, height: 540, fill: '#142c43' }),
+  circle({ x: 766, y: 108, radius: 44, fill: '#f2d9a2' }),
+  rectangle({ x: 0, y: 330, width: 960, height: 210, fill: '#173f59' }),
+  group({ x: 72, y: 210, zIndex: 1, children: [
+    rectangle({ width: 130, height: 120, fill: '#24495d' }),
+    rectangle({ x: 26, y: -42, width: 72, height: 42, fill: '#31596a' }),
+    rectangle({ x: 50, y: -91, width: 23, height: 49, fill: '#477080' }),
+  ] }),
+  group({ x: 670, y: 268, zIndex: 2, children: [
+    rectangle({ width: 175, height: 64, fill: '#2c5363' }),
+    rectangle({ x: 22, y: 20, width: 25, height: 19, fill: '#e0ad68' }),
+    rectangle({ x: 74, y: 20, width: 25, height: 19, fill: '#edcb88' }),
+    rectangle({ x: 126, y: 20, width: 25, height: 19, fill: '#e0ad68' }),
+  ] }),
+] });
 
-// history 保存每个回合结束后的状态；actions 保存成功执行的操作串，用于重放。
-let levelIndex = 0;
-let history = [];
-let actions = [];
-let lastError = '';
+const dock = group({ x: 344, y: 400, rotation: -0.04, zIndex: 3, children: [
+  rectangle({ width: 276, height: 18, fill: '#8a6548' }),
+  rectangle({ x: 18, y: 18, width: 18, height: 85, fill: '#624d42' }),
+  rectangle({ x: 240, y: 18, width: 18, height: 85, fill: '#624d42' }),
+  group({ x: 104, y: -44, zIndex: 1, opacity: 0.94, children: [
+    rectangle({ width: 78, height: 34, fill: '#d8e0d8' }),
+    circle({ x: 20, y: 38, radius: 7, fill: '#122b3b' }),
+    circle({ x: 60, y: 38, radius: 7, fill: '#122b3b' }),
+    rectangle({ x: 52, y: 7, width: 3, height: 18, fill: '#edc783' }),
+  ] }),
+] });
 
-const current = () => history[history.length - 1];
+const stars = group({ zIndex: 0, children: [
+  circle({ x: 132, y: 78, radius: 2, fill: '#d8e4e7' }),
+  circle({ x: 238, y: 130, radius: 1.5, fill: '#d8e4e7' }),
+  circle({ x: 418, y: 72, radius: 2, fill: '#d8e4e7' }),
+  circle({ x: 548, y: 154, radius: 1.5, fill: '#d8e4e7' }),
+  circle({ x: 878, y: 218, radius: 2, fill: '#d8e4e7' }),
+] });
 
-function render() {
-  const level = loadLevel(levelIndex);
-  const state = current();
-  const scene = buildScene(level, state);
-  canvas.width = scene.width;
-  canvas.height = scene.height;
-  renderer.render(scene.root);
-
-  const status = describeStatus(level, state, lastError);
-  refs.levelName.textContent = status.levelName;
-  refs.turn.textContent = String(status.turn);
-  refs.active.textContent = status.active;
-  refs.length.textContent = `${status.used} / ${status.maxLength}`;
-  refs.linkA.textContent = status.linkedA ? '已连接' : '已脱接';
-  refs.linkB.textContent = status.linkedB ? '已连接' : '已脱接';
-  refs.route.textContent = state.cable
-    .map((cell) => `(${cell.x},${cell.y})`)
-    .join(' → ');
-  refs.error.textContent = status.lastError;
-  refs.win.hidden = !status.won;
-  refs.undo.disabled = history.length <= 1;
-  refs.replay.disabled = actions.length === 0;
-  refs.release.disabled = state.won;
-  refs.reconnect.disabled = state.won;
-}
-
-function startLevel(index) {
-  levelIndex = index;
-  history = [createInitialState(index)];
-  actions = [];
-  lastError = '';
-  render();
-}
-
-// 所有操作都走同一入口：被引擎拒绝时保持状态与回合号不变，只给出提示。
-function dispatch(action, errorText) {
-  const state = current();
-  const next = applyAction(state, action);
-  if (next === state) {
-    lastError = errorText;
-    render();
-    return;
-  }
-  history.push(next);
-  actions.push(action);
-  lastError = '';
-  render();
-}
-
-function move(dir) {
-  const robot = current().active;
-  const names = { up: '上', down: '下', left: '左', right: '右' };
-  dispatch(
-    { type: 'move', robot, dir },
-    `${robot} 向${names[dir]}移动被拒绝：撞墙/越界/超出线长/非柱折弯，本回合不落步`,
-  );
-}
-
-document.querySelectorAll('[data-dir]').forEach((button) => {
-  button.addEventListener('click', () => move(button.dataset.dir));
-});
-
-refs.release.addEventListener('click', () => {
-  dispatch(
-    { type: 'release', robot: current().active },
-    '只能在接线点（青色圆环）释放，且另一端必须仍在线上',
-  );
-});
-
-refs.reconnect.addEventListener('click', () => {
-  dispatch(
-    { type: 'reconnect', robot: current().active },
-    '只能在接线点沿无遮挡直线重新连接，且新线长不能超过上限',
-  );
-});
-
-refs.undo.addEventListener('click', () => {
-  if (history.length <= 1) return;
-  history.pop();
-  actions.pop();
-  lastError = '';
-  render();
-});
-
-document.querySelector('#restart').addEventListener('click', () => startLevel(levelIndex));
-
-// 确定性自检：把本局成功操作串从头重放，结果必须与当前状态完全一致。
-refs.replay.addEventListener('click', () => {
-  const replayed = replay(levelIndex, actions);
-  const live = current();
-  const same = JSON.stringify(replayed) === JSON.stringify(live);
-  if (same) {
-    lastError = `重放 ${actions.length} 步成功：状态与当前完全一致`;
-  } else {
-    lastError = '重放结果与当前状态不一致（不应发生）';
-  }
-  render();
-});
-
-document.querySelectorAll('[data-level]').forEach((button) => {
-  button.addEventListener('click', () => startLevel(Number(button.dataset.level)));
-});
-
-const keyMap = {
-  ArrowUp: 'up', KeyW: 'up',
-  ArrowDown: 'down', KeyS: 'down',
-  ArrowLeft: 'left', KeyA: 'left',
-  ArrowRight: 'right', KeyD: 'right',
-};
-
-window.addEventListener('keydown', (event) => {
-  const dir = keyMap[event.code];
-  if (dir) {
-    event.preventDefault();
-    move(dir);
-    return;
-  }
-  if (event.code === 'KeyQ') refs.release.click();
-  if (event.code === 'KeyE') refs.reconnect.click();
-  if (event.code === 'KeyZ') refs.undo.click();
-  if (event.code === 'KeyR') document.querySelector('#restart').click();
-});
-
-startLevel(0);
+renderer.render(group({ children: [skyline, dock, stars] }));
