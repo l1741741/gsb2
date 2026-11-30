@@ -1,0 +1,16 @@
+{
+  "name": "wav-channel-check",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "离线多声道 WAV 声道核对与重排工具（零依赖）",
+  "bin": {
+    "channel-check": "src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
