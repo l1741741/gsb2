@@ -1,0 +1,48 @@
+{
+  "name": "四片方筒（正常合拢）",
+  "vertices": [
+    { "id": "v0", "x": 0, "y": 0 },
+    { "id": "v1", "x": 1, "y": 0 },
+    { "id": "v2", "x": 2, "y": 0 },
+    { "id": "v3", "x": 3, "y": 0 },
+    { "id": "v4", "x": 4, "y": 0 },
+    { "id": "v5", "x": 0, "y": 1 },
+    { "id": "v6", "x": 1, "y": 1 },
+    { "id": "v7", "x": 2, "y": 1 },
+    { "id": "v8", "x": 3, "y": 1 },
+    { "id": "v9", "x": 4, "y": 1 }
+  ],
+  "faces": [
+    { "id": "A", "vertices": ["v0", "v1", "v6", "v5"] },
+    { "id": "B", "vertices": ["v1", "v2", "v7", "v6"] },
+    { "id": "C", "vertices": ["v2", "v3", "v8", "v7"] },
+    { "id": "D", "vertices": ["v3", "v4", "v9", "v8"] }
+  ],
+  "creases": [
+    {
+      "id": "c1",
+      "facePair": ["A", "B"],
+      "edges": { "A": ["v1", "v6"], "B": ["v6", "v1"] },
+      "direction": "valley",
+      "endAngle": 90
+    },
+    {
+      "id": "c2",
+      "facePair": ["B", "C"],
+      "edges": { "B": ["v2", "v7"], "C": ["v7", "v2"] },
+      "direction": "valley",
+      "endAngle": 90
+    },
+    {
+      "id": "c3",
+      "facePair": ["C", "D"],
+      "edges": { "C": ["v3", "v8"], "D": ["v8", "v3"] },
+      "direction": "valley",
+      "endAngle": 90
+    }
+  ],
+  "targetSeam": {
+    "id": "seam-A-D",
+    "edges": { "A": ["v0", "v5"], "D": ["v4", "v9"] }
+  }
+}

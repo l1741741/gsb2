@@ -1,0 +1,11 @@
+{
+  "name": "paperfold-preview",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地浏览器纸模折叠展开预览：折缝运动学、穿插检测与目标接缝间隙",
+  "scripts": {
+    "test": "node --test",
+    "demo": "python3 -m http.server 4174"
+  }
+}

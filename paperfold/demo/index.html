@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>纸模折叠展开预览</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <header>
+      <h1>纸模折叠展开预览</h1>
+      <p class="subtitle">平面多边形纸板 · 折缝运动学 · 穿插检测 · 目标接缝间隙（纯本地，无网络依赖）</p>
+    </header>
+
+    <main>
+      <section class="toolbar">
+        <div class="toolbar-group">
+          <button data-sample="clean-tube">样例：正常合拢方筒</button>
+          <button data-sample="crossing-panels">样例：对合穿插</button>
+          <label class="file-button">
+            导入本地 JSON
+            <input id="file-input" type="file" accept=".json,application/json" hidden>
+          </label>
+        </div>
+        <div class="toolbar-group model-name">
+          <span id="model-name">—</span>
+        </div>
+      </section>
+
+      <section id="validation" class="validation hidden"></section>
+
+      <section class="stage">
+        <div class="canvas-wrap">
+          <canvas id="canvas" width="960" height="560"></canvas>
+          <div class="canvas-hint">拖动旋转视角 · 滚轮缩放 · 点击面选择</div>
+          <div class="legend">
+            <span><i class="swatch adjacent"></i>折缝邻接（正常）</span>
+            <span><i class="swatch touch"></i>仅贴合（无折缝）</span>
+            <span><i class="swatch crossing"></i>真穿过</span>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <h2>面间关系</h2>
+          <ul id="contact-list" class="contact-list"></ul>
+
+          <h2>选中详情</h2>
+          <div id="selection" class="selection">未选择</div>
+
+          <h2>目标接缝</h2>
+          <div id="seam-panel" class="seam-panel">该模型未指定 targetSeam</div>
+        </aside>
+      </section>
+
+      <section class="slider-bar">
+        <button id="play-button" title="播放/暂停">▶</button>
+        <input id="progress" type="range" min="0" max="1000" value="0" step="1">
+        <span id="progress-label" class="progress-label">0%</span>
+      </section>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
