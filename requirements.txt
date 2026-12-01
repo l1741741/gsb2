@@ -1,0 +1,7 @@
+# audio_delivery 仅使用 Python 3.9+ 标准库, 无第三方 Python 依赖。
+# 运行期需要本机安装 ffmpeg(含 ffprobe), 并在 PATH 上;
+# 也可用环境变量指定: AUDIO_DELIVERY_FFMPEG=/path/to/ffmpeg
+#                   AUDIO_DELIVERY_FFPROBE=/path/to/ffprobe
+#
+# macOS:   brew install ffmpeg
+# Debian:  apt-get install ffmpeg

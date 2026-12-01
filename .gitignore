@@ -42,3 +42,9 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- audio_delivery 工具运行期产物(生成的视频/夹具/报告不入库) ----
+delivery_out/
+examples/demo_project/
+audio-delivery-selftest-*/
+
