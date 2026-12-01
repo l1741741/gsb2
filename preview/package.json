@@ -1,0 +1,18 @@
+{
+  "name": "gsb2-camera-path-preview",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "离线三维相机轨道机位预览：弧长计时、停顿连续、稳健朝向、姿态导出",
+  "scripts": {
+    "test": "node --test tests/core.test.js tests/view3d.test.js",
+    "smoke": "node scripts/verify-dom-smoke.mjs",
+    "serve": "python3 -m http.server 45179",
+    "build": "node scripts/bundle.mjs && node --check dist/app.bundle.js",
+    "builtin": "node scripts/gen-builtin.mjs",
+    "export": "node scripts/export-pose.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

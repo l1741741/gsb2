@@ -1,0 +1,97 @@
+{
+  "format": "camera-path-project/v1",
+  "name": "场景一 · 不等长曲线：弧长计时 vs 控制点计时",
+  "ground": { "y": 0, "grid": true },
+  "plans": [
+    {
+      "id": "A-arc-length",
+      "name": "方案 A · 按实际弧长匀速（推荐）",
+      "color": "#4dd0e1",
+      "duration": 28,
+      "timingMode": "arc",
+      "loop": { "enabled": true, "wrap": "jump" },
+      "note": "每段路程按实际长度分配时间，长弯与短弯速度一致；停顿插在紧凑弯控制点处，前后位置连续。",
+      "path": {
+        "kind": "catmullrom",
+        "closed": false,
+        "points": [
+          [-16, 1.6, 9],
+          [-11, 1.6, 13],
+          [-5, 1.6, 13.5],
+          [-1, 1.6, 10],
+          [2.5, 1.6, 7],
+          [1.5, 1.6, 3.5],
+          [5, 1.6, 1],
+          [11, 1.6, -2],
+          [13, 1.6, -8],
+          [8, 1.6, -13],
+          [0, 1.6, -12],
+          [-8, 1.6, -8],
+          [-13, 1.6, -3]
+        ]
+      },
+      "pauses": [
+        { "at": { "point": 5 }, "hold": 1.6, "label": "紧凑弯前停顿" }
+      ],
+      "targets": [
+        { "id": "monument", "name": "中央纪念碑", "position": [0, 2.6, 0], "color": "#ffd54f" },
+        { "id": "east-gate", "name": "东侧拱门", "position": [12, 2.8, -5], "color": "#aed581" },
+        { "id": "west-tower", "name": "西侧高塔", "position": [-11, 6.2, -6], "color": "#ce93d8" }
+      ],
+      "gaze": [
+        { "at": { "fraction": 0 }, "target": "west-tower" },
+        { "at": { "fraction": 0.22 }, "target": "monument" },
+        { "at": { "point": 5 }, "target": "monument" },
+        { "at": { "fraction": 0.62 }, "target": "east-gate" },
+        { "at": { "fraction": 0.85 }, "target": "monument" },
+        { "at": { "fraction": 1 }, "target": "west-tower" }
+      ],
+      "camera": { "fov": 55 }
+    },
+    {
+      "id": "B-control-points",
+      "name": "方案 B · 按控制点个数均分（旧做法对照）",
+      "color": "#ffb74d",
+      "duration": 28,
+      "timingMode": "control",
+      "loop": { "enabled": true, "wrap": "jump" },
+      "note": "同一条轨道，但每个控制点段分到相同时间；段长差异直接变成速度差异，过短弯会明显加快。",
+      "path": {
+        "kind": "catmullrom",
+        "closed": false,
+        "points": [
+          [-16, 1.6, 9],
+          [-11, 1.6, 13],
+          [-5, 1.6, 13.5],
+          [-1, 1.6, 10],
+          [2.5, 1.6, 7],
+          [1.5, 1.6, 3.5],
+          [5, 1.6, 1],
+          [11, 1.6, -2],
+          [13, 1.6, -8],
+          [8, 1.6, -13],
+          [0, 1.6, -12],
+          [-8, 1.6, -8],
+          [-13, 1.6, -3]
+        ]
+      },
+      "pauses": [
+        { "at": { "point": 5 }, "hold": 1.6, "label": "紧凑弯前停顿" }
+      ],
+      "targets": [
+        { "id": "monument", "name": "中央纪念碑", "position": [0, 2.6, 0], "color": "#ffd54f" },
+        { "id": "east-gate", "name": "东侧拱门", "position": [12, 2.8, -5], "color": "#aed581" },
+        { "id": "west-tower", "name": "西侧高塔", "position": [-11, 6.2, -6], "color": "#ce93d8" }
+      ],
+      "gaze": [
+        { "at": { "fraction": 0 }, "target": "west-tower" },
+        { "at": { "fraction": 0.22 }, "target": "monument" },
+        { "at": { "point": 5 }, "target": "monument" },
+        { "at": { "fraction": 0.62 }, "target": "east-gate" },
+        { "at": { "fraction": 0.85 }, "target": "monument" },
+        { "at": { "fraction": 1 }, "target": "west-tower" }
+      ],
+      "camera": { "fov": 55 }
+    }
+  ]
+}

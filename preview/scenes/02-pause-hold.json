@@ -1,0 +1,85 @@
+{
+  "format": "camera-path-project/v1",
+  "name": "场景二 · 暂停保持与循环首尾（接合 / 跳回）",
+  "ground": { "y": 0, "grid": true },
+  "plans": [
+    {
+      "id": "A-join-closed",
+      "name": "方案 A · 闭合环线 + 接合循环",
+      "color": "#4dd0e1",
+      "duration": 22,
+      "timingMode": "arc",
+      "loop": { "enabled": true, "wrap": "join" },
+      "note": "闭合轨道，三个停顿分别保持 1.2 / 2.6 / 0.8 秒；循环首尾是同一点同一朝向，播放无缝接合。",
+      "path": {
+        "kind": "catmullrom",
+        "closed": true,
+        "points": [
+          [10, 1.8, 0],
+          [7, 1.8, 7],
+          [0, 1.8, 10],
+          [-8, 1.8, 7],
+          [-10, 1.8, 0],
+          [-7, 1.8, -8],
+          [0, 1.8, -11],
+          [8, 1.8, -7]
+        ]
+      },
+      "pauses": [
+        { "at": { "fraction": 0.25 }, "hold": 1.2, "label": "北侧灯柱停顿" },
+        { "at": { "fraction": 0.5 }, "hold": 2.6, "label": "西侧全景长停顿" },
+        { "at": { "fraction": 0.75 }, "hold": 0.8, "label": "南侧拱门停顿" }
+      ],
+      "targets": [
+        { "id": "stage", "name": "中心舞台", "position": [0, 1.4, 0], "color": "#ffd54f" },
+        { "id": "north-lamp", "name": "北侧灯柱", "position": [0, 4.6, 13.6], "color": "#aed581" },
+        { "id": "south-arch", "name": "南侧拱门", "position": [0, 4.2, -14.6], "color": "#ce93d8" }
+      ],
+      "gaze": [
+        { "at": { "fraction": 0 }, "target": "stage" },
+        { "at": { "fraction": 0.25 }, "target": "north-lamp" },
+        { "at": { "fraction": 0.5 }, "target": "stage" },
+        { "at": { "fraction": 0.75 }, "target": "south-arch" },
+        { "at": { "fraction": 1 }, "target": "stage" }
+      ],
+      "camera": { "fov": 52 }
+    },
+    {
+      "id": "B-jump-open",
+      "name": "方案 B · 开放路线 + 编辑意图跳回",
+      "color": "#f06292",
+      "duration": 18,
+      "timingMode": "arc",
+      "loop": { "enabled": true, "wrap": "jump" },
+      "note": "开放走道，两个停顿保持；走到终点后按编辑意图硬切回起点，首尾位置不同是预期行为。",
+      "path": {
+        "kind": "catmullrom",
+        "closed": false,
+        "points": [
+          [-12, 1.6, 6],
+          [-8, 1.6, 2],
+          [-4, 1.6, 4],
+          [0, 1.6, 0],
+          [4, 1.6, 3],
+          [8, 1.6, -1],
+          [12, 1.6, 2]
+        ]
+      },
+      "pauses": [
+        { "at": { "point": 2 }, "hold": 2.2, "label": "中段保持 A" },
+        { "at": { "point": 4 }, "hold": 1.4, "label": "中段保持 B" }
+      ],
+      "targets": [
+        { "id": "hall", "name": "中央展厅", "position": [0, 2.4, 0], "color": "#ffd54f" },
+        { "id": "end-sign", "name": "终点标牌", "position": [12, 3.2, 2], "color": "#aed581" }
+      ],
+      "gaze": [
+        { "time": 0, "target": "hall" },
+        { "at": { "point": 2 }, "target": "hall" },
+        { "at": { "point": 4 }, "target": "end-sign" },
+        { "time": 18, "target": "end-sign" }
+      ],
+      "camera": { "fov": 58 }
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%A5%3C/text%3E%3C/svg%3E">
+    <title>轨道机位预览 · 三维相机路径离线工具</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0a141f;
+        --panel: #12202e;
+        --panel-2: #0f1c29;
+        --line: #2b4257;
+        --text: #e7eef4;
+        --muted: #93aabc;
+        --accent: #4dd0e1;
+        --warn: #ff5252;
+        --amber: #ffb74d;
+        --ok: #66bb6a;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: ui-sans-serif, -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 13px;
+        overflow: hidden;
+      }
+      button, input, select { font: inherit; color: inherit; }
+      button {
+        background: #1b2f42;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 6px 12px;
+        cursor: pointer;
+        transition: background .15s, border-color .15s, transform .05s;
+        white-space: nowrap;
+      }
+      button:hover { background: #24405a; border-color: #3d5f7d; }
+      button:active { transform: translateY(1px); }
+      button.primary { background: #12617a; border-color: #1d86a6; color: #eafbff; }
+      button.primary:hover { background: #167a99; }
+      button.active { background: #12617a; border-color: var(--accent); color: #eafbff; }
+      button.icon-btn { padding: 4px 9px; font-size: 15px; line-height: 1; }
+      select, input[type="number"], input[type="text"] {
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 6px 8px;
+        outline: none;
+      }
+      select:focus, input:focus { border-color: var(--accent); }
+      input[type="range"] { accent-color: var(--accent); }
+      .hidden { display: none !important; }
+
+      .app { display: flex; flex-direction: column; height: 100%; }
+      .topbar {
+        display: flex; align-items: center; gap: 14px;
+        padding: 10px 16px;
+        background: linear-gradient(180deg, #132435, #0e1a27);
+        border-bottom: 1px solid var(--line);
+        flex: 0 0 auto;
+      }
+      .brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+      .brand h1 { font-size: 16px; margin: 0; font-weight: 700; letter-spacing: .5px; }
+      .brand .sub { color: var(--muted); font-size: 11px; }
+      .top-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      #scene-select { max-width: 300px; }
+
+      .workspace { flex: 1 1 auto; display: flex; min-height: 0; }
+      .stage { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; padding: 12px 12px 10px; gap: 10px; }
+      .canvas-wrap { position: relative; flex: 1 1 auto; min-height: 280px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #0c1a28; }
+      #view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+      .view-tools { position: absolute; top: 10px; left: 10px; display: flex; gap: 8px; align-items: center; z-index: 5; }
+      .seg { display: inline-flex; background: rgba(10,22,34,.82); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+      .seg button { border: none; border-radius: 0; background: transparent; padding: 6px 10px; font-size: 12px; }
+      .seg button + button { border-left: 1px solid var(--line); }
+      .seg button.active { background: #12617a; }
+      .view-tools > button { background: rgba(10,22,34,.82); }
+      .badges { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; z-index: 5; }
+      .badge {
+        font-size: 11.5px; padding: 5px 10px; border-radius: 999px;
+        background: rgba(10,22,34,.82); border: 1px solid var(--line); color: #cfe0ee;
+        max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+      .badge.ok { border-color: rgba(102,187,106,.6); color: #b9e6bb; }
+      .badge.bad { border-color: rgba(255,82,82,.7); color: #ffb3b3; background: rgba(48,12,12,.85); }
+      .badge.warn { border-color: rgba(255,183,77,.6); color: #ffd9a0; }
+      .fatal {
+        position: absolute; left: 50%; top: 18%; transform: translateX(-50%);
+        max-width: 70%; background: rgba(60,12,12,.94); border: 1px solid #ff5252;
+        color: #ffd0d0; padding: 12px 16px; border-radius: 10px; z-index: 20;
+        white-space: pre-wrap; line-height: 1.5;
+      }
+      .drop-hint {
+        position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
+        color: rgba(207,230,245,.55); font-size: 15px; letter-spacing: 1px; z-index: 1;
+      }
+      .canvas-wrap.dragover { outline: 2px dashed var(--accent); outline-offset: -8px; }
+
+      .transport {
+        flex: 0 0 auto; display: flex; align-items: center; gap: 10px;
+        background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px;
+      }
+      #btn-play { width: 42px; height: 38px; font-size: 16px; padding: 0; }
+      #time-slider { flex: 1 1 auto; min-width: 120px; height: 22px; }
+      .time-readout { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 118px; text-align: right; }
+      .time-readout b { color: var(--text); font-size: 14px; }
+      .loop-ctl { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); }
+      .chart-wrap { flex: 0 0 118px; height: 118px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); }
+      #chart { width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
+
+      .sidebar {
+        flex: 0 0 372px; width: 372px; overflow-y: auto; padding: 12px 12px 16px;
+        display: flex; flex-direction: column; gap: 10px; border-left: 1px solid var(--line);
+        background: var(--panel-2);
+      }
+      .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+      .panel h2 { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: #d6e6f2; display: flex; align-items: center; gap: 8px; }
+      .panel h2 .tag { font-weight: 400; font-size: 10.5px; color: var(--muted); }
+      .plan-list { display: flex; flex-direction: column; gap: 8px; }
+      .plan-card {
+        display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left;
+        background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px;
+      }
+      .plan-card.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+      .plan-dot { width: 12px; height: 12px; border-radius: 3px; margin-top: 3px; flex: 0 0 auto; }
+      .plan-body { flex: 1 1 auto; min-width: 0; }
+      .plan-name { font-weight: 600; font-size: 12.5px; margin-bottom: 3px; }
+      .plan-meta { color: var(--muted); font-size: 11px; line-height: 1.5; }
+      .plan-toggle { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); margin-top: 4px; cursor: pointer; }
+      .plan-card input[type="checkbox"] { accent-color: var(--accent); }
+
+      .kv { display: grid; grid-template-columns: 76px 1fr; gap: 4px 10px; font-size: 11.5px; line-height: 1.5; }
+      .kv .k { color: var(--muted); }
+      .kv .v { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; color: #d7e7f3; }
+      .rel-line { margin-top: 8px; padding: 7px 10px; border-radius: 8px; font-size: 11.5px; line-height: 1.5; }
+      .rel-line.ok { background: rgba(102,187,106,.1); border: 1px solid rgba(102,187,106,.4); color: #b9e6bb; }
+      .rel-line.bad { background: rgba(255,82,82,.1); border: 1px solid rgba(255,82,82,.45); color: #ffb3b3; }
+
+      .export-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+      .export-row label.field { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--muted); }
+      #export-time { width: 110px; }
+      .chk { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--muted); padding-bottom: 7px; cursor: pointer; }
+      #export-result { margin-top: 10px; }
+      #export-error {
+        background: rgba(60,12,12,.8); border: 1px solid rgba(255,82,82,.6); color: #ffc4c4;
+        border-radius: 8px; padding: 9px 11px; font-size: 11.5px; line-height: 1.5; white-space: pre-wrap;
+      }
+      #export-json {
+        margin: 0; max-height: 260px; overflow: auto; background: #0a1622; border: 1px solid var(--line);
+        border-radius: 8px; padding: 10px; font-family: ui-monospace, Menlo, monospace; font-size: 10.5px;
+        line-height: 1.5; color: #bfe3d0; white-space: pre;
+      }
+      .export-actions { display: flex; gap: 8px; margin-top: 8px; }
+
+      .warn-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+      .warn-list li {
+        font-size: 11.5px; line-height: 1.55; color: #e8d9b8; background: rgba(255,183,77,.08);
+        border: 1px solid rgba(255,183,77,.35); border-radius: 8px; padding: 8px 10px;
+      }
+      .warn-list li.danger { background: rgba(255,82,82,.09); border-color: rgba(255,82,82,.4); color: #ffc9c9; }
+      .warn-list li.info { background: rgba(77,208,225,.07); border-color: rgba(77,208,225,.3); color: #c4e8f0; }
+      .warn-list button.seek { margin-top: 6px; padding: 3px 9px; font-size: 11px; }
+      .empty-note { color: var(--muted); font-size: 11.5px; line-height: 1.6; }
+      details.help summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+      details.help .help-body { margin-top: 10px; color: var(--muted); font-size: 11.5px; line-height: 1.7; }
+      details.help code { background: #0a1622; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; color: #bfe3f0; }
+      details.help pre { background: #0a1622; border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; font-size: 10.5px; line-height: 1.5; color: #bfe3f0; }
+
+      #toast {
+        position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px);
+        background: rgba(18,32,46,.96); border: 1px solid var(--accent); color: #eafbff;
+        padding: 9px 18px; border-radius: 999px; font-size: 12.5px; opacity: 0; pointer-events: none;
+        transition: opacity .2s, transform .2s; z-index: 100; max-width: 80vw;
+      }
+      #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+      @media (max-width: 1100px) {
+        .sidebar { flex-basis: 330px; width: 330px; }
+        .brand .sub { display: none; }
+      }
+      @media (max-width: 900px) {
+        body { overflow: auto; }
+        .app { height: auto; min-height: 100%; }
+        .workspace { flex-direction: column; }
+        .stage { height: 72vh; }
+        .sidebar { width: 100%; flex-basis: auto; border-left: none; border-top: 1px solid var(--line); overflow: visible; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <h1>🎥 轨道机位预览</h1>
+          <span class="sub">离线三维 · 弧长计时 · 停顿连续 · 稳健朝向 · 姿态导出</span>
+        </div>
+        <div class="top-actions">
+          <select id="scene-select" aria-label="加载内置场景">
+            <option value="">— 加载内置示例场景 —</option>
+          </select>
+          <button id="btn-open" class="primary">打开本地 JSON</button>
+          <button id="btn-export-now">导出当前时刻姿态</button>
+          <input type="file" id="file-input" accept=".json,application/json" hidden>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <section class="stage">
+          <div class="canvas-wrap" id="canvas-wrap">
+            <canvas id="view" aria-label="三维轨道机位预览画布"></canvas>
+            <div class="view-tools">
+              <div class="seg" id="view-mode" role="tablist">
+                <button data-mode="external" class="active">场外视角</button>
+                <button data-mode="pov">机位视角</button>
+                <button data-mode="split">双视口</button>
+              </div>
+              <button id="btn-reset-view" title="重置场外观察视角">重置视角</button>
+            </div>
+            <div class="badges">
+              <span id="badge-plan" class="badge">未加载方案</span>
+              <span id="badge-phase" class="badge">—</span>
+              <span id="badge-reli" class="badge ok">—</span>
+            </div>
+            <div id="fatal" class="fatal hidden"></div>
+            <div id="drop-hint" class="drop-hint">选择右上角内置场景，或拖入 / 打开你的路线 JSON</div>
+          </div>
+
+          <div class="transport">
+            <button id="btn-play" class="primary" title="播放 / 暂停（空格）">▶</button>
+            <button id="btn-step-back" class="icon-btn" title="后退 0.1 秒（←）">−</button>
+            <input id="time-slider" type="range" min="0" max="1000" step="1" value="0" aria-label="时间拖动">
+            <button id="btn-step-fwd" class="icon-btn" title="前进 0.1 秒（→）">+</button>
+            <div class="time-readout"><b id="time-cur">0.00</b> / <span id="time-dur">0.00</span> s</div>
+            <select id="rate" title="播放速度">
+              <option value="0.25">0.25×</option>
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+            </select>
+            <label class="loop-ctl"><input type="checkbox" id="loop-enable" checked>循环</label>
+            <div class="seg" id="wrap-mode" title="循环首尾处理（预览覆盖；导出仍以 JSON 为准）">
+              <button data-wrap="join">接合</button>
+              <button data-wrap="jump" class="active">跳回</button>
+            </div>
+            <select id="compare-clock" title="叠加对比方案的时间映射">
+              <option value="progress">对比按相同进度</option>
+              <option value="same">对比按相同秒数</option>
+            </select>
+          </div>
+          <div class="chart-wrap"><canvas id="chart" aria-label="速度与不可靠区段时间图"></canvas></div>
+        </section>
+
+        <aside class="sidebar">
+          <section class="panel">
+            <h2>拍摄方案 <span class="tag">点击切换主方案；勾选叠加对比</span></h2>
+            <div id="plan-list" class="plan-list"><div class="empty-note">尚未加载项目。</div></div>
+          </section>
+
+          <section class="panel">
+            <h2>当前机位姿态 <span class="tag">随时间纯函数求值</span></h2>
+            <div id="pose-readout" class="kv"><span class="k">状态</span><span class="v">等待加载</span></div>
+            <div id="rel-line" class="rel-line ok hidden"></div>
+          </section>
+
+          <section class="panel">
+            <h2>导出指定时刻 <span class="tag">位置 + 朝向</span></h2>
+            <div class="export-row">
+              <label class="field">时刻 t（秒）
+                <input id="export-time" type="number" step="0.01" min="0" value="0">
+              </label>
+              <label class="chk"><input type="checkbox" id="export-wrap">越界时循环取模</label>
+              <button id="btn-export" class="primary">导出 JSON</button>
+            </div>
+            <div id="export-result">
+              <div id="export-error" class="hidden"></div>
+              <pre id="export-json" class="hidden"></pre>
+              <div id="export-actions" class="export-actions hidden">
+                <button id="btn-copy">复制 JSON</button>
+                <button id="btn-download" class="primary">下载 .json</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>校验与不可靠区段 <span class="tag">点击区段可跳转</span></h2>
+            <ul id="warn-list" class="warn-list"></ul>
+          </section>
+
+          <section class="panel help">
+            <details>
+              <summary>JSON 格式与使用说明</summary>
+              <div class="help-body">
+                <p>根对象可为<b>单个方案</b>（直接含 <code>path</code>）或 <code>{ plans: [方案A, 方案B] }</code> 项目。坐标单位米，Y 轴向上。</p>
+                <pre>{
+  "name": "我的拍摄方案",
+  "duration": 20,              // 走完全程总秒数（含停顿）
+  "loop": { "enabled": true, "wrap": "join" }, // join 接合 / jump 跳回
+  "path": {
+    "kind": "catmullrom",      // 或 polyline
+    "closed": false,
+    "points": [[0,1.6,0], [5,1.6,5]]
+  },
+  "pauses": [
+    { "at": { "fraction": 0.5 }, "hold": 2.0, "label": "停顿看塔" }
+    // at 也支持 { "s": 12.5 }（弧长米）或 { "point": 2 }（控制点下标）
+  ],
+  "targets": [{ "id": "tower", "name": "塔", "position": [0, 18, 0] }],
+  "gaze": [
+    { "time": 0, "target": "tower" },
+    { "at": { "point": 2 }, "target": [3, 2, 1] }
+  ],
+  "camera": { "fov": 55 },
+  "degeneracy": { "coincideDistance": 0.5, "upAngleDeg": 10 }
+}</pre>
+                <p>计时按<b>实际弧长</b>匀速分配移动时间，停顿只增加保持时长、位置不变；拖动、播放、暂停继续都走同一求值。</p>
+                <p>命令行导出：<code>node scripts/export-pose.mjs scenes/03-up-degeneracy.json --time 6.5</code>；越界返回退出码 2 与清楚错误。</p>
+                <p>离线运行：直接打开 <code>index.html</code>（使用已构建的 <code>dist/app.bundle.js</code> 与内置场景），或在 <code>preview/</code> 执行 <code>npm run serve</code> 后访问 <code>http://localhost:45179/</code>。</p>
+              </div>
+            </details>
+          </section>
+        </aside>
+      </div>
+    </div>
+    <div id="toast"></div>
+    <script src="./dist/app.bundle.js" defer></script>
+  </body>
+</html>

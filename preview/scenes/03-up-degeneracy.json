@@ -1,0 +1,50 @@
+{
+  "format": "camera-path-project/v1",
+  "name": "场景三 · 上方向退化与关注点重合（不翻转 + 区段提示）",
+  "ground": { "y": 0, "grid": true },
+  "plans": [
+    {
+      "id": "C-up-degeneracy",
+      "name": "方案 C · 绕塔仰拍（稳健朝向）",
+      "color": "#4dd0e1",
+      "duration": 22,
+      "timingMode": "arc",
+      "loop": { "enabled": true, "wrap": "jump" },
+      "degeneracy": { "coincideDistance": 0.6, "upAngleDeg": 12 },
+      "note": "路线从塔旁 1 米处经过并仰拍 20 米塔顶：视线几乎平行于世界上方向；另有一个关注点正好落在轨道控制点上（机位与关注点重合）。这些区段会被标红，朝向用连续框架保持，不会翻转。",
+      "path": {
+        "kind": "catmullrom",
+        "closed": false,
+        "points": [
+          [-11, 1.6, -7],
+          [-7, 1.6, -3],
+          [-3, 1.6, 0.5],
+          [0.9, 1.6, 0.3],
+          [3.2, 1.6, -1.2],
+          [6.5, 1.6, -4.5],
+          [9.5, 1.6, 0.5],
+          [8, 1.6, 6],
+          [3, 1.6, 8.5],
+          [-3, 1.6, 8],
+          [-8, 1.6, 5]
+        ]
+      },
+      "pauses": [
+        { "at": { "point": 6 }, "hold": 1.4, "label": "绕塔后停顿" }
+      ],
+      "targets": [
+        { "id": "spire", "name": "塔顶（仰拍目标，高 20m）", "position": [0, 20, 0], "color": "#ce93d8" },
+        { "id": "tower-base", "name": "塔基", "position": [0, 0.4, 0], "color": "#90a4ae" },
+        { "id": "gate", "name": "轨道上的关注门（与 P3 重合）", "position": [0.9, 1.6, 0.3], "color": "#ff8a65" }
+      ],
+      "gaze": [
+        { "at": { "fraction": 0 }, "target": "spire" },
+        { "at": { "point": 3 }, "target": "gate" },
+        { "at": { "point": 4 }, "target": "spire" },
+        { "at": { "fraction": 0.72 }, "target": "spire" },
+        { "at": { "fraction": 1 }, "target": "spire" }
+      ],
+      "camera": { "fov": 55 }
+    }
+  ]
+}
