@@ -1,0 +1,6709 @@
+{
+  "grid_fps": 120,
+  "total_frames": 670,
+  "total_ticks": 3480,
+  "total_duration_sec": 29.0,
+  "offset_start_sec": 1.25,
+  "frames": [
+    {
+      "frame_index": 0,
+      "segment_id": "E1_OPEN",
+      "local_index": 0,
+      "pts_sec": 0.0,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.0,
+      "segment_progress": 0.0069
+    },
+    {
+      "frame_index": 1,
+      "segment_id": "E1_OPEN",
+      "local_index": 1,
+      "pts_sec": 0.041666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.041666667,
+      "segment_progress": 0.0139
+    },
+    {
+      "frame_index": 2,
+      "segment_id": "E1_OPEN",
+      "local_index": 2,
+      "pts_sec": 0.083333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.083333333,
+      "segment_progress": 0.0208
+    },
+    {
+      "frame_index": 3,
+      "segment_id": "E1_OPEN",
+      "local_index": 3,
+      "pts_sec": 0.125,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.125,
+      "segment_progress": 0.0278
+    },
+    {
+      "frame_index": 4,
+      "segment_id": "E1_OPEN",
+      "local_index": 4,
+      "pts_sec": 0.166666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.166666667,
+      "segment_progress": 0.0347
+    },
+    {
+      "frame_index": 5,
+      "segment_id": "E1_OPEN",
+      "local_index": 5,
+      "pts_sec": 0.208333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.208333333,
+      "segment_progress": 0.0417
+    },
+    {
+      "frame_index": 6,
+      "segment_id": "E1_OPEN",
+      "local_index": 6,
+      "pts_sec": 0.25,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.25,
+      "segment_progress": 0.0486
+    },
+    {
+      "frame_index": 7,
+      "segment_id": "E1_OPEN",
+      "local_index": 7,
+      "pts_sec": 0.291666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.291666667,
+      "segment_progress": 0.0556
+    },
+    {
+      "frame_index": 8,
+      "segment_id": "E1_OPEN",
+      "local_index": 8,
+      "pts_sec": 0.333333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.333333333,
+      "segment_progress": 0.0625
+    },
+    {
+      "frame_index": 9,
+      "segment_id": "E1_OPEN",
+      "local_index": 9,
+      "pts_sec": 0.375,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.375,
+      "segment_progress": 0.0694
+    },
+    {
+      "frame_index": 10,
+      "segment_id": "E1_OPEN",
+      "local_index": 10,
+      "pts_sec": 0.416666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.416666667,
+      "segment_progress": 0.0764
+    },
+    {
+      "frame_index": 11,
+      "segment_id": "E1_OPEN",
+      "local_index": 11,
+      "pts_sec": 0.458333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.458333333,
+      "segment_progress": 0.0833
+    },
+    {
+      "frame_index": 12,
+      "segment_id": "E1_OPEN",
+      "local_index": 12,
+      "pts_sec": 0.5,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.5,
+      "segment_progress": 0.0903
+    },
+    {
+      "frame_index": 13,
+      "segment_id": "E1_OPEN",
+      "local_index": 13,
+      "pts_sec": 0.541666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.541666667,
+      "segment_progress": 0.0972
+    },
+    {
+      "frame_index": 14,
+      "segment_id": "E1_OPEN",
+      "local_index": 14,
+      "pts_sec": 0.583333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.583333333,
+      "segment_progress": 0.1042
+    },
+    {
+      "frame_index": 15,
+      "segment_id": "E1_OPEN",
+      "local_index": 15,
+      "pts_sec": 0.625,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.625,
+      "segment_progress": 0.1111
+    },
+    {
+      "frame_index": 16,
+      "segment_id": "E1_OPEN",
+      "local_index": 16,
+      "pts_sec": 0.666666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.666666667,
+      "segment_progress": 0.1181
+    },
+    {
+      "frame_index": 17,
+      "segment_id": "E1_OPEN",
+      "local_index": 17,
+      "pts_sec": 0.708333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.708333333,
+      "segment_progress": 0.125
+    },
+    {
+      "frame_index": 18,
+      "segment_id": "E1_OPEN",
+      "local_index": 18,
+      "pts_sec": 0.75,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.75,
+      "segment_progress": 0.1319
+    },
+    {
+      "frame_index": 19,
+      "segment_id": "E1_OPEN",
+      "local_index": 19,
+      "pts_sec": 0.791666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.791666667,
+      "segment_progress": 0.1389
+    },
+    {
+      "frame_index": 20,
+      "segment_id": "E1_OPEN",
+      "local_index": 20,
+      "pts_sec": 0.833333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.833333333,
+      "segment_progress": 0.1458
+    },
+    {
+      "frame_index": 21,
+      "segment_id": "E1_OPEN",
+      "local_index": 21,
+      "pts_sec": 0.875,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.875,
+      "segment_progress": 0.1528
+    },
+    {
+      "frame_index": 22,
+      "segment_id": "E1_OPEN",
+      "local_index": 22,
+      "pts_sec": 0.916666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.916666667,
+      "segment_progress": 0.1597
+    },
+    {
+      "frame_index": 23,
+      "segment_id": "E1_OPEN",
+      "local_index": 23,
+      "pts_sec": 0.958333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 0.958333333,
+      "segment_progress": 0.1667
+    },
+    {
+      "frame_index": 24,
+      "segment_id": "E1_OPEN",
+      "local_index": 24,
+      "pts_sec": 1.0,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.0,
+      "segment_progress": 0.1736
+    },
+    {
+      "frame_index": 25,
+      "segment_id": "E1_OPEN",
+      "local_index": 25,
+      "pts_sec": 1.041666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.041666667,
+      "segment_progress": 0.1806
+    },
+    {
+      "frame_index": 26,
+      "segment_id": "E1_OPEN",
+      "local_index": 26,
+      "pts_sec": 1.083333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.083333333,
+      "segment_progress": 0.1875
+    },
+    {
+      "frame_index": 27,
+      "segment_id": "E1_OPEN",
+      "local_index": 27,
+      "pts_sec": 1.125,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.125,
+      "segment_progress": 0.1944
+    },
+    {
+      "frame_index": 28,
+      "segment_id": "E1_OPEN",
+      "local_index": 28,
+      "pts_sec": 1.166666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.166666667,
+      "segment_progress": 0.2014
+    },
+    {
+      "frame_index": 29,
+      "segment_id": "E1_OPEN",
+      "local_index": 29,
+      "pts_sec": 1.208333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.208333333,
+      "segment_progress": 0.2083
+    },
+    {
+      "frame_index": 30,
+      "segment_id": "E1_OPEN",
+      "local_index": 30,
+      "pts_sec": 1.25,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.25,
+      "segment_progress": 0.2153
+    },
+    {
+      "frame_index": 31,
+      "segment_id": "E1_OPEN",
+      "local_index": 31,
+      "pts_sec": 1.291666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.291666667,
+      "segment_progress": 0.2222
+    },
+    {
+      "frame_index": 32,
+      "segment_id": "E1_OPEN",
+      "local_index": 32,
+      "pts_sec": 1.333333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.333333333,
+      "segment_progress": 0.2292
+    },
+    {
+      "frame_index": 33,
+      "segment_id": "E1_OPEN",
+      "local_index": 33,
+      "pts_sec": 1.375,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.375,
+      "segment_progress": 0.2361
+    },
+    {
+      "frame_index": 34,
+      "segment_id": "E1_OPEN",
+      "local_index": 34,
+      "pts_sec": 1.416666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.416666667,
+      "segment_progress": 0.2431
+    },
+    {
+      "frame_index": 35,
+      "segment_id": "E1_OPEN",
+      "local_index": 35,
+      "pts_sec": 1.458333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.458333333,
+      "segment_progress": 0.25
+    },
+    {
+      "frame_index": 36,
+      "segment_id": "E1_OPEN",
+      "local_index": 36,
+      "pts_sec": 1.5,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.5,
+      "segment_progress": 0.2569
+    },
+    {
+      "frame_index": 37,
+      "segment_id": "E1_OPEN",
+      "local_index": 37,
+      "pts_sec": 1.541666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.541666667,
+      "segment_progress": 0.2639
+    },
+    {
+      "frame_index": 38,
+      "segment_id": "E1_OPEN",
+      "local_index": 38,
+      "pts_sec": 1.583333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.583333333,
+      "segment_progress": 0.2708
+    },
+    {
+      "frame_index": 39,
+      "segment_id": "E1_OPEN",
+      "local_index": 39,
+      "pts_sec": 1.625,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.625,
+      "segment_progress": 0.2778
+    },
+    {
+      "frame_index": 40,
+      "segment_id": "E1_OPEN",
+      "local_index": 40,
+      "pts_sec": 1.666666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.666666667,
+      "segment_progress": 0.2847
+    },
+    {
+      "frame_index": 41,
+      "segment_id": "E1_OPEN",
+      "local_index": 41,
+      "pts_sec": 1.708333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.708333333,
+      "segment_progress": 0.2917
+    },
+    {
+      "frame_index": 42,
+      "segment_id": "E1_OPEN",
+      "local_index": 42,
+      "pts_sec": 1.75,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.75,
+      "segment_progress": 0.2986
+    },
+    {
+      "frame_index": 43,
+      "segment_id": "E1_OPEN",
+      "local_index": 43,
+      "pts_sec": 1.791666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.791666667,
+      "segment_progress": 0.3056
+    },
+    {
+      "frame_index": 44,
+      "segment_id": "E1_OPEN",
+      "local_index": 44,
+      "pts_sec": 1.833333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.833333333,
+      "segment_progress": 0.3125
+    },
+    {
+      "frame_index": 45,
+      "segment_id": "E1_OPEN",
+      "local_index": 45,
+      "pts_sec": 1.875,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.875,
+      "segment_progress": 0.3194
+    },
+    {
+      "frame_index": 46,
+      "segment_id": "E1_OPEN",
+      "local_index": 46,
+      "pts_sec": 1.916666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.916666667,
+      "segment_progress": 0.3264
+    },
+    {
+      "frame_index": 47,
+      "segment_id": "E1_OPEN",
+      "local_index": 47,
+      "pts_sec": 1.958333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 1.958333333,
+      "segment_progress": 0.3333
+    },
+    {
+      "frame_index": 48,
+      "segment_id": "E1_OPEN",
+      "local_index": 48,
+      "pts_sec": 2.0,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.0,
+      "segment_progress": 0.3403
+    },
+    {
+      "frame_index": 49,
+      "segment_id": "E1_OPEN",
+      "local_index": 49,
+      "pts_sec": 2.041666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.041666667,
+      "segment_progress": 0.3472
+    },
+    {
+      "frame_index": 50,
+      "segment_id": "E1_OPEN",
+      "local_index": 50,
+      "pts_sec": 2.083333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.083333333,
+      "segment_progress": 0.3542
+    },
+    {
+      "frame_index": 51,
+      "segment_id": "E1_OPEN",
+      "local_index": 51,
+      "pts_sec": 2.125,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.125,
+      "segment_progress": 0.3611
+    },
+    {
+      "frame_index": 52,
+      "segment_id": "E1_OPEN",
+      "local_index": 52,
+      "pts_sec": 2.166666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.166666667,
+      "segment_progress": 0.3681
+    },
+    {
+      "frame_index": 53,
+      "segment_id": "E1_OPEN",
+      "local_index": 53,
+      "pts_sec": 2.208333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.208333333,
+      "segment_progress": 0.375
+    },
+    {
+      "frame_index": 54,
+      "segment_id": "E1_OPEN",
+      "local_index": 54,
+      "pts_sec": 2.25,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.25,
+      "segment_progress": 0.3819
+    },
+    {
+      "frame_index": 55,
+      "segment_id": "E1_OPEN",
+      "local_index": 55,
+      "pts_sec": 2.291666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.291666667,
+      "segment_progress": 0.3889
+    },
+    {
+      "frame_index": 56,
+      "segment_id": "E1_OPEN",
+      "local_index": 56,
+      "pts_sec": 2.333333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.333333333,
+      "segment_progress": 0.3958
+    },
+    {
+      "frame_index": 57,
+      "segment_id": "E1_OPEN",
+      "local_index": 57,
+      "pts_sec": 2.375,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.375,
+      "segment_progress": 0.4028
+    },
+    {
+      "frame_index": 58,
+      "segment_id": "E1_OPEN",
+      "local_index": 58,
+      "pts_sec": 2.416666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.416666667,
+      "segment_progress": 0.4097
+    },
+    {
+      "frame_index": 59,
+      "segment_id": "E1_OPEN",
+      "local_index": 59,
+      "pts_sec": 2.458333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.458333333,
+      "segment_progress": 0.4167
+    },
+    {
+      "frame_index": 60,
+      "segment_id": "E1_OPEN",
+      "local_index": 60,
+      "pts_sec": 2.5,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.5,
+      "segment_progress": 0.4236
+    },
+    {
+      "frame_index": 61,
+      "segment_id": "E1_OPEN",
+      "local_index": 61,
+      "pts_sec": 2.541666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.541666667,
+      "segment_progress": 0.4306
+    },
+    {
+      "frame_index": 62,
+      "segment_id": "E1_OPEN",
+      "local_index": 62,
+      "pts_sec": 2.583333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.583333333,
+      "segment_progress": 0.4375
+    },
+    {
+      "frame_index": 63,
+      "segment_id": "E1_OPEN",
+      "local_index": 63,
+      "pts_sec": 2.625,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.625,
+      "segment_progress": 0.4444
+    },
+    {
+      "frame_index": 64,
+      "segment_id": "E1_OPEN",
+      "local_index": 64,
+      "pts_sec": 2.666666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.666666667,
+      "segment_progress": 0.4514
+    },
+    {
+      "frame_index": 65,
+      "segment_id": "E1_OPEN",
+      "local_index": 65,
+      "pts_sec": 2.708333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.708333333,
+      "segment_progress": 0.4583
+    },
+    {
+      "frame_index": 66,
+      "segment_id": "E1_OPEN",
+      "local_index": 66,
+      "pts_sec": 2.75,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.75,
+      "segment_progress": 0.4653
+    },
+    {
+      "frame_index": 67,
+      "segment_id": "E1_OPEN",
+      "local_index": 67,
+      "pts_sec": 2.791666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.791666667,
+      "segment_progress": 0.4722
+    },
+    {
+      "frame_index": 68,
+      "segment_id": "E1_OPEN",
+      "local_index": 68,
+      "pts_sec": 2.833333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.833333333,
+      "segment_progress": 0.4792
+    },
+    {
+      "frame_index": 69,
+      "segment_id": "E1_OPEN",
+      "local_index": 69,
+      "pts_sec": 2.875,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.875,
+      "segment_progress": 0.4861
+    },
+    {
+      "frame_index": 70,
+      "segment_id": "E1_OPEN",
+      "local_index": 70,
+      "pts_sec": 2.916666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.916666667,
+      "segment_progress": 0.4931
+    },
+    {
+      "frame_index": 71,
+      "segment_id": "E1_OPEN",
+      "local_index": 71,
+      "pts_sec": 2.958333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 2.958333333,
+      "segment_progress": 0.5
+    },
+    {
+      "frame_index": 72,
+      "segment_id": "E1_OPEN",
+      "local_index": 72,
+      "pts_sec": 3.0,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.0,
+      "segment_progress": 0.5069
+    },
+    {
+      "frame_index": 73,
+      "segment_id": "E1_OPEN",
+      "local_index": 73,
+      "pts_sec": 3.041666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.041666667,
+      "segment_progress": 0.5139
+    },
+    {
+      "frame_index": 74,
+      "segment_id": "E1_OPEN",
+      "local_index": 74,
+      "pts_sec": 3.083333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.083333333,
+      "segment_progress": 0.5208
+    },
+    {
+      "frame_index": 75,
+      "segment_id": "E1_OPEN",
+      "local_index": 75,
+      "pts_sec": 3.125,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.125,
+      "segment_progress": 0.5278
+    },
+    {
+      "frame_index": 76,
+      "segment_id": "E1_OPEN",
+      "local_index": 76,
+      "pts_sec": 3.166666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.166666667,
+      "segment_progress": 0.5347
+    },
+    {
+      "frame_index": 77,
+      "segment_id": "E1_OPEN",
+      "local_index": 77,
+      "pts_sec": 3.208333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.208333333,
+      "segment_progress": 0.5417
+    },
+    {
+      "frame_index": 78,
+      "segment_id": "E1_OPEN",
+      "local_index": 78,
+      "pts_sec": 3.25,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.25,
+      "segment_progress": 0.5486
+    },
+    {
+      "frame_index": 79,
+      "segment_id": "E1_OPEN",
+      "local_index": 79,
+      "pts_sec": 3.291666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.291666667,
+      "segment_progress": 0.5556
+    },
+    {
+      "frame_index": 80,
+      "segment_id": "E1_OPEN",
+      "local_index": 80,
+      "pts_sec": 3.333333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.333333333,
+      "segment_progress": 0.5625
+    },
+    {
+      "frame_index": 81,
+      "segment_id": "E1_OPEN",
+      "local_index": 81,
+      "pts_sec": 3.375,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.375,
+      "segment_progress": 0.5694
+    },
+    {
+      "frame_index": 82,
+      "segment_id": "E1_OPEN",
+      "local_index": 82,
+      "pts_sec": 3.416666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.416666667,
+      "segment_progress": 0.5764
+    },
+    {
+      "frame_index": 83,
+      "segment_id": "E1_OPEN",
+      "local_index": 83,
+      "pts_sec": 3.458333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.458333333,
+      "segment_progress": 0.5833
+    },
+    {
+      "frame_index": 84,
+      "segment_id": "E1_OPEN",
+      "local_index": 84,
+      "pts_sec": 3.5,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.5,
+      "segment_progress": 0.5903
+    },
+    {
+      "frame_index": 85,
+      "segment_id": "E1_OPEN",
+      "local_index": 85,
+      "pts_sec": 3.541666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.541666667,
+      "segment_progress": 0.5972
+    },
+    {
+      "frame_index": 86,
+      "segment_id": "E1_OPEN",
+      "local_index": 86,
+      "pts_sec": 3.583333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.583333333,
+      "segment_progress": 0.6042
+    },
+    {
+      "frame_index": 87,
+      "segment_id": "E1_OPEN",
+      "local_index": 87,
+      "pts_sec": 3.625,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.625,
+      "segment_progress": 0.6111
+    },
+    {
+      "frame_index": 88,
+      "segment_id": "E1_OPEN",
+      "local_index": 88,
+      "pts_sec": 3.666666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.666666667,
+      "segment_progress": 0.6181
+    },
+    {
+      "frame_index": 89,
+      "segment_id": "E1_OPEN",
+      "local_index": 89,
+      "pts_sec": 3.708333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.708333333,
+      "segment_progress": 0.625
+    },
+    {
+      "frame_index": 90,
+      "segment_id": "E1_OPEN",
+      "local_index": 90,
+      "pts_sec": 3.75,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.75,
+      "segment_progress": 0.6319
+    },
+    {
+      "frame_index": 91,
+      "segment_id": "E1_OPEN",
+      "local_index": 91,
+      "pts_sec": 3.791666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.791666667,
+      "segment_progress": 0.6389
+    },
+    {
+      "frame_index": 92,
+      "segment_id": "E1_OPEN",
+      "local_index": 92,
+      "pts_sec": 3.833333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.833333333,
+      "segment_progress": 0.6458
+    },
+    {
+      "frame_index": 93,
+      "segment_id": "E1_OPEN",
+      "local_index": 93,
+      "pts_sec": 3.875,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.875,
+      "segment_progress": 0.6528
+    },
+    {
+      "frame_index": 94,
+      "segment_id": "E1_OPEN",
+      "local_index": 94,
+      "pts_sec": 3.916666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.916666667,
+      "segment_progress": 0.6597
+    },
+    {
+      "frame_index": 95,
+      "segment_id": "E1_OPEN",
+      "local_index": 95,
+      "pts_sec": 3.958333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 3.958333333,
+      "segment_progress": 0.6667
+    },
+    {
+      "frame_index": 96,
+      "segment_id": "E1_OPEN",
+      "local_index": 96,
+      "pts_sec": 4.0,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.0,
+      "segment_progress": 0.6736
+    },
+    {
+      "frame_index": 97,
+      "segment_id": "E1_OPEN",
+      "local_index": 97,
+      "pts_sec": 4.041666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.041666667,
+      "segment_progress": 0.6806
+    },
+    {
+      "frame_index": 98,
+      "segment_id": "E1_OPEN",
+      "local_index": 98,
+      "pts_sec": 4.083333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.083333333,
+      "segment_progress": 0.6875
+    },
+    {
+      "frame_index": 99,
+      "segment_id": "E1_OPEN",
+      "local_index": 99,
+      "pts_sec": 4.125,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.125,
+      "segment_progress": 0.6944
+    },
+    {
+      "frame_index": 100,
+      "segment_id": "E1_OPEN",
+      "local_index": 100,
+      "pts_sec": 4.166666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.166666667,
+      "segment_progress": 0.7014
+    },
+    {
+      "frame_index": 101,
+      "segment_id": "E1_OPEN",
+      "local_index": 101,
+      "pts_sec": 4.208333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.208333333,
+      "segment_progress": 0.7083
+    },
+    {
+      "frame_index": 102,
+      "segment_id": "E1_OPEN",
+      "local_index": 102,
+      "pts_sec": 4.25,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.25,
+      "segment_progress": 0.7153
+    },
+    {
+      "frame_index": 103,
+      "segment_id": "E1_OPEN",
+      "local_index": 103,
+      "pts_sec": 4.291666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.291666667,
+      "segment_progress": 0.7222
+    },
+    {
+      "frame_index": 104,
+      "segment_id": "E1_OPEN",
+      "local_index": 104,
+      "pts_sec": 4.333333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.333333333,
+      "segment_progress": 0.7292
+    },
+    {
+      "frame_index": 105,
+      "segment_id": "E1_OPEN",
+      "local_index": 105,
+      "pts_sec": 4.375,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.375,
+      "segment_progress": 0.7361
+    },
+    {
+      "frame_index": 106,
+      "segment_id": "E1_OPEN",
+      "local_index": 106,
+      "pts_sec": 4.416666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.416666667,
+      "segment_progress": 0.7431
+    },
+    {
+      "frame_index": 107,
+      "segment_id": "E1_OPEN",
+      "local_index": 107,
+      "pts_sec": 4.458333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.458333333,
+      "segment_progress": 0.75
+    },
+    {
+      "frame_index": 108,
+      "segment_id": "E1_OPEN",
+      "local_index": 108,
+      "pts_sec": 4.5,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.5,
+      "segment_progress": 0.7569
+    },
+    {
+      "frame_index": 109,
+      "segment_id": "E1_OPEN",
+      "local_index": 109,
+      "pts_sec": 4.541666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.541666667,
+      "segment_progress": 0.7639
+    },
+    {
+      "frame_index": 110,
+      "segment_id": "E1_OPEN",
+      "local_index": 110,
+      "pts_sec": 4.583333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.583333333,
+      "segment_progress": 0.7708
+    },
+    {
+      "frame_index": 111,
+      "segment_id": "E1_OPEN",
+      "local_index": 111,
+      "pts_sec": 4.625,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.625,
+      "segment_progress": 0.7778
+    },
+    {
+      "frame_index": 112,
+      "segment_id": "E1_OPEN",
+      "local_index": 112,
+      "pts_sec": 4.666666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.666666667,
+      "segment_progress": 0.7847
+    },
+    {
+      "frame_index": 113,
+      "segment_id": "E1_OPEN",
+      "local_index": 113,
+      "pts_sec": 4.708333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.708333333,
+      "segment_progress": 0.7917
+    },
+    {
+      "frame_index": 114,
+      "segment_id": "E1_OPEN",
+      "local_index": 114,
+      "pts_sec": 4.75,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.75,
+      "segment_progress": 0.7986
+    },
+    {
+      "frame_index": 115,
+      "segment_id": "E1_OPEN",
+      "local_index": 115,
+      "pts_sec": 4.791666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.791666667,
+      "segment_progress": 0.8056
+    },
+    {
+      "frame_index": 116,
+      "segment_id": "E1_OPEN",
+      "local_index": 116,
+      "pts_sec": 4.833333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.833333333,
+      "segment_progress": 0.8125
+    },
+    {
+      "frame_index": 117,
+      "segment_id": "E1_OPEN",
+      "local_index": 117,
+      "pts_sec": 4.875,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.875,
+      "segment_progress": 0.8194
+    },
+    {
+      "frame_index": 118,
+      "segment_id": "E1_OPEN",
+      "local_index": 118,
+      "pts_sec": 4.916666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.916666667,
+      "segment_progress": 0.8264
+    },
+    {
+      "frame_index": 119,
+      "segment_id": "E1_OPEN",
+      "local_index": 119,
+      "pts_sec": 4.958333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 4.958333333,
+      "segment_progress": 0.8333
+    },
+    {
+      "frame_index": 120,
+      "segment_id": "E1_OPEN",
+      "local_index": 120,
+      "pts_sec": 5.0,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.0,
+      "segment_progress": 0.8403
+    },
+    {
+      "frame_index": 121,
+      "segment_id": "E1_OPEN",
+      "local_index": 121,
+      "pts_sec": 5.041666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.041666667,
+      "segment_progress": 0.8472
+    },
+    {
+      "frame_index": 122,
+      "segment_id": "E1_OPEN",
+      "local_index": 122,
+      "pts_sec": 5.083333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.083333333,
+      "segment_progress": 0.8542
+    },
+    {
+      "frame_index": 123,
+      "segment_id": "E1_OPEN",
+      "local_index": 123,
+      "pts_sec": 5.125,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.125,
+      "segment_progress": 0.8611
+    },
+    {
+      "frame_index": 124,
+      "segment_id": "E1_OPEN",
+      "local_index": 124,
+      "pts_sec": 5.166666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.166666667,
+      "segment_progress": 0.8681
+    },
+    {
+      "frame_index": 125,
+      "segment_id": "E1_OPEN",
+      "local_index": 125,
+      "pts_sec": 5.208333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.208333333,
+      "segment_progress": 0.875
+    },
+    {
+      "frame_index": 126,
+      "segment_id": "E1_OPEN",
+      "local_index": 126,
+      "pts_sec": 5.25,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.25,
+      "segment_progress": 0.8819
+    },
+    {
+      "frame_index": 127,
+      "segment_id": "E1_OPEN",
+      "local_index": 127,
+      "pts_sec": 5.291666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.291666667,
+      "segment_progress": 0.8889
+    },
+    {
+      "frame_index": 128,
+      "segment_id": "E1_OPEN",
+      "local_index": 128,
+      "pts_sec": 5.333333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.333333333,
+      "segment_progress": 0.8958
+    },
+    {
+      "frame_index": 129,
+      "segment_id": "E1_OPEN",
+      "local_index": 129,
+      "pts_sec": 5.375,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.375,
+      "segment_progress": 0.9028
+    },
+    {
+      "frame_index": 130,
+      "segment_id": "E1_OPEN",
+      "local_index": 130,
+      "pts_sec": 5.416666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.416666667,
+      "segment_progress": 0.9097
+    },
+    {
+      "frame_index": 131,
+      "segment_id": "E1_OPEN",
+      "local_index": 131,
+      "pts_sec": 5.458333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.458333333,
+      "segment_progress": 0.9167
+    },
+    {
+      "frame_index": 132,
+      "segment_id": "E1_OPEN",
+      "local_index": 132,
+      "pts_sec": 5.5,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.5,
+      "segment_progress": 0.9236
+    },
+    {
+      "frame_index": 133,
+      "segment_id": "E1_OPEN",
+      "local_index": 133,
+      "pts_sec": 5.541666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.541666667,
+      "segment_progress": 0.9306
+    },
+    {
+      "frame_index": 134,
+      "segment_id": "E1_OPEN",
+      "local_index": 134,
+      "pts_sec": 5.583333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.583333333,
+      "segment_progress": 0.9375
+    },
+    {
+      "frame_index": 135,
+      "segment_id": "E1_OPEN",
+      "local_index": 135,
+      "pts_sec": 5.625,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.625,
+      "segment_progress": 0.9444
+    },
+    {
+      "frame_index": 136,
+      "segment_id": "E1_OPEN",
+      "local_index": 136,
+      "pts_sec": 5.666666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.666666667,
+      "segment_progress": 0.9514
+    },
+    {
+      "frame_index": 137,
+      "segment_id": "E1_OPEN",
+      "local_index": 137,
+      "pts_sec": 5.708333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.708333333,
+      "segment_progress": 0.9583
+    },
+    {
+      "frame_index": 138,
+      "segment_id": "E1_OPEN",
+      "local_index": 138,
+      "pts_sec": 5.75,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.75,
+      "segment_progress": 0.9653
+    },
+    {
+      "frame_index": 139,
+      "segment_id": "E1_OPEN",
+      "local_index": 139,
+      "pts_sec": 5.791666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.791666667,
+      "segment_progress": 0.9722
+    },
+    {
+      "frame_index": 140,
+      "segment_id": "E1_OPEN",
+      "local_index": 140,
+      "pts_sec": 5.833333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.833333333,
+      "segment_progress": 0.9792
+    },
+    {
+      "frame_index": 141,
+      "segment_id": "E1_OPEN",
+      "local_index": 141,
+      "pts_sec": 5.875,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.875,
+      "segment_progress": 0.9861
+    },
+    {
+      "frame_index": 142,
+      "segment_id": "E1_OPEN",
+      "local_index": 142,
+      "pts_sec": 5.916666667,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.916666667,
+      "segment_progress": 0.9931
+    },
+    {
+      "frame_index": 143,
+      "segment_id": "E1_OPEN",
+      "local_index": 143,
+      "pts_sec": 5.958333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 5.958333333,
+      "segment_progress": 1.0
+    },
+    {
+      "frame_index": 144,
+      "segment_id": "E2_TRANS",
+      "local_index": 0,
+      "pts_sec": 6.0,
+      "hold_ticks": 24,
+      "frame_interval_sec": 0.2,
+      "src_time_sec": null,
+      "segment_progress": 0.1667
+    },
+    {
+      "frame_index": 145,
+      "segment_id": "E2_TRANS",
+      "local_index": 1,
+      "pts_sec": 6.2,
+      "hold_ticks": 12,
+      "frame_interval_sec": 0.1,
+      "src_time_sec": null,
+      "segment_progress": 0.3333
+    },
+    {
+      "frame_index": 146,
+      "segment_id": "E2_TRANS",
+      "local_index": 2,
+      "pts_sec": 6.3,
+      "hold_ticks": 24,
+      "frame_interval_sec": 0.2,
+      "src_time_sec": null,
+      "segment_progress": 0.5
+    },
+    {
+      "frame_index": 147,
+      "segment_id": "E2_TRANS",
+      "local_index": 3,
+      "pts_sec": 6.5,
+      "hold_ticks": 24,
+      "frame_interval_sec": 0.2,
+      "src_time_sec": null,
+      "segment_progress": 0.6667
+    },
+    {
+      "frame_index": 148,
+      "segment_id": "E2_TRANS",
+      "local_index": 4,
+      "pts_sec": 6.7,
+      "hold_ticks": 12,
+      "frame_interval_sec": 0.1,
+      "src_time_sec": null,
+      "segment_progress": 0.8333
+    },
+    {
+      "frame_index": 149,
+      "segment_id": "E2_TRANS",
+      "local_index": 5,
+      "pts_sec": 6.8,
+      "hold_ticks": 24,
+      "frame_interval_sec": 0.2,
+      "src_time_sec": null,
+      "segment_progress": 1.0
+    },
+    {
+      "frame_index": 150,
+      "segment_id": "E3_PHONE",
+      "local_index": 0,
+      "pts_sec": 7.0,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 6.0,
+      "segment_progress": 0.0083
+    },
+    {
+      "frame_index": 151,
+      "segment_id": "E3_PHONE",
+      "local_index": 1,
+      "pts_sec": 7.041666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 6.041666667,
+      "segment_progress": 0.0167
+    },
+    {
+      "frame_index": 152,
+      "segment_id": "E3_PHONE",
+      "local_index": 2,
+      "pts_sec": 7.091666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 6.091666667,
+      "segment_progress": 0.025
+    },
+    {
+      "frame_index": 153,
+      "segment_id": "E3_PHONE",
+      "local_index": 3,
+      "pts_sec": 7.15,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 6.15,
+      "segment_progress": 0.0333
+    },
+    {
+      "frame_index": 154,
+      "segment_id": "E3_PHONE",
+      "local_index": 4,
+      "pts_sec": 7.2,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 6.2,
+      "segment_progress": 0.0417
+    },
+    {
+      "frame_index": 155,
+      "segment_id": "E3_PHONE",
+      "local_index": 5,
+      "pts_sec": 7.241666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 6.241666667,
+      "segment_progress": 0.05
+    },
+    {
+      "frame_index": 156,
+      "segment_id": "E3_PHONE",
+      "local_index": 6,
+      "pts_sec": 7.291666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 6.291666667,
+      "segment_progress": 0.0583
+    },
+    {
+      "frame_index": 157,
+      "segment_id": "E3_PHONE",
+      "local_index": 7,
+      "pts_sec": 7.35,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 6.35,
+      "segment_progress": 0.0667
+    },
+    {
+      "frame_index": 158,
+      "segment_id": "E3_PHONE",
+      "local_index": 8,
+      "pts_sec": 7.4,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 6.4,
+      "segment_progress": 0.075
+    },
+    {
+      "frame_index": 159,
+      "segment_id": "E3_PHONE",
+      "local_index": 9,
+      "pts_sec": 7.441666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 6.441666667,
+      "segment_progress": 0.0833
+    },
+    {
+      "frame_index": 160,
+      "segment_id": "E3_PHONE",
+      "local_index": 10,
+      "pts_sec": 7.491666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 6.491666667,
+      "segment_progress": 0.0917
+    },
+    {
+      "frame_index": 161,
+      "segment_id": "E3_PHONE",
+      "local_index": 11,
+      "pts_sec": 7.55,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 6.55,
+      "segment_progress": 0.1
+    },
+    {
+      "frame_index": 162,
+      "segment_id": "E3_PHONE",
+      "local_index": 12,
+      "pts_sec": 7.6,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 6.6,
+      "segment_progress": 0.1083
+    },
+    {
+      "frame_index": 163,
+      "segment_id": "E3_PHONE",
+      "local_index": 13,
+      "pts_sec": 7.641666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 6.641666667,
+      "segment_progress": 0.1167
+    },
+    {
+      "frame_index": 164,
+      "segment_id": "E3_PHONE",
+      "local_index": 14,
+      "pts_sec": 7.691666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 6.691666667,
+      "segment_progress": 0.125
+    },
+    {
+      "frame_index": 165,
+      "segment_id": "E3_PHONE",
+      "local_index": 15,
+      "pts_sec": 7.75,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 6.75,
+      "segment_progress": 0.1333
+    },
+    {
+      "frame_index": 166,
+      "segment_id": "E3_PHONE",
+      "local_index": 16,
+      "pts_sec": 7.8,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 6.8,
+      "segment_progress": 0.1417
+    },
+    {
+      "frame_index": 167,
+      "segment_id": "E3_PHONE",
+      "local_index": 17,
+      "pts_sec": 7.841666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 6.841666667,
+      "segment_progress": 0.15
+    },
+    {
+      "frame_index": 168,
+      "segment_id": "E3_PHONE",
+      "local_index": 18,
+      "pts_sec": 7.891666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 6.891666667,
+      "segment_progress": 0.1583
+    },
+    {
+      "frame_index": 169,
+      "segment_id": "E3_PHONE",
+      "local_index": 19,
+      "pts_sec": 7.95,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 6.95,
+      "segment_progress": 0.1667
+    },
+    {
+      "frame_index": 170,
+      "segment_id": "E3_PHONE",
+      "local_index": 20,
+      "pts_sec": 8.0,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 7.0,
+      "segment_progress": 0.175
+    },
+    {
+      "frame_index": 171,
+      "segment_id": "E3_PHONE",
+      "local_index": 21,
+      "pts_sec": 8.041666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 7.041666667,
+      "segment_progress": 0.1833
+    },
+    {
+      "frame_index": 172,
+      "segment_id": "E3_PHONE",
+      "local_index": 22,
+      "pts_sec": 8.091666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 7.091666667,
+      "segment_progress": 0.1917
+    },
+    {
+      "frame_index": 173,
+      "segment_id": "E3_PHONE",
+      "local_index": 23,
+      "pts_sec": 8.15,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 7.15,
+      "segment_progress": 0.2
+    },
+    {
+      "frame_index": 174,
+      "segment_id": "E3_PHONE",
+      "local_index": 24,
+      "pts_sec": 8.2,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 7.2,
+      "segment_progress": 0.2083
+    },
+    {
+      "frame_index": 175,
+      "segment_id": "E3_PHONE",
+      "local_index": 25,
+      "pts_sec": 8.241666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 7.241666667,
+      "segment_progress": 0.2167
+    },
+    {
+      "frame_index": 176,
+      "segment_id": "E3_PHONE",
+      "local_index": 26,
+      "pts_sec": 8.291666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 7.291666667,
+      "segment_progress": 0.225
+    },
+    {
+      "frame_index": 177,
+      "segment_id": "E3_PHONE",
+      "local_index": 27,
+      "pts_sec": 8.35,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 7.35,
+      "segment_progress": 0.2333
+    },
+    {
+      "frame_index": 178,
+      "segment_id": "E3_PHONE",
+      "local_index": 28,
+      "pts_sec": 8.4,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 7.4,
+      "segment_progress": 0.2417
+    },
+    {
+      "frame_index": 179,
+      "segment_id": "E3_PHONE",
+      "local_index": 29,
+      "pts_sec": 8.441666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 7.441666667,
+      "segment_progress": 0.25
+    },
+    {
+      "frame_index": 180,
+      "segment_id": "E3_PHONE",
+      "local_index": 30,
+      "pts_sec": 8.491666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 7.491666667,
+      "segment_progress": 0.2583
+    },
+    {
+      "frame_index": 181,
+      "segment_id": "E3_PHONE",
+      "local_index": 31,
+      "pts_sec": 8.55,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 7.55,
+      "segment_progress": 0.2667
+    },
+    {
+      "frame_index": 182,
+      "segment_id": "E3_PHONE",
+      "local_index": 32,
+      "pts_sec": 8.6,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 7.6,
+      "segment_progress": 0.275
+    },
+    {
+      "frame_index": 183,
+      "segment_id": "E3_PHONE",
+      "local_index": 33,
+      "pts_sec": 8.641666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 7.641666667,
+      "segment_progress": 0.2833
+    },
+    {
+      "frame_index": 184,
+      "segment_id": "E3_PHONE",
+      "local_index": 34,
+      "pts_sec": 8.691666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 7.691666667,
+      "segment_progress": 0.2917
+    },
+    {
+      "frame_index": 185,
+      "segment_id": "E3_PHONE",
+      "local_index": 35,
+      "pts_sec": 8.75,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 7.75,
+      "segment_progress": 0.3
+    },
+    {
+      "frame_index": 186,
+      "segment_id": "E3_PHONE",
+      "local_index": 36,
+      "pts_sec": 8.8,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 7.8,
+      "segment_progress": 0.3083
+    },
+    {
+      "frame_index": 187,
+      "segment_id": "E3_PHONE",
+      "local_index": 37,
+      "pts_sec": 8.841666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 7.841666667,
+      "segment_progress": 0.3167
+    },
+    {
+      "frame_index": 188,
+      "segment_id": "E3_PHONE",
+      "local_index": 38,
+      "pts_sec": 8.891666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 7.891666667,
+      "segment_progress": 0.325
+    },
+    {
+      "frame_index": 189,
+      "segment_id": "E3_PHONE",
+      "local_index": 39,
+      "pts_sec": 8.95,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 7.95,
+      "segment_progress": 0.3333
+    },
+    {
+      "frame_index": 190,
+      "segment_id": "E3_PHONE",
+      "local_index": 40,
+      "pts_sec": 9.0,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 8.0,
+      "segment_progress": 0.3417
+    },
+    {
+      "frame_index": 191,
+      "segment_id": "E3_PHONE",
+      "local_index": 41,
+      "pts_sec": 9.041666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 8.041666667,
+      "segment_progress": 0.35
+    },
+    {
+      "frame_index": 192,
+      "segment_id": "E3_PHONE",
+      "local_index": 42,
+      "pts_sec": 9.091666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 8.091666667,
+      "segment_progress": 0.3583
+    },
+    {
+      "frame_index": 193,
+      "segment_id": "E3_PHONE",
+      "local_index": 43,
+      "pts_sec": 9.15,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 8.15,
+      "segment_progress": 0.3667
+    },
+    {
+      "frame_index": 194,
+      "segment_id": "E3_PHONE",
+      "local_index": 44,
+      "pts_sec": 9.2,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 8.2,
+      "segment_progress": 0.375
+    },
+    {
+      "frame_index": 195,
+      "segment_id": "E3_PHONE",
+      "local_index": 45,
+      "pts_sec": 9.241666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 8.241666667,
+      "segment_progress": 0.3833
+    },
+    {
+      "frame_index": 196,
+      "segment_id": "E3_PHONE",
+      "local_index": 46,
+      "pts_sec": 9.291666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 8.291666667,
+      "segment_progress": 0.3917
+    },
+    {
+      "frame_index": 197,
+      "segment_id": "E3_PHONE",
+      "local_index": 47,
+      "pts_sec": 9.35,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 8.35,
+      "segment_progress": 0.4
+    },
+    {
+      "frame_index": 198,
+      "segment_id": "E3_PHONE",
+      "local_index": 48,
+      "pts_sec": 9.4,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 8.4,
+      "segment_progress": 0.4083
+    },
+    {
+      "frame_index": 199,
+      "segment_id": "E3_PHONE",
+      "local_index": 49,
+      "pts_sec": 9.441666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 8.441666667,
+      "segment_progress": 0.4167
+    },
+    {
+      "frame_index": 200,
+      "segment_id": "E3_PHONE",
+      "local_index": 50,
+      "pts_sec": 9.491666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 8.491666667,
+      "segment_progress": 0.425
+    },
+    {
+      "frame_index": 201,
+      "segment_id": "E3_PHONE",
+      "local_index": 51,
+      "pts_sec": 9.55,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 8.55,
+      "segment_progress": 0.4333
+    },
+    {
+      "frame_index": 202,
+      "segment_id": "E3_PHONE",
+      "local_index": 52,
+      "pts_sec": 9.6,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 8.6,
+      "segment_progress": 0.4417
+    },
+    {
+      "frame_index": 203,
+      "segment_id": "E3_PHONE",
+      "local_index": 53,
+      "pts_sec": 9.641666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 8.641666667,
+      "segment_progress": 0.45
+    },
+    {
+      "frame_index": 204,
+      "segment_id": "E3_PHONE",
+      "local_index": 54,
+      "pts_sec": 9.691666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 8.691666667,
+      "segment_progress": 0.4583
+    },
+    {
+      "frame_index": 205,
+      "segment_id": "E3_PHONE",
+      "local_index": 55,
+      "pts_sec": 9.75,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 8.75,
+      "segment_progress": 0.4667
+    },
+    {
+      "frame_index": 206,
+      "segment_id": "E3_PHONE",
+      "local_index": 56,
+      "pts_sec": 9.8,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 8.8,
+      "segment_progress": 0.475
+    },
+    {
+      "frame_index": 207,
+      "segment_id": "E3_PHONE",
+      "local_index": 57,
+      "pts_sec": 9.841666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 8.841666667,
+      "segment_progress": 0.4833
+    },
+    {
+      "frame_index": 208,
+      "segment_id": "E3_PHONE",
+      "local_index": 58,
+      "pts_sec": 9.891666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 8.891666667,
+      "segment_progress": 0.4917
+    },
+    {
+      "frame_index": 209,
+      "segment_id": "E3_PHONE",
+      "local_index": 59,
+      "pts_sec": 9.95,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 8.95,
+      "segment_progress": 0.5
+    },
+    {
+      "frame_index": 210,
+      "segment_id": "E3_PHONE",
+      "local_index": 60,
+      "pts_sec": 10.0,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 9.0,
+      "segment_progress": 0.5083
+    },
+    {
+      "frame_index": 211,
+      "segment_id": "E3_PHONE",
+      "local_index": 61,
+      "pts_sec": 10.041666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 9.041666667,
+      "segment_progress": 0.5167
+    },
+    {
+      "frame_index": 212,
+      "segment_id": "E3_PHONE",
+      "local_index": 62,
+      "pts_sec": 10.091666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 9.091666667,
+      "segment_progress": 0.525
+    },
+    {
+      "frame_index": 213,
+      "segment_id": "E3_PHONE",
+      "local_index": 63,
+      "pts_sec": 10.15,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 9.15,
+      "segment_progress": 0.5333
+    },
+    {
+      "frame_index": 214,
+      "segment_id": "E3_PHONE",
+      "local_index": 64,
+      "pts_sec": 10.2,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 9.2,
+      "segment_progress": 0.5417
+    },
+    {
+      "frame_index": 215,
+      "segment_id": "E3_PHONE",
+      "local_index": 65,
+      "pts_sec": 10.241666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 9.241666667,
+      "segment_progress": 0.55
+    },
+    {
+      "frame_index": 216,
+      "segment_id": "E3_PHONE",
+      "local_index": 66,
+      "pts_sec": 10.291666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 9.291666667,
+      "segment_progress": 0.5583
+    },
+    {
+      "frame_index": 217,
+      "segment_id": "E3_PHONE",
+      "local_index": 67,
+      "pts_sec": 10.35,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 9.35,
+      "segment_progress": 0.5667
+    },
+    {
+      "frame_index": 218,
+      "segment_id": "E3_PHONE",
+      "local_index": 68,
+      "pts_sec": 10.4,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 9.4,
+      "segment_progress": 0.575
+    },
+    {
+      "frame_index": 219,
+      "segment_id": "E3_PHONE",
+      "local_index": 69,
+      "pts_sec": 10.441666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 9.441666667,
+      "segment_progress": 0.5833
+    },
+    {
+      "frame_index": 220,
+      "segment_id": "E3_PHONE",
+      "local_index": 70,
+      "pts_sec": 10.491666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 9.491666667,
+      "segment_progress": 0.5917
+    },
+    {
+      "frame_index": 221,
+      "segment_id": "E3_PHONE",
+      "local_index": 71,
+      "pts_sec": 10.55,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 9.55,
+      "segment_progress": 0.6
+    },
+    {
+      "frame_index": 222,
+      "segment_id": "E3_PHONE",
+      "local_index": 72,
+      "pts_sec": 10.6,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 9.6,
+      "segment_progress": 0.6083
+    },
+    {
+      "frame_index": 223,
+      "segment_id": "E3_PHONE",
+      "local_index": 73,
+      "pts_sec": 10.641666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 9.641666667,
+      "segment_progress": 0.6167
+    },
+    {
+      "frame_index": 224,
+      "segment_id": "E3_PHONE",
+      "local_index": 74,
+      "pts_sec": 10.691666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 9.691666667,
+      "segment_progress": 0.625
+    },
+    {
+      "frame_index": 225,
+      "segment_id": "E3_PHONE",
+      "local_index": 75,
+      "pts_sec": 10.75,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 9.75,
+      "segment_progress": 0.6333
+    },
+    {
+      "frame_index": 226,
+      "segment_id": "E3_PHONE",
+      "local_index": 76,
+      "pts_sec": 10.8,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 9.8,
+      "segment_progress": 0.6417
+    },
+    {
+      "frame_index": 227,
+      "segment_id": "E3_PHONE",
+      "local_index": 77,
+      "pts_sec": 10.841666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 9.841666667,
+      "segment_progress": 0.65
+    },
+    {
+      "frame_index": 228,
+      "segment_id": "E3_PHONE",
+      "local_index": 78,
+      "pts_sec": 10.891666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 9.891666667,
+      "segment_progress": 0.6583
+    },
+    {
+      "frame_index": 229,
+      "segment_id": "E3_PHONE",
+      "local_index": 79,
+      "pts_sec": 10.95,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 9.95,
+      "segment_progress": 0.6667
+    },
+    {
+      "frame_index": 230,
+      "segment_id": "E3_PHONE",
+      "local_index": 80,
+      "pts_sec": 11.0,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 10.0,
+      "segment_progress": 0.675
+    },
+    {
+      "frame_index": 231,
+      "segment_id": "E3_PHONE",
+      "local_index": 81,
+      "pts_sec": 11.041666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 10.041666667,
+      "segment_progress": 0.6833
+    },
+    {
+      "frame_index": 232,
+      "segment_id": "E3_PHONE",
+      "local_index": 82,
+      "pts_sec": 11.091666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 10.091666667,
+      "segment_progress": 0.6917
+    },
+    {
+      "frame_index": 233,
+      "segment_id": "E3_PHONE",
+      "local_index": 83,
+      "pts_sec": 11.15,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 10.15,
+      "segment_progress": 0.7
+    },
+    {
+      "frame_index": 234,
+      "segment_id": "E3_PHONE",
+      "local_index": 84,
+      "pts_sec": 11.2,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 10.2,
+      "segment_progress": 0.7083
+    },
+    {
+      "frame_index": 235,
+      "segment_id": "E3_PHONE",
+      "local_index": 85,
+      "pts_sec": 11.241666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 10.241666667,
+      "segment_progress": 0.7167
+    },
+    {
+      "frame_index": 236,
+      "segment_id": "E3_PHONE",
+      "local_index": 86,
+      "pts_sec": 11.291666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 10.291666667,
+      "segment_progress": 0.725
+    },
+    {
+      "frame_index": 237,
+      "segment_id": "E3_PHONE",
+      "local_index": 87,
+      "pts_sec": 11.35,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 10.35,
+      "segment_progress": 0.7333
+    },
+    {
+      "frame_index": 238,
+      "segment_id": "E3_PHONE",
+      "local_index": 88,
+      "pts_sec": 11.4,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 10.4,
+      "segment_progress": 0.7417
+    },
+    {
+      "frame_index": 239,
+      "segment_id": "E3_PHONE",
+      "local_index": 89,
+      "pts_sec": 11.441666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 10.441666667,
+      "segment_progress": 0.75
+    },
+    {
+      "frame_index": 240,
+      "segment_id": "E3_PHONE",
+      "local_index": 90,
+      "pts_sec": 11.491666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 10.491666667,
+      "segment_progress": 0.7583
+    },
+    {
+      "frame_index": 241,
+      "segment_id": "E3_PHONE",
+      "local_index": 91,
+      "pts_sec": 11.55,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 10.55,
+      "segment_progress": 0.7667
+    },
+    {
+      "frame_index": 242,
+      "segment_id": "E3_PHONE",
+      "local_index": 92,
+      "pts_sec": 11.6,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 10.6,
+      "segment_progress": 0.775
+    },
+    {
+      "frame_index": 243,
+      "segment_id": "E3_PHONE",
+      "local_index": 93,
+      "pts_sec": 11.641666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 10.641666667,
+      "segment_progress": 0.7833
+    },
+    {
+      "frame_index": 244,
+      "segment_id": "E3_PHONE",
+      "local_index": 94,
+      "pts_sec": 11.691666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 10.691666667,
+      "segment_progress": 0.7917
+    },
+    {
+      "frame_index": 245,
+      "segment_id": "E3_PHONE",
+      "local_index": 95,
+      "pts_sec": 11.75,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 10.75,
+      "segment_progress": 0.8
+    },
+    {
+      "frame_index": 246,
+      "segment_id": "E3_PHONE",
+      "local_index": 96,
+      "pts_sec": 11.8,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 10.8,
+      "segment_progress": 0.8083
+    },
+    {
+      "frame_index": 247,
+      "segment_id": "E3_PHONE",
+      "local_index": 97,
+      "pts_sec": 11.841666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 10.841666667,
+      "segment_progress": 0.8167
+    },
+    {
+      "frame_index": 248,
+      "segment_id": "E3_PHONE",
+      "local_index": 98,
+      "pts_sec": 11.891666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 10.891666667,
+      "segment_progress": 0.825
+    },
+    {
+      "frame_index": 249,
+      "segment_id": "E3_PHONE",
+      "local_index": 99,
+      "pts_sec": 11.95,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 10.95,
+      "segment_progress": 0.8333
+    },
+    {
+      "frame_index": 250,
+      "segment_id": "E3_PHONE",
+      "local_index": 100,
+      "pts_sec": 12.0,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 11.0,
+      "segment_progress": 0.8417
+    },
+    {
+      "frame_index": 251,
+      "segment_id": "E3_PHONE",
+      "local_index": 101,
+      "pts_sec": 12.041666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 11.041666667,
+      "segment_progress": 0.85
+    },
+    {
+      "frame_index": 252,
+      "segment_id": "E3_PHONE",
+      "local_index": 102,
+      "pts_sec": 12.091666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 11.091666667,
+      "segment_progress": 0.8583
+    },
+    {
+      "frame_index": 253,
+      "segment_id": "E3_PHONE",
+      "local_index": 103,
+      "pts_sec": 12.15,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 11.15,
+      "segment_progress": 0.8667
+    },
+    {
+      "frame_index": 254,
+      "segment_id": "E3_PHONE",
+      "local_index": 104,
+      "pts_sec": 12.2,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 11.2,
+      "segment_progress": 0.875
+    },
+    {
+      "frame_index": 255,
+      "segment_id": "E3_PHONE",
+      "local_index": 105,
+      "pts_sec": 12.241666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 11.241666667,
+      "segment_progress": 0.8833
+    },
+    {
+      "frame_index": 256,
+      "segment_id": "E3_PHONE",
+      "local_index": 106,
+      "pts_sec": 12.291666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 11.291666667,
+      "segment_progress": 0.8917
+    },
+    {
+      "frame_index": 257,
+      "segment_id": "E3_PHONE",
+      "local_index": 107,
+      "pts_sec": 12.35,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 11.35,
+      "segment_progress": 0.9
+    },
+    {
+      "frame_index": 258,
+      "segment_id": "E3_PHONE",
+      "local_index": 108,
+      "pts_sec": 12.4,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 11.4,
+      "segment_progress": 0.9083
+    },
+    {
+      "frame_index": 259,
+      "segment_id": "E3_PHONE",
+      "local_index": 109,
+      "pts_sec": 12.441666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 11.441666667,
+      "segment_progress": 0.9167
+    },
+    {
+      "frame_index": 260,
+      "segment_id": "E3_PHONE",
+      "local_index": 110,
+      "pts_sec": 12.491666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 11.491666667,
+      "segment_progress": 0.925
+    },
+    {
+      "frame_index": 261,
+      "segment_id": "E3_PHONE",
+      "local_index": 111,
+      "pts_sec": 12.55,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 11.55,
+      "segment_progress": 0.9333
+    },
+    {
+      "frame_index": 262,
+      "segment_id": "E3_PHONE",
+      "local_index": 112,
+      "pts_sec": 12.6,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 11.6,
+      "segment_progress": 0.9417
+    },
+    {
+      "frame_index": 263,
+      "segment_id": "E3_PHONE",
+      "local_index": 113,
+      "pts_sec": 12.641666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 11.641666667,
+      "segment_progress": 0.95
+    },
+    {
+      "frame_index": 264,
+      "segment_id": "E3_PHONE",
+      "local_index": 114,
+      "pts_sec": 12.691666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 11.691666667,
+      "segment_progress": 0.9583
+    },
+    {
+      "frame_index": 265,
+      "segment_id": "E3_PHONE",
+      "local_index": 115,
+      "pts_sec": 12.75,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 11.75,
+      "segment_progress": 0.9667
+    },
+    {
+      "frame_index": 266,
+      "segment_id": "E3_PHONE",
+      "local_index": 116,
+      "pts_sec": 12.8,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 11.8,
+      "segment_progress": 0.975
+    },
+    {
+      "frame_index": 267,
+      "segment_id": "E3_PHONE",
+      "local_index": 117,
+      "pts_sec": 12.841666667,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 11.841666667,
+      "segment_progress": 0.9833
+    },
+    {
+      "frame_index": 268,
+      "segment_id": "E3_PHONE",
+      "local_index": 118,
+      "pts_sec": 12.891666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 11.891666667,
+      "segment_progress": 0.9917
+    },
+    {
+      "frame_index": 269,
+      "segment_id": "E3_PHONE",
+      "local_index": 119,
+      "pts_sec": 12.95,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 11.95,
+      "segment_progress": 1.0
+    },
+    {
+      "frame_index": 270,
+      "segment_id": "E4_ENC1",
+      "local_index": 0,
+      "pts_sec": 13.0,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 12.0,
+      "segment_progress": 0.0125
+    },
+    {
+      "frame_index": 271,
+      "segment_id": "E4_ENC1",
+      "local_index": 1,
+      "pts_sec": 13.05,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 12.05,
+      "segment_progress": 0.025
+    },
+    {
+      "frame_index": 272,
+      "segment_id": "E4_ENC1",
+      "local_index": 2,
+      "pts_sec": 13.091666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 12.091666667,
+      "segment_progress": 0.0375
+    },
+    {
+      "frame_index": 273,
+      "segment_id": "E4_ENC1",
+      "local_index": 3,
+      "pts_sec": 13.15,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 12.15,
+      "segment_progress": 0.05
+    },
+    {
+      "frame_index": 274,
+      "segment_id": "E4_ENC1",
+      "local_index": 4,
+      "pts_sec": 13.2,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 12.2,
+      "segment_progress": 0.0625
+    },
+    {
+      "frame_index": 275,
+      "segment_id": "E4_ENC1",
+      "local_index": 5,
+      "pts_sec": 13.25,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 12.25,
+      "segment_progress": 0.075
+    },
+    {
+      "frame_index": 276,
+      "segment_id": "E4_ENC1",
+      "local_index": 6,
+      "pts_sec": 13.291666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 12.291666667,
+      "segment_progress": 0.0875
+    },
+    {
+      "frame_index": 277,
+      "segment_id": "E4_ENC1",
+      "local_index": 7,
+      "pts_sec": 13.35,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 12.35,
+      "segment_progress": 0.1
+    },
+    {
+      "frame_index": 278,
+      "segment_id": "E4_ENC1",
+      "local_index": 8,
+      "pts_sec": 13.4,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 12.4,
+      "segment_progress": 0.1125
+    },
+    {
+      "frame_index": 279,
+      "segment_id": "E4_ENC1",
+      "local_index": 9,
+      "pts_sec": 13.45,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 12.45,
+      "segment_progress": 0.125
+    },
+    {
+      "frame_index": 280,
+      "segment_id": "E4_ENC1",
+      "local_index": 10,
+      "pts_sec": 13.491666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 12.491666667,
+      "segment_progress": 0.1375
+    },
+    {
+      "frame_index": 281,
+      "segment_id": "E4_ENC1",
+      "local_index": 11,
+      "pts_sec": 13.55,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 12.55,
+      "segment_progress": 0.15
+    },
+    {
+      "frame_index": 282,
+      "segment_id": "E4_ENC1",
+      "local_index": 12,
+      "pts_sec": 13.6,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 12.6,
+      "segment_progress": 0.1625
+    },
+    {
+      "frame_index": 283,
+      "segment_id": "E4_ENC1",
+      "local_index": 13,
+      "pts_sec": 13.65,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 12.65,
+      "segment_progress": 0.175
+    },
+    {
+      "frame_index": 284,
+      "segment_id": "E4_ENC1",
+      "local_index": 14,
+      "pts_sec": 13.691666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 12.691666667,
+      "segment_progress": 0.1875
+    },
+    {
+      "frame_index": 285,
+      "segment_id": "E4_ENC1",
+      "local_index": 15,
+      "pts_sec": 13.75,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 12.75,
+      "segment_progress": 0.2
+    },
+    {
+      "frame_index": 286,
+      "segment_id": "E4_ENC1",
+      "local_index": 16,
+      "pts_sec": 13.8,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 12.8,
+      "segment_progress": 0.2125
+    },
+    {
+      "frame_index": 287,
+      "segment_id": "E4_ENC1",
+      "local_index": 17,
+      "pts_sec": 13.85,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 12.85,
+      "segment_progress": 0.225
+    },
+    {
+      "frame_index": 288,
+      "segment_id": "E4_ENC1",
+      "local_index": 18,
+      "pts_sec": 13.891666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 12.891666667,
+      "segment_progress": 0.2375
+    },
+    {
+      "frame_index": 289,
+      "segment_id": "E4_ENC1",
+      "local_index": 19,
+      "pts_sec": 13.95,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 12.95,
+      "segment_progress": 0.25
+    },
+    {
+      "frame_index": 290,
+      "segment_id": "E4_ENC1",
+      "local_index": 20,
+      "pts_sec": 14.0,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 13.0,
+      "segment_progress": 0.2625
+    },
+    {
+      "frame_index": 291,
+      "segment_id": "E4_ENC1",
+      "local_index": 21,
+      "pts_sec": 14.05,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 13.05,
+      "segment_progress": 0.275
+    },
+    {
+      "frame_index": 292,
+      "segment_id": "E4_ENC1",
+      "local_index": 22,
+      "pts_sec": 14.091666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 13.091666667,
+      "segment_progress": 0.2875
+    },
+    {
+      "frame_index": 293,
+      "segment_id": "E4_ENC1",
+      "local_index": 23,
+      "pts_sec": 14.15,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 13.15,
+      "segment_progress": 0.3
+    },
+    {
+      "frame_index": 294,
+      "segment_id": "E4_ENC1",
+      "local_index": 24,
+      "pts_sec": 14.2,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 13.2,
+      "segment_progress": 0.3125
+    },
+    {
+      "frame_index": 295,
+      "segment_id": "E4_ENC1",
+      "local_index": 25,
+      "pts_sec": 14.25,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 13.25,
+      "segment_progress": 0.325
+    },
+    {
+      "frame_index": 296,
+      "segment_id": "E4_ENC1",
+      "local_index": 26,
+      "pts_sec": 14.291666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 13.291666667,
+      "segment_progress": 0.3375
+    },
+    {
+      "frame_index": 297,
+      "segment_id": "E4_ENC1",
+      "local_index": 27,
+      "pts_sec": 14.35,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 13.35,
+      "segment_progress": 0.35
+    },
+    {
+      "frame_index": 298,
+      "segment_id": "E4_ENC1",
+      "local_index": 28,
+      "pts_sec": 14.4,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 13.4,
+      "segment_progress": 0.3625
+    },
+    {
+      "frame_index": 299,
+      "segment_id": "E4_ENC1",
+      "local_index": 29,
+      "pts_sec": 14.45,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 13.45,
+      "segment_progress": 0.375
+    },
+    {
+      "frame_index": 300,
+      "segment_id": "E4_ENC1",
+      "local_index": 30,
+      "pts_sec": 14.491666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 13.491666667,
+      "segment_progress": 0.3875
+    },
+    {
+      "frame_index": 301,
+      "segment_id": "E4_ENC1",
+      "local_index": 31,
+      "pts_sec": 14.55,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 13.55,
+      "segment_progress": 0.4
+    },
+    {
+      "frame_index": 302,
+      "segment_id": "E4_ENC1",
+      "local_index": 32,
+      "pts_sec": 14.6,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 13.6,
+      "segment_progress": 0.4125
+    },
+    {
+      "frame_index": 303,
+      "segment_id": "E4_ENC1",
+      "local_index": 33,
+      "pts_sec": 14.65,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 13.65,
+      "segment_progress": 0.425
+    },
+    {
+      "frame_index": 304,
+      "segment_id": "E4_ENC1",
+      "local_index": 34,
+      "pts_sec": 14.691666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 13.691666667,
+      "segment_progress": 0.4375
+    },
+    {
+      "frame_index": 305,
+      "segment_id": "E4_ENC1",
+      "local_index": 35,
+      "pts_sec": 14.75,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 13.75,
+      "segment_progress": 0.45
+    },
+    {
+      "frame_index": 306,
+      "segment_id": "E4_ENC1",
+      "local_index": 36,
+      "pts_sec": 14.8,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 13.8,
+      "segment_progress": 0.4625
+    },
+    {
+      "frame_index": 307,
+      "segment_id": "E4_ENC1",
+      "local_index": 37,
+      "pts_sec": 14.85,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 13.85,
+      "segment_progress": 0.475
+    },
+    {
+      "frame_index": 308,
+      "segment_id": "E4_ENC1",
+      "local_index": 38,
+      "pts_sec": 14.891666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 13.891666667,
+      "segment_progress": 0.4875
+    },
+    {
+      "frame_index": 309,
+      "segment_id": "E4_ENC1",
+      "local_index": 39,
+      "pts_sec": 14.95,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 13.95,
+      "segment_progress": 0.5
+    },
+    {
+      "frame_index": 310,
+      "segment_id": "E4_ENC1",
+      "local_index": 40,
+      "pts_sec": 15.0,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 14.0,
+      "segment_progress": 0.5125
+    },
+    {
+      "frame_index": 311,
+      "segment_id": "E4_ENC1",
+      "local_index": 41,
+      "pts_sec": 15.05,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 14.05,
+      "segment_progress": 0.525
+    },
+    {
+      "frame_index": 312,
+      "segment_id": "E4_ENC1",
+      "local_index": 42,
+      "pts_sec": 15.091666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 14.091666667,
+      "segment_progress": 0.5375
+    },
+    {
+      "frame_index": 313,
+      "segment_id": "E4_ENC1",
+      "local_index": 43,
+      "pts_sec": 15.15,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 14.15,
+      "segment_progress": 0.55
+    },
+    {
+      "frame_index": 314,
+      "segment_id": "E4_ENC1",
+      "local_index": 44,
+      "pts_sec": 15.2,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 14.2,
+      "segment_progress": 0.5625
+    },
+    {
+      "frame_index": 315,
+      "segment_id": "E4_ENC1",
+      "local_index": 45,
+      "pts_sec": 15.25,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 14.25,
+      "segment_progress": 0.575
+    },
+    {
+      "frame_index": 316,
+      "segment_id": "E4_ENC1",
+      "local_index": 46,
+      "pts_sec": 15.291666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 14.291666667,
+      "segment_progress": 0.5875
+    },
+    {
+      "frame_index": 317,
+      "segment_id": "E4_ENC1",
+      "local_index": 47,
+      "pts_sec": 15.35,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 14.35,
+      "segment_progress": 0.6
+    },
+    {
+      "frame_index": 318,
+      "segment_id": "E4_ENC1",
+      "local_index": 48,
+      "pts_sec": 15.4,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 14.4,
+      "segment_progress": 0.6125
+    },
+    {
+      "frame_index": 319,
+      "segment_id": "E4_ENC1",
+      "local_index": 49,
+      "pts_sec": 15.45,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 14.45,
+      "segment_progress": 0.625
+    },
+    {
+      "frame_index": 320,
+      "segment_id": "E4_ENC1",
+      "local_index": 50,
+      "pts_sec": 15.491666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 14.491666667,
+      "segment_progress": 0.6375
+    },
+    {
+      "frame_index": 321,
+      "segment_id": "E4_ENC1",
+      "local_index": 51,
+      "pts_sec": 15.55,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 14.55,
+      "segment_progress": 0.65
+    },
+    {
+      "frame_index": 322,
+      "segment_id": "E4_ENC1",
+      "local_index": 52,
+      "pts_sec": 15.6,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 14.6,
+      "segment_progress": 0.6625
+    },
+    {
+      "frame_index": 323,
+      "segment_id": "E4_ENC1",
+      "local_index": 53,
+      "pts_sec": 15.65,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 14.65,
+      "segment_progress": 0.675
+    },
+    {
+      "frame_index": 324,
+      "segment_id": "E4_ENC1",
+      "local_index": 54,
+      "pts_sec": 15.691666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 14.691666667,
+      "segment_progress": 0.6875
+    },
+    {
+      "frame_index": 325,
+      "segment_id": "E4_ENC1",
+      "local_index": 55,
+      "pts_sec": 15.75,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 14.75,
+      "segment_progress": 0.7
+    },
+    {
+      "frame_index": 326,
+      "segment_id": "E4_ENC1",
+      "local_index": 56,
+      "pts_sec": 15.8,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 14.8,
+      "segment_progress": 0.7125
+    },
+    {
+      "frame_index": 327,
+      "segment_id": "E4_ENC1",
+      "local_index": 57,
+      "pts_sec": 15.85,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 14.85,
+      "segment_progress": 0.725
+    },
+    {
+      "frame_index": 328,
+      "segment_id": "E4_ENC1",
+      "local_index": 58,
+      "pts_sec": 15.891666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 14.891666667,
+      "segment_progress": 0.7375
+    },
+    {
+      "frame_index": 329,
+      "segment_id": "E4_ENC1",
+      "local_index": 59,
+      "pts_sec": 15.95,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 14.95,
+      "segment_progress": 0.75
+    },
+    {
+      "frame_index": 330,
+      "segment_id": "E4_ENC1",
+      "local_index": 60,
+      "pts_sec": 16.0,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 15.0,
+      "segment_progress": 0.7625
+    },
+    {
+      "frame_index": 331,
+      "segment_id": "E4_ENC1",
+      "local_index": 61,
+      "pts_sec": 16.05,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 15.05,
+      "segment_progress": 0.775
+    },
+    {
+      "frame_index": 332,
+      "segment_id": "E4_ENC1",
+      "local_index": 62,
+      "pts_sec": 16.091666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 15.091666667,
+      "segment_progress": 0.7875
+    },
+    {
+      "frame_index": 333,
+      "segment_id": "E4_ENC1",
+      "local_index": 63,
+      "pts_sec": 16.15,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 15.15,
+      "segment_progress": 0.8
+    },
+    {
+      "frame_index": 334,
+      "segment_id": "E4_ENC1",
+      "local_index": 64,
+      "pts_sec": 16.2,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 15.2,
+      "segment_progress": 0.8125
+    },
+    {
+      "frame_index": 335,
+      "segment_id": "E4_ENC1",
+      "local_index": 65,
+      "pts_sec": 16.25,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 15.25,
+      "segment_progress": 0.825
+    },
+    {
+      "frame_index": 336,
+      "segment_id": "E4_ENC1",
+      "local_index": 66,
+      "pts_sec": 16.291666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 15.291666667,
+      "segment_progress": 0.8375
+    },
+    {
+      "frame_index": 337,
+      "segment_id": "E4_ENC1",
+      "local_index": 67,
+      "pts_sec": 16.35,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 15.35,
+      "segment_progress": 0.85
+    },
+    {
+      "frame_index": 338,
+      "segment_id": "E4_ENC1",
+      "local_index": 68,
+      "pts_sec": 16.4,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 15.4,
+      "segment_progress": 0.8625
+    },
+    {
+      "frame_index": 339,
+      "segment_id": "E4_ENC1",
+      "local_index": 69,
+      "pts_sec": 16.45,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 15.45,
+      "segment_progress": 0.875
+    },
+    {
+      "frame_index": 340,
+      "segment_id": "E4_ENC1",
+      "local_index": 70,
+      "pts_sec": 16.491666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 15.491666667,
+      "segment_progress": 0.8875
+    },
+    {
+      "frame_index": 341,
+      "segment_id": "E4_ENC1",
+      "local_index": 71,
+      "pts_sec": 16.55,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 15.55,
+      "segment_progress": 0.9
+    },
+    {
+      "frame_index": 342,
+      "segment_id": "E4_ENC1",
+      "local_index": 72,
+      "pts_sec": 16.6,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 15.6,
+      "segment_progress": 0.9125
+    },
+    {
+      "frame_index": 343,
+      "segment_id": "E4_ENC1",
+      "local_index": 73,
+      "pts_sec": 16.65,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 15.65,
+      "segment_progress": 0.925
+    },
+    {
+      "frame_index": 344,
+      "segment_id": "E4_ENC1",
+      "local_index": 74,
+      "pts_sec": 16.691666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 15.691666667,
+      "segment_progress": 0.9375
+    },
+    {
+      "frame_index": 345,
+      "segment_id": "E4_ENC1",
+      "local_index": 75,
+      "pts_sec": 16.75,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 15.75,
+      "segment_progress": 0.95
+    },
+    {
+      "frame_index": 346,
+      "segment_id": "E4_ENC1",
+      "local_index": 76,
+      "pts_sec": 16.8,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 15.8,
+      "segment_progress": 0.9625
+    },
+    {
+      "frame_index": 347,
+      "segment_id": "E4_ENC1",
+      "local_index": 77,
+      "pts_sec": 16.85,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 15.85,
+      "segment_progress": 0.975
+    },
+    {
+      "frame_index": 348,
+      "segment_id": "E4_ENC1",
+      "local_index": 78,
+      "pts_sec": 16.891666667,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 15.891666667,
+      "segment_progress": 0.9875
+    },
+    {
+      "frame_index": 349,
+      "segment_id": "E4_ENC1",
+      "local_index": 79,
+      "pts_sec": 16.95,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 15.95,
+      "segment_progress": 1.0
+    },
+    {
+      "frame_index": 350,
+      "segment_id": "E5_TAIL",
+      "local_index": 0,
+      "pts_sec": 17.0,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.0,
+      "segment_progress": 0.0167
+    },
+    {
+      "frame_index": 351,
+      "segment_id": "E5_TAIL",
+      "local_index": 1,
+      "pts_sec": 17.033333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.033333333,
+      "segment_progress": 0.0333
+    },
+    {
+      "frame_index": 352,
+      "segment_id": "E5_TAIL",
+      "local_index": 2,
+      "pts_sec": 17.066666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.066666667,
+      "segment_progress": 0.05
+    },
+    {
+      "frame_index": 353,
+      "segment_id": "E5_TAIL",
+      "local_index": 3,
+      "pts_sec": 17.1,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.1,
+      "segment_progress": 0.0667
+    },
+    {
+      "frame_index": 354,
+      "segment_id": "E5_TAIL",
+      "local_index": 4,
+      "pts_sec": 17.133333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.133333333,
+      "segment_progress": 0.0833
+    },
+    {
+      "frame_index": 355,
+      "segment_id": "E5_TAIL",
+      "local_index": 5,
+      "pts_sec": 17.166666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.166666667,
+      "segment_progress": 0.1
+    },
+    {
+      "frame_index": 356,
+      "segment_id": "E5_TAIL",
+      "local_index": 6,
+      "pts_sec": 17.2,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.2,
+      "segment_progress": 0.1167
+    },
+    {
+      "frame_index": 357,
+      "segment_id": "E5_TAIL",
+      "local_index": 7,
+      "pts_sec": 17.233333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.233333333,
+      "segment_progress": 0.1333
+    },
+    {
+      "frame_index": 358,
+      "segment_id": "E5_TAIL",
+      "local_index": 8,
+      "pts_sec": 17.266666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.266666667,
+      "segment_progress": 0.15
+    },
+    {
+      "frame_index": 359,
+      "segment_id": "E5_TAIL",
+      "local_index": 9,
+      "pts_sec": 17.3,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.3,
+      "segment_progress": 0.1667
+    },
+    {
+      "frame_index": 360,
+      "segment_id": "E5_TAIL",
+      "local_index": 10,
+      "pts_sec": 17.333333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.333333333,
+      "segment_progress": 0.1833
+    },
+    {
+      "frame_index": 361,
+      "segment_id": "E5_TAIL",
+      "local_index": 11,
+      "pts_sec": 17.366666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.366666667,
+      "segment_progress": 0.2
+    },
+    {
+      "frame_index": 362,
+      "segment_id": "E5_TAIL",
+      "local_index": 12,
+      "pts_sec": 17.4,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.4,
+      "segment_progress": 0.2167
+    },
+    {
+      "frame_index": 363,
+      "segment_id": "E5_TAIL",
+      "local_index": 13,
+      "pts_sec": 17.433333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.433333333,
+      "segment_progress": 0.2333
+    },
+    {
+      "frame_index": 364,
+      "segment_id": "E5_TAIL",
+      "local_index": 14,
+      "pts_sec": 17.466666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.466666667,
+      "segment_progress": 0.25
+    },
+    {
+      "frame_index": 365,
+      "segment_id": "E5_TAIL",
+      "local_index": 15,
+      "pts_sec": 17.5,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.5,
+      "segment_progress": 0.2667
+    },
+    {
+      "frame_index": 366,
+      "segment_id": "E5_TAIL",
+      "local_index": 16,
+      "pts_sec": 17.533333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.533333333,
+      "segment_progress": 0.2833
+    },
+    {
+      "frame_index": 367,
+      "segment_id": "E5_TAIL",
+      "local_index": 17,
+      "pts_sec": 17.566666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.566666667,
+      "segment_progress": 0.3
+    },
+    {
+      "frame_index": 368,
+      "segment_id": "E5_TAIL",
+      "local_index": 18,
+      "pts_sec": 17.6,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.6,
+      "segment_progress": 0.3167
+    },
+    {
+      "frame_index": 369,
+      "segment_id": "E5_TAIL",
+      "local_index": 19,
+      "pts_sec": 17.633333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.633333333,
+      "segment_progress": 0.3333
+    },
+    {
+      "frame_index": 370,
+      "segment_id": "E5_TAIL",
+      "local_index": 20,
+      "pts_sec": 17.666666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.666666667,
+      "segment_progress": 0.35
+    },
+    {
+      "frame_index": 371,
+      "segment_id": "E5_TAIL",
+      "local_index": 21,
+      "pts_sec": 17.7,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.7,
+      "segment_progress": 0.3667
+    },
+    {
+      "frame_index": 372,
+      "segment_id": "E5_TAIL",
+      "local_index": 22,
+      "pts_sec": 17.733333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.733333333,
+      "segment_progress": 0.3833
+    },
+    {
+      "frame_index": 373,
+      "segment_id": "E5_TAIL",
+      "local_index": 23,
+      "pts_sec": 17.766666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.766666667,
+      "segment_progress": 0.4
+    },
+    {
+      "frame_index": 374,
+      "segment_id": "E5_TAIL",
+      "local_index": 24,
+      "pts_sec": 17.8,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.8,
+      "segment_progress": 0.4167
+    },
+    {
+      "frame_index": 375,
+      "segment_id": "E5_TAIL",
+      "local_index": 25,
+      "pts_sec": 17.833333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.833333333,
+      "segment_progress": 0.4333
+    },
+    {
+      "frame_index": 376,
+      "segment_id": "E5_TAIL",
+      "local_index": 26,
+      "pts_sec": 17.866666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.866666667,
+      "segment_progress": 0.45
+    },
+    {
+      "frame_index": 377,
+      "segment_id": "E5_TAIL",
+      "local_index": 27,
+      "pts_sec": 17.9,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.9,
+      "segment_progress": 0.4667
+    },
+    {
+      "frame_index": 378,
+      "segment_id": "E5_TAIL",
+      "local_index": 28,
+      "pts_sec": 17.933333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.933333333,
+      "segment_progress": 0.4833
+    },
+    {
+      "frame_index": 379,
+      "segment_id": "E5_TAIL",
+      "local_index": 29,
+      "pts_sec": 17.966666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 16.966666667,
+      "segment_progress": 0.5
+    },
+    {
+      "frame_index": 380,
+      "segment_id": "E5_TAIL",
+      "local_index": 30,
+      "pts_sec": 18.0,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.0,
+      "segment_progress": 0.5167
+    },
+    {
+      "frame_index": 381,
+      "segment_id": "E5_TAIL",
+      "local_index": 31,
+      "pts_sec": 18.033333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.033333333,
+      "segment_progress": 0.5333
+    },
+    {
+      "frame_index": 382,
+      "segment_id": "E5_TAIL",
+      "local_index": 32,
+      "pts_sec": 18.066666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.066666667,
+      "segment_progress": 0.55
+    },
+    {
+      "frame_index": 383,
+      "segment_id": "E5_TAIL",
+      "local_index": 33,
+      "pts_sec": 18.1,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.1,
+      "segment_progress": 0.5667
+    },
+    {
+      "frame_index": 384,
+      "segment_id": "E5_TAIL",
+      "local_index": 34,
+      "pts_sec": 18.133333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.133333333,
+      "segment_progress": 0.5833
+    },
+    {
+      "frame_index": 385,
+      "segment_id": "E5_TAIL",
+      "local_index": 35,
+      "pts_sec": 18.166666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.166666667,
+      "segment_progress": 0.6
+    },
+    {
+      "frame_index": 386,
+      "segment_id": "E5_TAIL",
+      "local_index": 36,
+      "pts_sec": 18.2,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.2,
+      "segment_progress": 0.6167
+    },
+    {
+      "frame_index": 387,
+      "segment_id": "E5_TAIL",
+      "local_index": 37,
+      "pts_sec": 18.233333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.233333333,
+      "segment_progress": 0.6333
+    },
+    {
+      "frame_index": 388,
+      "segment_id": "E5_TAIL",
+      "local_index": 38,
+      "pts_sec": 18.266666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.266666667,
+      "segment_progress": 0.65
+    },
+    {
+      "frame_index": 389,
+      "segment_id": "E5_TAIL",
+      "local_index": 39,
+      "pts_sec": 18.3,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.3,
+      "segment_progress": 0.6667
+    },
+    {
+      "frame_index": 390,
+      "segment_id": "E5_TAIL",
+      "local_index": 40,
+      "pts_sec": 18.333333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.333333333,
+      "segment_progress": 0.6833
+    },
+    {
+      "frame_index": 391,
+      "segment_id": "E5_TAIL",
+      "local_index": 41,
+      "pts_sec": 18.366666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.366666667,
+      "segment_progress": 0.7
+    },
+    {
+      "frame_index": 392,
+      "segment_id": "E5_TAIL",
+      "local_index": 42,
+      "pts_sec": 18.4,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.4,
+      "segment_progress": 0.7167
+    },
+    {
+      "frame_index": 393,
+      "segment_id": "E5_TAIL",
+      "local_index": 43,
+      "pts_sec": 18.433333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.433333333,
+      "segment_progress": 0.7333
+    },
+    {
+      "frame_index": 394,
+      "segment_id": "E5_TAIL",
+      "local_index": 44,
+      "pts_sec": 18.466666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.466666667,
+      "segment_progress": 0.75
+    },
+    {
+      "frame_index": 395,
+      "segment_id": "E5_TAIL",
+      "local_index": 45,
+      "pts_sec": 18.5,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.5,
+      "segment_progress": 0.7667
+    },
+    {
+      "frame_index": 396,
+      "segment_id": "E5_TAIL",
+      "local_index": 46,
+      "pts_sec": 18.533333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.533333333,
+      "segment_progress": 0.7833
+    },
+    {
+      "frame_index": 397,
+      "segment_id": "E5_TAIL",
+      "local_index": 47,
+      "pts_sec": 18.566666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.566666667,
+      "segment_progress": 0.8
+    },
+    {
+      "frame_index": 398,
+      "segment_id": "E5_TAIL",
+      "local_index": 48,
+      "pts_sec": 18.6,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.6,
+      "segment_progress": 0.8167
+    },
+    {
+      "frame_index": 399,
+      "segment_id": "E5_TAIL",
+      "local_index": 49,
+      "pts_sec": 18.633333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.633333333,
+      "segment_progress": 0.8333
+    },
+    {
+      "frame_index": 400,
+      "segment_id": "E5_TAIL",
+      "local_index": 50,
+      "pts_sec": 18.666666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.666666667,
+      "segment_progress": 0.85
+    },
+    {
+      "frame_index": 401,
+      "segment_id": "E5_TAIL",
+      "local_index": 51,
+      "pts_sec": 18.7,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.7,
+      "segment_progress": 0.8667
+    },
+    {
+      "frame_index": 402,
+      "segment_id": "E5_TAIL",
+      "local_index": 52,
+      "pts_sec": 18.733333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.733333333,
+      "segment_progress": 0.8833
+    },
+    {
+      "frame_index": 403,
+      "segment_id": "E5_TAIL",
+      "local_index": 53,
+      "pts_sec": 18.766666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.766666667,
+      "segment_progress": 0.9
+    },
+    {
+      "frame_index": 404,
+      "segment_id": "E5_TAIL",
+      "local_index": 54,
+      "pts_sec": 18.8,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.8,
+      "segment_progress": 0.9167
+    },
+    {
+      "frame_index": 405,
+      "segment_id": "E5_TAIL",
+      "local_index": 55,
+      "pts_sec": 18.833333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.833333333,
+      "segment_progress": 0.9333
+    },
+    {
+      "frame_index": 406,
+      "segment_id": "E5_TAIL",
+      "local_index": 56,
+      "pts_sec": 18.866666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.866666667,
+      "segment_progress": 0.95
+    },
+    {
+      "frame_index": 407,
+      "segment_id": "E5_TAIL",
+      "local_index": 57,
+      "pts_sec": 18.9,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.9,
+      "segment_progress": 0.9667
+    },
+    {
+      "frame_index": 408,
+      "segment_id": "E5_TAIL",
+      "local_index": 58,
+      "pts_sec": 18.933333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.933333333,
+      "segment_progress": 0.9833
+    },
+    {
+      "frame_index": 409,
+      "segment_id": "E5_TAIL",
+      "local_index": 59,
+      "pts_sec": 18.966666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 17.966666667,
+      "segment_progress": 1.0
+    },
+    {
+      "frame_index": 410,
+      "segment_id": "E6_FIN",
+      "local_index": 0,
+      "pts_sec": 19.0,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.0,
+      "segment_progress": 0.0056
+    },
+    {
+      "frame_index": 411,
+      "segment_id": "E6_FIN",
+      "local_index": 1,
+      "pts_sec": 19.033333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.033333333,
+      "segment_progress": 0.0111
+    },
+    {
+      "frame_index": 412,
+      "segment_id": "E6_FIN",
+      "local_index": 2,
+      "pts_sec": 19.066666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.066666667,
+      "segment_progress": 0.0167
+    },
+    {
+      "frame_index": 413,
+      "segment_id": "E6_FIN",
+      "local_index": 3,
+      "pts_sec": 19.1,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.1,
+      "segment_progress": 0.0222
+    },
+    {
+      "frame_index": 414,
+      "segment_id": "E6_FIN",
+      "local_index": 4,
+      "pts_sec": 19.133333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.133333333,
+      "segment_progress": 0.0278
+    },
+    {
+      "frame_index": 415,
+      "segment_id": "E6_FIN",
+      "local_index": 5,
+      "pts_sec": 19.166666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.166666667,
+      "segment_progress": 0.0333
+    },
+    {
+      "frame_index": 416,
+      "segment_id": "E6_FIN",
+      "local_index": 6,
+      "pts_sec": 19.2,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.2,
+      "segment_progress": 0.0389
+    },
+    {
+      "frame_index": 417,
+      "segment_id": "E6_FIN",
+      "local_index": 7,
+      "pts_sec": 19.233333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.233333333,
+      "segment_progress": 0.0444
+    },
+    {
+      "frame_index": 418,
+      "segment_id": "E6_FIN",
+      "local_index": 8,
+      "pts_sec": 19.266666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.266666667,
+      "segment_progress": 0.05
+    },
+    {
+      "frame_index": 419,
+      "segment_id": "E6_FIN",
+      "local_index": 9,
+      "pts_sec": 19.3,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.3,
+      "segment_progress": 0.0556
+    },
+    {
+      "frame_index": 420,
+      "segment_id": "E6_FIN",
+      "local_index": 10,
+      "pts_sec": 19.333333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.333333333,
+      "segment_progress": 0.0611
+    },
+    {
+      "frame_index": 421,
+      "segment_id": "E6_FIN",
+      "local_index": 11,
+      "pts_sec": 19.366666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.366666667,
+      "segment_progress": 0.0667
+    },
+    {
+      "frame_index": 422,
+      "segment_id": "E6_FIN",
+      "local_index": 12,
+      "pts_sec": 19.4,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.4,
+      "segment_progress": 0.0722
+    },
+    {
+      "frame_index": 423,
+      "segment_id": "E6_FIN",
+      "local_index": 13,
+      "pts_sec": 19.433333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.433333333,
+      "segment_progress": 0.0778
+    },
+    {
+      "frame_index": 424,
+      "segment_id": "E6_FIN",
+      "local_index": 14,
+      "pts_sec": 19.466666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.466666667,
+      "segment_progress": 0.0833
+    },
+    {
+      "frame_index": 425,
+      "segment_id": "E6_FIN",
+      "local_index": 15,
+      "pts_sec": 19.5,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.5,
+      "segment_progress": 0.0889
+    },
+    {
+      "frame_index": 426,
+      "segment_id": "E6_FIN",
+      "local_index": 16,
+      "pts_sec": 19.533333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.533333333,
+      "segment_progress": 0.0944
+    },
+    {
+      "frame_index": 427,
+      "segment_id": "E6_FIN",
+      "local_index": 17,
+      "pts_sec": 19.566666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.566666667,
+      "segment_progress": 0.1
+    },
+    {
+      "frame_index": 428,
+      "segment_id": "E6_FIN",
+      "local_index": 18,
+      "pts_sec": 19.6,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.6,
+      "segment_progress": 0.1056
+    },
+    {
+      "frame_index": 429,
+      "segment_id": "E6_FIN",
+      "local_index": 19,
+      "pts_sec": 19.633333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.633333333,
+      "segment_progress": 0.1111
+    },
+    {
+      "frame_index": 430,
+      "segment_id": "E6_FIN",
+      "local_index": 20,
+      "pts_sec": 19.666666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.666666667,
+      "segment_progress": 0.1167
+    },
+    {
+      "frame_index": 431,
+      "segment_id": "E6_FIN",
+      "local_index": 21,
+      "pts_sec": 19.7,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.7,
+      "segment_progress": 0.1222
+    },
+    {
+      "frame_index": 432,
+      "segment_id": "E6_FIN",
+      "local_index": 22,
+      "pts_sec": 19.733333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.733333333,
+      "segment_progress": 0.1278
+    },
+    {
+      "frame_index": 433,
+      "segment_id": "E6_FIN",
+      "local_index": 23,
+      "pts_sec": 19.766666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.766666667,
+      "segment_progress": 0.1333
+    },
+    {
+      "frame_index": 434,
+      "segment_id": "E6_FIN",
+      "local_index": 24,
+      "pts_sec": 19.8,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.8,
+      "segment_progress": 0.1389
+    },
+    {
+      "frame_index": 435,
+      "segment_id": "E6_FIN",
+      "local_index": 25,
+      "pts_sec": 19.833333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.833333333,
+      "segment_progress": 0.1444
+    },
+    {
+      "frame_index": 436,
+      "segment_id": "E6_FIN",
+      "local_index": 26,
+      "pts_sec": 19.866666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.866666667,
+      "segment_progress": 0.15
+    },
+    {
+      "frame_index": 437,
+      "segment_id": "E6_FIN",
+      "local_index": 27,
+      "pts_sec": 19.9,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.9,
+      "segment_progress": 0.1556
+    },
+    {
+      "frame_index": 438,
+      "segment_id": "E6_FIN",
+      "local_index": 28,
+      "pts_sec": 19.933333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.933333333,
+      "segment_progress": 0.1611
+    },
+    {
+      "frame_index": 439,
+      "segment_id": "E6_FIN",
+      "local_index": 29,
+      "pts_sec": 19.966666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 24.966666667,
+      "segment_progress": 0.1667
+    },
+    {
+      "frame_index": 440,
+      "segment_id": "E6_FIN",
+      "local_index": 30,
+      "pts_sec": 20.0,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.0,
+      "segment_progress": 0.1722
+    },
+    {
+      "frame_index": 441,
+      "segment_id": "E6_FIN",
+      "local_index": 31,
+      "pts_sec": 20.033333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.033333333,
+      "segment_progress": 0.1778
+    },
+    {
+      "frame_index": 442,
+      "segment_id": "E6_FIN",
+      "local_index": 32,
+      "pts_sec": 20.066666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.066666667,
+      "segment_progress": 0.1833
+    },
+    {
+      "frame_index": 443,
+      "segment_id": "E6_FIN",
+      "local_index": 33,
+      "pts_sec": 20.1,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.1,
+      "segment_progress": 0.1889
+    },
+    {
+      "frame_index": 444,
+      "segment_id": "E6_FIN",
+      "local_index": 34,
+      "pts_sec": 20.133333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.133333333,
+      "segment_progress": 0.1944
+    },
+    {
+      "frame_index": 445,
+      "segment_id": "E6_FIN",
+      "local_index": 35,
+      "pts_sec": 20.166666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.166666667,
+      "segment_progress": 0.2
+    },
+    {
+      "frame_index": 446,
+      "segment_id": "E6_FIN",
+      "local_index": 36,
+      "pts_sec": 20.2,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.2,
+      "segment_progress": 0.2056
+    },
+    {
+      "frame_index": 447,
+      "segment_id": "E6_FIN",
+      "local_index": 37,
+      "pts_sec": 20.233333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.233333333,
+      "segment_progress": 0.2111
+    },
+    {
+      "frame_index": 448,
+      "segment_id": "E6_FIN",
+      "local_index": 38,
+      "pts_sec": 20.266666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.266666667,
+      "segment_progress": 0.2167
+    },
+    {
+      "frame_index": 449,
+      "segment_id": "E6_FIN",
+      "local_index": 39,
+      "pts_sec": 20.3,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.3,
+      "segment_progress": 0.2222
+    },
+    {
+      "frame_index": 450,
+      "segment_id": "E6_FIN",
+      "local_index": 40,
+      "pts_sec": 20.333333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.333333333,
+      "segment_progress": 0.2278
+    },
+    {
+      "frame_index": 451,
+      "segment_id": "E6_FIN",
+      "local_index": 41,
+      "pts_sec": 20.366666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.366666667,
+      "segment_progress": 0.2333
+    },
+    {
+      "frame_index": 452,
+      "segment_id": "E6_FIN",
+      "local_index": 42,
+      "pts_sec": 20.4,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.4,
+      "segment_progress": 0.2389
+    },
+    {
+      "frame_index": 453,
+      "segment_id": "E6_FIN",
+      "local_index": 43,
+      "pts_sec": 20.433333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.433333333,
+      "segment_progress": 0.2444
+    },
+    {
+      "frame_index": 454,
+      "segment_id": "E6_FIN",
+      "local_index": 44,
+      "pts_sec": 20.466666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.466666667,
+      "segment_progress": 0.25
+    },
+    {
+      "frame_index": 455,
+      "segment_id": "E6_FIN",
+      "local_index": 45,
+      "pts_sec": 20.5,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.5,
+      "segment_progress": 0.2556
+    },
+    {
+      "frame_index": 456,
+      "segment_id": "E6_FIN",
+      "local_index": 46,
+      "pts_sec": 20.533333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.533333333,
+      "segment_progress": 0.2611
+    },
+    {
+      "frame_index": 457,
+      "segment_id": "E6_FIN",
+      "local_index": 47,
+      "pts_sec": 20.566666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.566666667,
+      "segment_progress": 0.2667
+    },
+    {
+      "frame_index": 458,
+      "segment_id": "E6_FIN",
+      "local_index": 48,
+      "pts_sec": 20.6,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.6,
+      "segment_progress": 0.2722
+    },
+    {
+      "frame_index": 459,
+      "segment_id": "E6_FIN",
+      "local_index": 49,
+      "pts_sec": 20.633333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.633333333,
+      "segment_progress": 0.2778
+    },
+    {
+      "frame_index": 460,
+      "segment_id": "E6_FIN",
+      "local_index": 50,
+      "pts_sec": 20.666666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.666666667,
+      "segment_progress": 0.2833
+    },
+    {
+      "frame_index": 461,
+      "segment_id": "E6_FIN",
+      "local_index": 51,
+      "pts_sec": 20.7,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.7,
+      "segment_progress": 0.2889
+    },
+    {
+      "frame_index": 462,
+      "segment_id": "E6_FIN",
+      "local_index": 52,
+      "pts_sec": 20.733333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.733333333,
+      "segment_progress": 0.2944
+    },
+    {
+      "frame_index": 463,
+      "segment_id": "E6_FIN",
+      "local_index": 53,
+      "pts_sec": 20.766666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.766666667,
+      "segment_progress": 0.3
+    },
+    {
+      "frame_index": 464,
+      "segment_id": "E6_FIN",
+      "local_index": 54,
+      "pts_sec": 20.8,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.8,
+      "segment_progress": 0.3056
+    },
+    {
+      "frame_index": 465,
+      "segment_id": "E6_FIN",
+      "local_index": 55,
+      "pts_sec": 20.833333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.833333333,
+      "segment_progress": 0.3111
+    },
+    {
+      "frame_index": 466,
+      "segment_id": "E6_FIN",
+      "local_index": 56,
+      "pts_sec": 20.866666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.866666667,
+      "segment_progress": 0.3167
+    },
+    {
+      "frame_index": 467,
+      "segment_id": "E6_FIN",
+      "local_index": 57,
+      "pts_sec": 20.9,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.9,
+      "segment_progress": 0.3222
+    },
+    {
+      "frame_index": 468,
+      "segment_id": "E6_FIN",
+      "local_index": 58,
+      "pts_sec": 20.933333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.933333333,
+      "segment_progress": 0.3278
+    },
+    {
+      "frame_index": 469,
+      "segment_id": "E6_FIN",
+      "local_index": 59,
+      "pts_sec": 20.966666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 25.966666667,
+      "segment_progress": 0.3333
+    },
+    {
+      "frame_index": 470,
+      "segment_id": "E6_FIN",
+      "local_index": 60,
+      "pts_sec": 21.0,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.0,
+      "segment_progress": 0.3389
+    },
+    {
+      "frame_index": 471,
+      "segment_id": "E6_FIN",
+      "local_index": 61,
+      "pts_sec": 21.033333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.033333333,
+      "segment_progress": 0.3444
+    },
+    {
+      "frame_index": 472,
+      "segment_id": "E6_FIN",
+      "local_index": 62,
+      "pts_sec": 21.066666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.066666667,
+      "segment_progress": 0.35
+    },
+    {
+      "frame_index": 473,
+      "segment_id": "E6_FIN",
+      "local_index": 63,
+      "pts_sec": 21.1,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.1,
+      "segment_progress": 0.3556
+    },
+    {
+      "frame_index": 474,
+      "segment_id": "E6_FIN",
+      "local_index": 64,
+      "pts_sec": 21.133333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.133333333,
+      "segment_progress": 0.3611
+    },
+    {
+      "frame_index": 475,
+      "segment_id": "E6_FIN",
+      "local_index": 65,
+      "pts_sec": 21.166666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.166666667,
+      "segment_progress": 0.3667
+    },
+    {
+      "frame_index": 476,
+      "segment_id": "E6_FIN",
+      "local_index": 66,
+      "pts_sec": 21.2,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.2,
+      "segment_progress": 0.3722
+    },
+    {
+      "frame_index": 477,
+      "segment_id": "E6_FIN",
+      "local_index": 67,
+      "pts_sec": 21.233333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.233333333,
+      "segment_progress": 0.3778
+    },
+    {
+      "frame_index": 478,
+      "segment_id": "E6_FIN",
+      "local_index": 68,
+      "pts_sec": 21.266666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.266666667,
+      "segment_progress": 0.3833
+    },
+    {
+      "frame_index": 479,
+      "segment_id": "E6_FIN",
+      "local_index": 69,
+      "pts_sec": 21.3,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.3,
+      "segment_progress": 0.3889
+    },
+    {
+      "frame_index": 480,
+      "segment_id": "E6_FIN",
+      "local_index": 70,
+      "pts_sec": 21.333333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.333333333,
+      "segment_progress": 0.3944
+    },
+    {
+      "frame_index": 481,
+      "segment_id": "E6_FIN",
+      "local_index": 71,
+      "pts_sec": 21.366666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.366666667,
+      "segment_progress": 0.4
+    },
+    {
+      "frame_index": 482,
+      "segment_id": "E6_FIN",
+      "local_index": 72,
+      "pts_sec": 21.4,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.4,
+      "segment_progress": 0.4056
+    },
+    {
+      "frame_index": 483,
+      "segment_id": "E6_FIN",
+      "local_index": 73,
+      "pts_sec": 21.433333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.433333333,
+      "segment_progress": 0.4111
+    },
+    {
+      "frame_index": 484,
+      "segment_id": "E6_FIN",
+      "local_index": 74,
+      "pts_sec": 21.466666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.466666667,
+      "segment_progress": 0.4167
+    },
+    {
+      "frame_index": 485,
+      "segment_id": "E6_FIN",
+      "local_index": 75,
+      "pts_sec": 21.5,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.5,
+      "segment_progress": 0.4222
+    },
+    {
+      "frame_index": 486,
+      "segment_id": "E6_FIN",
+      "local_index": 76,
+      "pts_sec": 21.533333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.533333333,
+      "segment_progress": 0.4278
+    },
+    {
+      "frame_index": 487,
+      "segment_id": "E6_FIN",
+      "local_index": 77,
+      "pts_sec": 21.566666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.566666667,
+      "segment_progress": 0.4333
+    },
+    {
+      "frame_index": 488,
+      "segment_id": "E6_FIN",
+      "local_index": 78,
+      "pts_sec": 21.6,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.6,
+      "segment_progress": 0.4389
+    },
+    {
+      "frame_index": 489,
+      "segment_id": "E6_FIN",
+      "local_index": 79,
+      "pts_sec": 21.633333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.633333333,
+      "segment_progress": 0.4444
+    },
+    {
+      "frame_index": 490,
+      "segment_id": "E6_FIN",
+      "local_index": 80,
+      "pts_sec": 21.666666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.666666667,
+      "segment_progress": 0.45
+    },
+    {
+      "frame_index": 491,
+      "segment_id": "E6_FIN",
+      "local_index": 81,
+      "pts_sec": 21.7,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.7,
+      "segment_progress": 0.4556
+    },
+    {
+      "frame_index": 492,
+      "segment_id": "E6_FIN",
+      "local_index": 82,
+      "pts_sec": 21.733333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.733333333,
+      "segment_progress": 0.4611
+    },
+    {
+      "frame_index": 493,
+      "segment_id": "E6_FIN",
+      "local_index": 83,
+      "pts_sec": 21.766666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.766666667,
+      "segment_progress": 0.4667
+    },
+    {
+      "frame_index": 494,
+      "segment_id": "E6_FIN",
+      "local_index": 84,
+      "pts_sec": 21.8,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.8,
+      "segment_progress": 0.4722
+    },
+    {
+      "frame_index": 495,
+      "segment_id": "E6_FIN",
+      "local_index": 85,
+      "pts_sec": 21.833333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.833333333,
+      "segment_progress": 0.4778
+    },
+    {
+      "frame_index": 496,
+      "segment_id": "E6_FIN",
+      "local_index": 86,
+      "pts_sec": 21.866666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.866666667,
+      "segment_progress": 0.4833
+    },
+    {
+      "frame_index": 497,
+      "segment_id": "E6_FIN",
+      "local_index": 87,
+      "pts_sec": 21.9,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.9,
+      "segment_progress": 0.4889
+    },
+    {
+      "frame_index": 498,
+      "segment_id": "E6_FIN",
+      "local_index": 88,
+      "pts_sec": 21.933333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.933333333,
+      "segment_progress": 0.4944
+    },
+    {
+      "frame_index": 499,
+      "segment_id": "E6_FIN",
+      "local_index": 89,
+      "pts_sec": 21.966666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 26.966666667,
+      "segment_progress": 0.5
+    },
+    {
+      "frame_index": 500,
+      "segment_id": "E6_FIN",
+      "local_index": 90,
+      "pts_sec": 22.0,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.0,
+      "segment_progress": 0.5056
+    },
+    {
+      "frame_index": 501,
+      "segment_id": "E6_FIN",
+      "local_index": 91,
+      "pts_sec": 22.033333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.033333333,
+      "segment_progress": 0.5111
+    },
+    {
+      "frame_index": 502,
+      "segment_id": "E6_FIN",
+      "local_index": 92,
+      "pts_sec": 22.066666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.066666667,
+      "segment_progress": 0.5167
+    },
+    {
+      "frame_index": 503,
+      "segment_id": "E6_FIN",
+      "local_index": 93,
+      "pts_sec": 22.1,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.1,
+      "segment_progress": 0.5222
+    },
+    {
+      "frame_index": 504,
+      "segment_id": "E6_FIN",
+      "local_index": 94,
+      "pts_sec": 22.133333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.133333333,
+      "segment_progress": 0.5278
+    },
+    {
+      "frame_index": 505,
+      "segment_id": "E6_FIN",
+      "local_index": 95,
+      "pts_sec": 22.166666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.166666667,
+      "segment_progress": 0.5333
+    },
+    {
+      "frame_index": 506,
+      "segment_id": "E6_FIN",
+      "local_index": 96,
+      "pts_sec": 22.2,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.2,
+      "segment_progress": 0.5389
+    },
+    {
+      "frame_index": 507,
+      "segment_id": "E6_FIN",
+      "local_index": 97,
+      "pts_sec": 22.233333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.233333333,
+      "segment_progress": 0.5444
+    },
+    {
+      "frame_index": 508,
+      "segment_id": "E6_FIN",
+      "local_index": 98,
+      "pts_sec": 22.266666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.266666667,
+      "segment_progress": 0.55
+    },
+    {
+      "frame_index": 509,
+      "segment_id": "E6_FIN",
+      "local_index": 99,
+      "pts_sec": 22.3,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.3,
+      "segment_progress": 0.5556
+    },
+    {
+      "frame_index": 510,
+      "segment_id": "E6_FIN",
+      "local_index": 100,
+      "pts_sec": 22.333333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.333333333,
+      "segment_progress": 0.5611
+    },
+    {
+      "frame_index": 511,
+      "segment_id": "E6_FIN",
+      "local_index": 101,
+      "pts_sec": 22.366666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.366666667,
+      "segment_progress": 0.5667
+    },
+    {
+      "frame_index": 512,
+      "segment_id": "E6_FIN",
+      "local_index": 102,
+      "pts_sec": 22.4,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.4,
+      "segment_progress": 0.5722
+    },
+    {
+      "frame_index": 513,
+      "segment_id": "E6_FIN",
+      "local_index": 103,
+      "pts_sec": 22.433333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.433333333,
+      "segment_progress": 0.5778
+    },
+    {
+      "frame_index": 514,
+      "segment_id": "E6_FIN",
+      "local_index": 104,
+      "pts_sec": 22.466666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.466666667,
+      "segment_progress": 0.5833
+    },
+    {
+      "frame_index": 515,
+      "segment_id": "E6_FIN",
+      "local_index": 105,
+      "pts_sec": 22.5,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.5,
+      "segment_progress": 0.5889
+    },
+    {
+      "frame_index": 516,
+      "segment_id": "E6_FIN",
+      "local_index": 106,
+      "pts_sec": 22.533333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.533333333,
+      "segment_progress": 0.5944
+    },
+    {
+      "frame_index": 517,
+      "segment_id": "E6_FIN",
+      "local_index": 107,
+      "pts_sec": 22.566666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.566666667,
+      "segment_progress": 0.6
+    },
+    {
+      "frame_index": 518,
+      "segment_id": "E6_FIN",
+      "local_index": 108,
+      "pts_sec": 22.6,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.6,
+      "segment_progress": 0.6056
+    },
+    {
+      "frame_index": 519,
+      "segment_id": "E6_FIN",
+      "local_index": 109,
+      "pts_sec": 22.633333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.633333333,
+      "segment_progress": 0.6111
+    },
+    {
+      "frame_index": 520,
+      "segment_id": "E6_FIN",
+      "local_index": 110,
+      "pts_sec": 22.666666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.666666667,
+      "segment_progress": 0.6167
+    },
+    {
+      "frame_index": 521,
+      "segment_id": "E6_FIN",
+      "local_index": 111,
+      "pts_sec": 22.7,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.7,
+      "segment_progress": 0.6222
+    },
+    {
+      "frame_index": 522,
+      "segment_id": "E6_FIN",
+      "local_index": 112,
+      "pts_sec": 22.733333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.733333333,
+      "segment_progress": 0.6278
+    },
+    {
+      "frame_index": 523,
+      "segment_id": "E6_FIN",
+      "local_index": 113,
+      "pts_sec": 22.766666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.766666667,
+      "segment_progress": 0.6333
+    },
+    {
+      "frame_index": 524,
+      "segment_id": "E6_FIN",
+      "local_index": 114,
+      "pts_sec": 22.8,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.8,
+      "segment_progress": 0.6389
+    },
+    {
+      "frame_index": 525,
+      "segment_id": "E6_FIN",
+      "local_index": 115,
+      "pts_sec": 22.833333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.833333333,
+      "segment_progress": 0.6444
+    },
+    {
+      "frame_index": 526,
+      "segment_id": "E6_FIN",
+      "local_index": 116,
+      "pts_sec": 22.866666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.866666667,
+      "segment_progress": 0.65
+    },
+    {
+      "frame_index": 527,
+      "segment_id": "E6_FIN",
+      "local_index": 117,
+      "pts_sec": 22.9,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.9,
+      "segment_progress": 0.6556
+    },
+    {
+      "frame_index": 528,
+      "segment_id": "E6_FIN",
+      "local_index": 118,
+      "pts_sec": 22.933333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.933333333,
+      "segment_progress": 0.6611
+    },
+    {
+      "frame_index": 529,
+      "segment_id": "E6_FIN",
+      "local_index": 119,
+      "pts_sec": 22.966666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 27.966666667,
+      "segment_progress": 0.6667
+    },
+    {
+      "frame_index": 530,
+      "segment_id": "E6_FIN",
+      "local_index": 120,
+      "pts_sec": 23.0,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.0,
+      "segment_progress": 0.6722
+    },
+    {
+      "frame_index": 531,
+      "segment_id": "E6_FIN",
+      "local_index": 121,
+      "pts_sec": 23.033333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.033333333,
+      "segment_progress": 0.6778
+    },
+    {
+      "frame_index": 532,
+      "segment_id": "E6_FIN",
+      "local_index": 122,
+      "pts_sec": 23.066666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.066666667,
+      "segment_progress": 0.6833
+    },
+    {
+      "frame_index": 533,
+      "segment_id": "E6_FIN",
+      "local_index": 123,
+      "pts_sec": 23.1,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.1,
+      "segment_progress": 0.6889
+    },
+    {
+      "frame_index": 534,
+      "segment_id": "E6_FIN",
+      "local_index": 124,
+      "pts_sec": 23.133333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.133333333,
+      "segment_progress": 0.6944
+    },
+    {
+      "frame_index": 535,
+      "segment_id": "E6_FIN",
+      "local_index": 125,
+      "pts_sec": 23.166666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.166666667,
+      "segment_progress": 0.7
+    },
+    {
+      "frame_index": 536,
+      "segment_id": "E6_FIN",
+      "local_index": 126,
+      "pts_sec": 23.2,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.2,
+      "segment_progress": 0.7056
+    },
+    {
+      "frame_index": 537,
+      "segment_id": "E6_FIN",
+      "local_index": 127,
+      "pts_sec": 23.233333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.233333333,
+      "segment_progress": 0.7111
+    },
+    {
+      "frame_index": 538,
+      "segment_id": "E6_FIN",
+      "local_index": 128,
+      "pts_sec": 23.266666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.266666667,
+      "segment_progress": 0.7167
+    },
+    {
+      "frame_index": 539,
+      "segment_id": "E6_FIN",
+      "local_index": 129,
+      "pts_sec": 23.3,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.3,
+      "segment_progress": 0.7222
+    },
+    {
+      "frame_index": 540,
+      "segment_id": "E6_FIN",
+      "local_index": 130,
+      "pts_sec": 23.333333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.333333333,
+      "segment_progress": 0.7278
+    },
+    {
+      "frame_index": 541,
+      "segment_id": "E6_FIN",
+      "local_index": 131,
+      "pts_sec": 23.366666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.366666667,
+      "segment_progress": 0.7333
+    },
+    {
+      "frame_index": 542,
+      "segment_id": "E6_FIN",
+      "local_index": 132,
+      "pts_sec": 23.4,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.4,
+      "segment_progress": 0.7389
+    },
+    {
+      "frame_index": 543,
+      "segment_id": "E6_FIN",
+      "local_index": 133,
+      "pts_sec": 23.433333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.433333333,
+      "segment_progress": 0.7444
+    },
+    {
+      "frame_index": 544,
+      "segment_id": "E6_FIN",
+      "local_index": 134,
+      "pts_sec": 23.466666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.466666667,
+      "segment_progress": 0.75
+    },
+    {
+      "frame_index": 545,
+      "segment_id": "E6_FIN",
+      "local_index": 135,
+      "pts_sec": 23.5,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.5,
+      "segment_progress": 0.7556
+    },
+    {
+      "frame_index": 546,
+      "segment_id": "E6_FIN",
+      "local_index": 136,
+      "pts_sec": 23.533333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.533333333,
+      "segment_progress": 0.7611
+    },
+    {
+      "frame_index": 547,
+      "segment_id": "E6_FIN",
+      "local_index": 137,
+      "pts_sec": 23.566666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.566666667,
+      "segment_progress": 0.7667
+    },
+    {
+      "frame_index": 548,
+      "segment_id": "E6_FIN",
+      "local_index": 138,
+      "pts_sec": 23.6,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.6,
+      "segment_progress": 0.7722
+    },
+    {
+      "frame_index": 549,
+      "segment_id": "E6_FIN",
+      "local_index": 139,
+      "pts_sec": 23.633333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.633333333,
+      "segment_progress": 0.7778
+    },
+    {
+      "frame_index": 550,
+      "segment_id": "E6_FIN",
+      "local_index": 140,
+      "pts_sec": 23.666666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.666666667,
+      "segment_progress": 0.7833
+    },
+    {
+      "frame_index": 551,
+      "segment_id": "E6_FIN",
+      "local_index": 141,
+      "pts_sec": 23.7,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.7,
+      "segment_progress": 0.7889
+    },
+    {
+      "frame_index": 552,
+      "segment_id": "E6_FIN",
+      "local_index": 142,
+      "pts_sec": 23.733333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.733333333,
+      "segment_progress": 0.7944
+    },
+    {
+      "frame_index": 553,
+      "segment_id": "E6_FIN",
+      "local_index": 143,
+      "pts_sec": 23.766666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.766666667,
+      "segment_progress": 0.8
+    },
+    {
+      "frame_index": 554,
+      "segment_id": "E6_FIN",
+      "local_index": 144,
+      "pts_sec": 23.8,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.8,
+      "segment_progress": 0.8056
+    },
+    {
+      "frame_index": 555,
+      "segment_id": "E6_FIN",
+      "local_index": 145,
+      "pts_sec": 23.833333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.833333333,
+      "segment_progress": 0.8111
+    },
+    {
+      "frame_index": 556,
+      "segment_id": "E6_FIN",
+      "local_index": 146,
+      "pts_sec": 23.866666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.866666667,
+      "segment_progress": 0.8167
+    },
+    {
+      "frame_index": 557,
+      "segment_id": "E6_FIN",
+      "local_index": 147,
+      "pts_sec": 23.9,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.9,
+      "segment_progress": 0.8222
+    },
+    {
+      "frame_index": 558,
+      "segment_id": "E6_FIN",
+      "local_index": 148,
+      "pts_sec": 23.933333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.933333333,
+      "segment_progress": 0.8278
+    },
+    {
+      "frame_index": 559,
+      "segment_id": "E6_FIN",
+      "local_index": 149,
+      "pts_sec": 23.966666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 28.966666667,
+      "segment_progress": 0.8333
+    },
+    {
+      "frame_index": 560,
+      "segment_id": "E6_FIN",
+      "local_index": 150,
+      "pts_sec": 24.0,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.0,
+      "segment_progress": 0.8389
+    },
+    {
+      "frame_index": 561,
+      "segment_id": "E6_FIN",
+      "local_index": 151,
+      "pts_sec": 24.033333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.033333333,
+      "segment_progress": 0.8444
+    },
+    {
+      "frame_index": 562,
+      "segment_id": "E6_FIN",
+      "local_index": 152,
+      "pts_sec": 24.066666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.066666667,
+      "segment_progress": 0.85
+    },
+    {
+      "frame_index": 563,
+      "segment_id": "E6_FIN",
+      "local_index": 153,
+      "pts_sec": 24.1,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.1,
+      "segment_progress": 0.8556
+    },
+    {
+      "frame_index": 564,
+      "segment_id": "E6_FIN",
+      "local_index": 154,
+      "pts_sec": 24.133333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.133333333,
+      "segment_progress": 0.8611
+    },
+    {
+      "frame_index": 565,
+      "segment_id": "E6_FIN",
+      "local_index": 155,
+      "pts_sec": 24.166666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.166666667,
+      "segment_progress": 0.8667
+    },
+    {
+      "frame_index": 566,
+      "segment_id": "E6_FIN",
+      "local_index": 156,
+      "pts_sec": 24.2,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.2,
+      "segment_progress": 0.8722
+    },
+    {
+      "frame_index": 567,
+      "segment_id": "E6_FIN",
+      "local_index": 157,
+      "pts_sec": 24.233333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.233333333,
+      "segment_progress": 0.8778
+    },
+    {
+      "frame_index": 568,
+      "segment_id": "E6_FIN",
+      "local_index": 158,
+      "pts_sec": 24.266666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.266666667,
+      "segment_progress": 0.8833
+    },
+    {
+      "frame_index": 569,
+      "segment_id": "E6_FIN",
+      "local_index": 159,
+      "pts_sec": 24.3,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.3,
+      "segment_progress": 0.8889
+    },
+    {
+      "frame_index": 570,
+      "segment_id": "E6_FIN",
+      "local_index": 160,
+      "pts_sec": 24.333333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.333333333,
+      "segment_progress": 0.8944
+    },
+    {
+      "frame_index": 571,
+      "segment_id": "E6_FIN",
+      "local_index": 161,
+      "pts_sec": 24.366666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.366666667,
+      "segment_progress": 0.9
+    },
+    {
+      "frame_index": 572,
+      "segment_id": "E6_FIN",
+      "local_index": 162,
+      "pts_sec": 24.4,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.4,
+      "segment_progress": 0.9056
+    },
+    {
+      "frame_index": 573,
+      "segment_id": "E6_FIN",
+      "local_index": 163,
+      "pts_sec": 24.433333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.433333333,
+      "segment_progress": 0.9111
+    },
+    {
+      "frame_index": 574,
+      "segment_id": "E6_FIN",
+      "local_index": 164,
+      "pts_sec": 24.466666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.466666667,
+      "segment_progress": 0.9167
+    },
+    {
+      "frame_index": 575,
+      "segment_id": "E6_FIN",
+      "local_index": 165,
+      "pts_sec": 24.5,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.5,
+      "segment_progress": 0.9222
+    },
+    {
+      "frame_index": 576,
+      "segment_id": "E6_FIN",
+      "local_index": 166,
+      "pts_sec": 24.533333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.533333333,
+      "segment_progress": 0.9278
+    },
+    {
+      "frame_index": 577,
+      "segment_id": "E6_FIN",
+      "local_index": 167,
+      "pts_sec": 24.566666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.566666667,
+      "segment_progress": 0.9333
+    },
+    {
+      "frame_index": 578,
+      "segment_id": "E6_FIN",
+      "local_index": 168,
+      "pts_sec": 24.6,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.6,
+      "segment_progress": 0.9389
+    },
+    {
+      "frame_index": 579,
+      "segment_id": "E6_FIN",
+      "local_index": 169,
+      "pts_sec": 24.633333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.633333333,
+      "segment_progress": 0.9444
+    },
+    {
+      "frame_index": 580,
+      "segment_id": "E6_FIN",
+      "local_index": 170,
+      "pts_sec": 24.666666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.666666667,
+      "segment_progress": 0.95
+    },
+    {
+      "frame_index": 581,
+      "segment_id": "E6_FIN",
+      "local_index": 171,
+      "pts_sec": 24.7,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.7,
+      "segment_progress": 0.9556
+    },
+    {
+      "frame_index": 582,
+      "segment_id": "E6_FIN",
+      "local_index": 172,
+      "pts_sec": 24.733333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.733333333,
+      "segment_progress": 0.9611
+    },
+    {
+      "frame_index": 583,
+      "segment_id": "E6_FIN",
+      "local_index": 173,
+      "pts_sec": 24.766666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.766666667,
+      "segment_progress": 0.9667
+    },
+    {
+      "frame_index": 584,
+      "segment_id": "E6_FIN",
+      "local_index": 174,
+      "pts_sec": 24.8,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.8,
+      "segment_progress": 0.9722
+    },
+    {
+      "frame_index": 585,
+      "segment_id": "E6_FIN",
+      "local_index": 175,
+      "pts_sec": 24.833333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.833333333,
+      "segment_progress": 0.9778
+    },
+    {
+      "frame_index": 586,
+      "segment_id": "E6_FIN",
+      "local_index": 176,
+      "pts_sec": 24.866666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.866666667,
+      "segment_progress": 0.9833
+    },
+    {
+      "frame_index": 587,
+      "segment_id": "E6_FIN",
+      "local_index": 177,
+      "pts_sec": 24.9,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.9,
+      "segment_progress": 0.9889
+    },
+    {
+      "frame_index": 588,
+      "segment_id": "E6_FIN",
+      "local_index": 178,
+      "pts_sec": 24.933333333,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.933333333,
+      "segment_progress": 0.9944
+    },
+    {
+      "frame_index": 589,
+      "segment_id": "E6_FIN",
+      "local_index": 179,
+      "pts_sec": 24.966666667,
+      "hold_ticks": 4,
+      "frame_interval_sec": 0.033333333,
+      "src_time_sec": 29.966666667,
+      "segment_progress": 1.0
+    },
+    {
+      "frame_index": 590,
+      "segment_id": "E7_REP",
+      "local_index": 0,
+      "pts_sec": 25.0,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 12.0,
+      "segment_progress": 0.0125
+    },
+    {
+      "frame_index": 591,
+      "segment_id": "E7_REP",
+      "local_index": 1,
+      "pts_sec": 25.058333333,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 12.058333333,
+      "segment_progress": 0.025
+    },
+    {
+      "frame_index": 592,
+      "segment_id": "E7_REP",
+      "local_index": 2,
+      "pts_sec": 25.108333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 12.108333333,
+      "segment_progress": 0.0375
+    },
+    {
+      "frame_index": 593,
+      "segment_id": "E7_REP",
+      "local_index": 3,
+      "pts_sec": 25.15,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 12.15,
+      "segment_progress": 0.05
+    },
+    {
+      "frame_index": 594,
+      "segment_id": "E7_REP",
+      "local_index": 4,
+      "pts_sec": 25.2,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 12.2,
+      "segment_progress": 0.0625
+    },
+    {
+      "frame_index": 595,
+      "segment_id": "E7_REP",
+      "local_index": 5,
+      "pts_sec": 25.258333333,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 12.258333333,
+      "segment_progress": 0.075
+    },
+    {
+      "frame_index": 596,
+      "segment_id": "E7_REP",
+      "local_index": 6,
+      "pts_sec": 25.308333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 12.308333333,
+      "segment_progress": 0.0875
+    },
+    {
+      "frame_index": 597,
+      "segment_id": "E7_REP",
+      "local_index": 7,
+      "pts_sec": 25.35,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 12.35,
+      "segment_progress": 0.1
+    },
+    {
+      "frame_index": 598,
+      "segment_id": "E7_REP",
+      "local_index": 8,
+      "pts_sec": 25.4,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 12.4,
+      "segment_progress": 0.1125
+    },
+    {
+      "frame_index": 599,
+      "segment_id": "E7_REP",
+      "local_index": 9,
+      "pts_sec": 25.458333333,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 12.458333333,
+      "segment_progress": 0.125
+    },
+    {
+      "frame_index": 600,
+      "segment_id": "E7_REP",
+      "local_index": 10,
+      "pts_sec": 25.508333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 12.508333333,
+      "segment_progress": 0.1375
+    },
+    {
+      "frame_index": 601,
+      "segment_id": "E7_REP",
+      "local_index": 11,
+      "pts_sec": 25.55,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 12.55,
+      "segment_progress": 0.15
+    },
+    {
+      "frame_index": 602,
+      "segment_id": "E7_REP",
+      "local_index": 12,
+      "pts_sec": 25.6,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 12.6,
+      "segment_progress": 0.1625
+    },
+    {
+      "frame_index": 603,
+      "segment_id": "E7_REP",
+      "local_index": 13,
+      "pts_sec": 25.658333333,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 12.658333333,
+      "segment_progress": 0.175
+    },
+    {
+      "frame_index": 604,
+      "segment_id": "E7_REP",
+      "local_index": 14,
+      "pts_sec": 25.708333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 12.708333333,
+      "segment_progress": 0.1875
+    },
+    {
+      "frame_index": 605,
+      "segment_id": "E7_REP",
+      "local_index": 15,
+      "pts_sec": 25.75,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 12.75,
+      "segment_progress": 0.2
+    },
+    {
+      "frame_index": 606,
+      "segment_id": "E7_REP",
+      "local_index": 16,
+      "pts_sec": 25.8,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 12.8,
+      "segment_progress": 0.2125
+    },
+    {
+      "frame_index": 607,
+      "segment_id": "E7_REP",
+      "local_index": 17,
+      "pts_sec": 25.858333333,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 12.858333333,
+      "segment_progress": 0.225
+    },
+    {
+      "frame_index": 608,
+      "segment_id": "E7_REP",
+      "local_index": 18,
+      "pts_sec": 25.908333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 12.908333333,
+      "segment_progress": 0.2375
+    },
+    {
+      "frame_index": 609,
+      "segment_id": "E7_REP",
+      "local_index": 19,
+      "pts_sec": 25.95,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 12.95,
+      "segment_progress": 0.25
+    },
+    {
+      "frame_index": 610,
+      "segment_id": "E7_REP",
+      "local_index": 20,
+      "pts_sec": 26.0,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 13.0,
+      "segment_progress": 0.2625
+    },
+    {
+      "frame_index": 611,
+      "segment_id": "E7_REP",
+      "local_index": 21,
+      "pts_sec": 26.058333333,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 13.058333333,
+      "segment_progress": 0.275
+    },
+    {
+      "frame_index": 612,
+      "segment_id": "E7_REP",
+      "local_index": 22,
+      "pts_sec": 26.108333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 13.108333333,
+      "segment_progress": 0.2875
+    },
+    {
+      "frame_index": 613,
+      "segment_id": "E7_REP",
+      "local_index": 23,
+      "pts_sec": 26.15,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 13.15,
+      "segment_progress": 0.3
+    },
+    {
+      "frame_index": 614,
+      "segment_id": "E7_REP",
+      "local_index": 24,
+      "pts_sec": 26.2,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 13.2,
+      "segment_progress": 0.3125
+    },
+    {
+      "frame_index": 615,
+      "segment_id": "E7_REP",
+      "local_index": 25,
+      "pts_sec": 26.258333333,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 13.258333333,
+      "segment_progress": 0.325
+    },
+    {
+      "frame_index": 616,
+      "segment_id": "E7_REP",
+      "local_index": 26,
+      "pts_sec": 26.308333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 13.308333333,
+      "segment_progress": 0.3375
+    },
+    {
+      "frame_index": 617,
+      "segment_id": "E7_REP",
+      "local_index": 27,
+      "pts_sec": 26.35,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 13.35,
+      "segment_progress": 0.35
+    },
+    {
+      "frame_index": 618,
+      "segment_id": "E7_REP",
+      "local_index": 28,
+      "pts_sec": 26.4,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 13.4,
+      "segment_progress": 0.3625
+    },
+    {
+      "frame_index": 619,
+      "segment_id": "E7_REP",
+      "local_index": 29,
+      "pts_sec": 26.458333333,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 13.458333333,
+      "segment_progress": 0.375
+    },
+    {
+      "frame_index": 620,
+      "segment_id": "E7_REP",
+      "local_index": 30,
+      "pts_sec": 26.508333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 13.508333333,
+      "segment_progress": 0.3875
+    },
+    {
+      "frame_index": 621,
+      "segment_id": "E7_REP",
+      "local_index": 31,
+      "pts_sec": 26.55,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 13.55,
+      "segment_progress": 0.4
+    },
+    {
+      "frame_index": 622,
+      "segment_id": "E7_REP",
+      "local_index": 32,
+      "pts_sec": 26.6,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 13.6,
+      "segment_progress": 0.4125
+    },
+    {
+      "frame_index": 623,
+      "segment_id": "E7_REP",
+      "local_index": 33,
+      "pts_sec": 26.658333333,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 13.658333333,
+      "segment_progress": 0.425
+    },
+    {
+      "frame_index": 624,
+      "segment_id": "E7_REP",
+      "local_index": 34,
+      "pts_sec": 26.708333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 13.708333333,
+      "segment_progress": 0.4375
+    },
+    {
+      "frame_index": 625,
+      "segment_id": "E7_REP",
+      "local_index": 35,
+      "pts_sec": 26.75,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 13.75,
+      "segment_progress": 0.45
+    },
+    {
+      "frame_index": 626,
+      "segment_id": "E7_REP",
+      "local_index": 36,
+      "pts_sec": 26.8,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 13.8,
+      "segment_progress": 0.4625
+    },
+    {
+      "frame_index": 627,
+      "segment_id": "E7_REP",
+      "local_index": 37,
+      "pts_sec": 26.858333333,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 13.858333333,
+      "segment_progress": 0.475
+    },
+    {
+      "frame_index": 628,
+      "segment_id": "E7_REP",
+      "local_index": 38,
+      "pts_sec": 26.908333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 13.908333333,
+      "segment_progress": 0.4875
+    },
+    {
+      "frame_index": 629,
+      "segment_id": "E7_REP",
+      "local_index": 39,
+      "pts_sec": 26.95,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 13.95,
+      "segment_progress": 0.5
+    },
+    {
+      "frame_index": 630,
+      "segment_id": "E7_REP",
+      "local_index": 40,
+      "pts_sec": 27.0,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 14.0,
+      "segment_progress": 0.5125
+    },
+    {
+      "frame_index": 631,
+      "segment_id": "E7_REP",
+      "local_index": 41,
+      "pts_sec": 27.058333333,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 14.058333333,
+      "segment_progress": 0.525
+    },
+    {
+      "frame_index": 632,
+      "segment_id": "E7_REP",
+      "local_index": 42,
+      "pts_sec": 27.108333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 14.108333333,
+      "segment_progress": 0.5375
+    },
+    {
+      "frame_index": 633,
+      "segment_id": "E7_REP",
+      "local_index": 43,
+      "pts_sec": 27.15,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 14.15,
+      "segment_progress": 0.55
+    },
+    {
+      "frame_index": 634,
+      "segment_id": "E7_REP",
+      "local_index": 44,
+      "pts_sec": 27.2,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 14.2,
+      "segment_progress": 0.5625
+    },
+    {
+      "frame_index": 635,
+      "segment_id": "E7_REP",
+      "local_index": 45,
+      "pts_sec": 27.258333333,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 14.258333333,
+      "segment_progress": 0.575
+    },
+    {
+      "frame_index": 636,
+      "segment_id": "E7_REP",
+      "local_index": 46,
+      "pts_sec": 27.308333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 14.308333333,
+      "segment_progress": 0.5875
+    },
+    {
+      "frame_index": 637,
+      "segment_id": "E7_REP",
+      "local_index": 47,
+      "pts_sec": 27.35,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 14.35,
+      "segment_progress": 0.6
+    },
+    {
+      "frame_index": 638,
+      "segment_id": "E7_REP",
+      "local_index": 48,
+      "pts_sec": 27.4,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 14.4,
+      "segment_progress": 0.6125
+    },
+    {
+      "frame_index": 639,
+      "segment_id": "E7_REP",
+      "local_index": 49,
+      "pts_sec": 27.458333333,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 14.458333333,
+      "segment_progress": 0.625
+    },
+    {
+      "frame_index": 640,
+      "segment_id": "E7_REP",
+      "local_index": 50,
+      "pts_sec": 27.508333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 14.508333333,
+      "segment_progress": 0.6375
+    },
+    {
+      "frame_index": 641,
+      "segment_id": "E7_REP",
+      "local_index": 51,
+      "pts_sec": 27.55,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 14.55,
+      "segment_progress": 0.65
+    },
+    {
+      "frame_index": 642,
+      "segment_id": "E7_REP",
+      "local_index": 52,
+      "pts_sec": 27.6,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 14.6,
+      "segment_progress": 0.6625
+    },
+    {
+      "frame_index": 643,
+      "segment_id": "E7_REP",
+      "local_index": 53,
+      "pts_sec": 27.658333333,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 14.658333333,
+      "segment_progress": 0.675
+    },
+    {
+      "frame_index": 644,
+      "segment_id": "E7_REP",
+      "local_index": 54,
+      "pts_sec": 27.708333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 14.708333333,
+      "segment_progress": 0.6875
+    },
+    {
+      "frame_index": 645,
+      "segment_id": "E7_REP",
+      "local_index": 55,
+      "pts_sec": 27.75,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 14.75,
+      "segment_progress": 0.7
+    },
+    {
+      "frame_index": 646,
+      "segment_id": "E7_REP",
+      "local_index": 56,
+      "pts_sec": 27.8,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 14.8,
+      "segment_progress": 0.7125
+    },
+    {
+      "frame_index": 647,
+      "segment_id": "E7_REP",
+      "local_index": 57,
+      "pts_sec": 27.858333333,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 14.858333333,
+      "segment_progress": 0.725
+    },
+    {
+      "frame_index": 648,
+      "segment_id": "E7_REP",
+      "local_index": 58,
+      "pts_sec": 27.908333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 14.908333333,
+      "segment_progress": 0.7375
+    },
+    {
+      "frame_index": 649,
+      "segment_id": "E7_REP",
+      "local_index": 59,
+      "pts_sec": 27.95,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 14.95,
+      "segment_progress": 0.75
+    },
+    {
+      "frame_index": 650,
+      "segment_id": "E7_REP",
+      "local_index": 60,
+      "pts_sec": 28.0,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 15.0,
+      "segment_progress": 0.7625
+    },
+    {
+      "frame_index": 651,
+      "segment_id": "E7_REP",
+      "local_index": 61,
+      "pts_sec": 28.058333333,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 15.058333333,
+      "segment_progress": 0.775
+    },
+    {
+      "frame_index": 652,
+      "segment_id": "E7_REP",
+      "local_index": 62,
+      "pts_sec": 28.108333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 15.108333333,
+      "segment_progress": 0.7875
+    },
+    {
+      "frame_index": 653,
+      "segment_id": "E7_REP",
+      "local_index": 63,
+      "pts_sec": 28.15,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 15.15,
+      "segment_progress": 0.8
+    },
+    {
+      "frame_index": 654,
+      "segment_id": "E7_REP",
+      "local_index": 64,
+      "pts_sec": 28.2,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 15.2,
+      "segment_progress": 0.8125
+    },
+    {
+      "frame_index": 655,
+      "segment_id": "E7_REP",
+      "local_index": 65,
+      "pts_sec": 28.258333333,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 15.258333333,
+      "segment_progress": 0.825
+    },
+    {
+      "frame_index": 656,
+      "segment_id": "E7_REP",
+      "local_index": 66,
+      "pts_sec": 28.308333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 15.308333333,
+      "segment_progress": 0.8375
+    },
+    {
+      "frame_index": 657,
+      "segment_id": "E7_REP",
+      "local_index": 67,
+      "pts_sec": 28.35,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 15.35,
+      "segment_progress": 0.85
+    },
+    {
+      "frame_index": 658,
+      "segment_id": "E7_REP",
+      "local_index": 68,
+      "pts_sec": 28.4,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 15.4,
+      "segment_progress": 0.8625
+    },
+    {
+      "frame_index": 659,
+      "segment_id": "E7_REP",
+      "local_index": 69,
+      "pts_sec": 28.458333333,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 15.458333333,
+      "segment_progress": 0.875
+    },
+    {
+      "frame_index": 660,
+      "segment_id": "E7_REP",
+      "local_index": 70,
+      "pts_sec": 28.508333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 15.508333333,
+      "segment_progress": 0.8875
+    },
+    {
+      "frame_index": 661,
+      "segment_id": "E7_REP",
+      "local_index": 71,
+      "pts_sec": 28.55,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 15.55,
+      "segment_progress": 0.9
+    },
+    {
+      "frame_index": 662,
+      "segment_id": "E7_REP",
+      "local_index": 72,
+      "pts_sec": 28.6,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 15.6,
+      "segment_progress": 0.9125
+    },
+    {
+      "frame_index": 663,
+      "segment_id": "E7_REP",
+      "local_index": 73,
+      "pts_sec": 28.658333333,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 15.658333333,
+      "segment_progress": 0.925
+    },
+    {
+      "frame_index": 664,
+      "segment_id": "E7_REP",
+      "local_index": 74,
+      "pts_sec": 28.708333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 15.708333333,
+      "segment_progress": 0.9375
+    },
+    {
+      "frame_index": 665,
+      "segment_id": "E7_REP",
+      "local_index": 75,
+      "pts_sec": 28.75,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 15.75,
+      "segment_progress": 0.95
+    },
+    {
+      "frame_index": 666,
+      "segment_id": "E7_REP",
+      "local_index": 76,
+      "pts_sec": 28.8,
+      "hold_ticks": 7,
+      "frame_interval_sec": 0.058333333,
+      "src_time_sec": 15.8,
+      "segment_progress": 0.9625
+    },
+    {
+      "frame_index": 667,
+      "segment_id": "E7_REP",
+      "local_index": 77,
+      "pts_sec": 28.858333333,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 15.858333333,
+      "segment_progress": 0.975
+    },
+    {
+      "frame_index": 668,
+      "segment_id": "E7_REP",
+      "local_index": 78,
+      "pts_sec": 28.908333333,
+      "hold_ticks": 5,
+      "frame_interval_sec": 0.041666667,
+      "src_time_sec": 15.908333333,
+      "segment_progress": 0.9875
+    },
+    {
+      "frame_index": 669,
+      "segment_id": "E7_REP",
+      "local_index": 79,
+      "pts_sec": 28.95,
+      "hold_ticks": 6,
+      "frame_interval_sec": 0.05,
+      "src_time_sec": 15.95,
+      "segment_progress": 1.0
+    }
+  ]
+}

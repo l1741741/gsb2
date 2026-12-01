@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "clock": "program",
+  "program_duration": 30.0,
+  "chapters": [
+    {
+      "id": "ch_open",
+      "title": "开场·序曲：灯光亮起 \"第一幕\" & 掌声 <Live> ✨",
+      "start": 0.0,
+      "end": 6.0
+    },
+    {
+      "id": "ch_open_card",
+      "title": "同帧双标题：演出存档 / Archive Card",
+      "start": 0.0,
+      "end": 2.0
+    },
+    {
+      "id": "ch_host",
+      "title": "主持人登场：欢迎来到今晚的存档场",
+      "start": 6.0,
+      "end": 12.0
+    },
+    {
+      "id": "ch_encore",
+      "title": "返场特写：掌声里的特写镜头",
+      "start": 12.0,
+      "end": 18.0
+    },
+    {
+      "id": "ch_cut",
+      "title": "被剪掉的幕后桥段（应标记为完全剪失）",
+      "start": 18.0,
+      "end": 24.0
+    },
+    {
+      "id": "ch_finale",
+      "title": "尾声·谢幕：大合唱 & 灯光 <终章> \"Thank you!\" #Final \\o/ 🎉",
+      "start": 24.0,
+      "end": 30.0
+    },
+    {
+      "id": "ch_credits",
+      "title": "片尾字幕：感谢每一位到场的你",
+      "start": 29.0,
+      "end": 30.0
+    },
+    {
+      "id": "ch_rep_end",
+      "title": "重放末帧：特写定格（末帧边界）",
+      "start": 15.95,
+      "end": 16.0
+    }
+  ]
+}

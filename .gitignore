@@ -42,3 +42,10 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- chaptertool 任务：可复现样片的报告/核对证据 ----
+# 通用 build/ 规则会忽略 examples/sample/build/；但其中的 report.md、
+# chapters.ffmeta、verify.json、核对副本与锚点帧 PNG 是题面要求的交付证据，
+# 由 scripts/run_sample.sh 一键再生，这里显式保留入库。
+!examples/sample/build/
+!examples/sample/build/**

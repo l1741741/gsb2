@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "order_note": "数组顺序即剪辑交来的成片顺序；out_* 为成片时间轴秒（首帧=0），src_* 为节目时钟秒；src 为 null 表示无来源过场。",
+  "segments": [
+    {
+      "id": "E1_OPEN",
+      "label": "A机 开场主现场",
+      "kind": "source",
+      "src_start": 0.0,
+      "src_end": 6.0,
+      "out_start": 0.0,
+      "out_end": 6.0
+    },
+    {
+      "id": "E2_TRANS",
+      "label": "灯光过场(无来源)",
+      "kind": "transition",
+      "src_start": null,
+      "src_end": null,
+      "out_start": 6.0,
+      "out_end": 7.0,
+      "title": "过场 · 灯光暗转（无来源素材）",
+      "emit_chapter": true
+    },
+    {
+      "id": "E3_PHONE",
+      "label": "手机 主持人与观众 VFR",
+      "kind": "source",
+      "src_start": 6.0,
+      "src_end": 12.0,
+      "out_start": 7.0,
+      "out_end": 13.0
+    },
+    {
+      "id": "E4_ENC1",
+      "label": "B机 返场特写 首次",
+      "kind": "source",
+      "src_start": 12.0,
+      "src_end": 16.0,
+      "out_start": 13.0,
+      "out_end": 17.0
+    },
+    {
+      "id": "E5_TAIL",
+      "label": "A机 返场章节延续",
+      "kind": "source",
+      "src_start": 16.0,
+      "src_end": 18.0,
+      "out_start": 17.0,
+      "out_end": 19.0
+    },
+    {
+      "id": "E6_FIN",
+      "label": "A机 尾声谢幕",
+      "kind": "source",
+      "src_start": 24.0,
+      "src_end": 30.0,
+      "out_start": 19.0,
+      "out_end": 25.0
+    },
+    {
+      "id": "E7_REP",
+      "label": "手机 返场特写重放",
+      "kind": "source",
+      "src_start": 12.0,
+      "src_end": 16.0,
+      "out_start": 25.0,
+      "out_end": 29.0,
+      "replay_of": "E4_ENC1"
+    }
+  ]
+}

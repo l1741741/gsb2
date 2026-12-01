@@ -1,0 +1,83 @@
+{
+  "same_frame_zero": 0,
+  "transition_first": 144,
+  "host_first": 150,
+  "enc1_first": 270,
+  "enc1_last": 349,
+  "tail_first": 350,
+  "finale_first": 410,
+  "credits_frame": 560,
+  "replay_first": 590,
+  "replay_last": 669,
+  "cutaway_chapter": "ch_cut",
+  "replay_segments": [
+    "E4_ENC1",
+    "E7_REP"
+  ],
+  "same_frame_chapters": [
+    "ch_open",
+    "ch_open_card"
+  ],
+  "piece_frames": [
+    [
+      "ch_open",
+      "E1_OPEN",
+      0
+    ],
+    [
+      "ch_open_card",
+      "E1_OPEN",
+      0
+    ],
+    [
+      "ch_host",
+      "E3_PHONE",
+      150
+    ],
+    [
+      "ch_encore",
+      "E4_ENC1",
+      270
+    ],
+    [
+      "ch_encore",
+      "E5_TAIL",
+      350
+    ],
+    [
+      "ch_encore",
+      "E7_REP",
+      590
+    ],
+    [
+      "ch_finale",
+      "E6_FIN",
+      410
+    ],
+    [
+      "ch_credits",
+      "E6_FIN",
+      560
+    ],
+    [
+      "ch_rep_end",
+      "E4_ENC1",
+      349
+    ],
+    [
+      "ch_rep_end",
+      "E7_REP",
+      669
+    ]
+  ],
+  "transition_frame": 144,
+  "segment_order": [
+    "E1_OPEN",
+    "E2_TRANS",
+    "E3_PHONE",
+    "E4_ENC1",
+    "E5_TAIL",
+    "E6_FIN",
+    "E7_REP"
+  ]
+}

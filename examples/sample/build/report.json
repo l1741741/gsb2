@@ -1,0 +1,6090 @@
+{
+  "generated_at": "2026-12-02T01:27:20",
+  "command": "python3 -m chaptertool convert --video examples/sample/final.mp4 --chapters examples/sample/chapters.json --segments examples/sample/segments.json --outdir examples/sample/build --copy examples/sample/build/final.chaptered.mp4 --include-transitions",
+  "plan": {
+    "tool": "chaptertool",
+    "version": "1.0.0",
+    "video": {
+      "path": "examples/sample/final.mp4",
+      "codec_name": "h264",
+      "width": 320,
+      "height": 180,
+      "r_frame_rate": "24/1",
+      "avg_frame_rate": "3216/139",
+      "container_start": 0.0,
+      "format_duration": 29.0,
+      "base_pts": 0.0,
+      "frame_count": 670,
+      "last_frame_end_rel": 28.958333,
+      "median_interval_sec": 0.0416669999999999,
+      "frames": [
+        {
+          "index": 0,
+          "pts_raw": 0.0,
+          "time_rel": 0.0,
+          "duration": 0.041667
+        },
+        {
+          "index": 1,
+          "pts_raw": 0.041667,
+          "time_rel": 0.041667,
+          "duration": 0.041667
+        },
+        {
+          "index": 2,
+          "pts_raw": 0.083333,
+          "time_rel": 0.083333,
+          "duration": 0.041667
+        },
+        {
+          "index": 3,
+          "pts_raw": 0.125,
+          "time_rel": 0.125,
+          "duration": 0.041667
+        },
+        {
+          "index": 4,
+          "pts_raw": 0.166667,
+          "time_rel": 0.166667,
+          "duration": 0.041667
+        },
+        {
+          "index": 5,
+          "pts_raw": 0.208333,
+          "time_rel": 0.208333,
+          "duration": 0.041667
+        },
+        {
+          "index": 6,
+          "pts_raw": 0.25,
+          "time_rel": 0.25,
+          "duration": 0.041667
+        },
+        {
+          "index": 7,
+          "pts_raw": 0.291667,
+          "time_rel": 0.291667,
+          "duration": 0.041667
+        },
+        {
+          "index": 8,
+          "pts_raw": 0.333333,
+          "time_rel": 0.333333,
+          "duration": 0.041667
+        },
+        {
+          "index": 9,
+          "pts_raw": 0.375,
+          "time_rel": 0.375,
+          "duration": 0.041667
+        },
+        {
+          "index": 10,
+          "pts_raw": 0.416667,
+          "time_rel": 0.416667,
+          "duration": 0.041667
+        },
+        {
+          "index": 11,
+          "pts_raw": 0.458333,
+          "time_rel": 0.458333,
+          "duration": 0.041667
+        },
+        {
+          "index": 12,
+          "pts_raw": 0.5,
+          "time_rel": 0.5,
+          "duration": 0.041667
+        },
+        {
+          "index": 13,
+          "pts_raw": 0.541667,
+          "time_rel": 0.541667,
+          "duration": 0.041667
+        },
+        {
+          "index": 14,
+          "pts_raw": 0.583333,
+          "time_rel": 0.583333,
+          "duration": 0.041667
+        },
+        {
+          "index": 15,
+          "pts_raw": 0.625,
+          "time_rel": 0.625,
+          "duration": 0.041667
+        },
+        {
+          "index": 16,
+          "pts_raw": 0.666667,
+          "time_rel": 0.666667,
+          "duration": 0.041667
+        },
+        {
+          "index": 17,
+          "pts_raw": 0.708333,
+          "time_rel": 0.708333,
+          "duration": 0.041667
+        },
+        {
+          "index": 18,
+          "pts_raw": 0.75,
+          "time_rel": 0.75,
+          "duration": 0.041667
+        },
+        {
+          "index": 19,
+          "pts_raw": 0.791667,
+          "time_rel": 0.791667,
+          "duration": 0.041667
+        },
+        {
+          "index": 20,
+          "pts_raw": 0.833333,
+          "time_rel": 0.833333,
+          "duration": 0.041667
+        },
+        {
+          "index": 21,
+          "pts_raw": 0.875,
+          "time_rel": 0.875,
+          "duration": 0.041667
+        },
+        {
+          "index": 22,
+          "pts_raw": 0.916667,
+          "time_rel": 0.916667,
+          "duration": 0.041667
+        },
+        {
+          "index": 23,
+          "pts_raw": 0.958333,
+          "time_rel": 0.958333,
+          "duration": 0.041667
+        },
+        {
+          "index": 24,
+          "pts_raw": 1.0,
+          "time_rel": 1.0,
+          "duration": 0.041667
+        },
+        {
+          "index": 25,
+          "pts_raw": 1.041667,
+          "time_rel": 1.041667,
+          "duration": 0.041667
+        },
+        {
+          "index": 26,
+          "pts_raw": 1.083333,
+          "time_rel": 1.083333,
+          "duration": 0.041667
+        },
+        {
+          "index": 27,
+          "pts_raw": 1.125,
+          "time_rel": 1.125,
+          "duration": 0.041667
+        },
+        {
+          "index": 28,
+          "pts_raw": 1.166667,
+          "time_rel": 1.166667,
+          "duration": 0.041667
+        },
+        {
+          "index": 29,
+          "pts_raw": 1.208333,
+          "time_rel": 1.208333,
+          "duration": 0.041667
+        },
+        {
+          "index": 30,
+          "pts_raw": 1.25,
+          "time_rel": 1.25,
+          "duration": 0.041667
+        },
+        {
+          "index": 31,
+          "pts_raw": 1.291667,
+          "time_rel": 1.291667,
+          "duration": 0.041667
+        },
+        {
+          "index": 32,
+          "pts_raw": 1.333333,
+          "time_rel": 1.333333,
+          "duration": 0.041667
+        },
+        {
+          "index": 33,
+          "pts_raw": 1.375,
+          "time_rel": 1.375,
+          "duration": 0.041667
+        },
+        {
+          "index": 34,
+          "pts_raw": 1.416667,
+          "time_rel": 1.416667,
+          "duration": 0.041667
+        },
+        {
+          "index": 35,
+          "pts_raw": 1.458333,
+          "time_rel": 1.458333,
+          "duration": 0.041667
+        },
+        {
+          "index": 36,
+          "pts_raw": 1.5,
+          "time_rel": 1.5,
+          "duration": 0.041667
+        },
+        {
+          "index": 37,
+          "pts_raw": 1.541667,
+          "time_rel": 1.541667,
+          "duration": 0.041667
+        },
+        {
+          "index": 38,
+          "pts_raw": 1.583333,
+          "time_rel": 1.583333,
+          "duration": 0.041667
+        },
+        {
+          "index": 39,
+          "pts_raw": 1.625,
+          "time_rel": 1.625,
+          "duration": 0.041667
+        },
+        {
+          "index": 40,
+          "pts_raw": 1.666667,
+          "time_rel": 1.666667,
+          "duration": 0.041667
+        },
+        {
+          "index": 41,
+          "pts_raw": 1.708333,
+          "time_rel": 1.708333,
+          "duration": 0.041667
+        },
+        {
+          "index": 42,
+          "pts_raw": 1.75,
+          "time_rel": 1.75,
+          "duration": 0.041667
+        },
+        {
+          "index": 43,
+          "pts_raw": 1.791667,
+          "time_rel": 1.791667,
+          "duration": 0.041667
+        },
+        {
+          "index": 44,
+          "pts_raw": 1.833333,
+          "time_rel": 1.833333,
+          "duration": 0.041667
+        },
+        {
+          "index": 45,
+          "pts_raw": 1.875,
+          "time_rel": 1.875,
+          "duration": 0.041667
+        },
+        {
+          "index": 46,
+          "pts_raw": 1.916667,
+          "time_rel": 1.916667,
+          "duration": 0.041667
+        },
+        {
+          "index": 47,
+          "pts_raw": 1.958333,
+          "time_rel": 1.958333,
+          "duration": 0.041667
+        },
+        {
+          "index": 48,
+          "pts_raw": 2.0,
+          "time_rel": 2.0,
+          "duration": 0.041667
+        },
+        {
+          "index": 49,
+          "pts_raw": 2.041667,
+          "time_rel": 2.041667,
+          "duration": 0.041667
+        },
+        {
+          "index": 50,
+          "pts_raw": 2.083333,
+          "time_rel": 2.083333,
+          "duration": 0.041667
+        },
+        {
+          "index": 51,
+          "pts_raw": 2.125,
+          "time_rel": 2.125,
+          "duration": 0.041667
+        },
+        {
+          "index": 52,
+          "pts_raw": 2.166667,
+          "time_rel": 2.166667,
+          "duration": 0.041667
+        },
+        {
+          "index": 53,
+          "pts_raw": 2.208333,
+          "time_rel": 2.208333,
+          "duration": 0.041667
+        },
+        {
+          "index": 54,
+          "pts_raw": 2.25,
+          "time_rel": 2.25,
+          "duration": 0.041667
+        },
+        {
+          "index": 55,
+          "pts_raw": 2.291667,
+          "time_rel": 2.291667,
+          "duration": 0.041667
+        },
+        {
+          "index": 56,
+          "pts_raw": 2.333333,
+          "time_rel": 2.333333,
+          "duration": 0.041667
+        },
+        {
+          "index": 57,
+          "pts_raw": 2.375,
+          "time_rel": 2.375,
+          "duration": 0.041667
+        },
+        {
+          "index": 58,
+          "pts_raw": 2.416667,
+          "time_rel": 2.416667,
+          "duration": 0.041667
+        },
+        {
+          "index": 59,
+          "pts_raw": 2.458333,
+          "time_rel": 2.458333,
+          "duration": 0.041667
+        },
+        {
+          "index": 60,
+          "pts_raw": 2.5,
+          "time_rel": 2.5,
+          "duration": 0.041667
+        },
+        {
+          "index": 61,
+          "pts_raw": 2.541667,
+          "time_rel": 2.541667,
+          "duration": 0.041667
+        },
+        {
+          "index": 62,
+          "pts_raw": 2.583333,
+          "time_rel": 2.583333,
+          "duration": 0.041667
+        },
+        {
+          "index": 63,
+          "pts_raw": 2.625,
+          "time_rel": 2.625,
+          "duration": 0.041667
+        },
+        {
+          "index": 64,
+          "pts_raw": 2.666667,
+          "time_rel": 2.666667,
+          "duration": 0.041667
+        },
+        {
+          "index": 65,
+          "pts_raw": 2.708333,
+          "time_rel": 2.708333,
+          "duration": 0.041667
+        },
+        {
+          "index": 66,
+          "pts_raw": 2.75,
+          "time_rel": 2.75,
+          "duration": 0.041667
+        },
+        {
+          "index": 67,
+          "pts_raw": 2.791667,
+          "time_rel": 2.791667,
+          "duration": 0.041667
+        },
+        {
+          "index": 68,
+          "pts_raw": 2.833333,
+          "time_rel": 2.833333,
+          "duration": 0.041667
+        },
+        {
+          "index": 69,
+          "pts_raw": 2.875,
+          "time_rel": 2.875,
+          "duration": 0.041667
+        },
+        {
+          "index": 70,
+          "pts_raw": 2.916667,
+          "time_rel": 2.916667,
+          "duration": 0.041667
+        },
+        {
+          "index": 71,
+          "pts_raw": 2.958333,
+          "time_rel": 2.958333,
+          "duration": 0.041667
+        },
+        {
+          "index": 72,
+          "pts_raw": 3.0,
+          "time_rel": 3.0,
+          "duration": 0.041667
+        },
+        {
+          "index": 73,
+          "pts_raw": 3.041667,
+          "time_rel": 3.041667,
+          "duration": 0.041667
+        },
+        {
+          "index": 74,
+          "pts_raw": 3.083333,
+          "time_rel": 3.083333,
+          "duration": 0.041667
+        },
+        {
+          "index": 75,
+          "pts_raw": 3.125,
+          "time_rel": 3.125,
+          "duration": 0.041667
+        },
+        {
+          "index": 76,
+          "pts_raw": 3.166667,
+          "time_rel": 3.166667,
+          "duration": 0.041667
+        },
+        {
+          "index": 77,
+          "pts_raw": 3.208333,
+          "time_rel": 3.208333,
+          "duration": 0.041667
+        },
+        {
+          "index": 78,
+          "pts_raw": 3.25,
+          "time_rel": 3.25,
+          "duration": 0.041667
+        },
+        {
+          "index": 79,
+          "pts_raw": 3.291667,
+          "time_rel": 3.291667,
+          "duration": 0.041667
+        },
+        {
+          "index": 80,
+          "pts_raw": 3.333333,
+          "time_rel": 3.333333,
+          "duration": 0.041667
+        },
+        {
+          "index": 81,
+          "pts_raw": 3.375,
+          "time_rel": 3.375,
+          "duration": 0.041667
+        },
+        {
+          "index": 82,
+          "pts_raw": 3.416667,
+          "time_rel": 3.416667,
+          "duration": 0.041667
+        },
+        {
+          "index": 83,
+          "pts_raw": 3.458333,
+          "time_rel": 3.458333,
+          "duration": 0.041667
+        },
+        {
+          "index": 84,
+          "pts_raw": 3.5,
+          "time_rel": 3.5,
+          "duration": 0.041667
+        },
+        {
+          "index": 85,
+          "pts_raw": 3.541667,
+          "time_rel": 3.541667,
+          "duration": 0.041667
+        },
+        {
+          "index": 86,
+          "pts_raw": 3.583333,
+          "time_rel": 3.583333,
+          "duration": 0.041667
+        },
+        {
+          "index": 87,
+          "pts_raw": 3.625,
+          "time_rel": 3.625,
+          "duration": 0.041667
+        },
+        {
+          "index": 88,
+          "pts_raw": 3.666667,
+          "time_rel": 3.666667,
+          "duration": 0.041667
+        },
+        {
+          "index": 89,
+          "pts_raw": 3.708333,
+          "time_rel": 3.708333,
+          "duration": 0.041667
+        },
+        {
+          "index": 90,
+          "pts_raw": 3.75,
+          "time_rel": 3.75,
+          "duration": 0.041667
+        },
+        {
+          "index": 91,
+          "pts_raw": 3.791667,
+          "time_rel": 3.791667,
+          "duration": 0.041667
+        },
+        {
+          "index": 92,
+          "pts_raw": 3.833333,
+          "time_rel": 3.833333,
+          "duration": 0.041667
+        },
+        {
+          "index": 93,
+          "pts_raw": 3.875,
+          "time_rel": 3.875,
+          "duration": 0.041667
+        },
+        {
+          "index": 94,
+          "pts_raw": 3.916667,
+          "time_rel": 3.916667,
+          "duration": 0.041667
+        },
+        {
+          "index": 95,
+          "pts_raw": 3.958333,
+          "time_rel": 3.958333,
+          "duration": 0.041667
+        },
+        {
+          "index": 96,
+          "pts_raw": 4.0,
+          "time_rel": 4.0,
+          "duration": 0.041667
+        },
+        {
+          "index": 97,
+          "pts_raw": 4.041667,
+          "time_rel": 4.041667,
+          "duration": 0.041667
+        },
+        {
+          "index": 98,
+          "pts_raw": 4.083333,
+          "time_rel": 4.083333,
+          "duration": 0.041667
+        },
+        {
+          "index": 99,
+          "pts_raw": 4.125,
+          "time_rel": 4.125,
+          "duration": 0.041667
+        },
+        {
+          "index": 100,
+          "pts_raw": 4.166667,
+          "time_rel": 4.166667,
+          "duration": 0.041667
+        },
+        {
+          "index": 101,
+          "pts_raw": 4.208333,
+          "time_rel": 4.208333,
+          "duration": 0.041667
+        },
+        {
+          "index": 102,
+          "pts_raw": 4.25,
+          "time_rel": 4.25,
+          "duration": 0.041667
+        },
+        {
+          "index": 103,
+          "pts_raw": 4.291667,
+          "time_rel": 4.291667,
+          "duration": 0.041667
+        },
+        {
+          "index": 104,
+          "pts_raw": 4.333333,
+          "time_rel": 4.333333,
+          "duration": 0.041667
+        },
+        {
+          "index": 105,
+          "pts_raw": 4.375,
+          "time_rel": 4.375,
+          "duration": 0.041667
+        },
+        {
+          "index": 106,
+          "pts_raw": 4.416667,
+          "time_rel": 4.416667,
+          "duration": 0.041667
+        },
+        {
+          "index": 107,
+          "pts_raw": 4.458333,
+          "time_rel": 4.458333,
+          "duration": 0.041667
+        },
+        {
+          "index": 108,
+          "pts_raw": 4.5,
+          "time_rel": 4.5,
+          "duration": 0.041667
+        },
+        {
+          "index": 109,
+          "pts_raw": 4.541667,
+          "time_rel": 4.541667,
+          "duration": 0.041667
+        },
+        {
+          "index": 110,
+          "pts_raw": 4.583333,
+          "time_rel": 4.583333,
+          "duration": 0.041667
+        },
+        {
+          "index": 111,
+          "pts_raw": 4.625,
+          "time_rel": 4.625,
+          "duration": 0.041667
+        },
+        {
+          "index": 112,
+          "pts_raw": 4.666667,
+          "time_rel": 4.666667,
+          "duration": 0.041667
+        },
+        {
+          "index": 113,
+          "pts_raw": 4.708333,
+          "time_rel": 4.708333,
+          "duration": 0.041667
+        },
+        {
+          "index": 114,
+          "pts_raw": 4.75,
+          "time_rel": 4.75,
+          "duration": 0.041667
+        },
+        {
+          "index": 115,
+          "pts_raw": 4.791667,
+          "time_rel": 4.791667,
+          "duration": 0.041667
+        },
+        {
+          "index": 116,
+          "pts_raw": 4.833333,
+          "time_rel": 4.833333,
+          "duration": 0.041667
+        },
+        {
+          "index": 117,
+          "pts_raw": 4.875,
+          "time_rel": 4.875,
+          "duration": 0.041667
+        },
+        {
+          "index": 118,
+          "pts_raw": 4.916667,
+          "time_rel": 4.916667,
+          "duration": 0.041667
+        },
+        {
+          "index": 119,
+          "pts_raw": 4.958333,
+          "time_rel": 4.958333,
+          "duration": 0.041667
+        },
+        {
+          "index": 120,
+          "pts_raw": 5.0,
+          "time_rel": 5.0,
+          "duration": 0.041667
+        },
+        {
+          "index": 121,
+          "pts_raw": 5.041667,
+          "time_rel": 5.041667,
+          "duration": 0.041667
+        },
+        {
+          "index": 122,
+          "pts_raw": 5.083333,
+          "time_rel": 5.083333,
+          "duration": 0.041667
+        },
+        {
+          "index": 123,
+          "pts_raw": 5.125,
+          "time_rel": 5.125,
+          "duration": 0.041667
+        },
+        {
+          "index": 124,
+          "pts_raw": 5.166667,
+          "time_rel": 5.166667,
+          "duration": 0.041667
+        },
+        {
+          "index": 125,
+          "pts_raw": 5.208333,
+          "time_rel": 5.208333,
+          "duration": 0.041667
+        },
+        {
+          "index": 126,
+          "pts_raw": 5.25,
+          "time_rel": 5.25,
+          "duration": 0.041667
+        },
+        {
+          "index": 127,
+          "pts_raw": 5.291667,
+          "time_rel": 5.291667,
+          "duration": 0.041667
+        },
+        {
+          "index": 128,
+          "pts_raw": 5.333333,
+          "time_rel": 5.333333,
+          "duration": 0.041667
+        },
+        {
+          "index": 129,
+          "pts_raw": 5.375,
+          "time_rel": 5.375,
+          "duration": 0.041667
+        },
+        {
+          "index": 130,
+          "pts_raw": 5.416667,
+          "time_rel": 5.416667,
+          "duration": 0.041667
+        },
+        {
+          "index": 131,
+          "pts_raw": 5.458333,
+          "time_rel": 5.458333,
+          "duration": 0.041667
+        },
+        {
+          "index": 132,
+          "pts_raw": 5.5,
+          "time_rel": 5.5,
+          "duration": 0.041667
+        },
+        {
+          "index": 133,
+          "pts_raw": 5.541667,
+          "time_rel": 5.541667,
+          "duration": 0.041667
+        },
+        {
+          "index": 134,
+          "pts_raw": 5.583333,
+          "time_rel": 5.583333,
+          "duration": 0.041667
+        },
+        {
+          "index": 135,
+          "pts_raw": 5.625,
+          "time_rel": 5.625,
+          "duration": 0.041667
+        },
+        {
+          "index": 136,
+          "pts_raw": 5.666667,
+          "time_rel": 5.666667,
+          "duration": 0.041667
+        },
+        {
+          "index": 137,
+          "pts_raw": 5.708333,
+          "time_rel": 5.708333,
+          "duration": 0.041667
+        },
+        {
+          "index": 138,
+          "pts_raw": 5.75,
+          "time_rel": 5.75,
+          "duration": 0.041667
+        },
+        {
+          "index": 139,
+          "pts_raw": 5.791667,
+          "time_rel": 5.791667,
+          "duration": 0.041667
+        },
+        {
+          "index": 140,
+          "pts_raw": 5.833333,
+          "time_rel": 5.833333,
+          "duration": 0.041667
+        },
+        {
+          "index": 141,
+          "pts_raw": 5.875,
+          "time_rel": 5.875,
+          "duration": 0.041667
+        },
+        {
+          "index": 142,
+          "pts_raw": 5.916667,
+          "time_rel": 5.916667,
+          "duration": 0.041667
+        },
+        {
+          "index": 143,
+          "pts_raw": 5.958333,
+          "time_rel": 5.958333,
+          "duration": 0.041667
+        },
+        {
+          "index": 144,
+          "pts_raw": 6.0,
+          "time_rel": 6.0,
+          "duration": 0.2
+        },
+        {
+          "index": 145,
+          "pts_raw": 6.2,
+          "time_rel": 6.2,
+          "duration": 0.1
+        },
+        {
+          "index": 146,
+          "pts_raw": 6.3,
+          "time_rel": 6.3,
+          "duration": 0.2
+        },
+        {
+          "index": 147,
+          "pts_raw": 6.5,
+          "time_rel": 6.5,
+          "duration": 0.2
+        },
+        {
+          "index": 148,
+          "pts_raw": 6.7,
+          "time_rel": 6.7,
+          "duration": 0.1
+        },
+        {
+          "index": 149,
+          "pts_raw": 6.8,
+          "time_rel": 6.8,
+          "duration": 0.2
+        },
+        {
+          "index": 150,
+          "pts_raw": 7.0,
+          "time_rel": 7.0,
+          "duration": 0.041667
+        },
+        {
+          "index": 151,
+          "pts_raw": 7.041667,
+          "time_rel": 7.041667,
+          "duration": 0.05
+        },
+        {
+          "index": 152,
+          "pts_raw": 7.091667,
+          "time_rel": 7.091667,
+          "duration": 0.058333
+        },
+        {
+          "index": 153,
+          "pts_raw": 7.15,
+          "time_rel": 7.15,
+          "duration": 0.05
+        },
+        {
+          "index": 154,
+          "pts_raw": 7.2,
+          "time_rel": 7.2,
+          "duration": 0.041667
+        },
+        {
+          "index": 155,
+          "pts_raw": 7.241667,
+          "time_rel": 7.241667,
+          "duration": 0.05
+        },
+        {
+          "index": 156,
+          "pts_raw": 7.291667,
+          "time_rel": 7.291667,
+          "duration": 0.058333
+        },
+        {
+          "index": 157,
+          "pts_raw": 7.35,
+          "time_rel": 7.35,
+          "duration": 0.05
+        },
+        {
+          "index": 158,
+          "pts_raw": 7.4,
+          "time_rel": 7.4,
+          "duration": 0.041667
+        },
+        {
+          "index": 159,
+          "pts_raw": 7.441667,
+          "time_rel": 7.441667,
+          "duration": 0.05
+        },
+        {
+          "index": 160,
+          "pts_raw": 7.491667,
+          "time_rel": 7.491667,
+          "duration": 0.058333
+        },
+        {
+          "index": 161,
+          "pts_raw": 7.55,
+          "time_rel": 7.55,
+          "duration": 0.05
+        },
+        {
+          "index": 162,
+          "pts_raw": 7.6,
+          "time_rel": 7.6,
+          "duration": 0.041667
+        },
+        {
+          "index": 163,
+          "pts_raw": 7.641667,
+          "time_rel": 7.641667,
+          "duration": 0.05
+        },
+        {
+          "index": 164,
+          "pts_raw": 7.691667,
+          "time_rel": 7.691667,
+          "duration": 0.058333
+        },
+        {
+          "index": 165,
+          "pts_raw": 7.75,
+          "time_rel": 7.75,
+          "duration": 0.05
+        },
+        {
+          "index": 166,
+          "pts_raw": 7.8,
+          "time_rel": 7.8,
+          "duration": 0.041667
+        },
+        {
+          "index": 167,
+          "pts_raw": 7.841667,
+          "time_rel": 7.841667,
+          "duration": 0.05
+        },
+        {
+          "index": 168,
+          "pts_raw": 7.891667,
+          "time_rel": 7.891667,
+          "duration": 0.058333
+        },
+        {
+          "index": 169,
+          "pts_raw": 7.95,
+          "time_rel": 7.95,
+          "duration": 0.05
+        },
+        {
+          "index": 170,
+          "pts_raw": 8.0,
+          "time_rel": 8.0,
+          "duration": 0.041667
+        },
+        {
+          "index": 171,
+          "pts_raw": 8.041667,
+          "time_rel": 8.041667,
+          "duration": 0.05
+        },
+        {
+          "index": 172,
+          "pts_raw": 8.091667,
+          "time_rel": 8.091667,
+          "duration": 0.058333
+        },
+        {
+          "index": 173,
+          "pts_raw": 8.15,
+          "time_rel": 8.15,
+          "duration": 0.05
+        },
+        {
+          "index": 174,
+          "pts_raw": 8.2,
+          "time_rel": 8.2,
+          "duration": 0.041667
+        },
+        {
+          "index": 175,
+          "pts_raw": 8.241667,
+          "time_rel": 8.241667,
+          "duration": 0.05
+        },
+        {
+          "index": 176,
+          "pts_raw": 8.291667,
+          "time_rel": 8.291667,
+          "duration": 0.058333
+        },
+        {
+          "index": 177,
+          "pts_raw": 8.35,
+          "time_rel": 8.35,
+          "duration": 0.05
+        },
+        {
+          "index": 178,
+          "pts_raw": 8.4,
+          "time_rel": 8.4,
+          "duration": 0.041667
+        },
+        {
+          "index": 179,
+          "pts_raw": 8.441667,
+          "time_rel": 8.441667,
+          "duration": 0.05
+        },
+        {
+          "index": 180,
+          "pts_raw": 8.491667,
+          "time_rel": 8.491667,
+          "duration": 0.058333
+        },
+        {
+          "index": 181,
+          "pts_raw": 8.55,
+          "time_rel": 8.55,
+          "duration": 0.05
+        },
+        {
+          "index": 182,
+          "pts_raw": 8.6,
+          "time_rel": 8.6,
+          "duration": 0.041667
+        },
+        {
+          "index": 183,
+          "pts_raw": 8.641667,
+          "time_rel": 8.641667,
+          "duration": 0.05
+        },
+        {
+          "index": 184,
+          "pts_raw": 8.691667,
+          "time_rel": 8.691667,
+          "duration": 0.058333
+        },
+        {
+          "index": 185,
+          "pts_raw": 8.75,
+          "time_rel": 8.75,
+          "duration": 0.05
+        },
+        {
+          "index": 186,
+          "pts_raw": 8.8,
+          "time_rel": 8.8,
+          "duration": 0.041667
+        },
+        {
+          "index": 187,
+          "pts_raw": 8.841667,
+          "time_rel": 8.841667,
+          "duration": 0.05
+        },
+        {
+          "index": 188,
+          "pts_raw": 8.891667,
+          "time_rel": 8.891667,
+          "duration": 0.058333
+        },
+        {
+          "index": 189,
+          "pts_raw": 8.95,
+          "time_rel": 8.95,
+          "duration": 0.05
+        },
+        {
+          "index": 190,
+          "pts_raw": 9.0,
+          "time_rel": 9.0,
+          "duration": 0.041667
+        },
+        {
+          "index": 191,
+          "pts_raw": 9.041667,
+          "time_rel": 9.041667,
+          "duration": 0.05
+        },
+        {
+          "index": 192,
+          "pts_raw": 9.091667,
+          "time_rel": 9.091667,
+          "duration": 0.058333
+        },
+        {
+          "index": 193,
+          "pts_raw": 9.15,
+          "time_rel": 9.15,
+          "duration": 0.05
+        },
+        {
+          "index": 194,
+          "pts_raw": 9.2,
+          "time_rel": 9.2,
+          "duration": 0.041667
+        },
+        {
+          "index": 195,
+          "pts_raw": 9.241667,
+          "time_rel": 9.241667,
+          "duration": 0.05
+        },
+        {
+          "index": 196,
+          "pts_raw": 9.291667,
+          "time_rel": 9.291667,
+          "duration": 0.058333
+        },
+        {
+          "index": 197,
+          "pts_raw": 9.35,
+          "time_rel": 9.35,
+          "duration": 0.05
+        },
+        {
+          "index": 198,
+          "pts_raw": 9.4,
+          "time_rel": 9.4,
+          "duration": 0.041667
+        },
+        {
+          "index": 199,
+          "pts_raw": 9.441667,
+          "time_rel": 9.441667,
+          "duration": 0.05
+        },
+        {
+          "index": 200,
+          "pts_raw": 9.491667,
+          "time_rel": 9.491667,
+          "duration": 0.058333
+        },
+        {
+          "index": 201,
+          "pts_raw": 9.55,
+          "time_rel": 9.55,
+          "duration": 0.05
+        },
+        {
+          "index": 202,
+          "pts_raw": 9.6,
+          "time_rel": 9.6,
+          "duration": 0.041667
+        },
+        {
+          "index": 203,
+          "pts_raw": 9.641667,
+          "time_rel": 9.641667,
+          "duration": 0.05
+        },
+        {
+          "index": 204,
+          "pts_raw": 9.691667,
+          "time_rel": 9.691667,
+          "duration": 0.058333
+        },
+        {
+          "index": 205,
+          "pts_raw": 9.75,
+          "time_rel": 9.75,
+          "duration": 0.05
+        },
+        {
+          "index": 206,
+          "pts_raw": 9.8,
+          "time_rel": 9.8,
+          "duration": 0.041667
+        },
+        {
+          "index": 207,
+          "pts_raw": 9.841667,
+          "time_rel": 9.841667,
+          "duration": 0.05
+        },
+        {
+          "index": 208,
+          "pts_raw": 9.891667,
+          "time_rel": 9.891667,
+          "duration": 0.058333
+        },
+        {
+          "index": 209,
+          "pts_raw": 9.95,
+          "time_rel": 9.95,
+          "duration": 0.05
+        },
+        {
+          "index": 210,
+          "pts_raw": 10.0,
+          "time_rel": 10.0,
+          "duration": 0.041667
+        },
+        {
+          "index": 211,
+          "pts_raw": 10.041667,
+          "time_rel": 10.041667,
+          "duration": 0.05
+        },
+        {
+          "index": 212,
+          "pts_raw": 10.091667,
+          "time_rel": 10.091667,
+          "duration": 0.058333
+        },
+        {
+          "index": 213,
+          "pts_raw": 10.15,
+          "time_rel": 10.15,
+          "duration": 0.05
+        },
+        {
+          "index": 214,
+          "pts_raw": 10.2,
+          "time_rel": 10.2,
+          "duration": 0.041667
+        },
+        {
+          "index": 215,
+          "pts_raw": 10.241667,
+          "time_rel": 10.241667,
+          "duration": 0.05
+        },
+        {
+          "index": 216,
+          "pts_raw": 10.291667,
+          "time_rel": 10.291667,
+          "duration": 0.058333
+        },
+        {
+          "index": 217,
+          "pts_raw": 10.35,
+          "time_rel": 10.35,
+          "duration": 0.05
+        },
+        {
+          "index": 218,
+          "pts_raw": 10.4,
+          "time_rel": 10.4,
+          "duration": 0.041667
+        },
+        {
+          "index": 219,
+          "pts_raw": 10.441667,
+          "time_rel": 10.441667,
+          "duration": 0.05
+        },
+        {
+          "index": 220,
+          "pts_raw": 10.491667,
+          "time_rel": 10.491667,
+          "duration": 0.058333
+        },
+        {
+          "index": 221,
+          "pts_raw": 10.55,
+          "time_rel": 10.55,
+          "duration": 0.05
+        },
+        {
+          "index": 222,
+          "pts_raw": 10.6,
+          "time_rel": 10.6,
+          "duration": 0.041667
+        },
+        {
+          "index": 223,
+          "pts_raw": 10.641667,
+          "time_rel": 10.641667,
+          "duration": 0.05
+        },
+        {
+          "index": 224,
+          "pts_raw": 10.691667,
+          "time_rel": 10.691667,
+          "duration": 0.058333
+        },
+        {
+          "index": 225,
+          "pts_raw": 10.75,
+          "time_rel": 10.75,
+          "duration": 0.05
+        },
+        {
+          "index": 226,
+          "pts_raw": 10.8,
+          "time_rel": 10.8,
+          "duration": 0.041667
+        },
+        {
+          "index": 227,
+          "pts_raw": 10.841667,
+          "time_rel": 10.841667,
+          "duration": 0.05
+        },
+        {
+          "index": 228,
+          "pts_raw": 10.891667,
+          "time_rel": 10.891667,
+          "duration": 0.058333
+        },
+        {
+          "index": 229,
+          "pts_raw": 10.95,
+          "time_rel": 10.95,
+          "duration": 0.05
+        },
+        {
+          "index": 230,
+          "pts_raw": 11.0,
+          "time_rel": 11.0,
+          "duration": 0.041667
+        },
+        {
+          "index": 231,
+          "pts_raw": 11.041667,
+          "time_rel": 11.041667,
+          "duration": 0.05
+        },
+        {
+          "index": 232,
+          "pts_raw": 11.091667,
+          "time_rel": 11.091667,
+          "duration": 0.058333
+        },
+        {
+          "index": 233,
+          "pts_raw": 11.15,
+          "time_rel": 11.15,
+          "duration": 0.05
+        },
+        {
+          "index": 234,
+          "pts_raw": 11.2,
+          "time_rel": 11.2,
+          "duration": 0.041667
+        },
+        {
+          "index": 235,
+          "pts_raw": 11.241667,
+          "time_rel": 11.241667,
+          "duration": 0.05
+        },
+        {
+          "index": 236,
+          "pts_raw": 11.291667,
+          "time_rel": 11.291667,
+          "duration": 0.058333
+        },
+        {
+          "index": 237,
+          "pts_raw": 11.35,
+          "time_rel": 11.35,
+          "duration": 0.05
+        },
+        {
+          "index": 238,
+          "pts_raw": 11.4,
+          "time_rel": 11.4,
+          "duration": 0.041667
+        },
+        {
+          "index": 239,
+          "pts_raw": 11.441667,
+          "time_rel": 11.441667,
+          "duration": 0.05
+        },
+        {
+          "index": 240,
+          "pts_raw": 11.491667,
+          "time_rel": 11.491667,
+          "duration": 0.058333
+        },
+        {
+          "index": 241,
+          "pts_raw": 11.55,
+          "time_rel": 11.55,
+          "duration": 0.05
+        },
+        {
+          "index": 242,
+          "pts_raw": 11.6,
+          "time_rel": 11.6,
+          "duration": 0.041667
+        },
+        {
+          "index": 243,
+          "pts_raw": 11.641667,
+          "time_rel": 11.641667,
+          "duration": 0.05
+        },
+        {
+          "index": 244,
+          "pts_raw": 11.691667,
+          "time_rel": 11.691667,
+          "duration": 0.058333
+        },
+        {
+          "index": 245,
+          "pts_raw": 11.75,
+          "time_rel": 11.75,
+          "duration": 0.05
+        },
+        {
+          "index": 246,
+          "pts_raw": 11.8,
+          "time_rel": 11.8,
+          "duration": 0.041667
+        },
+        {
+          "index": 247,
+          "pts_raw": 11.841667,
+          "time_rel": 11.841667,
+          "duration": 0.05
+        },
+        {
+          "index": 248,
+          "pts_raw": 11.891667,
+          "time_rel": 11.891667,
+          "duration": 0.058333
+        },
+        {
+          "index": 249,
+          "pts_raw": 11.95,
+          "time_rel": 11.95,
+          "duration": 0.05
+        },
+        {
+          "index": 250,
+          "pts_raw": 12.0,
+          "time_rel": 12.0,
+          "duration": 0.041667
+        },
+        {
+          "index": 251,
+          "pts_raw": 12.041667,
+          "time_rel": 12.041667,
+          "duration": 0.05
+        },
+        {
+          "index": 252,
+          "pts_raw": 12.091667,
+          "time_rel": 12.091667,
+          "duration": 0.058333
+        },
+        {
+          "index": 253,
+          "pts_raw": 12.15,
+          "time_rel": 12.15,
+          "duration": 0.05
+        },
+        {
+          "index": 254,
+          "pts_raw": 12.2,
+          "time_rel": 12.2,
+          "duration": 0.041667
+        },
+        {
+          "index": 255,
+          "pts_raw": 12.241667,
+          "time_rel": 12.241667,
+          "duration": 0.05
+        },
+        {
+          "index": 256,
+          "pts_raw": 12.291667,
+          "time_rel": 12.291667,
+          "duration": 0.058333
+        },
+        {
+          "index": 257,
+          "pts_raw": 12.35,
+          "time_rel": 12.35,
+          "duration": 0.05
+        },
+        {
+          "index": 258,
+          "pts_raw": 12.4,
+          "time_rel": 12.4,
+          "duration": 0.041667
+        },
+        {
+          "index": 259,
+          "pts_raw": 12.441667,
+          "time_rel": 12.441667,
+          "duration": 0.05
+        },
+        {
+          "index": 260,
+          "pts_raw": 12.491667,
+          "time_rel": 12.491667,
+          "duration": 0.058333
+        },
+        {
+          "index": 261,
+          "pts_raw": 12.55,
+          "time_rel": 12.55,
+          "duration": 0.05
+        },
+        {
+          "index": 262,
+          "pts_raw": 12.6,
+          "time_rel": 12.6,
+          "duration": 0.041667
+        },
+        {
+          "index": 263,
+          "pts_raw": 12.641667,
+          "time_rel": 12.641667,
+          "duration": 0.05
+        },
+        {
+          "index": 264,
+          "pts_raw": 12.691667,
+          "time_rel": 12.691667,
+          "duration": 0.058333
+        },
+        {
+          "index": 265,
+          "pts_raw": 12.75,
+          "time_rel": 12.75,
+          "duration": 0.05
+        },
+        {
+          "index": 266,
+          "pts_raw": 12.8,
+          "time_rel": 12.8,
+          "duration": 0.041667
+        },
+        {
+          "index": 267,
+          "pts_raw": 12.841667,
+          "time_rel": 12.841667,
+          "duration": 0.05
+        },
+        {
+          "index": 268,
+          "pts_raw": 12.891667,
+          "time_rel": 12.891667,
+          "duration": 0.058333
+        },
+        {
+          "index": 269,
+          "pts_raw": 12.95,
+          "time_rel": 12.95,
+          "duration": 0.05
+        },
+        {
+          "index": 270,
+          "pts_raw": 13.0,
+          "time_rel": 13.0,
+          "duration": 0.05
+        },
+        {
+          "index": 271,
+          "pts_raw": 13.05,
+          "time_rel": 13.05,
+          "duration": 0.041667
+        },
+        {
+          "index": 272,
+          "pts_raw": 13.091667,
+          "time_rel": 13.091667,
+          "duration": 0.058333
+        },
+        {
+          "index": 273,
+          "pts_raw": 13.15,
+          "time_rel": 13.15,
+          "duration": 0.05
+        },
+        {
+          "index": 274,
+          "pts_raw": 13.2,
+          "time_rel": 13.2,
+          "duration": 0.05
+        },
+        {
+          "index": 275,
+          "pts_raw": 13.25,
+          "time_rel": 13.25,
+          "duration": 0.041667
+        },
+        {
+          "index": 276,
+          "pts_raw": 13.291667,
+          "time_rel": 13.291667,
+          "duration": 0.058333
+        },
+        {
+          "index": 277,
+          "pts_raw": 13.35,
+          "time_rel": 13.35,
+          "duration": 0.05
+        },
+        {
+          "index": 278,
+          "pts_raw": 13.4,
+          "time_rel": 13.4,
+          "duration": 0.05
+        },
+        {
+          "index": 279,
+          "pts_raw": 13.45,
+          "time_rel": 13.45,
+          "duration": 0.041667
+        },
+        {
+          "index": 280,
+          "pts_raw": 13.491667,
+          "time_rel": 13.491667,
+          "duration": 0.058333
+        },
+        {
+          "index": 281,
+          "pts_raw": 13.55,
+          "time_rel": 13.55,
+          "duration": 0.05
+        },
+        {
+          "index": 282,
+          "pts_raw": 13.6,
+          "time_rel": 13.6,
+          "duration": 0.05
+        },
+        {
+          "index": 283,
+          "pts_raw": 13.65,
+          "time_rel": 13.65,
+          "duration": 0.041667
+        },
+        {
+          "index": 284,
+          "pts_raw": 13.691667,
+          "time_rel": 13.691667,
+          "duration": 0.058333
+        },
+        {
+          "index": 285,
+          "pts_raw": 13.75,
+          "time_rel": 13.75,
+          "duration": 0.05
+        },
+        {
+          "index": 286,
+          "pts_raw": 13.8,
+          "time_rel": 13.8,
+          "duration": 0.05
+        },
+        {
+          "index": 287,
+          "pts_raw": 13.85,
+          "time_rel": 13.85,
+          "duration": 0.041667
+        },
+        {
+          "index": 288,
+          "pts_raw": 13.891667,
+          "time_rel": 13.891667,
+          "duration": 0.058333
+        },
+        {
+          "index": 289,
+          "pts_raw": 13.95,
+          "time_rel": 13.95,
+          "duration": 0.05
+        },
+        {
+          "index": 290,
+          "pts_raw": 14.0,
+          "time_rel": 14.0,
+          "duration": 0.05
+        },
+        {
+          "index": 291,
+          "pts_raw": 14.05,
+          "time_rel": 14.05,
+          "duration": 0.041667
+        },
+        {
+          "index": 292,
+          "pts_raw": 14.091667,
+          "time_rel": 14.091667,
+          "duration": 0.058333
+        },
+        {
+          "index": 293,
+          "pts_raw": 14.15,
+          "time_rel": 14.15,
+          "duration": 0.05
+        },
+        {
+          "index": 294,
+          "pts_raw": 14.2,
+          "time_rel": 14.2,
+          "duration": 0.05
+        },
+        {
+          "index": 295,
+          "pts_raw": 14.25,
+          "time_rel": 14.25,
+          "duration": 0.041667
+        },
+        {
+          "index": 296,
+          "pts_raw": 14.291667,
+          "time_rel": 14.291667,
+          "duration": 0.058333
+        },
+        {
+          "index": 297,
+          "pts_raw": 14.35,
+          "time_rel": 14.35,
+          "duration": 0.05
+        },
+        {
+          "index": 298,
+          "pts_raw": 14.4,
+          "time_rel": 14.4,
+          "duration": 0.05
+        },
+        {
+          "index": 299,
+          "pts_raw": 14.45,
+          "time_rel": 14.45,
+          "duration": 0.041667
+        },
+        {
+          "index": 300,
+          "pts_raw": 14.491667,
+          "time_rel": 14.491667,
+          "duration": 0.058333
+        },
+        {
+          "index": 301,
+          "pts_raw": 14.55,
+          "time_rel": 14.55,
+          "duration": 0.05
+        },
+        {
+          "index": 302,
+          "pts_raw": 14.6,
+          "time_rel": 14.6,
+          "duration": 0.05
+        },
+        {
+          "index": 303,
+          "pts_raw": 14.65,
+          "time_rel": 14.65,
+          "duration": 0.041667
+        },
+        {
+          "index": 304,
+          "pts_raw": 14.691667,
+          "time_rel": 14.691667,
+          "duration": 0.058333
+        },
+        {
+          "index": 305,
+          "pts_raw": 14.75,
+          "time_rel": 14.75,
+          "duration": 0.05
+        },
+        {
+          "index": 306,
+          "pts_raw": 14.8,
+          "time_rel": 14.8,
+          "duration": 0.05
+        },
+        {
+          "index": 307,
+          "pts_raw": 14.85,
+          "time_rel": 14.85,
+          "duration": 0.041667
+        },
+        {
+          "index": 308,
+          "pts_raw": 14.891667,
+          "time_rel": 14.891667,
+          "duration": 0.058333
+        },
+        {
+          "index": 309,
+          "pts_raw": 14.95,
+          "time_rel": 14.95,
+          "duration": 0.05
+        },
+        {
+          "index": 310,
+          "pts_raw": 15.0,
+          "time_rel": 15.0,
+          "duration": 0.05
+        },
+        {
+          "index": 311,
+          "pts_raw": 15.05,
+          "time_rel": 15.05,
+          "duration": 0.041667
+        },
+        {
+          "index": 312,
+          "pts_raw": 15.091667,
+          "time_rel": 15.091667,
+          "duration": 0.058333
+        },
+        {
+          "index": 313,
+          "pts_raw": 15.15,
+          "time_rel": 15.15,
+          "duration": 0.05
+        },
+        {
+          "index": 314,
+          "pts_raw": 15.2,
+          "time_rel": 15.2,
+          "duration": 0.05
+        },
+        {
+          "index": 315,
+          "pts_raw": 15.25,
+          "time_rel": 15.25,
+          "duration": 0.041667
+        },
+        {
+          "index": 316,
+          "pts_raw": 15.291667,
+          "time_rel": 15.291667,
+          "duration": 0.058333
+        },
+        {
+          "index": 317,
+          "pts_raw": 15.35,
+          "time_rel": 15.35,
+          "duration": 0.05
+        },
+        {
+          "index": 318,
+          "pts_raw": 15.4,
+          "time_rel": 15.4,
+          "duration": 0.05
+        },
+        {
+          "index": 319,
+          "pts_raw": 15.45,
+          "time_rel": 15.45,
+          "duration": 0.041667
+        },
+        {
+          "index": 320,
+          "pts_raw": 15.491667,
+          "time_rel": 15.491667,
+          "duration": 0.058333
+        },
+        {
+          "index": 321,
+          "pts_raw": 15.55,
+          "time_rel": 15.55,
+          "duration": 0.05
+        },
+        {
+          "index": 322,
+          "pts_raw": 15.6,
+          "time_rel": 15.6,
+          "duration": 0.05
+        },
+        {
+          "index": 323,
+          "pts_raw": 15.65,
+          "time_rel": 15.65,
+          "duration": 0.041667
+        },
+        {
+          "index": 324,
+          "pts_raw": 15.691667,
+          "time_rel": 15.691667,
+          "duration": 0.058333
+        },
+        {
+          "index": 325,
+          "pts_raw": 15.75,
+          "time_rel": 15.75,
+          "duration": 0.05
+        },
+        {
+          "index": 326,
+          "pts_raw": 15.8,
+          "time_rel": 15.8,
+          "duration": 0.05
+        },
+        {
+          "index": 327,
+          "pts_raw": 15.85,
+          "time_rel": 15.85,
+          "duration": 0.041667
+        },
+        {
+          "index": 328,
+          "pts_raw": 15.891667,
+          "time_rel": 15.891667,
+          "duration": 0.058333
+        },
+        {
+          "index": 329,
+          "pts_raw": 15.95,
+          "time_rel": 15.95,
+          "duration": 0.05
+        },
+        {
+          "index": 330,
+          "pts_raw": 16.0,
+          "time_rel": 16.0,
+          "duration": 0.05
+        },
+        {
+          "index": 331,
+          "pts_raw": 16.05,
+          "time_rel": 16.05,
+          "duration": 0.041667
+        },
+        {
+          "index": 332,
+          "pts_raw": 16.091667,
+          "time_rel": 16.091667,
+          "duration": 0.058333
+        },
+        {
+          "index": 333,
+          "pts_raw": 16.15,
+          "time_rel": 16.15,
+          "duration": 0.05
+        },
+        {
+          "index": 334,
+          "pts_raw": 16.2,
+          "time_rel": 16.2,
+          "duration": 0.05
+        },
+        {
+          "index": 335,
+          "pts_raw": 16.25,
+          "time_rel": 16.25,
+          "duration": 0.041667
+        },
+        {
+          "index": 336,
+          "pts_raw": 16.291667,
+          "time_rel": 16.291667,
+          "duration": 0.058333
+        },
+        {
+          "index": 337,
+          "pts_raw": 16.35,
+          "time_rel": 16.35,
+          "duration": 0.05
+        },
+        {
+          "index": 338,
+          "pts_raw": 16.4,
+          "time_rel": 16.4,
+          "duration": 0.05
+        },
+        {
+          "index": 339,
+          "pts_raw": 16.45,
+          "time_rel": 16.45,
+          "duration": 0.041667
+        },
+        {
+          "index": 340,
+          "pts_raw": 16.491667,
+          "time_rel": 16.491667,
+          "duration": 0.058333
+        },
+        {
+          "index": 341,
+          "pts_raw": 16.55,
+          "time_rel": 16.55,
+          "duration": 0.05
+        },
+        {
+          "index": 342,
+          "pts_raw": 16.6,
+          "time_rel": 16.6,
+          "duration": 0.05
+        },
+        {
+          "index": 343,
+          "pts_raw": 16.65,
+          "time_rel": 16.65,
+          "duration": 0.041667
+        },
+        {
+          "index": 344,
+          "pts_raw": 16.691667,
+          "time_rel": 16.691667,
+          "duration": 0.058333
+        },
+        {
+          "index": 345,
+          "pts_raw": 16.75,
+          "time_rel": 16.75,
+          "duration": 0.05
+        },
+        {
+          "index": 346,
+          "pts_raw": 16.8,
+          "time_rel": 16.8,
+          "duration": 0.05
+        },
+        {
+          "index": 347,
+          "pts_raw": 16.85,
+          "time_rel": 16.85,
+          "duration": 0.041667
+        },
+        {
+          "index": 348,
+          "pts_raw": 16.891667,
+          "time_rel": 16.891667,
+          "duration": 0.058333
+        },
+        {
+          "index": 349,
+          "pts_raw": 16.95,
+          "time_rel": 16.95,
+          "duration": 0.05
+        },
+        {
+          "index": 350,
+          "pts_raw": 17.0,
+          "time_rel": 17.0,
+          "duration": 0.033333
+        },
+        {
+          "index": 351,
+          "pts_raw": 17.033333,
+          "time_rel": 17.033333,
+          "duration": 0.033333
+        },
+        {
+          "index": 352,
+          "pts_raw": 17.066667,
+          "time_rel": 17.066667,
+          "duration": 0.033333
+        },
+        {
+          "index": 353,
+          "pts_raw": 17.1,
+          "time_rel": 17.1,
+          "duration": 0.033333
+        },
+        {
+          "index": 354,
+          "pts_raw": 17.133333,
+          "time_rel": 17.133333,
+          "duration": 0.033333
+        },
+        {
+          "index": 355,
+          "pts_raw": 17.166667,
+          "time_rel": 17.166667,
+          "duration": 0.033333
+        },
+        {
+          "index": 356,
+          "pts_raw": 17.2,
+          "time_rel": 17.2,
+          "duration": 0.033333
+        },
+        {
+          "index": 357,
+          "pts_raw": 17.233333,
+          "time_rel": 17.233333,
+          "duration": 0.033333
+        },
+        {
+          "index": 358,
+          "pts_raw": 17.266667,
+          "time_rel": 17.266667,
+          "duration": 0.033333
+        },
+        {
+          "index": 359,
+          "pts_raw": 17.3,
+          "time_rel": 17.3,
+          "duration": 0.033333
+        },
+        {
+          "index": 360,
+          "pts_raw": 17.333333,
+          "time_rel": 17.333333,
+          "duration": 0.033333
+        },
+        {
+          "index": 361,
+          "pts_raw": 17.366667,
+          "time_rel": 17.366667,
+          "duration": 0.033333
+        },
+        {
+          "index": 362,
+          "pts_raw": 17.4,
+          "time_rel": 17.4,
+          "duration": 0.033333
+        },
+        {
+          "index": 363,
+          "pts_raw": 17.433333,
+          "time_rel": 17.433333,
+          "duration": 0.033333
+        },
+        {
+          "index": 364,
+          "pts_raw": 17.466667,
+          "time_rel": 17.466667,
+          "duration": 0.033333
+        },
+        {
+          "index": 365,
+          "pts_raw": 17.5,
+          "time_rel": 17.5,
+          "duration": 0.033333
+        },
+        {
+          "index": 366,
+          "pts_raw": 17.533333,
+          "time_rel": 17.533333,
+          "duration": 0.033333
+        },
+        {
+          "index": 367,
+          "pts_raw": 17.566667,
+          "time_rel": 17.566667,
+          "duration": 0.033333
+        },
+        {
+          "index": 368,
+          "pts_raw": 17.6,
+          "time_rel": 17.6,
+          "duration": 0.033333
+        },
+        {
+          "index": 369,
+          "pts_raw": 17.633333,
+          "time_rel": 17.633333,
+          "duration": 0.033333
+        },
+        {
+          "index": 370,
+          "pts_raw": 17.666667,
+          "time_rel": 17.666667,
+          "duration": 0.033333
+        },
+        {
+          "index": 371,
+          "pts_raw": 17.7,
+          "time_rel": 17.7,
+          "duration": 0.033333
+        },
+        {
+          "index": 372,
+          "pts_raw": 17.733333,
+          "time_rel": 17.733333,
+          "duration": 0.033333
+        },
+        {
+          "index": 373,
+          "pts_raw": 17.766667,
+          "time_rel": 17.766667,
+          "duration": 0.033333
+        },
+        {
+          "index": 374,
+          "pts_raw": 17.8,
+          "time_rel": 17.8,
+          "duration": 0.033333
+        },
+        {
+          "index": 375,
+          "pts_raw": 17.833333,
+          "time_rel": 17.833333,
+          "duration": 0.033333
+        },
+        {
+          "index": 376,
+          "pts_raw": 17.866667,
+          "time_rel": 17.866667,
+          "duration": 0.033333
+        },
+        {
+          "index": 377,
+          "pts_raw": 17.9,
+          "time_rel": 17.9,
+          "duration": 0.033333
+        },
+        {
+          "index": 378,
+          "pts_raw": 17.933333,
+          "time_rel": 17.933333,
+          "duration": 0.033333
+        },
+        {
+          "index": 379,
+          "pts_raw": 17.966667,
+          "time_rel": 17.966667,
+          "duration": 0.033333
+        },
+        {
+          "index": 380,
+          "pts_raw": 18.0,
+          "time_rel": 18.0,
+          "duration": 0.033333
+        },
+        {
+          "index": 381,
+          "pts_raw": 18.033333,
+          "time_rel": 18.033333,
+          "duration": 0.033333
+        },
+        {
+          "index": 382,
+          "pts_raw": 18.066667,
+          "time_rel": 18.066667,
+          "duration": 0.033333
+        },
+        {
+          "index": 383,
+          "pts_raw": 18.1,
+          "time_rel": 18.1,
+          "duration": 0.033333
+        },
+        {
+          "index": 384,
+          "pts_raw": 18.133333,
+          "time_rel": 18.133333,
+          "duration": 0.033333
+        },
+        {
+          "index": 385,
+          "pts_raw": 18.166667,
+          "time_rel": 18.166667,
+          "duration": 0.033333
+        },
+        {
+          "index": 386,
+          "pts_raw": 18.2,
+          "time_rel": 18.2,
+          "duration": 0.033333
+        },
+        {
+          "index": 387,
+          "pts_raw": 18.233333,
+          "time_rel": 18.233333,
+          "duration": 0.033333
+        },
+        {
+          "index": 388,
+          "pts_raw": 18.266667,
+          "time_rel": 18.266667,
+          "duration": 0.033333
+        },
+        {
+          "index": 389,
+          "pts_raw": 18.3,
+          "time_rel": 18.3,
+          "duration": 0.033333
+        },
+        {
+          "index": 390,
+          "pts_raw": 18.333333,
+          "time_rel": 18.333333,
+          "duration": 0.033333
+        },
+        {
+          "index": 391,
+          "pts_raw": 18.366667,
+          "time_rel": 18.366667,
+          "duration": 0.033333
+        },
+        {
+          "index": 392,
+          "pts_raw": 18.4,
+          "time_rel": 18.4,
+          "duration": 0.033333
+        },
+        {
+          "index": 393,
+          "pts_raw": 18.433333,
+          "time_rel": 18.433333,
+          "duration": 0.033333
+        },
+        {
+          "index": 394,
+          "pts_raw": 18.466667,
+          "time_rel": 18.466667,
+          "duration": 0.033333
+        },
+        {
+          "index": 395,
+          "pts_raw": 18.5,
+          "time_rel": 18.5,
+          "duration": 0.033333
+        },
+        {
+          "index": 396,
+          "pts_raw": 18.533333,
+          "time_rel": 18.533333,
+          "duration": 0.033333
+        },
+        {
+          "index": 397,
+          "pts_raw": 18.566667,
+          "time_rel": 18.566667,
+          "duration": 0.033333
+        },
+        {
+          "index": 398,
+          "pts_raw": 18.6,
+          "time_rel": 18.6,
+          "duration": 0.033333
+        },
+        {
+          "index": 399,
+          "pts_raw": 18.633333,
+          "time_rel": 18.633333,
+          "duration": 0.033333
+        },
+        {
+          "index": 400,
+          "pts_raw": 18.666667,
+          "time_rel": 18.666667,
+          "duration": 0.033333
+        },
+        {
+          "index": 401,
+          "pts_raw": 18.7,
+          "time_rel": 18.7,
+          "duration": 0.033333
+        },
+        {
+          "index": 402,
+          "pts_raw": 18.733333,
+          "time_rel": 18.733333,
+          "duration": 0.033333
+        },
+        {
+          "index": 403,
+          "pts_raw": 18.766667,
+          "time_rel": 18.766667,
+          "duration": 0.033333
+        },
+        {
+          "index": 404,
+          "pts_raw": 18.8,
+          "time_rel": 18.8,
+          "duration": 0.033333
+        },
+        {
+          "index": 405,
+          "pts_raw": 18.833333,
+          "time_rel": 18.833333,
+          "duration": 0.033333
+        },
+        {
+          "index": 406,
+          "pts_raw": 18.866667,
+          "time_rel": 18.866667,
+          "duration": 0.033333
+        },
+        {
+          "index": 407,
+          "pts_raw": 18.9,
+          "time_rel": 18.9,
+          "duration": 0.033333
+        },
+        {
+          "index": 408,
+          "pts_raw": 18.933333,
+          "time_rel": 18.933333,
+          "duration": 0.033333
+        },
+        {
+          "index": 409,
+          "pts_raw": 18.966667,
+          "time_rel": 18.966667,
+          "duration": 0.033333
+        },
+        {
+          "index": 410,
+          "pts_raw": 19.0,
+          "time_rel": 19.0,
+          "duration": 0.033333
+        },
+        {
+          "index": 411,
+          "pts_raw": 19.033333,
+          "time_rel": 19.033333,
+          "duration": 0.033333
+        },
+        {
+          "index": 412,
+          "pts_raw": 19.066667,
+          "time_rel": 19.066667,
+          "duration": 0.033333
+        },
+        {
+          "index": 413,
+          "pts_raw": 19.1,
+          "time_rel": 19.1,
+          "duration": 0.033333
+        },
+        {
+          "index": 414,
+          "pts_raw": 19.133333,
+          "time_rel": 19.133333,
+          "duration": 0.033333
+        },
+        {
+          "index": 415,
+          "pts_raw": 19.166667,
+          "time_rel": 19.166667,
+          "duration": 0.033333
+        },
+        {
+          "index": 416,
+          "pts_raw": 19.2,
+          "time_rel": 19.2,
+          "duration": 0.033333
+        },
+        {
+          "index": 417,
+          "pts_raw": 19.233333,
+          "time_rel": 19.233333,
+          "duration": 0.033333
+        },
+        {
+          "index": 418,
+          "pts_raw": 19.266667,
+          "time_rel": 19.266667,
+          "duration": 0.033333
+        },
+        {
+          "index": 419,
+          "pts_raw": 19.3,
+          "time_rel": 19.3,
+          "duration": 0.033333
+        },
+        {
+          "index": 420,
+          "pts_raw": 19.333333,
+          "time_rel": 19.333333,
+          "duration": 0.033333
+        },
+        {
+          "index": 421,
+          "pts_raw": 19.366667,
+          "time_rel": 19.366667,
+          "duration": 0.033333
+        },
+        {
+          "index": 422,
+          "pts_raw": 19.4,
+          "time_rel": 19.4,
+          "duration": 0.033333
+        },
+        {
+          "index": 423,
+          "pts_raw": 19.433333,
+          "time_rel": 19.433333,
+          "duration": 0.033333
+        },
+        {
+          "index": 424,
+          "pts_raw": 19.466667,
+          "time_rel": 19.466667,
+          "duration": 0.033333
+        },
+        {
+          "index": 425,
+          "pts_raw": 19.5,
+          "time_rel": 19.5,
+          "duration": 0.033333
+        },
+        {
+          "index": 426,
+          "pts_raw": 19.533333,
+          "time_rel": 19.533333,
+          "duration": 0.033333
+        },
+        {
+          "index": 427,
+          "pts_raw": 19.566667,
+          "time_rel": 19.566667,
+          "duration": 0.033333
+        },
+        {
+          "index": 428,
+          "pts_raw": 19.6,
+          "time_rel": 19.6,
+          "duration": 0.033333
+        },
+        {
+          "index": 429,
+          "pts_raw": 19.633333,
+          "time_rel": 19.633333,
+          "duration": 0.033333
+        },
+        {
+          "index": 430,
+          "pts_raw": 19.666667,
+          "time_rel": 19.666667,
+          "duration": 0.033333
+        },
+        {
+          "index": 431,
+          "pts_raw": 19.7,
+          "time_rel": 19.7,
+          "duration": 0.033333
+        },
+        {
+          "index": 432,
+          "pts_raw": 19.733333,
+          "time_rel": 19.733333,
+          "duration": 0.033333
+        },
+        {
+          "index": 433,
+          "pts_raw": 19.766667,
+          "time_rel": 19.766667,
+          "duration": 0.033333
+        },
+        {
+          "index": 434,
+          "pts_raw": 19.8,
+          "time_rel": 19.8,
+          "duration": 0.033333
+        },
+        {
+          "index": 435,
+          "pts_raw": 19.833333,
+          "time_rel": 19.833333,
+          "duration": 0.033333
+        },
+        {
+          "index": 436,
+          "pts_raw": 19.866667,
+          "time_rel": 19.866667,
+          "duration": 0.033333
+        },
+        {
+          "index": 437,
+          "pts_raw": 19.9,
+          "time_rel": 19.9,
+          "duration": 0.033333
+        },
+        {
+          "index": 438,
+          "pts_raw": 19.933333,
+          "time_rel": 19.933333,
+          "duration": 0.033333
+        },
+        {
+          "index": 439,
+          "pts_raw": 19.966667,
+          "time_rel": 19.966667,
+          "duration": 0.033333
+        },
+        {
+          "index": 440,
+          "pts_raw": 20.0,
+          "time_rel": 20.0,
+          "duration": 0.033333
+        },
+        {
+          "index": 441,
+          "pts_raw": 20.033333,
+          "time_rel": 20.033333,
+          "duration": 0.033333
+        },
+        {
+          "index": 442,
+          "pts_raw": 20.066667,
+          "time_rel": 20.066667,
+          "duration": 0.033333
+        },
+        {
+          "index": 443,
+          "pts_raw": 20.1,
+          "time_rel": 20.1,
+          "duration": 0.033333
+        },
+        {
+          "index": 444,
+          "pts_raw": 20.133333,
+          "time_rel": 20.133333,
+          "duration": 0.033333
+        },
+        {
+          "index": 445,
+          "pts_raw": 20.166667,
+          "time_rel": 20.166667,
+          "duration": 0.033333
+        },
+        {
+          "index": 446,
+          "pts_raw": 20.2,
+          "time_rel": 20.2,
+          "duration": 0.033333
+        },
+        {
+          "index": 447,
+          "pts_raw": 20.233333,
+          "time_rel": 20.233333,
+          "duration": 0.033333
+        },
+        {
+          "index": 448,
+          "pts_raw": 20.266667,
+          "time_rel": 20.266667,
+          "duration": 0.033333
+        },
+        {
+          "index": 449,
+          "pts_raw": 20.3,
+          "time_rel": 20.3,
+          "duration": 0.033333
+        },
+        {
+          "index": 450,
+          "pts_raw": 20.333333,
+          "time_rel": 20.333333,
+          "duration": 0.033333
+        },
+        {
+          "index": 451,
+          "pts_raw": 20.366667,
+          "time_rel": 20.366667,
+          "duration": 0.033333
+        },
+        {
+          "index": 452,
+          "pts_raw": 20.4,
+          "time_rel": 20.4,
+          "duration": 0.033333
+        },
+        {
+          "index": 453,
+          "pts_raw": 20.433333,
+          "time_rel": 20.433333,
+          "duration": 0.033333
+        },
+        {
+          "index": 454,
+          "pts_raw": 20.466667,
+          "time_rel": 20.466667,
+          "duration": 0.033333
+        },
+        {
+          "index": 455,
+          "pts_raw": 20.5,
+          "time_rel": 20.5,
+          "duration": 0.033333
+        },
+        {
+          "index": 456,
+          "pts_raw": 20.533333,
+          "time_rel": 20.533333,
+          "duration": 0.033333
+        },
+        {
+          "index": 457,
+          "pts_raw": 20.566667,
+          "time_rel": 20.566667,
+          "duration": 0.033333
+        },
+        {
+          "index": 458,
+          "pts_raw": 20.6,
+          "time_rel": 20.6,
+          "duration": 0.033333
+        },
+        {
+          "index": 459,
+          "pts_raw": 20.633333,
+          "time_rel": 20.633333,
+          "duration": 0.033333
+        },
+        {
+          "index": 460,
+          "pts_raw": 20.666667,
+          "time_rel": 20.666667,
+          "duration": 0.033333
+        },
+        {
+          "index": 461,
+          "pts_raw": 20.7,
+          "time_rel": 20.7,
+          "duration": 0.033333
+        },
+        {
+          "index": 462,
+          "pts_raw": 20.733333,
+          "time_rel": 20.733333,
+          "duration": 0.033333
+        },
+        {
+          "index": 463,
+          "pts_raw": 20.766667,
+          "time_rel": 20.766667,
+          "duration": 0.033333
+        },
+        {
+          "index": 464,
+          "pts_raw": 20.8,
+          "time_rel": 20.8,
+          "duration": 0.033333
+        },
+        {
+          "index": 465,
+          "pts_raw": 20.833333,
+          "time_rel": 20.833333,
+          "duration": 0.033333
+        },
+        {
+          "index": 466,
+          "pts_raw": 20.866667,
+          "time_rel": 20.866667,
+          "duration": 0.033333
+        },
+        {
+          "index": 467,
+          "pts_raw": 20.9,
+          "time_rel": 20.9,
+          "duration": 0.033333
+        },
+        {
+          "index": 468,
+          "pts_raw": 20.933333,
+          "time_rel": 20.933333,
+          "duration": 0.033333
+        },
+        {
+          "index": 469,
+          "pts_raw": 20.966667,
+          "time_rel": 20.966667,
+          "duration": 0.033333
+        },
+        {
+          "index": 470,
+          "pts_raw": 21.0,
+          "time_rel": 21.0,
+          "duration": 0.033333
+        },
+        {
+          "index": 471,
+          "pts_raw": 21.033333,
+          "time_rel": 21.033333,
+          "duration": 0.033333
+        },
+        {
+          "index": 472,
+          "pts_raw": 21.066667,
+          "time_rel": 21.066667,
+          "duration": 0.033333
+        },
+        {
+          "index": 473,
+          "pts_raw": 21.1,
+          "time_rel": 21.1,
+          "duration": 0.033333
+        },
+        {
+          "index": 474,
+          "pts_raw": 21.133333,
+          "time_rel": 21.133333,
+          "duration": 0.033333
+        },
+        {
+          "index": 475,
+          "pts_raw": 21.166667,
+          "time_rel": 21.166667,
+          "duration": 0.033333
+        },
+        {
+          "index": 476,
+          "pts_raw": 21.2,
+          "time_rel": 21.2,
+          "duration": 0.033333
+        },
+        {
+          "index": 477,
+          "pts_raw": 21.233333,
+          "time_rel": 21.233333,
+          "duration": 0.033333
+        },
+        {
+          "index": 478,
+          "pts_raw": 21.266667,
+          "time_rel": 21.266667,
+          "duration": 0.033333
+        },
+        {
+          "index": 479,
+          "pts_raw": 21.3,
+          "time_rel": 21.3,
+          "duration": 0.033333
+        },
+        {
+          "index": 480,
+          "pts_raw": 21.333333,
+          "time_rel": 21.333333,
+          "duration": 0.033333
+        },
+        {
+          "index": 481,
+          "pts_raw": 21.366667,
+          "time_rel": 21.366667,
+          "duration": 0.033333
+        },
+        {
+          "index": 482,
+          "pts_raw": 21.4,
+          "time_rel": 21.4,
+          "duration": 0.033333
+        },
+        {
+          "index": 483,
+          "pts_raw": 21.433333,
+          "time_rel": 21.433333,
+          "duration": 0.033333
+        },
+        {
+          "index": 484,
+          "pts_raw": 21.466667,
+          "time_rel": 21.466667,
+          "duration": 0.033333
+        },
+        {
+          "index": 485,
+          "pts_raw": 21.5,
+          "time_rel": 21.5,
+          "duration": 0.033333
+        },
+        {
+          "index": 486,
+          "pts_raw": 21.533333,
+          "time_rel": 21.533333,
+          "duration": 0.033333
+        },
+        {
+          "index": 487,
+          "pts_raw": 21.566667,
+          "time_rel": 21.566667,
+          "duration": 0.033333
+        },
+        {
+          "index": 488,
+          "pts_raw": 21.6,
+          "time_rel": 21.6,
+          "duration": 0.033333
+        },
+        {
+          "index": 489,
+          "pts_raw": 21.633333,
+          "time_rel": 21.633333,
+          "duration": 0.033333
+        },
+        {
+          "index": 490,
+          "pts_raw": 21.666667,
+          "time_rel": 21.666667,
+          "duration": 0.033333
+        },
+        {
+          "index": 491,
+          "pts_raw": 21.7,
+          "time_rel": 21.7,
+          "duration": 0.033333
+        },
+        {
+          "index": 492,
+          "pts_raw": 21.733333,
+          "time_rel": 21.733333,
+          "duration": 0.033333
+        },
+        {
+          "index": 493,
+          "pts_raw": 21.766667,
+          "time_rel": 21.766667,
+          "duration": 0.033333
+        },
+        {
+          "index": 494,
+          "pts_raw": 21.8,
+          "time_rel": 21.8,
+          "duration": 0.033333
+        },
+        {
+          "index": 495,
+          "pts_raw": 21.833333,
+          "time_rel": 21.833333,
+          "duration": 0.033333
+        },
+        {
+          "index": 496,
+          "pts_raw": 21.866667,
+          "time_rel": 21.866667,
+          "duration": 0.033333
+        },
+        {
+          "index": 497,
+          "pts_raw": 21.9,
+          "time_rel": 21.9,
+          "duration": 0.033333
+        },
+        {
+          "index": 498,
+          "pts_raw": 21.933333,
+          "time_rel": 21.933333,
+          "duration": 0.033333
+        },
+        {
+          "index": 499,
+          "pts_raw": 21.966667,
+          "time_rel": 21.966667,
+          "duration": 0.033333
+        },
+        {
+          "index": 500,
+          "pts_raw": 22.0,
+          "time_rel": 22.0,
+          "duration": 0.033333
+        },
+        {
+          "index": 501,
+          "pts_raw": 22.033333,
+          "time_rel": 22.033333,
+          "duration": 0.033333
+        },
+        {
+          "index": 502,
+          "pts_raw": 22.066667,
+          "time_rel": 22.066667,
+          "duration": 0.033333
+        },
+        {
+          "index": 503,
+          "pts_raw": 22.1,
+          "time_rel": 22.1,
+          "duration": 0.033333
+        },
+        {
+          "index": 504,
+          "pts_raw": 22.133333,
+          "time_rel": 22.133333,
+          "duration": 0.033333
+        },
+        {
+          "index": 505,
+          "pts_raw": 22.166667,
+          "time_rel": 22.166667,
+          "duration": 0.033333
+        },
+        {
+          "index": 506,
+          "pts_raw": 22.2,
+          "time_rel": 22.2,
+          "duration": 0.033333
+        },
+        {
+          "index": 507,
+          "pts_raw": 22.233333,
+          "time_rel": 22.233333,
+          "duration": 0.033333
+        },
+        {
+          "index": 508,
+          "pts_raw": 22.266667,
+          "time_rel": 22.266667,
+          "duration": 0.033333
+        },
+        {
+          "index": 509,
+          "pts_raw": 22.3,
+          "time_rel": 22.3,
+          "duration": 0.033333
+        },
+        {
+          "index": 510,
+          "pts_raw": 22.333333,
+          "time_rel": 22.333333,
+          "duration": 0.033333
+        },
+        {
+          "index": 511,
+          "pts_raw": 22.366667,
+          "time_rel": 22.366667,
+          "duration": 0.033333
+        },
+        {
+          "index": 512,
+          "pts_raw": 22.4,
+          "time_rel": 22.4,
+          "duration": 0.033333
+        },
+        {
+          "index": 513,
+          "pts_raw": 22.433333,
+          "time_rel": 22.433333,
+          "duration": 0.033333
+        },
+        {
+          "index": 514,
+          "pts_raw": 22.466667,
+          "time_rel": 22.466667,
+          "duration": 0.033333
+        },
+        {
+          "index": 515,
+          "pts_raw": 22.5,
+          "time_rel": 22.5,
+          "duration": 0.033333
+        },
+        {
+          "index": 516,
+          "pts_raw": 22.533333,
+          "time_rel": 22.533333,
+          "duration": 0.033333
+        },
+        {
+          "index": 517,
+          "pts_raw": 22.566667,
+          "time_rel": 22.566667,
+          "duration": 0.033333
+        },
+        {
+          "index": 518,
+          "pts_raw": 22.6,
+          "time_rel": 22.6,
+          "duration": 0.033333
+        },
+        {
+          "index": 519,
+          "pts_raw": 22.633333,
+          "time_rel": 22.633333,
+          "duration": 0.033333
+        },
+        {
+          "index": 520,
+          "pts_raw": 22.666667,
+          "time_rel": 22.666667,
+          "duration": 0.033333
+        },
+        {
+          "index": 521,
+          "pts_raw": 22.7,
+          "time_rel": 22.7,
+          "duration": 0.033333
+        },
+        {
+          "index": 522,
+          "pts_raw": 22.733333,
+          "time_rel": 22.733333,
+          "duration": 0.033333
+        },
+        {
+          "index": 523,
+          "pts_raw": 22.766667,
+          "time_rel": 22.766667,
+          "duration": 0.033333
+        },
+        {
+          "index": 524,
+          "pts_raw": 22.8,
+          "time_rel": 22.8,
+          "duration": 0.033333
+        },
+        {
+          "index": 525,
+          "pts_raw": 22.833333,
+          "time_rel": 22.833333,
+          "duration": 0.033333
+        },
+        {
+          "index": 526,
+          "pts_raw": 22.866667,
+          "time_rel": 22.866667,
+          "duration": 0.033333
+        },
+        {
+          "index": 527,
+          "pts_raw": 22.9,
+          "time_rel": 22.9,
+          "duration": 0.033333
+        },
+        {
+          "index": 528,
+          "pts_raw": 22.933333,
+          "time_rel": 22.933333,
+          "duration": 0.033333
+        },
+        {
+          "index": 529,
+          "pts_raw": 22.966667,
+          "time_rel": 22.966667,
+          "duration": 0.033333
+        },
+        {
+          "index": 530,
+          "pts_raw": 23.0,
+          "time_rel": 23.0,
+          "duration": 0.033333
+        },
+        {
+          "index": 531,
+          "pts_raw": 23.033333,
+          "time_rel": 23.033333,
+          "duration": 0.033333
+        },
+        {
+          "index": 532,
+          "pts_raw": 23.066667,
+          "time_rel": 23.066667,
+          "duration": 0.033333
+        },
+        {
+          "index": 533,
+          "pts_raw": 23.1,
+          "time_rel": 23.1,
+          "duration": 0.033333
+        },
+        {
+          "index": 534,
+          "pts_raw": 23.133333,
+          "time_rel": 23.133333,
+          "duration": 0.033333
+        },
+        {
+          "index": 535,
+          "pts_raw": 23.166667,
+          "time_rel": 23.166667,
+          "duration": 0.033333
+        },
+        {
+          "index": 536,
+          "pts_raw": 23.2,
+          "time_rel": 23.2,
+          "duration": 0.033333
+        },
+        {
+          "index": 537,
+          "pts_raw": 23.233333,
+          "time_rel": 23.233333,
+          "duration": 0.033333
+        },
+        {
+          "index": 538,
+          "pts_raw": 23.266667,
+          "time_rel": 23.266667,
+          "duration": 0.033333
+        },
+        {
+          "index": 539,
+          "pts_raw": 23.3,
+          "time_rel": 23.3,
+          "duration": 0.033333
+        },
+        {
+          "index": 540,
+          "pts_raw": 23.333333,
+          "time_rel": 23.333333,
+          "duration": 0.033333
+        },
+        {
+          "index": 541,
+          "pts_raw": 23.366667,
+          "time_rel": 23.366667,
+          "duration": 0.033333
+        },
+        {
+          "index": 542,
+          "pts_raw": 23.4,
+          "time_rel": 23.4,
+          "duration": 0.033333
+        },
+        {
+          "index": 543,
+          "pts_raw": 23.433333,
+          "time_rel": 23.433333,
+          "duration": 0.033333
+        },
+        {
+          "index": 544,
+          "pts_raw": 23.466667,
+          "time_rel": 23.466667,
+          "duration": 0.033333
+        },
+        {
+          "index": 545,
+          "pts_raw": 23.5,
+          "time_rel": 23.5,
+          "duration": 0.033333
+        },
+        {
+          "index": 546,
+          "pts_raw": 23.533333,
+          "time_rel": 23.533333,
+          "duration": 0.033333
+        },
+        {
+          "index": 547,
+          "pts_raw": 23.566667,
+          "time_rel": 23.566667,
+          "duration": 0.033333
+        },
+        {
+          "index": 548,
+          "pts_raw": 23.6,
+          "time_rel": 23.6,
+          "duration": 0.033333
+        },
+        {
+          "index": 549,
+          "pts_raw": 23.633333,
+          "time_rel": 23.633333,
+          "duration": 0.033333
+        },
+        {
+          "index": 550,
+          "pts_raw": 23.666667,
+          "time_rel": 23.666667,
+          "duration": 0.033333
+        },
+        {
+          "index": 551,
+          "pts_raw": 23.7,
+          "time_rel": 23.7,
+          "duration": 0.033333
+        },
+        {
+          "index": 552,
+          "pts_raw": 23.733333,
+          "time_rel": 23.733333,
+          "duration": 0.033333
+        },
+        {
+          "index": 553,
+          "pts_raw": 23.766667,
+          "time_rel": 23.766667,
+          "duration": 0.033333
+        },
+        {
+          "index": 554,
+          "pts_raw": 23.8,
+          "time_rel": 23.8,
+          "duration": 0.033333
+        },
+        {
+          "index": 555,
+          "pts_raw": 23.833333,
+          "time_rel": 23.833333,
+          "duration": 0.033333
+        },
+        {
+          "index": 556,
+          "pts_raw": 23.866667,
+          "time_rel": 23.866667,
+          "duration": 0.033333
+        },
+        {
+          "index": 557,
+          "pts_raw": 23.9,
+          "time_rel": 23.9,
+          "duration": 0.033333
+        },
+        {
+          "index": 558,
+          "pts_raw": 23.933333,
+          "time_rel": 23.933333,
+          "duration": 0.033333
+        },
+        {
+          "index": 559,
+          "pts_raw": 23.966667,
+          "time_rel": 23.966667,
+          "duration": 0.033333
+        },
+        {
+          "index": 560,
+          "pts_raw": 24.0,
+          "time_rel": 24.0,
+          "duration": 0.033333
+        },
+        {
+          "index": 561,
+          "pts_raw": 24.033333,
+          "time_rel": 24.033333,
+          "duration": 0.033333
+        },
+        {
+          "index": 562,
+          "pts_raw": 24.066667,
+          "time_rel": 24.066667,
+          "duration": 0.033333
+        },
+        {
+          "index": 563,
+          "pts_raw": 24.1,
+          "time_rel": 24.1,
+          "duration": 0.033333
+        },
+        {
+          "index": 564,
+          "pts_raw": 24.133333,
+          "time_rel": 24.133333,
+          "duration": 0.033333
+        },
+        {
+          "index": 565,
+          "pts_raw": 24.166667,
+          "time_rel": 24.166667,
+          "duration": 0.033333
+        },
+        {
+          "index": 566,
+          "pts_raw": 24.2,
+          "time_rel": 24.2,
+          "duration": 0.033333
+        },
+        {
+          "index": 567,
+          "pts_raw": 24.233333,
+          "time_rel": 24.233333,
+          "duration": 0.033333
+        },
+        {
+          "index": 568,
+          "pts_raw": 24.266667,
+          "time_rel": 24.266667,
+          "duration": 0.033333
+        },
+        {
+          "index": 569,
+          "pts_raw": 24.3,
+          "time_rel": 24.3,
+          "duration": 0.033333
+        },
+        {
+          "index": 570,
+          "pts_raw": 24.333333,
+          "time_rel": 24.333333,
+          "duration": 0.033333
+        },
+        {
+          "index": 571,
+          "pts_raw": 24.366667,
+          "time_rel": 24.366667,
+          "duration": 0.033333
+        },
+        {
+          "index": 572,
+          "pts_raw": 24.4,
+          "time_rel": 24.4,
+          "duration": 0.033333
+        },
+        {
+          "index": 573,
+          "pts_raw": 24.433333,
+          "time_rel": 24.433333,
+          "duration": 0.033333
+        },
+        {
+          "index": 574,
+          "pts_raw": 24.466667,
+          "time_rel": 24.466667,
+          "duration": 0.033333
+        },
+        {
+          "index": 575,
+          "pts_raw": 24.5,
+          "time_rel": 24.5,
+          "duration": 0.033333
+        },
+        {
+          "index": 576,
+          "pts_raw": 24.533333,
+          "time_rel": 24.533333,
+          "duration": 0.033333
+        },
+        {
+          "index": 577,
+          "pts_raw": 24.566667,
+          "time_rel": 24.566667,
+          "duration": 0.033333
+        },
+        {
+          "index": 578,
+          "pts_raw": 24.6,
+          "time_rel": 24.6,
+          "duration": 0.033333
+        },
+        {
+          "index": 579,
+          "pts_raw": 24.633333,
+          "time_rel": 24.633333,
+          "duration": 0.033333
+        },
+        {
+          "index": 580,
+          "pts_raw": 24.666667,
+          "time_rel": 24.666667,
+          "duration": 0.033333
+        },
+        {
+          "index": 581,
+          "pts_raw": 24.7,
+          "time_rel": 24.7,
+          "duration": 0.033333
+        },
+        {
+          "index": 582,
+          "pts_raw": 24.733333,
+          "time_rel": 24.733333,
+          "duration": 0.033333
+        },
+        {
+          "index": 583,
+          "pts_raw": 24.766667,
+          "time_rel": 24.766667,
+          "duration": 0.033333
+        },
+        {
+          "index": 584,
+          "pts_raw": 24.8,
+          "time_rel": 24.8,
+          "duration": 0.033333
+        },
+        {
+          "index": 585,
+          "pts_raw": 24.833333,
+          "time_rel": 24.833333,
+          "duration": 0.033333
+        },
+        {
+          "index": 586,
+          "pts_raw": 24.866667,
+          "time_rel": 24.866667,
+          "duration": 0.033333
+        },
+        {
+          "index": 587,
+          "pts_raw": 24.9,
+          "time_rel": 24.9,
+          "duration": 0.033333
+        },
+        {
+          "index": 588,
+          "pts_raw": 24.933333,
+          "time_rel": 24.933333,
+          "duration": 0.033333
+        },
+        {
+          "index": 589,
+          "pts_raw": 24.966667,
+          "time_rel": 24.966667,
+          "duration": 0.033333
+        },
+        {
+          "index": 590,
+          "pts_raw": 25.0,
+          "time_rel": 25.0,
+          "duration": 0.058333
+        },
+        {
+          "index": 591,
+          "pts_raw": 25.058333,
+          "time_rel": 25.058333,
+          "duration": 0.05
+        },
+        {
+          "index": 592,
+          "pts_raw": 25.108333,
+          "time_rel": 25.108333,
+          "duration": 0.041667
+        },
+        {
+          "index": 593,
+          "pts_raw": 25.15,
+          "time_rel": 25.15,
+          "duration": 0.05
+        },
+        {
+          "index": 594,
+          "pts_raw": 25.2,
+          "time_rel": 25.2,
+          "duration": 0.058333
+        },
+        {
+          "index": 595,
+          "pts_raw": 25.258333,
+          "time_rel": 25.258333,
+          "duration": 0.05
+        },
+        {
+          "index": 596,
+          "pts_raw": 25.308333,
+          "time_rel": 25.308333,
+          "duration": 0.041667
+        },
+        {
+          "index": 597,
+          "pts_raw": 25.35,
+          "time_rel": 25.35,
+          "duration": 0.05
+        },
+        {
+          "index": 598,
+          "pts_raw": 25.4,
+          "time_rel": 25.4,
+          "duration": 0.058333
+        },
+        {
+          "index": 599,
+          "pts_raw": 25.458333,
+          "time_rel": 25.458333,
+          "duration": 0.05
+        },
+        {
+          "index": 600,
+          "pts_raw": 25.508333,
+          "time_rel": 25.508333,
+          "duration": 0.041667
+        },
+        {
+          "index": 601,
+          "pts_raw": 25.55,
+          "time_rel": 25.55,
+          "duration": 0.05
+        },
+        {
+          "index": 602,
+          "pts_raw": 25.6,
+          "time_rel": 25.6,
+          "duration": 0.058333
+        },
+        {
+          "index": 603,
+          "pts_raw": 25.658333,
+          "time_rel": 25.658333,
+          "duration": 0.05
+        },
+        {
+          "index": 604,
+          "pts_raw": 25.708333,
+          "time_rel": 25.708333,
+          "duration": 0.041667
+        },
+        {
+          "index": 605,
+          "pts_raw": 25.75,
+          "time_rel": 25.75,
+          "duration": 0.05
+        },
+        {
+          "index": 606,
+          "pts_raw": 25.8,
+          "time_rel": 25.8,
+          "duration": 0.058333
+        },
+        {
+          "index": 607,
+          "pts_raw": 25.858333,
+          "time_rel": 25.858333,
+          "duration": 0.05
+        },
+        {
+          "index": 608,
+          "pts_raw": 25.908333,
+          "time_rel": 25.908333,
+          "duration": 0.041667
+        },
+        {
+          "index": 609,
+          "pts_raw": 25.95,
+          "time_rel": 25.95,
+          "duration": 0.05
+        },
+        {
+          "index": 610,
+          "pts_raw": 26.0,
+          "time_rel": 26.0,
+          "duration": 0.058333
+        },
+        {
+          "index": 611,
+          "pts_raw": 26.058333,
+          "time_rel": 26.058333,
+          "duration": 0.05
+        },
+        {
+          "index": 612,
+          "pts_raw": 26.108333,
+          "time_rel": 26.108333,
+          "duration": 0.041667
+        },
+        {
+          "index": 613,
+          "pts_raw": 26.15,
+          "time_rel": 26.15,
+          "duration": 0.05
+        },
+        {
+          "index": 614,
+          "pts_raw": 26.2,
+          "time_rel": 26.2,
+          "duration": 0.058333
+        },
+        {
+          "index": 615,
+          "pts_raw": 26.258333,
+          "time_rel": 26.258333,
+          "duration": 0.05
+        },
+        {
+          "index": 616,
+          "pts_raw": 26.308333,
+          "time_rel": 26.308333,
+          "duration": 0.041667
+        },
+        {
+          "index": 617,
+          "pts_raw": 26.35,
+          "time_rel": 26.35,
+          "duration": 0.05
+        },
+        {
+          "index": 618,
+          "pts_raw": 26.4,
+          "time_rel": 26.4,
+          "duration": 0.058333
+        },
+        {
+          "index": 619,
+          "pts_raw": 26.458333,
+          "time_rel": 26.458333,
+          "duration": 0.05
+        },
+        {
+          "index": 620,
+          "pts_raw": 26.508333,
+          "time_rel": 26.508333,
+          "duration": 0.041667
+        },
+        {
+          "index": 621,
+          "pts_raw": 26.55,
+          "time_rel": 26.55,
+          "duration": 0.05
+        },
+        {
+          "index": 622,
+          "pts_raw": 26.6,
+          "time_rel": 26.6,
+          "duration": 0.058333
+        },
+        {
+          "index": 623,
+          "pts_raw": 26.658333,
+          "time_rel": 26.658333,
+          "duration": 0.05
+        },
+        {
+          "index": 624,
+          "pts_raw": 26.708333,
+          "time_rel": 26.708333,
+          "duration": 0.041667
+        },
+        {
+          "index": 625,
+          "pts_raw": 26.75,
+          "time_rel": 26.75,
+          "duration": 0.05
+        },
+        {
+          "index": 626,
+          "pts_raw": 26.8,
+          "time_rel": 26.8,
+          "duration": 0.058333
+        },
+        {
+          "index": 627,
+          "pts_raw": 26.858333,
+          "time_rel": 26.858333,
+          "duration": 0.05
+        },
+        {
+          "index": 628,
+          "pts_raw": 26.908333,
+          "time_rel": 26.908333,
+          "duration": 0.041667
+        },
+        {
+          "index": 629,
+          "pts_raw": 26.95,
+          "time_rel": 26.95,
+          "duration": 0.05
+        },
+        {
+          "index": 630,
+          "pts_raw": 27.0,
+          "time_rel": 27.0,
+          "duration": 0.058333
+        },
+        {
+          "index": 631,
+          "pts_raw": 27.058333,
+          "time_rel": 27.058333,
+          "duration": 0.05
+        },
+        {
+          "index": 632,
+          "pts_raw": 27.108333,
+          "time_rel": 27.108333,
+          "duration": 0.041667
+        },
+        {
+          "index": 633,
+          "pts_raw": 27.15,
+          "time_rel": 27.15,
+          "duration": 0.05
+        },
+        {
+          "index": 634,
+          "pts_raw": 27.2,
+          "time_rel": 27.2,
+          "duration": 0.058333
+        },
+        {
+          "index": 635,
+          "pts_raw": 27.258333,
+          "time_rel": 27.258333,
+          "duration": 0.05
+        },
+        {
+          "index": 636,
+          "pts_raw": 27.308333,
+          "time_rel": 27.308333,
+          "duration": 0.041667
+        },
+        {
+          "index": 637,
+          "pts_raw": 27.35,
+          "time_rel": 27.35,
+          "duration": 0.05
+        },
+        {
+          "index": 638,
+          "pts_raw": 27.4,
+          "time_rel": 27.4,
+          "duration": 0.058333
+        },
+        {
+          "index": 639,
+          "pts_raw": 27.458333,
+          "time_rel": 27.458333,
+          "duration": 0.05
+        },
+        {
+          "index": 640,
+          "pts_raw": 27.508333,
+          "time_rel": 27.508333,
+          "duration": 0.041667
+        },
+        {
+          "index": 641,
+          "pts_raw": 27.55,
+          "time_rel": 27.55,
+          "duration": 0.05
+        },
+        {
+          "index": 642,
+          "pts_raw": 27.6,
+          "time_rel": 27.6,
+          "duration": 0.058333
+        },
+        {
+          "index": 643,
+          "pts_raw": 27.658333,
+          "time_rel": 27.658333,
+          "duration": 0.05
+        },
+        {
+          "index": 644,
+          "pts_raw": 27.708333,
+          "time_rel": 27.708333,
+          "duration": 0.041667
+        },
+        {
+          "index": 645,
+          "pts_raw": 27.75,
+          "time_rel": 27.75,
+          "duration": 0.05
+        },
+        {
+          "index": 646,
+          "pts_raw": 27.8,
+          "time_rel": 27.8,
+          "duration": 0.058333
+        },
+        {
+          "index": 647,
+          "pts_raw": 27.858333,
+          "time_rel": 27.858333,
+          "duration": 0.05
+        },
+        {
+          "index": 648,
+          "pts_raw": 27.908333,
+          "time_rel": 27.908333,
+          "duration": 0.041667
+        },
+        {
+          "index": 649,
+          "pts_raw": 27.95,
+          "time_rel": 27.95,
+          "duration": 0.05
+        },
+        {
+          "index": 650,
+          "pts_raw": 28.0,
+          "time_rel": 28.0,
+          "duration": 0.058333
+        },
+        {
+          "index": 651,
+          "pts_raw": 28.058333,
+          "time_rel": 28.058333,
+          "duration": 0.05
+        },
+        {
+          "index": 652,
+          "pts_raw": 28.108333,
+          "time_rel": 28.108333,
+          "duration": 0.041667
+        },
+        {
+          "index": 653,
+          "pts_raw": 28.15,
+          "time_rel": 28.15,
+          "duration": 0.05
+        },
+        {
+          "index": 654,
+          "pts_raw": 28.2,
+          "time_rel": 28.2,
+          "duration": 0.058333
+        },
+        {
+          "index": 655,
+          "pts_raw": 28.258333,
+          "time_rel": 28.258333,
+          "duration": 0.05
+        },
+        {
+          "index": 656,
+          "pts_raw": 28.308333,
+          "time_rel": 28.308333,
+          "duration": 0.041667
+        },
+        {
+          "index": 657,
+          "pts_raw": 28.35,
+          "time_rel": 28.35,
+          "duration": 0.05
+        },
+        {
+          "index": 658,
+          "pts_raw": 28.4,
+          "time_rel": 28.4,
+          "duration": 0.058333
+        },
+        {
+          "index": 659,
+          "pts_raw": 28.458333,
+          "time_rel": 28.458333,
+          "duration": 0.05
+        },
+        {
+          "index": 660,
+          "pts_raw": 28.508333,
+          "time_rel": 28.508333,
+          "duration": 0.041667
+        },
+        {
+          "index": 661,
+          "pts_raw": 28.55,
+          "time_rel": 28.55,
+          "duration": 0.05
+        },
+        {
+          "index": 662,
+          "pts_raw": 28.6,
+          "time_rel": 28.6,
+          "duration": 0.058333
+        },
+        {
+          "index": 663,
+          "pts_raw": 28.658333,
+          "time_rel": 28.658333,
+          "duration": 0.05
+        },
+        {
+          "index": 664,
+          "pts_raw": 28.708333,
+          "time_rel": 28.708333,
+          "duration": 0.041667
+        },
+        {
+          "index": 665,
+          "pts_raw": 28.75,
+          "time_rel": 28.75,
+          "duration": 0.05
+        },
+        {
+          "index": 666,
+          "pts_raw": 28.8,
+          "time_rel": 28.8,
+          "duration": 0.058333
+        },
+        {
+          "index": 667,
+          "pts_raw": 28.858333,
+          "time_rel": 28.858333,
+          "duration": 0.05
+        },
+        {
+          "index": 668,
+          "pts_raw": 28.908333,
+          "time_rel": 28.908333,
+          "duration": 0.041667
+        },
+        {
+          "index": 669,
+          "pts_raw": 28.95,
+          "time_rel": 28.95,
+          "duration": 0.008333
+        }
+      ]
+    },
+    "coordinate": "rel",
+    "coordinate_label": "相对首帧时间轴",
+    "program_duration": 30.0,
+    "chapters_input": [
+      {
+        "id": "ch_open",
+        "title": "开场·序曲：灯光亮起 \"第一幕\" & 掌声 <Live> ✨",
+        "start": 0.0,
+        "end": 6.0,
+        "order": 0
+      },
+      {
+        "id": "ch_open_card",
+        "title": "同帧双标题：演出存档 / Archive Card",
+        "start": 0.0,
+        "end": 2.0,
+        "order": 1
+      },
+      {
+        "id": "ch_host",
+        "title": "主持人登场：欢迎来到今晚的存档场",
+        "start": 6.0,
+        "end": 12.0,
+        "order": 2
+      },
+      {
+        "id": "ch_encore",
+        "title": "返场特写：掌声里的特写镜头",
+        "start": 12.0,
+        "end": 18.0,
+        "order": 3
+      },
+      {
+        "id": "ch_rep_end",
+        "title": "重放末帧：特写定格（末帧边界）",
+        "start": 15.95,
+        "end": 16.0,
+        "order": 7
+      },
+      {
+        "id": "ch_cut",
+        "title": "被剪掉的幕后桥段（应标记为完全剪失）",
+        "start": 18.0,
+        "end": 24.0,
+        "order": 4
+      },
+      {
+        "id": "ch_finale",
+        "title": "尾声·谢幕：大合唱 & 灯光 <终章> \"Thank you!\" #Final \\o/ 🎉",
+        "start": 24.0,
+        "end": 30.0,
+        "order": 5
+      },
+      {
+        "id": "ch_credits",
+        "title": "片尾字幕：感谢每一位到场的你",
+        "start": 29.0,
+        "end": 30.0,
+        "order": 6
+      }
+    ],
+    "segments_input": [
+      {
+        "id": "E1_OPEN",
+        "label": "A机 开场主现场",
+        "kind": "source",
+        "source_file": null,
+        "src_start": 0.0,
+        "src_end": 6.0,
+        "out_start": 0.0,
+        "out_end": 6.0,
+        "title": null,
+        "emit_chapter": false,
+        "note": null,
+        "order": 0
+      },
+      {
+        "id": "E2_TRANS",
+        "label": "灯光过场(无来源)",
+        "kind": "transition",
+        "source_file": null,
+        "src_start": null,
+        "src_end": null,
+        "out_start": 6.0,
+        "out_end": 7.0,
+        "title": "过场 · 灯光暗转（无来源素材）",
+        "emit_chapter": true,
+        "note": null,
+        "order": 1
+      },
+      {
+        "id": "E3_PHONE",
+        "label": "手机 主持人与观众 VFR",
+        "kind": "source",
+        "source_file": null,
+        "src_start": 6.0,
+        "src_end": 12.0,
+        "out_start": 7.0,
+        "out_end": 13.0,
+        "title": null,
+        "emit_chapter": false,
+        "note": null,
+        "order": 2
+      },
+      {
+        "id": "E4_ENC1",
+        "label": "B机 返场特写 首次",
+        "kind": "source",
+        "source_file": null,
+        "src_start": 12.0,
+        "src_end": 16.0,
+        "out_start": 13.0,
+        "out_end": 17.0,
+        "title": null,
+        "emit_chapter": false,
+        "note": null,
+        "order": 3
+      },
+      {
+        "id": "E5_TAIL",
+        "label": "A机 返场章节延续",
+        "kind": "source",
+        "source_file": null,
+        "src_start": 16.0,
+        "src_end": 18.0,
+        "out_start": 17.0,
+        "out_end": 19.0,
+        "title": null,
+        "emit_chapter": false,
+        "note": null,
+        "order": 4
+      },
+      {
+        "id": "E6_FIN",
+        "label": "A机 尾声谢幕",
+        "kind": "source",
+        "source_file": null,
+        "src_start": 24.0,
+        "src_end": 30.0,
+        "out_start": 19.0,
+        "out_end": 25.0,
+        "title": null,
+        "emit_chapter": false,
+        "note": null,
+        "order": 5
+      },
+      {
+        "id": "E7_REP",
+        "label": "手机 返场特写重放",
+        "kind": "source",
+        "source_file": null,
+        "src_start": 12.0,
+        "src_end": 16.0,
+        "out_start": 25.0,
+        "out_end": 29.0,
+        "title": null,
+        "emit_chapter": false,
+        "note": null,
+        "order": 6
+      }
+    ],
+    "pieces": [
+      {
+        "piece_id": "ch_open::E1_OPEN",
+        "chapter_id": "ch_open",
+        "chapter_title": "开场·序曲：灯光亮起 \"第一幕\" & 掌声 <Live> ✨",
+        "chapter_start_program": 0.0,
+        "chapter_end_program": 6.0,
+        "piece_index": 1,
+        "piece_count": 1,
+        "segment_id": "E1_OPEN",
+        "segment_label": "A机 开场主现场",
+        "segment_order": 0,
+        "source_file": null,
+        "replay_group": null,
+        "replay_occurrence": null,
+        "src_range": [
+          0.0,
+          6.0
+        ],
+        "overlap_src_range": [
+          0.0,
+          6.0
+        ],
+        "out_range_table": [
+          0.0,
+          6.0
+        ],
+        "map_target_start": 0.0,
+        "map_target_end": 6.0,
+        "ratio": 1.0,
+        "snap_start_frame": 0,
+        "snap_start_pts_raw": 0.0,
+        "snap_start_time": 0.0,
+        "snap_start_delta_sec": 0.0,
+        "snap_end_frame": 144,
+        "snap_end_pts_raw": 6.0,
+        "snap_end_time": 6.0,
+        "snap_end_delta_sec": 0.0,
+        "local_frame_interval_sec": 0.041667,
+        "coordinate": "rel",
+        "status": "mapped",
+        "notes": []
+      },
+      {
+        "piece_id": "ch_open_card::E1_OPEN",
+        "chapter_id": "ch_open_card",
+        "chapter_title": "同帧双标题：演出存档 / Archive Card",
+        "chapter_start_program": 0.0,
+        "chapter_end_program": 2.0,
+        "piece_index": 1,
+        "piece_count": 1,
+        "segment_id": "E1_OPEN",
+        "segment_label": "A机 开场主现场",
+        "segment_order": 0,
+        "source_file": null,
+        "replay_group": null,
+        "replay_occurrence": null,
+        "src_range": [
+          0.0,
+          6.0
+        ],
+        "overlap_src_range": [
+          0.0,
+          2.0
+        ],
+        "out_range_table": [
+          0.0,
+          6.0
+        ],
+        "map_target_start": 0.0,
+        "map_target_end": 2.0,
+        "ratio": 1.0,
+        "snap_start_frame": 0,
+        "snap_start_pts_raw": 0.0,
+        "snap_start_time": 0.0,
+        "snap_start_delta_sec": 0.0,
+        "snap_end_frame": 48,
+        "snap_end_pts_raw": 2.0,
+        "snap_end_time": 2.0,
+        "snap_end_delta_sec": 0.0,
+        "local_frame_interval_sec": 0.041667,
+        "coordinate": "rel",
+        "status": "mapped",
+        "notes": []
+      },
+      {
+        "piece_id": "ch_host::E3_PHONE",
+        "chapter_id": "ch_host",
+        "chapter_title": "主持人登场：欢迎来到今晚的存档场",
+        "chapter_start_program": 6.0,
+        "chapter_end_program": 12.0,
+        "piece_index": 1,
+        "piece_count": 1,
+        "segment_id": "E3_PHONE",
+        "segment_label": "手机 主持人与观众 VFR",
+        "segment_order": 2,
+        "source_file": null,
+        "replay_group": null,
+        "replay_occurrence": null,
+        "src_range": [
+          6.0,
+          12.0
+        ],
+        "overlap_src_range": [
+          6.0,
+          12.0
+        ],
+        "out_range_table": [
+          7.0,
+          13.0
+        ],
+        "map_target_start": 7.0,
+        "map_target_end": 13.0,
+        "ratio": 1.0,
+        "snap_start_frame": 150,
+        "snap_start_pts_raw": 7.0,
+        "snap_start_time": 7.0,
+        "snap_start_delta_sec": 0.0,
+        "snap_end_frame": 270,
+        "snap_end_pts_raw": 13.0,
+        "snap_end_time": 13.0,
+        "snap_end_delta_sec": 0.0,
+        "local_frame_interval_sec": 0.041667,
+        "coordinate": "rel",
+        "status": "mapped",
+        "notes": []
+      },
+      {
+        "piece_id": "ch_encore::E4_ENC1",
+        "chapter_id": "ch_encore",
+        "chapter_title": "返场特写：掌声里的特写镜头",
+        "chapter_start_program": 12.0,
+        "chapter_end_program": 18.0,
+        "piece_index": 1,
+        "piece_count": 3,
+        "segment_id": "E4_ENC1",
+        "segment_label": "B机 返场特写 首次",
+        "segment_order": 3,
+        "source_file": null,
+        "replay_group": "RG1",
+        "replay_occurrence": 1,
+        "src_range": [
+          12.0,
+          16.0
+        ],
+        "overlap_src_range": [
+          12.0,
+          16.0
+        ],
+        "out_range_table": [
+          13.0,
+          17.0
+        ],
+        "map_target_start": 13.0,
+        "map_target_end": 17.0,
+        "ratio": 1.0,
+        "snap_start_frame": 270,
+        "snap_start_pts_raw": 13.0,
+        "snap_start_time": 13.0,
+        "snap_start_delta_sec": 0.0,
+        "snap_end_frame": 350,
+        "snap_end_pts_raw": 17.0,
+        "snap_end_time": 17.0,
+        "snap_end_delta_sec": 0.0,
+        "local_frame_interval_sec": 0.05,
+        "coordinate": "rel",
+        "status": "mapped",
+        "notes": []
+      },
+      {
+        "piece_id": "ch_encore::E5_TAIL",
+        "chapter_id": "ch_encore",
+        "chapter_title": "返场特写：掌声里的特写镜头",
+        "chapter_start_program": 12.0,
+        "chapter_end_program": 18.0,
+        "piece_index": 1,
+        "piece_count": 3,
+        "segment_id": "E5_TAIL",
+        "segment_label": "A机 返场章节延续",
+        "segment_order": 4,
+        "source_file": null,
+        "replay_group": null,
+        "replay_occurrence": null,
+        "src_range": [
+          16.0,
+          18.0
+        ],
+        "overlap_src_range": [
+          16.0,
+          18.0
+        ],
+        "out_range_table": [
+          17.0,
+          19.0
+        ],
+        "map_target_start": 17.0,
+        "map_target_end": 19.0,
+        "ratio": 1.0,
+        "snap_start_frame": 350,
+        "snap_start_pts_raw": 17.0,
+        "snap_start_time": 17.0,
+        "snap_start_delta_sec": 0.0,
+        "snap_end_frame": 410,
+        "snap_end_pts_raw": 19.0,
+        "snap_end_time": 19.0,
+        "snap_end_delta_sec": 0.0,
+        "local_frame_interval_sec": 0.033333,
+        "coordinate": "rel",
+        "status": "mapped",
+        "notes": []
+      },
+      {
+        "piece_id": "ch_encore::E7_REP",
+        "chapter_id": "ch_encore",
+        "chapter_title": "返场特写：掌声里的特写镜头",
+        "chapter_start_program": 12.0,
+        "chapter_end_program": 18.0,
+        "piece_index": 1,
+        "piece_count": 3,
+        "segment_id": "E7_REP",
+        "segment_label": "手机 返场特写重放",
+        "segment_order": 6,
+        "source_file": null,
+        "replay_group": "RG1",
+        "replay_occurrence": 2,
+        "src_range": [
+          12.0,
+          16.0
+        ],
+        "overlap_src_range": [
+          12.0,
+          16.0
+        ],
+        "out_range_table": [
+          25.0,
+          29.0
+        ],
+        "map_target_start": 25.0,
+        "map_target_end": 29.0,
+        "ratio": 1.0,
+        "snap_start_frame": 590,
+        "snap_start_pts_raw": 25.0,
+        "snap_start_time": 25.0,
+        "snap_start_delta_sec": 0.0,
+        "snap_end_frame": 669,
+        "snap_end_pts_raw": 28.95,
+        "snap_end_time": 28.95,
+        "snap_end_delta_sec": -0.05,
+        "local_frame_interval_sec": 0.058333,
+        "coordinate": "rel",
+        "status": "mapped",
+        "notes": [
+          "映射界线超出探测帧 PTS 范围，已吸附到最近帧"
+        ]
+      },
+      {
+        "piece_id": "ch_rep_end::E4_ENC1",
+        "chapter_id": "ch_rep_end",
+        "chapter_title": "重放末帧：特写定格（末帧边界）",
+        "chapter_start_program": 15.95,
+        "chapter_end_program": 16.0,
+        "piece_index": 1,
+        "piece_count": 2,
+        "segment_id": "E4_ENC1",
+        "segment_label": "B机 返场特写 首次",
+        "segment_order": 3,
+        "source_file": null,
+        "replay_group": "RG1",
+        "replay_occurrence": 1,
+        "src_range": [
+          12.0,
+          16.0
+        ],
+        "overlap_src_range": [
+          15.95,
+          16.0
+        ],
+        "out_range_table": [
+          13.0,
+          17.0
+        ],
+        "map_target_start": 16.95,
+        "map_target_end": 17.0,
+        "ratio": 1.0,
+        "snap_start_frame": 349,
+        "snap_start_pts_raw": 16.95,
+        "snap_start_time": 16.95,
+        "snap_start_delta_sec": 0.0,
+        "snap_end_frame": 350,
+        "snap_end_pts_raw": 17.0,
+        "snap_end_time": 17.0,
+        "snap_end_delta_sec": 0.0,
+        "local_frame_interval_sec": 0.05,
+        "coordinate": "rel",
+        "status": "mapped",
+        "notes": []
+      },
+      {
+        "piece_id": "ch_rep_end::E7_REP",
+        "chapter_id": "ch_rep_end",
+        "chapter_title": "重放末帧：特写定格（末帧边界）",
+        "chapter_start_program": 15.95,
+        "chapter_end_program": 16.0,
+        "piece_index": 1,
+        "piece_count": 2,
+        "segment_id": "E7_REP",
+        "segment_label": "手机 返场特写重放",
+        "segment_order": 6,
+        "source_file": null,
+        "replay_group": "RG1",
+        "replay_occurrence": 2,
+        "src_range": [
+          12.0,
+          16.0
+        ],
+        "overlap_src_range": [
+          15.95,
+          16.0
+        ],
+        "out_range_table": [
+          25.0,
+          29.0
+        ],
+        "map_target_start": 28.95,
+        "map_target_end": 29.0,
+        "ratio": 1.0,
+        "snap_start_frame": 669,
+        "snap_start_pts_raw": 28.95,
+        "snap_start_time": 28.95,
+        "snap_start_delta_sec": 0.0,
+        "snap_end_frame": 669,
+        "snap_end_pts_raw": 28.95,
+        "snap_end_time": 28.95,
+        "snap_end_delta_sec": -0.05,
+        "local_frame_interval_sec": 0.041667,
+        "coordinate": "rel",
+        "status": "mapped",
+        "notes": [
+          "映射界线超出探测帧 PTS 范围，已吸附到最近帧"
+        ]
+      },
+      {
+        "piece_id": "ch_finale::E6_FIN",
+        "chapter_id": "ch_finale",
+        "chapter_title": "尾声·谢幕：大合唱 & 灯光 <终章> \"Thank you!\" #Final \\o/ 🎉",
+        "chapter_start_program": 24.0,
+        "chapter_end_program": 30.0,
+        "piece_index": 1,
+        "piece_count": 1,
+        "segment_id": "E6_FIN",
+        "segment_label": "A机 尾声谢幕",
+        "segment_order": 5,
+        "source_file": null,
+        "replay_group": null,
+        "replay_occurrence": null,
+        "src_range": [
+          24.0,
+          30.0
+        ],
+        "overlap_src_range": [
+          24.0,
+          30.0
+        ],
+        "out_range_table": [
+          19.0,
+          25.0
+        ],
+        "map_target_start": 19.0,
+        "map_target_end": 25.0,
+        "ratio": 1.0,
+        "snap_start_frame": 410,
+        "snap_start_pts_raw": 19.0,
+        "snap_start_time": 19.0,
+        "snap_start_delta_sec": 0.0,
+        "snap_end_frame": 590,
+        "snap_end_pts_raw": 25.0,
+        "snap_end_time": 25.0,
+        "snap_end_delta_sec": 0.0,
+        "local_frame_interval_sec": 0.033333,
+        "coordinate": "rel",
+        "status": "mapped",
+        "notes": []
+      },
+      {
+        "piece_id": "ch_credits::E6_FIN",
+        "chapter_id": "ch_credits",
+        "chapter_title": "片尾字幕：感谢每一位到场的你",
+        "chapter_start_program": 29.0,
+        "chapter_end_program": 30.0,
+        "piece_index": 1,
+        "piece_count": 1,
+        "segment_id": "E6_FIN",
+        "segment_label": "A机 尾声谢幕",
+        "segment_order": 5,
+        "source_file": null,
+        "replay_group": null,
+        "replay_occurrence": null,
+        "src_range": [
+          24.0,
+          30.0
+        ],
+        "overlap_src_range": [
+          29.0,
+          30.0
+        ],
+        "out_range_table": [
+          19.0,
+          25.0
+        ],
+        "map_target_start": 24.0,
+        "map_target_end": 25.0,
+        "ratio": 1.0,
+        "snap_start_frame": 560,
+        "snap_start_pts_raw": 24.0,
+        "snap_start_time": 24.0,
+        "snap_start_delta_sec": 0.0,
+        "snap_end_frame": 590,
+        "snap_end_pts_raw": 25.0,
+        "snap_end_time": 25.0,
+        "snap_end_delta_sec": 0.0,
+        "local_frame_interval_sec": 0.033333,
+        "coordinate": "rel",
+        "status": "mapped",
+        "notes": []
+      }
+    ],
+    "transition_entries": [
+      {
+        "kind": "transition",
+        "title": "过场 · 灯光暗转（无来源素材）",
+        "frame_index": 144,
+        "frame_time": 6.0,
+        "target_time": 6.0,
+        "source_ref": "E2_TRANS",
+        "order": 1,
+        "coordinate": "rel",
+        "segment_id": "E2_TRANS"
+      }
+    ],
+    "export_chapters": [
+      {
+        "export_index": 0,
+        "title": "开场·序曲：灯光亮起 \"第一幕\" & 掌声 <Live> ✨ / 同帧双标题：演出存档 / Archive Card",
+        "titles_per_entry": [
+          "开场·序曲：灯光亮起 \"第一幕\" & 掌声 <Live> ✨",
+          "同帧双标题：演出存档 / Archive Card"
+        ],
+        "merged": true,
+        "frame_index": 0,
+        "start_time_sec": 0.0,
+        "end_time_sec": 6.0,
+        "start_us": 0,
+        "end_us": 6000000,
+        "coordinate": "rel",
+        "entries": [
+          {
+            "kind": "chapter",
+            "title": "开场·序曲：灯光亮起 \"第一幕\" & 掌声 <Live> ✨",
+            "source_ref": "ch_open::E1_OPEN",
+            "chapter_id": "ch_open",
+            "segment_id": "E1_OPEN"
+          },
+          {
+            "kind": "chapter",
+            "title": "同帧双标题：演出存档 / Archive Card",
+            "source_ref": "ch_open_card::E1_OPEN",
+            "chapter_id": "ch_open_card",
+            "segment_id": "E1_OPEN"
+          }
+        ]
+      },
+      {
+        "export_index": 1,
+        "title": "过场 · 灯光暗转（无来源素材）",
+        "titles_per_entry": [
+          "过场 · 灯光暗转（无来源素材）"
+        ],
+        "merged": false,
+        "frame_index": 144,
+        "start_time_sec": 6.0,
+        "end_time_sec": 7.0,
+        "start_us": 6000000,
+        "end_us": 7000000,
+        "coordinate": "rel",
+        "entries": [
+          {
+            "kind": "transition",
+            "title": "过场 · 灯光暗转（无来源素材）",
+            "source_ref": "E2_TRANS",
+            "chapter_id": null,
+            "segment_id": "E2_TRANS"
+          }
+        ]
+      },
+      {
+        "export_index": 2,
+        "title": "主持人登场：欢迎来到今晚的存档场",
+        "titles_per_entry": [
+          "主持人登场：欢迎来到今晚的存档场"
+        ],
+        "merged": false,
+        "frame_index": 150,
+        "start_time_sec": 7.0,
+        "end_time_sec": 13.0,
+        "start_us": 7000000,
+        "end_us": 13000000,
+        "coordinate": "rel",
+        "entries": [
+          {
+            "kind": "chapter",
+            "title": "主持人登场：欢迎来到今晚的存档场",
+            "source_ref": "ch_host::E3_PHONE",
+            "chapter_id": "ch_host",
+            "segment_id": "E3_PHONE"
+          }
+        ]
+      },
+      {
+        "export_index": 3,
+        "title": "返场特写：掌声里的特写镜头",
+        "titles_per_entry": [
+          "返场特写：掌声里的特写镜头"
+        ],
+        "merged": false,
+        "frame_index": 270,
+        "start_time_sec": 13.0,
+        "end_time_sec": 16.95,
+        "start_us": 13000000,
+        "end_us": 16950000,
+        "coordinate": "rel",
+        "entries": [
+          {
+            "kind": "chapter",
+            "title": "返场特写：掌声里的特写镜头",
+            "source_ref": "ch_encore::E4_ENC1",
+            "chapter_id": "ch_encore",
+            "segment_id": "E4_ENC1"
+          }
+        ]
+      },
+      {
+        "export_index": 4,
+        "title": "重放末帧：特写定格（末帧边界）",
+        "titles_per_entry": [
+          "重放末帧：特写定格（末帧边界）"
+        ],
+        "merged": false,
+        "frame_index": 349,
+        "start_time_sec": 16.95,
+        "end_time_sec": 17.0,
+        "start_us": 16950000,
+        "end_us": 17000000,
+        "coordinate": "rel",
+        "entries": [
+          {
+            "kind": "chapter",
+            "title": "重放末帧：特写定格（末帧边界）",
+            "source_ref": "ch_rep_end::E4_ENC1",
+            "chapter_id": "ch_rep_end",
+            "segment_id": "E4_ENC1"
+          }
+        ]
+      },
+      {
+        "export_index": 5,
+        "title": "返场特写：掌声里的特写镜头",
+        "titles_per_entry": [
+          "返场特写：掌声里的特写镜头"
+        ],
+        "merged": false,
+        "frame_index": 350,
+        "start_time_sec": 17.0,
+        "end_time_sec": 19.0,
+        "start_us": 17000000,
+        "end_us": 19000000,
+        "coordinate": "rel",
+        "entries": [
+          {
+            "kind": "chapter",
+            "title": "返场特写：掌声里的特写镜头",
+            "source_ref": "ch_encore::E5_TAIL",
+            "chapter_id": "ch_encore",
+            "segment_id": "E5_TAIL"
+          }
+        ]
+      },
+      {
+        "export_index": 6,
+        "title": "尾声·谢幕：大合唱 & 灯光 <终章> \"Thank you!\" #Final \\o/ 🎉",
+        "titles_per_entry": [
+          "尾声·谢幕：大合唱 & 灯光 <终章> \"Thank you!\" #Final \\o/ 🎉"
+        ],
+        "merged": false,
+        "frame_index": 410,
+        "start_time_sec": 19.0,
+        "end_time_sec": 24.0,
+        "start_us": 19000000,
+        "end_us": 24000000,
+        "coordinate": "rel",
+        "entries": [
+          {
+            "kind": "chapter",
+            "title": "尾声·谢幕：大合唱 & 灯光 <终章> \"Thank you!\" #Final \\o/ 🎉",
+            "source_ref": "ch_finale::E6_FIN",
+            "chapter_id": "ch_finale",
+            "segment_id": "E6_FIN"
+          }
+        ]
+      },
+      {
+        "export_index": 7,
+        "title": "片尾字幕：感谢每一位到场的你",
+        "titles_per_entry": [
+          "片尾字幕：感谢每一位到场的你"
+        ],
+        "merged": false,
+        "frame_index": 560,
+        "start_time_sec": 24.0,
+        "end_time_sec": 25.0,
+        "start_us": 24000000,
+        "end_us": 25000000,
+        "coordinate": "rel",
+        "entries": [
+          {
+            "kind": "chapter",
+            "title": "片尾字幕：感谢每一位到场的你",
+            "source_ref": "ch_credits::E6_FIN",
+            "chapter_id": "ch_credits",
+            "segment_id": "E6_FIN"
+          }
+        ]
+      },
+      {
+        "export_index": 8,
+        "title": "返场特写：掌声里的特写镜头",
+        "titles_per_entry": [
+          "返场特写：掌声里的特写镜头"
+        ],
+        "merged": false,
+        "frame_index": 590,
+        "start_time_sec": 25.0,
+        "end_time_sec": 28.95,
+        "start_us": 25000000,
+        "end_us": 28950000,
+        "coordinate": "rel",
+        "entries": [
+          {
+            "kind": "chapter",
+            "title": "返场特写：掌声里的特写镜头",
+            "source_ref": "ch_encore::E7_REP",
+            "chapter_id": "ch_encore",
+            "segment_id": "E7_REP"
+          }
+        ]
+      },
+      {
+        "export_index": 9,
+        "title": "重放末帧：特写定格（末帧边界）",
+        "titles_per_entry": [
+          "重放末帧：特写定格（末帧边界）"
+        ],
+        "merged": false,
+        "frame_index": 669,
+        "start_time_sec": 28.95,
+        "end_time_sec": 29.0,
+        "start_us": 28950000,
+        "end_us": 29000000,
+        "coordinate": "rel",
+        "entries": [
+          {
+            "kind": "chapter",
+            "title": "重放末帧：特写定格（末帧边界）",
+            "source_ref": "ch_rep_end::E7_REP",
+            "chapter_id": "ch_rep_end",
+            "segment_id": "E7_REP"
+          }
+        ]
+      }
+    ],
+    "same_frame_groups": [
+      {
+        "frame_index": 0,
+        "time_sec": 0.0,
+        "titles": [
+          "开场·序曲：灯光亮起 \"第一幕\" & 掌声 <Live> ✨",
+          "同帧双标题：演出存档 / Archive Card"
+        ],
+        "source_refs": [
+          "ch_open::E1_OPEN",
+          "ch_open_card::E1_OPEN"
+        ],
+        "export_title": "开场·序曲：灯光亮起 \"第一幕\" & 掌声 <Live> ✨ / 同帧双标题：演出存档 / Archive Card"
+      }
+    ],
+    "replay_groups": [
+      {
+        "replay_group": "RG1",
+        "src_start": 12.0,
+        "src_end": 16.0,
+        "occurrences": [
+          {
+            "segment_id": "E4_ENC1",
+            "occurrence": 1,
+            "out_start": 13.0,
+            "out_end": 17.0
+          },
+          {
+            "segment_id": "E7_REP",
+            "occurrence": 2,
+            "out_start": 25.0,
+            "out_end": 29.0
+          }
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "code": "replay_interval",
+        "severity": "info",
+        "message": "源区间 [12.000, 16.000) 被 2 个剪段引用（E4_ENC1, E7_REP），重放的每一处都会生成独立可跳转章节。",
+        "details": {
+          "replay_group": "RG1",
+          "src_range": [
+            12.0,
+            16.0
+          ],
+          "occurrences": [
+            {
+              "segment_id": "E4_ENC1",
+              "occurrence": 1,
+              "out_start": 13.0,
+              "out_end": 17.0
+            },
+            {
+              "segment_id": "E7_REP",
+              "occurrence": 2,
+              "out_start": 25.0,
+              "out_end": 29.0
+            }
+          ]
+        }
+      },
+      {
+        "code": "boundary_clamped",
+        "severity": "info",
+        "message": "章节 ch_encore《返场特写：掌声里的特写镜头》在剪段 E7_REP 的界线落在末帧 PTS 附近（终点目标 29.000000s→帧 669），已吸附到真实帧，不会产生零长章节。",
+        "details": {
+          "piece_id": "ch_encore::E7_REP",
+          "target_start": 25.0,
+          "target_end": 29.0,
+          "start_frame": 590,
+          "end_frame": 669
+        }
+      },
+      {
+        "code": "boundary_clamped",
+        "severity": "info",
+        "message": "章节 ch_rep_end《重放末帧：特写定格（末帧边界）》在剪段 E7_REP 的界线落在末帧 PTS 附近（终点目标 29.000000s→帧 669），已吸附到真实帧，不会产生零长章节。",
+        "details": {
+          "piece_id": "ch_rep_end::E7_REP",
+          "target_start": 28.95,
+          "target_end": 29.0,
+          "start_frame": 669,
+          "end_frame": 669
+        }
+      },
+      {
+        "code": "chapter_cut_away",
+        "severity": "warning",
+        "message": "章节 ch_cut《被剪掉的幕后桥段（应标记为完全剪失）》（节目时钟 [18.000, 24.000)）与任何保留源区间都不重叠，已被完全剪掉，成片中没有对应章节。",
+        "details": {
+          "chapter_id": "ch_cut",
+          "title": "被剪掉的幕后桥段（应标记为完全剪失）",
+          "program_range": [
+            18.0,
+            24.0
+          ]
+        }
+      },
+      {
+        "code": "sourceless_transition",
+        "severity": "info",
+        "message": "无来源过场剪段 E2_TRANS《灯光过场(无来源)》占据成片区间 [6.000, 7.000)，不对应任何源素材/节目章节；其首帧为交付片第 144 帧（6.000000s）。",
+        "details": {
+          "segment_id": "E2_TRANS",
+          "label": "灯光过场(无来源)",
+          "out_range": [
+            6.0,
+            7.0
+          ],
+          "first_frame_index": 144,
+          "first_frame_time": 6.0,
+          "title": "过场 · 灯光暗转（无来源素材）"
+        }
+      },
+      {
+        "code": "same_frame_titles",
+        "severity": "info",
+        "message": "第 0 帧（0.000000s）上有 2 个标题（开场·序曲：灯光亮起 \"第一幕\" & 掌声 <Live> ✨；同帧双标题：演出存档 / Archive Card），已合并为一条章节《开场·序曲：灯光亮起 \"第一幕\" & 掌声 <Live> ✨ / 同帧双标题：演出存档 / Archive Card》，各标题在对照表中保留独立记录。",
+        "details": {
+          "frame_index": 0,
+          "titles": [
+            "开场·序曲：灯光亮起 \"第一幕\" & 掌声 <Live> ✨",
+            "同帧双标题：演出存档 / Archive Card"
+          ]
+        }
+      }
+    ],
+    "table_rows": [
+      {
+        "row_type": "chapter_piece",
+        "chapter_id": "ch_open",
+        "chapter_title": "开场·序曲：灯光亮起 \"第一幕\" & 掌声 <Live> ✨",
+        "piece_index": 1,
+        "piece_count": 1,
+        "segment_id": "E1_OPEN",
+        "segment_label": "A机 开场主现场",
+        "replay_group": "",
+        "replay_occurrence": "",
+        "source_file": "",
+        "src_start": 0.0,
+        "src_end": 6.0,
+        "overlap_src_start": 0.0,
+        "overlap_src_end": 6.0,
+        "out_start_table": 0.0,
+        "out_end_table": 6.0,
+        "map_target_start_sec": 0.0,
+        "map_target_end_sec": 6.0,
+        "snap_start_frame": 0,
+        "snap_start_pts_raw": 0.0,
+        "snap_start_time_sec": 0.0,
+        "snap_start_delta_sec": 0.0,
+        "snap_end_frame": 144,
+        "snap_end_pts_raw": 6.0,
+        "snap_end_time_sec": 6.0,
+        "snap_end_delta_sec": 0.0,
+        "local_frame_interval_sec": 0.041667,
+        "export_chapter_index": 0,
+        "export_title": "开场·序曲：灯光亮起 \"第一幕\" & 掌声 <Live> ✨ / 同帧双标题：演出存档 / Archive Card",
+        "export_start_us": 0,
+        "export_end_us": 6000000,
+        "coordinate": "rel",
+        "status": "mapped",
+        "notes": ""
+      },
+      {
+        "row_type": "chapter_piece",
+        "chapter_id": "ch_open_card",
+        "chapter_title": "同帧双标题：演出存档 / Archive Card",
+        "piece_index": 1,
+        "piece_count": 1,
+        "segment_id": "E1_OPEN",
+        "segment_label": "A机 开场主现场",
+        "replay_group": "",
+        "replay_occurrence": "",
+        "source_file": "",
+        "src_start": 0.0,
+        "src_end": 6.0,
+        "overlap_src_start": 0.0,
+        "overlap_src_end": 2.0,
+        "out_start_table": 0.0,
+        "out_end_table": 6.0,
+        "map_target_start_sec": 0.0,
+        "map_target_end_sec": 2.0,
+        "snap_start_frame": 0,
+        "snap_start_pts_raw": 0.0,
+        "snap_start_time_sec": 0.0,
+        "snap_start_delta_sec": 0.0,
+        "snap_end_frame": 48,
+        "snap_end_pts_raw": 2.0,
+        "snap_end_time_sec": 2.0,
+        "snap_end_delta_sec": 0.0,
+        "local_frame_interval_sec": 0.041667,
+        "export_chapter_index": 0,
+        "export_title": "开场·序曲：灯光亮起 \"第一幕\" & 掌声 <Live> ✨ / 同帧双标题：演出存档 / Archive Card",
+        "export_start_us": 0,
+        "export_end_us": 6000000,
+        "coordinate": "rel",
+        "status": "mapped",
+        "notes": ""
+      },
+      {
+        "row_type": "chapter_piece",
+        "chapter_id": "ch_host",
+        "chapter_title": "主持人登场：欢迎来到今晚的存档场",
+        "piece_index": 1,
+        "piece_count": 1,
+        "segment_id": "E3_PHONE",
+        "segment_label": "手机 主持人与观众 VFR",
+        "replay_group": "",
+        "replay_occurrence": "",
+        "source_file": "",
+        "src_start": 6.0,
+        "src_end": 12.0,
+        "overlap_src_start": 6.0,
+        "overlap_src_end": 12.0,
+        "out_start_table": 7.0,
+        "out_end_table": 13.0,
+        "map_target_start_sec": 7.0,
+        "map_target_end_sec": 13.0,
+        "snap_start_frame": 150,
+        "snap_start_pts_raw": 7.0,
+        "snap_start_time_sec": 7.0,
+        "snap_start_delta_sec": 0.0,
+        "snap_end_frame": 270,
+        "snap_end_pts_raw": 13.0,
+        "snap_end_time_sec": 13.0,
+        "snap_end_delta_sec": 0.0,
+        "local_frame_interval_sec": 0.041667,
+        "export_chapter_index": 2,
+        "export_title": "主持人登场：欢迎来到今晚的存档场",
+        "export_start_us": 7000000,
+        "export_end_us": 13000000,
+        "coordinate": "rel",
+        "status": "mapped",
+        "notes": ""
+      },
+      {
+        "row_type": "chapter_piece",
+        "chapter_id": "ch_encore",
+        "chapter_title": "返场特写：掌声里的特写镜头",
+        "piece_index": 1,
+        "piece_count": 3,
+        "segment_id": "E4_ENC1",
+        "segment_label": "B机 返场特写 首次",
+        "replay_group": "RG1",
+        "replay_occurrence": 1,
+        "source_file": "",
+        "src_start": 12.0,
+        "src_end": 16.0,
+        "overlap_src_start": 12.0,
+        "overlap_src_end": 16.0,
+        "out_start_table": 13.0,
+        "out_end_table": 17.0,
+        "map_target_start_sec": 13.0,
+        "map_target_end_sec": 17.0,
+        "snap_start_frame": 270,
+        "snap_start_pts_raw": 13.0,
+        "snap_start_time_sec": 13.0,
+        "snap_start_delta_sec": 0.0,
+        "snap_end_frame": 350,
+        "snap_end_pts_raw": 17.0,
+        "snap_end_time_sec": 17.0,
+        "snap_end_delta_sec": 0.0,
+        "local_frame_interval_sec": 0.05,
+        "export_chapter_index": 3,
+        "export_title": "返场特写：掌声里的特写镜头",
+        "export_start_us": 13000000,
+        "export_end_us": 16950000,
+        "coordinate": "rel",
+        "status": "mapped",
+        "notes": ""
+      },
+      {
+        "row_type": "chapter_piece",
+        "chapter_id": "ch_encore",
+        "chapter_title": "返场特写：掌声里的特写镜头",
+        "piece_index": 1,
+        "piece_count": 3,
+        "segment_id": "E5_TAIL",
+        "segment_label": "A机 返场章节延续",
+        "replay_group": "",
+        "replay_occurrence": "",
+        "source_file": "",
+        "src_start": 16.0,
+        "src_end": 18.0,
+        "overlap_src_start": 16.0,
+        "overlap_src_end": 18.0,
+        "out_start_table": 17.0,
+        "out_end_table": 19.0,
+        "map_target_start_sec": 17.0,
+        "map_target_end_sec": 19.0,
+        "snap_start_frame": 350,
+        "snap_start_pts_raw": 17.0,
+        "snap_start_time_sec": 17.0,
+        "snap_start_delta_sec": 0.0,
+        "snap_end_frame": 410,
+        "snap_end_pts_raw": 19.0,
+        "snap_end_time_sec": 19.0,
+        "snap_end_delta_sec": 0.0,
+        "local_frame_interval_sec": 0.033333,
+        "export_chapter_index": 5,
+        "export_title": "返场特写：掌声里的特写镜头",
+        "export_start_us": 17000000,
+        "export_end_us": 19000000,
+        "coordinate": "rel",
+        "status": "mapped",
+        "notes": ""
+      },
+      {
+        "row_type": "chapter_piece",
+        "chapter_id": "ch_encore",
+        "chapter_title": "返场特写：掌声里的特写镜头",
+        "piece_index": 1,
+        "piece_count": 3,
+        "segment_id": "E7_REP",
+        "segment_label": "手机 返场特写重放",
+        "replay_group": "RG1",
+        "replay_occurrence": 2,
+        "source_file": "",
+        "src_start": 12.0,
+        "src_end": 16.0,
+        "overlap_src_start": 12.0,
+        "overlap_src_end": 16.0,
+        "out_start_table": 25.0,
+        "out_end_table": 29.0,
+        "map_target_start_sec": 25.0,
+        "map_target_end_sec": 29.0,
+        "snap_start_frame": 590,
+        "snap_start_pts_raw": 25.0,
+        "snap_start_time_sec": 25.0,
+        "snap_start_delta_sec": 0.0,
+        "snap_end_frame": 669,
+        "snap_end_pts_raw": 28.95,
+        "snap_end_time_sec": 28.95,
+        "snap_end_delta_sec": -0.05,
+        "local_frame_interval_sec": 0.058333,
+        "export_chapter_index": 8,
+        "export_title": "返场特写：掌声里的特写镜头",
+        "export_start_us": 25000000,
+        "export_end_us": 28950000,
+        "coordinate": "rel",
+        "status": "mapped",
+        "notes": "映射界线超出探测帧 PTS 范围，已吸附到最近帧"
+      },
+      {
+        "row_type": "chapter_piece",
+        "chapter_id": "ch_rep_end",
+        "chapter_title": "重放末帧：特写定格（末帧边界）",
+        "piece_index": 1,
+        "piece_count": 2,
+        "segment_id": "E4_ENC1",
+        "segment_label": "B机 返场特写 首次",
+        "replay_group": "RG1",
+        "replay_occurrence": 1,
+        "source_file": "",
+        "src_start": 12.0,
+        "src_end": 16.0,
+        "overlap_src_start": 15.95,
+        "overlap_src_end": 16.0,
+        "out_start_table": 13.0,
+        "out_end_table": 17.0,
+        "map_target_start_sec": 16.95,
+        "map_target_end_sec": 17.0,
+        "snap_start_frame": 349,
+        "snap_start_pts_raw": 16.95,
+        "snap_start_time_sec": 16.95,
+        "snap_start_delta_sec": 0.0,
+        "snap_end_frame": 350,
+        "snap_end_pts_raw": 17.0,
+        "snap_end_time_sec": 17.0,
+        "snap_end_delta_sec": 0.0,
+        "local_frame_interval_sec": 0.05,
+        "export_chapter_index": 4,
+        "export_title": "重放末帧：特写定格（末帧边界）",
+        "export_start_us": 16950000,
+        "export_end_us": 17000000,
+        "coordinate": "rel",
+        "status": "mapped",
+        "notes": ""
+      },
+      {
+        "row_type": "chapter_piece",
+        "chapter_id": "ch_rep_end",
+        "chapter_title": "重放末帧：特写定格（末帧边界）",
+        "piece_index": 1,
+        "piece_count": 2,
+        "segment_id": "E7_REP",
+        "segment_label": "手机 返场特写重放",
+        "replay_group": "RG1",
+        "replay_occurrence": 2,
+        "source_file": "",
+        "src_start": 12.0,
+        "src_end": 16.0,
+        "overlap_src_start": 15.95,
+        "overlap_src_end": 16.0,
+        "out_start_table": 25.0,
+        "out_end_table": 29.0,
+        "map_target_start_sec": 28.95,
+        "map_target_end_sec": 29.0,
+        "snap_start_frame": 669,
+        "snap_start_pts_raw": 28.95,
+        "snap_start_time_sec": 28.95,
+        "snap_start_delta_sec": 0.0,
+        "snap_end_frame": 669,
+        "snap_end_pts_raw": 28.95,
+        "snap_end_time_sec": 28.95,
+        "snap_end_delta_sec": -0.05,
+        "local_frame_interval_sec": 0.041667,
+        "export_chapter_index": 9,
+        "export_title": "重放末帧：特写定格（末帧边界）",
+        "export_start_us": 28950000,
+        "export_end_us": 29000000,
+        "coordinate": "rel",
+        "status": "mapped",
+        "notes": "映射界线超出探测帧 PTS 范围，已吸附到最近帧"
+      },
+      {
+        "row_type": "chapter_piece",
+        "chapter_id": "ch_finale",
+        "chapter_title": "尾声·谢幕：大合唱 & 灯光 <终章> \"Thank you!\" #Final \\o/ 🎉",
+        "piece_index": 1,
+        "piece_count": 1,
+        "segment_id": "E6_FIN",
+        "segment_label": "A机 尾声谢幕",
+        "replay_group": "",
+        "replay_occurrence": "",
+        "source_file": "",
+        "src_start": 24.0,
+        "src_end": 30.0,
+        "overlap_src_start": 24.0,
+        "overlap_src_end": 30.0,
+        "out_start_table": 19.0,
+        "out_end_table": 25.0,
+        "map_target_start_sec": 19.0,
+        "map_target_end_sec": 25.0,
+        "snap_start_frame": 410,
+        "snap_start_pts_raw": 19.0,
+        "snap_start_time_sec": 19.0,
+        "snap_start_delta_sec": 0.0,
+        "snap_end_frame": 590,
+        "snap_end_pts_raw": 25.0,
+        "snap_end_time_sec": 25.0,
+        "snap_end_delta_sec": 0.0,
+        "local_frame_interval_sec": 0.033333,
+        "export_chapter_index": 6,
+        "export_title": "尾声·谢幕：大合唱 & 灯光 <终章> \"Thank you!\" #Final \\o/ 🎉",
+        "export_start_us": 19000000,
+        "export_end_us": 24000000,
+        "coordinate": "rel",
+        "status": "mapped",
+        "notes": ""
+      },
+      {
+        "row_type": "chapter_piece",
+        "chapter_id": "ch_credits",
+        "chapter_title": "片尾字幕：感谢每一位到场的你",
+        "piece_index": 1,
+        "piece_count": 1,
+        "segment_id": "E6_FIN",
+        "segment_label": "A机 尾声谢幕",
+        "replay_group": "",
+        "replay_occurrence": "",
+        "source_file": "",
+        "src_start": 24.0,
+        "src_end": 30.0,
+        "overlap_src_start": 29.0,
+        "overlap_src_end": 30.0,
+        "out_start_table": 19.0,
+        "out_end_table": 25.0,
+        "map_target_start_sec": 24.0,
+        "map_target_end_sec": 25.0,
+        "snap_start_frame": 560,
+        "snap_start_pts_raw": 24.0,
+        "snap_start_time_sec": 24.0,
+        "snap_start_delta_sec": 0.0,
+        "snap_end_frame": 590,
+        "snap_end_pts_raw": 25.0,
+        "snap_end_time_sec": 25.0,
+        "snap_end_delta_sec": 0.0,
+        "local_frame_interval_sec": 0.033333,
+        "export_chapter_index": 7,
+        "export_title": "片尾字幕：感谢每一位到场的你",
+        "export_start_us": 24000000,
+        "export_end_us": 25000000,
+        "coordinate": "rel",
+        "status": "mapped",
+        "notes": ""
+      },
+      {
+        "row_type": "sourceless_transition",
+        "chapter_id": "",
+        "chapter_title": "",
+        "piece_index": "",
+        "piece_count": "",
+        "segment_id": "E2_TRANS",
+        "segment_label": "",
+        "replay_group": "",
+        "replay_occurrence": "",
+        "source_file": "",
+        "src_start": "",
+        "src_end": "",
+        "overlap_src_start": "",
+        "overlap_src_end": "",
+        "out_start_table": "",
+        "out_end_table": "",
+        "map_target_start_sec": 6.0,
+        "map_target_end_sec": "",
+        "snap_start_frame": 144,
+        "snap_start_pts_raw": "",
+        "snap_start_time_sec": 6.0,
+        "snap_start_delta_sec": 0.0,
+        "snap_end_frame": "",
+        "snap_end_pts_raw": "",
+        "snap_end_time_sec": "",
+        "snap_end_delta_sec": "",
+        "local_frame_interval_sec": "",
+        "export_chapter_index": 1,
+        "export_title": "过场 · 灯光暗转（无来源素材）",
+        "export_start_us": 6000000,
+        "export_end_us": 7000000,
+        "coordinate": "rel",
+        "status": "sourceless_transition",
+        "notes": "无来源素材的过场剪段"
+      }
+    ],
+    "counts": {
+      "chapters_input": 8,
+      "segments_input": 7,
+      "source_segments": 6,
+      "transition_segments": 1,
+      "mapping_pieces": 10,
+      "export_chapters": 10,
+      "same_frame_merges": 1,
+      "replay_groups": 1,
+      "errors": 0,
+      "warnings": 1,
+      "infos": 5
+    },
+    "blocked": false
+  },
+  "verification": {
+    "ok": true,
+    "errors": [],
+    "checks": {
+      "chapters": {
+        "expected_count": 10,
+        "readback_count": 10,
+        "title_checks": [
+          {
+            "index": 0,
+            "expected_title": "开场·序曲：灯光亮起 \"第一幕\" & 掌声 <Live> ✨ / 同帧双标题：演出存档 / Archive Card",
+            "expected_start_sec": 0.0,
+            "expected_end_sec": 6.0,
+            "readback_title": "开场·序曲：灯光亮起 \"第一幕\" & 掌声 <Live> ✨ / 同帧双标题：演出存档 / Archive Card",
+            "readback_start_sec": 0.0,
+            "readback_end_sec": 6.0,
+            "title_exact": true,
+            "start_within_tol": true,
+            "end_within_tol": true,
+            "positive_length": true
+          },
+          {
+            "index": 1,
+            "expected_title": "过场 · 灯光暗转（无来源素材）",
+            "expected_start_sec": 6.0,
+            "expected_end_sec": 7.0,
+            "readback_title": "过场 · 灯光暗转（无来源素材）",
+            "readback_start_sec": 6.0,
+            "readback_end_sec": 7.0,
+            "title_exact": true,
+            "start_within_tol": true,
+            "end_within_tol": true,
+            "positive_length": true
+          },
+          {
+            "index": 2,
+            "expected_title": "主持人登场：欢迎来到今晚的存档场",
+            "expected_start_sec": 7.0,
+            "expected_end_sec": 13.0,
+            "readback_title": "主持人登场：欢迎来到今晚的存档场",
+            "readback_start_sec": 7.0,
+            "readback_end_sec": 13.0,
+            "title_exact": true,
+            "start_within_tol": true,
+            "end_within_tol": true,
+            "positive_length": true
+          },
+          {
+            "index": 3,
+            "expected_title": "返场特写：掌声里的特写镜头",
+            "expected_start_sec": 13.0,
+            "expected_end_sec": 16.95,
+            "readback_title": "返场特写：掌声里的特写镜头",
+            "readback_start_sec": 13.0,
+            "readback_end_sec": 16.95,
+            "title_exact": true,
+            "start_within_tol": true,
+            "end_within_tol": true,
+            "positive_length": true
+          },
+          {
+            "index": 4,
+            "expected_title": "重放末帧：特写定格（末帧边界）",
+            "expected_start_sec": 16.95,
+            "expected_end_sec": 17.0,
+            "readback_title": "重放末帧：特写定格（末帧边界）",
+            "readback_start_sec": 16.95,
+            "readback_end_sec": 17.0,
+            "title_exact": true,
+            "start_within_tol": true,
+            "end_within_tol": true,
+            "positive_length": true
+          },
+          {
+            "index": 5,
+            "expected_title": "返场特写：掌声里的特写镜头",
+            "expected_start_sec": 17.0,
+            "expected_end_sec": 19.0,
+            "readback_title": "返场特写：掌声里的特写镜头",
+            "readback_start_sec": 17.0,
+            "readback_end_sec": 19.0,
+            "title_exact": true,
+            "start_within_tol": true,
+            "end_within_tol": true,
+            "positive_length": true
+          },
+          {
+            "index": 6,
+            "expected_title": "尾声·谢幕：大合唱 & 灯光 <终章> \"Thank you!\" #Final \\o/ 🎉",
+            "expected_start_sec": 19.0,
+            "expected_end_sec": 24.0,
+            "readback_title": "尾声·谢幕：大合唱 & 灯光 <终章> \"Thank you!\" #Final \\o/ 🎉",
+            "readback_start_sec": 19.0,
+            "readback_end_sec": 24.0,
+            "title_exact": true,
+            "start_within_tol": true,
+            "end_within_tol": true,
+            "positive_length": true
+          },
+          {
+            "index": 7,
+            "expected_title": "片尾字幕：感谢每一位到场的你",
+            "expected_start_sec": 24.0,
+            "expected_end_sec": 25.0,
+            "readback_title": "片尾字幕：感谢每一位到场的你",
+            "readback_start_sec": 24.0,
+            "readback_end_sec": 25.0,
+            "title_exact": true,
+            "start_within_tol": true,
+            "end_within_tol": true,
+            "positive_length": true
+          },
+          {
+            "index": 8,
+            "expected_title": "返场特写：掌声里的特写镜头",
+            "expected_start_sec": 25.0,
+            "expected_end_sec": 28.95,
+            "readback_title": "返场特写：掌声里的特写镜头",
+            "readback_start_sec": 25.0,
+            "readback_end_sec": 28.95,
+            "title_exact": true,
+            "start_within_tol": true,
+            "end_within_tol": true,
+            "positive_length": true
+          },
+          {
+            "index": 9,
+            "expected_title": "重放末帧：特写定格（末帧边界）",
+            "expected_start_sec": 28.95,
+            "expected_end_sec": 29.0,
+            "readback_title": "重放末帧：特写定格（末帧边界）",
+            "readback_start_sec": 28.95,
+            "readback_end_sec": 29.0,
+            "title_exact": true,
+            "start_within_tol": true,
+            "end_within_tol": true,
+            "positive_length": true
+          }
+        ],
+        "time_checks": [
+          {
+            "index": 0,
+            "title": "开场·序曲：灯光亮起 \"第一幕\" & 掌声 <Live> ✨ / 同帧双标题：演出存档 / Archive Card",
+            "expected_start": 0.0,
+            "readback_start": 0.0,
+            "delta_sec": 0.0
+          },
+          {
+            "index": 1,
+            "title": "过场 · 灯光暗转（无来源素材）",
+            "expected_start": 6.0,
+            "readback_start": 6.0,
+            "delta_sec": 0.0
+          },
+          {
+            "index": 2,
+            "title": "主持人登场：欢迎来到今晚的存档场",
+            "expected_start": 7.0,
+            "readback_start": 7.0,
+            "delta_sec": 0.0
+          },
+          {
+            "index": 3,
+            "title": "返场特写：掌声里的特写镜头",
+            "expected_start": 13.0,
+            "readback_start": 13.0,
+            "delta_sec": 0.0
+          },
+          {
+            "index": 4,
+            "title": "重放末帧：特写定格（末帧边界）",
+            "expected_start": 16.95,
+            "readback_start": 16.95,
+            "delta_sec": 0.0
+          },
+          {
+            "index": 5,
+            "title": "返场特写：掌声里的特写镜头",
+            "expected_start": 17.0,
+            "readback_start": 17.0,
+            "delta_sec": 0.0
+          },
+          {
+            "index": 6,
+            "title": "尾声·谢幕：大合唱 & 灯光 <终章> \"Thank you!\" #Final \\o/ 🎉",
+            "expected_start": 19.0,
+            "readback_start": 19.0,
+            "delta_sec": 0.0
+          },
+          {
+            "index": 7,
+            "title": "片尾字幕：感谢每一位到场的你",
+            "expected_start": 24.0,
+            "readback_start": 24.0,
+            "delta_sec": 0.0
+          },
+          {
+            "index": 8,
+            "title": "返场特写：掌声里的特写镜头",
+            "expected_start": 25.0,
+            "readback_start": 25.0,
+            "delta_sec": 0.0
+          },
+          {
+            "index": 9,
+            "title": "重放末帧：特写定格（末帧边界）",
+            "expected_start": 28.95,
+            "readback_start": 28.95,
+            "delta_sec": 0.0
+          }
+        ],
+        "frame_landing": [
+          {
+            "index": 0,
+            "title": "开场·序曲：灯光亮起 \"第一幕\" & 掌声 <Live> ✨ / 同帧双标题：演出存档 / Archive Card",
+            "chapter_start": 0.0,
+            "nearest_frame_index": 0,
+            "nearest_frame_time": 0.0,
+            "landing_delta_sec": 0.0,
+            "within_tol": true
+          },
+          {
+            "index": 1,
+            "title": "过场 · 灯光暗转（无来源素材）",
+            "chapter_start": 6.0,
+            "nearest_frame_index": 144,
+            "nearest_frame_time": 6.0,
+            "landing_delta_sec": 0.0,
+            "within_tol": true
+          },
+          {
+            "index": 2,
+            "title": "主持人登场：欢迎来到今晚的存档场",
+            "chapter_start": 7.0,
+            "nearest_frame_index": 150,
+            "nearest_frame_time": 7.0,
+            "landing_delta_sec": 0.0,
+            "within_tol": true
+          },
+          {
+            "index": 3,
+            "title": "返场特写：掌声里的特写镜头",
+            "chapter_start": 13.0,
+            "nearest_frame_index": 270,
+            "nearest_frame_time": 13.0,
+            "landing_delta_sec": 0.0,
+            "within_tol": true
+          },
+          {
+            "index": 4,
+            "title": "重放末帧：特写定格（末帧边界）",
+            "chapter_start": 16.95,
+            "nearest_frame_index": 349,
+            "nearest_frame_time": 16.95,
+            "landing_delta_sec": 0.0,
+            "within_tol": true
+          },
+          {
+            "index": 5,
+            "title": "返场特写：掌声里的特写镜头",
+            "chapter_start": 17.0,
+            "nearest_frame_index": 350,
+            "nearest_frame_time": 17.0,
+            "landing_delta_sec": 0.0,
+            "within_tol": true
+          },
+          {
+            "index": 6,
+            "title": "尾声·谢幕：大合唱 & 灯光 <终章> \"Thank you!\" #Final \\o/ 🎉",
+            "chapter_start": 19.0,
+            "nearest_frame_index": 410,
+            "nearest_frame_time": 19.0,
+            "landing_delta_sec": 0.0,
+            "within_tol": true
+          },
+          {
+            "index": 7,
+            "title": "片尾字幕：感谢每一位到场的你",
+            "chapter_start": 24.0,
+            "nearest_frame_index": 560,
+            "nearest_frame_time": 24.0,
+            "landing_delta_sec": 0.0,
+            "within_tol": true
+          },
+          {
+            "index": 8,
+            "title": "返场特写：掌声里的特写镜头",
+            "chapter_start": 25.0,
+            "nearest_frame_index": 590,
+            "nearest_frame_time": 25.0,
+            "landing_delta_sec": 0.0,
+            "within_tol": true
+          },
+          {
+            "index": 9,
+            "title": "重放末帧：特写定格（末帧边界）",
+            "chapter_start": 28.95,
+            "nearest_frame_index": 669,
+            "nearest_frame_time": 28.95,
+            "landing_delta_sec": 0.0,
+            "within_tol": true
+          }
+        ],
+        "all_titles_exact": true,
+        "all_positive": true
+      },
+      "streams": {
+        "source_streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "High",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "mime_codec_string": "avc1.64001e",
+            "width": 320,
+            "height": 180,
+            "coded_width": 320,
+            "coded_height": 180,
+            "has_b_frames": 0,
+            "pix_fmt": "yuv420p",
+            "level": 30,
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "24/1",
+            "avg_frame_rate": "3216/139",
+            "time_base": "1/15360",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 444800,
+            "duration": "28.958333",
+            "bit_rate": "69162",
+            "bits_per_raw_sample": "8",
+            "nb_frames": "670",
+            "extradata_size": 43,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0,
+              "multilayer": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "VideoHandler",
+              "encoder": "Lavc63.1.102 libx264"
+            }
+          },
+          {
+            "index": 1,
+            "codec_name": "aac",
+            "codec_long_name": "AAC (Advanced Audio Coding)",
+            "profile": "LC",
+            "codec_type": "audio",
+            "codec_tag_string": "mp4a",
+            "codec_tag": "0x6134706d",
+            "mime_codec_string": "mp4a.40.2",
+            "sample_fmt": "fltp",
+            "sample_rate": "48000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "initial_padding": 1024,
+            "id": "0x2",
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/48000",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 1392000,
+            "duration": "29.000000",
+            "bit_rate": "2275",
+            "nb_frames": "1361",
+            "extradata_size": 5,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0,
+              "multilayer": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "SoundHandler"
+            }
+          }
+        ],
+        "copy_streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "High",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "mime_codec_string": "avc1.64001e",
+            "width": 320,
+            "height": 180,
+            "coded_width": 320,
+            "coded_height": 180,
+            "has_b_frames": 0,
+            "pix_fmt": "yuv420p",
+            "level": 30,
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "24/1",
+            "avg_frame_rate": "3216/139",
+            "time_base": "1/15360",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 444800,
+            "duration": "28.958333",
+            "bit_rate": "69162",
+            "bits_per_raw_sample": "8",
+            "nb_frames": "670",
+            "extradata_size": 43,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0,
+              "multilayer": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "VideoHandler",
+              "encoder": "Lavc63.1.102 libx264"
+            }
+          },
+          {
+            "index": 1,
+            "codec_name": "aac",
+            "codec_long_name": "AAC (Advanced Audio Coding)",
+            "profile": "LC",
+            "codec_type": "audio",
+            "codec_tag_string": "mp4a",
+            "codec_tag": "0x6134706d",
+            "mime_codec_string": "mp4a.40.2",
+            "sample_fmt": "fltp",
+            "sample_rate": "48000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "initial_padding": 1024,
+            "id": "0x2",
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/48000",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 1392000,
+            "duration": "29.000000",
+            "bit_rate": "2275",
+            "nb_frames": "1361",
+            "extradata_size": 5,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0,
+              "multilayer": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "SoundHandler"
+            }
+          },
+          {
+            "index": 2,
+            "codec_name": "bin_data",
+            "codec_long_name": "binary data",
+            "codec_type": "data",
+            "codec_tag_string": "text",
+            "codec_tag": "0x74786574",
+            "id": "0x3",
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/384000",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 11136000,
+            "duration": "29.000000",
+            "bit_rate": "182",
+            "nb_frames": "10",
+            "extradata_size": 63,
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0,
+              "multilayer": 0
+            },
+            "tags": {
+              "language": "eng",
+              "handler_name": "SubtitleHandler"
+            }
+          }
+        ],
+        "per_stream": [
+          {
+            "source_index": 0,
+            "codec_type": "video",
+            "codec_name": "h264",
+            "params_match": true,
+            "param_mismatches": {},
+            "source_packet_count": 670,
+            "copy_packet_count": 670,
+            "packet_sizes_identical": true,
+            "match": true
+          },
+          {
+            "source_index": 1,
+            "codec_type": "audio",
+            "codec_name": "aac",
+            "params_match": true,
+            "param_mismatches": {},
+            "source_packet_count": 1361,
+            "copy_packet_count": 1361,
+            "packet_sizes_identical": true,
+            "match": true
+          }
+        ],
+        "added_streams": [
+          {
+            "index": 2,
+            "codec_name": "bin_data",
+            "codec_long_name": "binary data",
+            "codec_type": "data",
+            "codec_tag_string": "text",
+            "codec_tag": "0x74786574",
+            "id": "0x3",
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/384000",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 11136000,
+            "duration": "29.000000",
+            "bit_rate": "182",
+            "nb_frames": "10",
+            "extradata_size": 63,
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0,
+              "multilayer": 0
+            },
+            "tags": {
+              "language": "eng",
+              "handler_name": "SubtitleHandler"
+            }
+          }
+        ],
+        "all_original_streams_preserved": true
+      },
+      "decode": {
+        "ran": true,
+        "ok": true,
+        "returncode": 0,
+        "timestamp_warning_count": 48,
+        "stderr_tail": "530 >= 530\n[null @ 0x98ec17700] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 534 >= 534\n[null @ 0x98ec17700] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 538 >= 538\n[null @ 0x98ec17700] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 542 >= 542\n[null @ 0x98ec17700] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 546 >= 546\n[null @ 0x98ec17700] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 550 >= 550\n[null @ 0x98ec17700] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 554 >= 554\n[null @ 0x98ec17700] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 558 >= 558\n[null @ 0x98ec17700] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 562 >= 562\n[null @ 0x98ec17700] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 566 >= 566\n[null @ 0x98ec17700] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 570 >= 570\n[null @ 0x98ec17700] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 574 >= 574\n[null @ 0x98ec17700] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 578 >= 578\n[null @ 0x98ec17700] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 582 >= 582\n[null @ 0x98ec17700] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 586 >= 586\n[null @ 0x98ec17700] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 590 >= 590\n[null @ 0x98ec17700] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 594 >= 594\n[null @ 0x98ec17700] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 598 >= 598\n"
+      }
+    },
+    "verified_at": "2026-12-02T01:27:20",
+    "stage": "/Users/lichao/works/gsb2/tasks/45170/repo/examples/sample/build/.chaptertool-stage-lz__966k/final.chaptered.mp4",
+    "ffmpeg_log": "/Users/lichao/works/gsb2/tasks/45170/repo/examples/sample/build/.chaptertool-stage-lz__966k/ffmpeg.log",
+    "dest": "examples/sample/build/final.chaptered.mp4",
+    "dest_sha256": "4b80d6b0c5dab14769d248adcc2d655313c297f638efdb24f55201ce51088730",
+    "dest_size": 282501
+  },
+  "copy_error": null
+}
