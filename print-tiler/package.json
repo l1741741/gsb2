@@ -1,0 +1,16 @@
+{
+  "name": "gsb2-print-tiler",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "壁画分幅打印与拼合校核工具（零依赖，本地运行）",
+  "scripts": {
+    "test": "node --test",
+    "demo": "python3 -m http.server 4174",
+    "sample": "node cli.js sample --out sample-output",
+    "tile": "node cli.js tile"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

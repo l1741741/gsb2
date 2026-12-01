@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>壁画分幅打印与校核工具</title>
+    <style>
+      :root {
+        --ink: #1b3a4b;
+        --accent: #c8102e;
+        --line: #c9d6de;
+        --bg: #f4f6f8;
+        --card: #ffffff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; padding: 24px;
+        font-family: ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+        color: var(--ink); background: var(--bg); line-height: 1.5;
+      }
+      main { max-width: 1180px; margin: 0 auto; }
+      h1 { font-size: 22px; margin: 0 0 4px; }
+      .sub { color: #5a7183; margin: 0 0 20px; font-size: 14px; }
+      .panel {
+        background: var(--card); border: 1px solid var(--line);
+        border-radius: 10px; padding: 18px; margin-bottom: 18px;
+      }
+      .panel h2 { font-size: 15px; margin: 0 0 14px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+      label { display: flex; flex-direction: column; font-size: 13px; gap: 5px; }
+      input, select {
+        padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px;
+        font-size: 14px; color: var(--ink); background: #fff;
+      }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+      button {
+        padding: 9px 16px; border: 1px solid var(--accent); border-radius: 6px;
+        background: var(--accent); color: #fff; font-size: 14px; cursor: pointer;
+      }
+      button.secondary { background: #fff; color: var(--accent); }
+      .status { margin-top: 14px; font-size: 14px; padding: 10px 12px; border-radius: 6px; }
+      .status.ok { background: #e8f3ec; color: #1d6b3b; }
+      .status.error { background: #fbe7ea; color: #9b1630; }
+      table { border-collapse: collapse; width: 100%; font-size: 13px; }
+      th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+      th { width: 200px; color: #5a7183; font-weight: 600; }
+      #thumbnails { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+      .page-card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+        padding: 12px; display: flex; flex-direction: column; gap: 8px; align-items: center;
+      }
+      .page-card canvas { width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+      .page-card p { margin: 0; font-size: 12px; color: #5a7183; }
+      .page-card button { padding: 6px 12px; font-size: 13px; }
+      .hint { font-size: 12px; color: #7d92a1; margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>壁画分幅打印与校核工具</h1>
+      <p class="sub">本地运行，图像不上传。按实物坐标分幅，重叠区可配对，标记不遮挡保留内容。</p>
+
+      <section class="panel">
+        <h2>1. 选择图像与参数</h2>
+        <label>输入 PNG
+          <input type="file" id="file" accept="image/png">
+        </label>
+        <p class="hint" id="source-info">尚未选择图像。</p>
+        <div class="grid" style="margin-top:14px">
+          <label>纸张预设
+            <select id="paper">
+              <option value="A4" selected>A4（210×297mm）</option>
+              <option value="A3">A3（297×420mm）</option>
+              <option value="LETTER">Letter</option>
+              <option value="LEGAL">Legal</option>
+            </select>
+          </label>
+          <label>纸张方向
+            <select id="orientation">
+              <option value="portrait" selected>竖向 portrait</option>
+              <option value="landscape">横向 landscape</option>
+            </select>
+          </label>
+          <label>成品宽 (mm)
+            <input type="number" id="mural-width" value="800" min="1" step="0.1">
+          </label>
+          <label>成品高 (mm，留空则按比例)
+            <input type="number" id="mural-height" value="500" min="1" step="0.1">
+          </label>
+          <label>相邻重叠 (mm)
+            <input type="number" id="overlap" value="20" min="0" step="1">
+          </label>
+          <label>标记带宽 (mm)
+            <input type="number" id="mark-band" value="8" min="1" step="1">
+          </label>
+          <label>打印标记 DPI
+            <input type="number" id="mark-dpi" value="150" min="72" max="600" step="10">
+          </label>
+        </div>
+        <div class="actions">
+          <button type="button" id="generate">生成分幅与校核</button>
+          <button type="button" class="secondary" id="download-all">下载全部打印页</button>
+          <button type="button" class="secondary" id="download-reassembly">下载数字回拼图</button>
+          <button type="button" class="secondary" id="download-manifest">下载尺寸清单 JSON</button>
+        </div>
+        <p class="status" id="status">等待输入。</p>
+      </section>
+
+      <section class="panel">
+        <h2>2. 预检结果</h2>
+        <table><tbody id="summary"></tbody></table>
+      </section>
+
+      <section class="panel">
+        <h2>3. 打印页预览（修剪线 / 对位标记 / 页号）</h2>
+        <div id="thumbnails"></div>
+      </section>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

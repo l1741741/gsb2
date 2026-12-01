@@ -1,0 +1,4 @@
+# CLI 分幅输出（本地预检产物，不入库）
+tiler-output/
+sample-output/
+output/
