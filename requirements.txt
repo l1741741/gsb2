@@ -1,0 +1,4 @@
+# contact_sheet 运行期只使用 Python 3.9+ 标准库, 无需 pip 安装第三方包。
+# 系统依赖: ffmpeg / ffprobe (macOS: brew install ffmpeg)。
+# 测试同样只使用标准库 unittest:
+#   PYTHONPATH=. python3 -m unittest discover -s tests -v

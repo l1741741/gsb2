@@ -1,0 +1,87 @@
+{
+  "schema": "contact-sheet-plan/v1",
+  "title": "月度片库 45218：变帧率 (VFR) 测试片曲线（30/15/10fps 三段时间戳，150 帧）",
+  "source": "work/fixture/numbered_vfr.mkv",
+  "snap_eps": 0.000001,
+  "sheet": {
+    "title": "MONTHLY LIBRARY 45218 - VFR SPEED CURVE CHECK",
+    "columns": 3,
+    "cell_width": 0,
+    "max_cell_width": 1280,
+    "max_sheet_width": 2600,
+    "cells_per_sheet": 12,
+    "label_scale": 2
+  },
+  "samples": [
+    {"t": 0.183333, "note": "V1 30fps 段 F5 附近"},
+    {"t": 0.816667, "note": "V1 30fps 段 F24 附近"},
+    {"t": 1.600000, "note": "V1 段尾，源 1.6s = VFR F48 的 PTS"},
+
+    {"t": 1.983333, "note": "V2 快放进入 15fps 段，F60 附近"},
+    {"t": 2.316667, "note": "V2 15fps 段 F70 附近（后被 V4 回访）"},
+    {"t": 3.283333, "note": "V2 跨到 15fps 段尾 F99 附近"},
+    {"t": 3.950000, "note": "V2 进入 10fps 段，F113 PTS"},
+
+    {"t": 4.10, "note": "V3 停格 F120"},
+    {"t": 4.50, "note": "V3 停格 F120"},
+    {"t": 4.75, "note": "V3 停格 F120"},
+
+    {"t": 4.80, "note": "V4 倒放起点，仍为 F120（停格/倒放交界）"},
+    {"t": 5.20, "note": "V4 倒放 10fps 段 F115 附近"},
+    {"t": 6.00, "note": "V4 倒放 F106 附近"},
+    {"t": 6.80, "note": "V4 倒放回 15fps 段 F94 附近"},
+    {"t": 7.20, "note": "V4 倒放 F87 附近"},
+    {"t": 8.15, "note": "V4 倒放回访 F70"},
+    {"t": 8.50, "note": "V4 倒放 F65 附近"},
+
+    {"t": 9.20, "note": "V5 再正放，15fps 段 F80 附近"},
+    {"t": 9.60, "note": "V5 F92 附近"},
+    {"t": 10.10, "note": "V5 10fps 段 F104 附近"},
+    {"t": 10.60, "note": "V5 F114 附近"},
+    {"t": 11.00, "note": "V5 接近边界 F122"},
+    {"t": 11.50, "note": "V5 F132 附近"},
+    {"t": 12.00, "note": "V5 末段 F142 附近"},
+    {"t": 12.60, "note": "V5 越过 VFR 片尾约 10.0s：缺失"}
+  ],
+  "segments": [
+    {
+      "id": "v1-forward-a",
+      "kind": "rate",
+      "start": 0.0,
+      "end": 1.6,
+      "source_at_start": 0.0,
+      "rate": 1.0
+    },
+    {
+      "id": "v2-fast-b-c",
+      "kind": "rate",
+      "start": 1.6,
+      "end": 4.0,
+      "source_at_start": 1.6,
+      "rate": 2.0
+    },
+    {
+      "id": "v3-freeze-c",
+      "kind": "freeze",
+      "start": 4.0,
+      "end": 4.8,
+      "source": 7.05
+    },
+    {
+      "id": "v4-reverse",
+      "kind": "rate",
+      "start": 4.8,
+      "end": 8.6,
+      "source_at_start": 7.05,
+      "rate": -1.2
+    },
+    {
+      "id": "v5-tail-forward",
+      "kind": "rate",
+      "start": 8.6,
+      "end": 12.6,
+      "source_at_start": 2.49,
+      "rate": 2.0
+    }
+  ]
+}

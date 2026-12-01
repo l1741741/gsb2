@@ -1,0 +1,31 @@
+# 取帧校验报告
+
+- 校验模式: `exact`
+- 执行检查通过: 24; 失败: 0
+- 结论: ✅ 全部通过
+
+- #001 F00005: exact:PASS 像素一致=True
+- #002 F00024: exact:PASS 像素一致=True
+- #003 F00048: exact:PASS 像素一致=True
+- #004 F00060: exact:PASS 像素一致=True
+- #005 F00070: exact:PASS 像素一致=True
+- #006 F00099: exact:PASS 像素一致=True
+- #007 F00113: exact:PASS 像素一致=True
+- #008 F00120: exact:PASS 像素一致=True
+- #009 F00120: exact:PASS 像素一致=True
+- #010 F00120: exact:PASS 像素一致=True
+- #011 F00120: exact:PASS 像素一致=True
+- #012 F00115: exact:PASS 像素一致=True
+- #013 F00106: exact:PASS 像素一致=True
+- #014 F00094: exact:PASS 像素一致=True
+- #015 F00087: exact:PASS 像素一致=True
+- #016 F00070: exact:PASS 像素一致=True
+- #017 F00064: exact:PASS 像素一致=True
+- #018 F00080: exact:PASS 像素一致=True
+- #019 F00092: exact:PASS 像素一致=True
+- #020 F00104: exact:PASS 像素一致=True
+- #021 F00114: exact:PASS 像素一致=True
+- #022 F00122: exact:PASS 像素一致=True
+- #023 F00132: exact:PASS 像素一致=True
+- #024 F00142: exact:PASS 像素一致=True
+- #025: 缺失格 (after_source_end), 跳过像素校验

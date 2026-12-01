@@ -42,3 +42,13 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- 45218 时间接触表生成器: 运行期产物 ----
+# demo / 手动运行的全部产物 (测试片、接触表、单帧、报告) 都落在 work/
+/work/
+# 生成的视频与帧序列不入库 (examples/sample_output 里的静态样例除外)
+*.mp4
+*.mkv
+*.mov
+*.avi
+!examples/sample_output/*.mp4

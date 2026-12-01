@@ -1,0 +1,35 @@
+# 取帧校验报告
+
+- 校验模式: `glyph`
+- 执行检查通过: 52; 失败: 0
+- 结论: ✅ 全部通过
+
+- #001 F00003: glyph:PASS 期望 0003 识别 0003; barcode:PASS 期望 3 解码 3
+- #002 F00015: glyph:PASS 期望 0015 识别 0015; barcode:PASS 期望 15 解码 15
+- #003 F00027: glyph:PASS 期望 0027 识别 0027; barcode:PASS 期望 27 解码 27
+- #004 F00039: glyph:PASS 期望 0039 识别 0039; barcode:PASS 期望 39 解码 39
+- #005 F00051: glyph:PASS 期望 0051 识别 0051; barcode:PASS 期望 51 解码 51
+- #006 F00062: glyph:PASS 期望 0062 识别 0062; barcode:PASS 期望 62 解码 62
+- #007 F00069: glyph:PASS 期望 0069 识别 0069; barcode:PASS 期望 69 解码 69
+- #008 F00075: glyph:PASS 期望 0075 识别 0075; barcode:PASS 期望 75 解码 75
+- #009 F00075: glyph:PASS 期望 0075 识别 0075; barcode:PASS 期望 75 解码 75
+- #010 F00075: glyph:PASS 期望 0075 识别 0075; barcode:PASS 期望 75 解码 75
+- #011 F00075: glyph:PASS 期望 0075 识别 0075; barcode:PASS 期望 75 解码 75
+- #012 F00075: glyph:PASS 期望 0075 识别 0075; barcode:PASS 期望 75 解码 75
+- #013 F00069: glyph:PASS 期望 0069 识别 0069; barcode:PASS 期望 69 解码 69
+- #014 F00057: glyph:PASS 期望 0057 识别 0057; barcode:PASS 期望 57 解码 57
+- #015 F00045: glyph:PASS 期望 0045 识别 0045; barcode:PASS 期望 45 解码 45
+- #016 F00039: glyph:PASS 期望 0039 识别 0039; barcode:PASS 期望 39 解码 39
+- #017: 缺失格 (no_curve_coverage), 跳过像素校验
+- #018 F00036: glyph:PASS 期望 0036 识别 0036; barcode:PASS 期望 36 解码 36
+- #019 F00054: glyph:PASS 期望 0054 识别 0054; barcode:PASS 期望 54 解码 54
+- #020 F00072: glyph:PASS 期望 0072 识别 0072; barcode:PASS 期望 72 解码 72
+- #021 F00069: glyph:PASS 期望 0069 识别 0069; barcode:PASS 期望 69 解码 69
+- #022 F00051: glyph:PASS 期望 0051 识别 0051; barcode:PASS 期望 51 解码 51
+- #023 F00037: glyph:PASS 期望 0037 识别 0037; barcode:PASS 期望 37 解码 37
+- #024 F00027: glyph:PASS 期望 0027 识别 0027; barcode:PASS 期望 27 解码 27
+- #025 F00015: glyph:PASS 期望 0015 识别 0015; barcode:PASS 期望 15 解码 15
+- #026: 缺失格 (before_source_start), 跳过像素校验
+- #027 F00141: glyph:PASS 期望 0141 识别 0141; barcode:PASS 期望 141 解码 141
+- #028 F00149: glyph:PASS 期望 0149 识别 0149; barcode:PASS 期望 149 解码 149
+- #029: 缺失格 (after_source_end), 跳过像素校验

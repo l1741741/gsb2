@@ -1,0 +1,122 @@
+{
+  "schema": "contact-sheet-plan/v1",
+  "title": "月度片库 45218：编辑速度曲线演示（CFR 30fps 帧编号测试片，150 帧 / 5.0s）",
+  "source": "examples/sample_output/frame_numbered_source_sample.mp4",
+  "snap_eps": 0.000001,
+  "sheet": {
+    "title": "MONTHLY LIBRARY 45218 - SPEED CURVE DEMO (CFR 30FPS)",
+    "columns": 3,
+    "cell_width": 0,
+    "max_cell_width": 1280,
+    "max_sheet_width": 2600,
+    "cells_per_sheet": 12,
+    "label_scale": 2,
+    "margin": 24,
+    "gap": 18
+  },
+  "samples": [
+    {"t": 0.10, "note": "A 正放 1x"},
+    {"t": 0.50, "note": "A 正放 1x"},
+    {"t": 0.90, "note": "A 正放 1x"},
+    {"t": 1.30, "note": "A 正放 1x（后被 D 段回访）"},
+    {"t": 1.70, "note": "A 正放 1x（后被 F 段回访）"},
+
+    {"t": 2.25, "note": "B smoothstep 缓动慢走"},
+    {"t": 2.50, "note": "B 缓动中点（命中 F69，后被倒放回访）"},
+    {"t": 2.75, "note": "B 缓动末段（命中 F75，停格簇起点）"},
+
+    {"t": 3.10, "note": "C 停格保持 F75"},
+    {"t": 3.50, "note": "C 停格保持 F75"},
+    {"t": 3.90, "note": "C 停格保持 F75"},
+    {"t": 4.15, "note": "C 停格保持 F75"},
+
+    {"t": 4.40, "note": "D 倒放 -1x，回访 F69"},
+    {"t": 4.80, "note": "D 倒放 -1x"},
+    {"t": 5.20, "note": "D 倒放 -1x"},
+    {"t": 5.40, "note": "D 段尾边界，回访 A 的 F39"},
+
+    {"t": 5.60, "note": "曲线空隙内：无曲线覆盖，必须缺失"},
+
+    {"t": 5.90, "note": "E 快放 2x"},
+    {"t": 6.20, "note": "E 快放 2x"},
+    {"t": 6.50, "note": "E 快放 2x"},
+
+    {"t": 6.80, "note": "F 倒放 -1.5x，第三次经过 F69"},
+    {"t": 7.20, "note": "F 倒放 -1.5x，回访 A 的 F51"},
+    {"t": 7.50, "note": "F 倒放 -1.5x"},
+
+    {"t": 7.70, "note": "G 倒放 -2x，回访 A 的 F27"},
+    {"t": 7.90, "note": "G 倒放 -2x，回访 A 的 F15"},
+    {"t": 8.20, "note": "G 倒放越过源片起点：缺失"},
+
+    {"t": 8.50, "note": "H 片尾段正放"},
+    {"t": 8.79, "note": "H 接近最后一帧 F149"},
+    {"t": 9.10, "note": "H 越过片尾 5.0s：缺失，不得取邻帧"}
+  ],
+  "segments": [
+    {
+      "id": "A-forward",
+      "kind": "rate",
+      "start": 0.0,
+      "end": 2.0,
+      "source_at_start": 0.0,
+      "rate": 1.0
+    },
+    {
+      "id": "B-smooth-ease",
+      "kind": "ease",
+      "start": 2.0,
+      "end": 3.0,
+      "source_start": 2.0,
+      "source_end": 2.6,
+      "easing": "smoothstep"
+    },
+    {
+      "id": "C-stop",
+      "kind": "freeze",
+      "start": 3.0,
+      "end": 4.2,
+      "source": 2.5
+    },
+    {
+      "id": "D-reverse",
+      "kind": "rate",
+      "start": 4.2,
+      "end": 5.4,
+      "source_at_start": 2.5,
+      "rate": -1.0
+    },
+    {
+      "id": "E-fast-forward",
+      "kind": "rate",
+      "start": 5.8,
+      "end": 6.6,
+      "source_at_start": 1.0,
+      "rate": 2.0
+    },
+    {
+      "id": "F-reverse-2",
+      "kind": "rate",
+      "start": 6.6,
+      "end": 7.6,
+      "source_at_start": 2.6,
+      "rate": -1.5
+    },
+    {
+      "id": "G-reverse-past-head",
+      "kind": "rate",
+      "start": 7.6,
+      "end": 8.4,
+      "source_at_start": 1.1,
+      "rate": -2.0
+    },
+    {
+      "id": "H-tail-run",
+      "kind": "rate",
+      "start": 8.4,
+      "end": 9.2,
+      "source_at_start": 4.6,
+      "rate": 1.0
+    }
+  ]
+}
