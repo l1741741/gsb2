@@ -1,0 +1,47 @@
+// 关卡数据。z 为高度，水只流向不高于自己的格子。
+// priorities 指定某些格子的出水口结算顺序（同一回合多支路抢水时先者优先）。
+export const LEVELS = [
+  {
+    id: 'store-release',
+    name: '第一关 · 先蓄后放',
+    hint: '水源每回合出水 4，下游闸门 G2 每回合最多放行 2。先关上 G2 让水槽蓄水，再错峰开闸浇苗；水槽超容会溢流进排水口，浪费超限也算失败。',
+    turnLimit: 8,
+    wasteBudget: 13,
+    width: 6,
+    height: 5,
+    priorities: { '3,0': ['S', 'E'] },
+    cells: [
+      { x: 3, y: 0, z: 6, type: 'source', rate: 4 },
+      { x: 4, y: 0, z: 5, type: 'drain' },
+      { x: 3, y: 1, z: 4, type: 'gate', id: 'G1', throughput: 4, open: false },
+      { x: 3, y: 2, z: 3, type: 'tank', capacity: 4 },
+      { x: 4, y: 2, z: 2, type: 'oneway', dir: 'S' },
+      { x: 4, y: 3, z: 1, type: 'drain' },
+      { x: 3, y: 3, z: 2, type: 'gate', id: 'G2', throughput: 2, open: false },
+      { x: 3, y: 4, z: 1, type: 'bed', id: 'A', demand: 6, tolerance: 0 },
+    ],
+  },
+  {
+    id: 'time-share',
+    name: '第二关 · 分时供水',
+    hint: '两床各需 4 单位水，水源每回合仅 3 单位，汇流口按关卡优先级先西后东。轮换 GA/GB 分时供水；任何一床多浇都会涝死，水满后记得关闸。',
+    turnLimit: 5,
+    wasteBudget: 3,
+    width: 7,
+    height: 5,
+    priorities: { '3,1': ['W', 'E', 'S'] },
+    cells: [
+      { x: 3, y: 0, z: 7, type: 'source', rate: 3 },
+      { x: 3, y: 1, z: 6, type: 'channel' },
+      { x: 2, y: 1, z: 5, type: 'gate', id: 'GA', throughput: 2, open: false },
+      { x: 4, y: 1, z: 5, type: 'gate', id: 'GB', throughput: 2, open: false },
+      { x: 3, y: 2, z: 5, type: 'drain' },
+      { x: 2, y: 2, z: 4, type: 'channel' },
+      { x: 2, y: 3, z: 3, type: 'channel' },
+      { x: 2, y: 4, z: 2, type: 'bed', id: 'A', demand: 4, tolerance: 0 },
+      { x: 4, y: 2, z: 4, type: 'channel' },
+      { x: 4, y: 3, z: 3, type: 'channel' },
+      { x: 4, y: 4, z: 2, type: 'bed', id: 'B', demand: 4, tolerance: 0 },
+    ],
+  },
+];

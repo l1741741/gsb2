@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>温室引水 · 回合制练习</title>
+    <style>
+      :root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #101923; color: #e7eef4; }
+      main { width: min(1000px, calc(100vw - 32px)); display: grid; grid-template-columns: 640px 1fr; gap: 20px; align-items: start; }
+      h1 { margin: 0 0 4px; font-size: 18px; font-weight: 600; grid-column: 1 / -1; }
+      #hint { margin: 0 0 12px; color: #a9bac8; font-size: 13px; grid-column: 1 / -1; min-height: 2.6em; }
+      canvas { display: block; width: 100%; height: auto; border: 1px solid #405462; border-radius: 10px; background: #101923; cursor: pointer; }
+      .panel { display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
+      .row { display: flex; gap: 8px; flex-wrap: wrap; }
+      button { background: #1d2f42; color: #e7eef4; border: 1px solid #405462; border-radius: 8px; padding: 7px 12px; font-size: 13px; cursor: pointer; }
+      button:hover { background: #27405a; }
+      button.active { background: #2b6cb0; border-color: #63b3ed; }
+      #status { font-weight: 600; }
+      #account { color: #90cdf4; }
+      #ledger { margin: 0; padding: 0 0 0 18px; color: #a9bac8; max-height: 260px; overflow: auto; }
+      #ledger li { margin: 2px 0; }
+      .legend { color: #a9bac8; line-height: 1.7; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 id="title">温室引水</h1>
+      <p id="hint"></p>
+      <canvas id="scene" width="640" height="480" aria-label="温室引水棋盘"></canvas>
+      <section class="panel">
+        <div class="row" id="levels"></div>
+        <div class="row">
+          <button id="end-turn">结束回合 ▶</button>
+          <button id="undo">撤销 ↩</button>
+          <button id="replay">回放 ⏵</button>
+          <button id="reset">重置 ⟲</button>
+        </div>
+        <div id="status"></div>
+        <div id="account"></div>
+        <div class="legend">
+          点击闸门格可拨动开关。图例：蓝圆=水源，棕格=水槽，黄/红=闸门开/关，灰格=渠道（带箭头为单向槽），绿格=苗床，黑格=排水口。蓝线为上一回合水流，橙线为溢流。
+        </div>
+        <ol id="ledger"></ol>
+      </section>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
