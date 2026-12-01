@@ -42,3 +42,8 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- 高度场工作台运行/验证产物 ----
+renderer/.verify/
+renderer/scripts/_diag*.mjs
+

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>浅浮雕展签 · 离线高度场工作台</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="8" fill="#1b2a3f" stroke="#3d5570"/>
+          <path d="M8 28h6v-6h6v-6h6v-6h6" fill="none" stroke="#e8c27a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M8 32h24" stroke="#7d93ac" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <h1>浅浮雕展签 · 高度场工作台</h1>
+          <p>离线 16 位高度图 ｜ 相机与灯光独立 ｜ 对象空间自遮挡阴影 ｜ 正面 / 阴影对照导出</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btnExportHtml" class="btn ghost" type="button">下载对照页 HTML</button>
+        <button id="btnExportZip" class="btn primary" type="button">导出对照包 ZIP</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="panel controls" aria-label="工作台参数">
+        <section class="ctrl-section">
+          <h2>① 高度图数据</h2>
+          <div class="btn-grid">
+            <label class="btn file-btn" for="fileInput">选择 16 位 PNG</label>
+            <input id="fileInput" type="file" accept=".png,image/png" hidden>
+            <button class="btn" data-sample="steps" type="button">示例 · 台阶</button>
+            <button class="btn" data-sample="ridges" type="button">示例 · 细脊</button>
+            <button class="btn" data-sample="lowangle" type="button">示例 · 低角度文字</button>
+          </div>
+          <p id="sourceInfo" class="source-info">正在加载内置示例…</p>
+          <p class="hint">支持 8/16 位灰阶、RGB、RGBA PNG；可直接把 PNG 拖入窗口。透明像素视为无数据。</p>
+
+          <div class="grid-2">
+            <label class="ctrl">
+              <span class="ctrl-label">实物宽 (mm)</span>
+              <input type="number" data-key="physicalWidthMm" min="1" max="100000" step="1">
+            </label>
+            <label class="ctrl">
+              <span class="ctrl-label">实物高 (mm)</span>
+              <input type="number" data-key="physicalHeightMm" min="1" max="100000" step="1">
+            </label>
+          </div>
+
+          <label class="ctrl">
+            <span class="ctrl-label">高度满量程 <em id="val-spanMm"></em></span>
+            <input type="range" data-key="spanMm" min="0.5" max="40" step="0.5">
+          </label>
+          <label class="ctrl">
+            <span class="ctrl-label">参考零点（z=0 位置）<em id="val-zeroNorm"></em></span>
+            <input type="range" data-key="zeroNorm" min="0" max="1" step="0.01">
+          </label>
+          <label class="ctrl">
+            <span class="ctrl-label">高度比例（横向尺寸不变）<em id="val-heightScale"></em></span>
+            <input type="range" data-key="heightScale" min="0.25" max="4" step="0.05">
+          </label>
+
+          <div class="grid-2">
+            <label class="ctrl check">
+              <input type="checkbox" data-key="nodataEnabled"> <span>启用无数据值</span>
+            </label>
+            <label class="ctrl">
+              <span class="ctrl-label">无数据 raw</span>
+              <input type="number" data-key="nodataRaw" min="0" max="65535" step="1">
+            </label>
+          </div>
+        </section>
+
+        <section class="ctrl-section">
+          <h2>② 灯光方向（不随相机转）</h2>
+          <label class="ctrl">
+            <span class="ctrl-label">方位角 <em id="val-lightAzDeg"></em></span>
+            <input type="range" data-key="lightAzDeg" min="-180" max="180" step="1">
+          </label>
+          <label class="ctrl">
+            <span class="ctrl-label">入射角（相对板面）<em id="val-lightElDeg"></em></span>
+            <input type="range" data-key="lightElDeg" min="2" max="89" step="1">
+          </label>
+          <label class="ctrl">
+            <span class="ctrl-label">环境光 <em id="val-ambient"></em></span>
+            <input type="range" data-key="ambient" min="0" max="0.9" step="0.01">
+          </label>
+          <label class="ctrl">
+            <span class="ctrl-label">阴影强度 <em id="val-shadowStrength"></em></span>
+            <input type="range" data-key="shadowStrength" min="0" max="1" step="0.01">
+          </label>
+          <label class="ctrl check">
+            <input type="checkbox" data-key="shadowsEnabled"> <span>计算斜向自遮挡投影</span>
+          </label>
+          <div class="preset-row">
+            <button class="btn tiny" data-light-preset="top" type="button">顶光 75°</button>
+            <button class="btn tiny" data-light-preset="rightLow" type="button">右低角 10°</button>
+            <button class="btn tiny" data-light-preset="leftLow" type="button">左低角 10°</button>
+            <button class="btn tiny" data-light-preset="labelRake" type="button">文字掠射 9°</button>
+          </div>
+        </section>
+
+        <section class="ctrl-section">
+          <h2>③ 相机旋转（独立于灯光）</h2>
+          <label class="ctrl">
+            <span class="ctrl-label">方位角 <em id="val-camAzDeg"></em></span>
+            <input type="range" data-key="camAzDeg" min="-180" max="180" step="1">
+          </label>
+          <label class="ctrl">
+            <span class="ctrl-label">仰角（90° = 正面）<em id="val-camElDeg"></em></span>
+            <input type="range" data-key="camElDeg" min="2" max="89.9" step="0.1">
+          </label>
+          <label class="ctrl">
+            <span class="ctrl-label">缩放 <em id="val-zoom"></em></span>
+            <input type="range" data-key="zoom" min="0.4" max="3" step="0.01">
+          </label>
+          <div class="preset-row">
+            <button class="btn tiny" data-cam-preset="front" type="button">正面</button>
+            <button class="btn tiny" data-cam-preset="oblique" type="button">斜视</button>
+            <button class="btn tiny" data-cam-preset="edge" type="button">侧视</button>
+          </div>
+          <p class="hint">在画布上拖动可旋转相机，滚轮缩放，悬停可读取该点 raw / 高度 / 类别。</p>
+        </section>
+
+        <section class="ctrl-section">
+          <h2>④ 显示与导出</h2>
+          <div class="segmented" role="tablist" aria-label="显示模式">
+            <button type="button" data-mode="shade" class="seg active">合成明暗</button>
+            <button type="button" data-mode="mask" class="seg">阴影遮罩</button>
+            <button type="button" data-mode="category" class="seg">分类诊断</button>
+          </div>
+          <div class="grid-2">
+            <label class="ctrl">
+              <span class="ctrl-label">材质</span>
+              <select data-key="material" id="materialSelect">
+                <option value="plaster">石膏白</option>
+                <option value="stone">青石</option>
+                <option value="bronze">青铜</option>
+                <option value="dark">炭黑</option>
+                <option value="custom">自定义颜色</option>
+              </select>
+            </label>
+            <label class="ctrl color-ctrl">
+              <span class="ctrl-label">反照色</span>
+              <input type="color" id="albedoColor" value="#e4ddce">
+            </label>
+          </div>
+          <label class="ctrl check"><input type="checkbox" data-key="skirt" checked> <span>绘制 plaque 裙边 / 底板</span></label>
+          <label class="ctrl check"><input type="checkbox" data-key="annotations" checked> <span>叠加横向标尺与图像边缘框</span></label>
+          <label class="ctrl">
+            <span class="ctrl-label">导出视口宽度</span>
+            <select id="exportWidth">
+              <option value="1280">1280 px</option>
+              <option value="1600" selected>1600 px</option>
+              <option value="2400">2400 px</option>
+            </select>
+          </label>
+          <div class="btn-grid">
+            <button class="btn" id="btnDownloadShade" type="button">下载当前明暗 PNG</button>
+            <button class="btn" id="btnDownloadMask" type="button">下载阴影遮罩 PNG</button>
+            <button class="btn" id="btnDownloadParams" type="button">下载参数 JSON</button>
+          </div>
+          <p class="hint">ZIP 对照包：shade.png、shadow-mask.png、front-shade.png、front-shadow-mask.png、category.png、shadow-object.png、params.json、comparison.html（图片内嵌，可独立打开）。</p>
+        </section>
+
+        <section class="ctrl-section">
+          <h2>⑤ 三组数据自检</h2>
+          <p class="hint">用台阶、细脊、低角度文字三组自生成数据检验边缘分类、阴影方向、相机无关性与逐字节可重复性。</p>
+          <button class="btn primary wide" id="btnSelfCheck" type="button">运行自检</button>
+          <pre id="selfCheckOutput" class="selfcheck" aria-live="polite">尚未运行。</pre>
+        </section>
+      </aside>
+
+      <main class="stage">
+        <div class="viewport-card">
+          <div class="viewport-bar">
+            <div class="view-title" id="viewTitle">合成明暗 · 当前相机</div>
+            <div class="render-stats" id="renderStats">—</div>
+          </div>
+          <div class="canvas-wrap" id="canvasWrap">
+            <canvas id="view" width="1280" height="800" aria-label="高度场渲染视图"></canvas>
+            <div class="hud compass" id="compass" title="灯光方向（俯视罗盘，箭头指向光源）">
+              <svg viewBox="0 0 84 84" width="84" height="84" aria-hidden="true">
+                <circle cx="42" cy="42" r="38" fill="rgba(10,16,26,0.72)" stroke="#3d5570" stroke-width="1.5"/>
+                <text x="42" y="14" text-anchor="middle" class="compass-tick">上</text>
+                <text x="74" y="46" text-anchor="middle" class="compass-tick">右</text>
+                <text x="42" y="78" text-anchor="middle" class="compass-tick">下</text>
+                <text x="10" y="46" text-anchor="middle" class="compass-tick">左</text>
+                <g id="compassArrow">
+                  <line x1="42" y1="42" x2="66" y2="42" stroke="#f2c14e" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M66 42 l-9 -5 v10 z" fill="#f2c14e"/>
+                </g>
+                <circle cx="42" cy="42" r="3.5" fill="#e6edf5"/>
+              </svg>
+              <div class="compass-label" id="compassLabel">光 20° / 12°</div>
+            </div>
+            <div class="hud readout" id="readout">悬停读取样本</div>
+            <div class="drop-overlay" id="dropOverlay">松开以载入 16 位高度图 PNG</div>
+          </div>
+          <div class="legend" aria-label="图例">
+            <span><i class="swatch" style="background:#b6c2d2"></i>正常表面</span>
+            <span><i class="swatch" style="background:#468cc4"></i>负高度（低于参考面）</span>
+            <span><i class="swatch" style="background:#ec4899"></i>无数据</span>
+            <span><i class="swatch" style="background:#f5b020"></i>图像边缘框</span>
+            <span class="legend-note">阴影在对象空间计算：旋转相机只改变观看角度，不改变阴影方向。</span>
+          </div>
+        </div>
+
+        <section class="compare-card">
+          <div class="compare-head">
+            <h2>同一组参数的对照（实时缩略）</h2>
+            <p>正面 = 相机仰角 90° 正交俯视；遮罩白色为投射阴影。主画布的相机与灯光可独立调整，缩略图始终跟随当前灯光与高度映射。</p>
+          </div>
+          <div class="thumbs">
+            <figure>
+              <canvas id="thumbFront" width="420" height="262"></canvas>
+              <figcaption>正面 · 明暗（展签正面）</figcaption>
+            </figure>
+            <figure>
+              <canvas id="thumbFrontMask" width="420" height="262"></canvas>
+              <figcaption>正面 · 阴影遮罩（指定方向文字阴影）</figcaption>
+            </figure>
+            <figure>
+              <canvas id="thumbMainMask" width="420" height="262"></canvas>
+              <figcaption>当前视角 · 阴影遮罩</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="notes-card">
+          <h2>使用说明与验证</h2>
+          <ul>
+            <li>输入 16 位高度图后填写实物宽高（mm）；<b>高度比例</b>只放大 Z 向起伏，横向毫米尺度与标尺校准不变（标尺像素长度 = 标注 mm × ppm）。</li>
+            <li>灯光方位角以图像右侧为 0°、图像上方为 90°；入射角越低，阴影越长。阴影由高度场向灯光做光线步进得到，在对象坐标中计算。</li>
+            <li>负高度用冷色材质区分，无数据单元格用品红标记 + 斜线，图像外缘用琥珀色虚线框；「分类诊断」模式给出逐类着色。</li>
+            <li>命令行验证：<code>npm run samples</code> 生成三组 16 位样本，<code>npm test</code> 运行单元测试，<code>npm run verify</code> 输出 55 项断言与 <code>renderer/.verify/</code> 证据图。</li>
+            <li>本地启动：<code>npm run serve</code> 后打开 <code>http://localhost:4173/app/</code>。所有计算与导出均在浏览器本地完成，无网络请求。</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

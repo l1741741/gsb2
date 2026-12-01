@@ -1,0 +1,71 @@
+{
+  "note": "Self-generated deterministic 16-bit grayscale height maps. raw 32768 = reference plane z=0 under zeroNorm 0.5 / spanMm 8; 65535 = no-data.",
+  "datasets": [
+    {
+      "id": "steps",
+      "label": "台阶",
+      "description": "六级台阶 + 负高度沟槽 + 无数据补丁",
+      "file": "steps.png",
+      "widthPx": 240,
+      "heightPx": 160,
+      "nodataRaw": 65535,
+      "recommended": {
+        "physicalWidthMm": 120,
+        "physicalHeightMm": 80,
+        "spanMm": 8,
+        "zeroNorm": 0.5,
+        "heightScale": 1,
+        "lightAzDeg": 0,
+        "lightElDeg": 28,
+        "ambient": 0.42,
+        "camAzDeg": -22,
+        "camElDeg": 50,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "ridges",
+      "label": "细脊",
+      "description": "13 条细脊 + 负向浅槽 + 无数据区",
+      "file": "ridges.png",
+      "widthPx": 320,
+      "heightPx": 200,
+      "nodataRaw": 65535,
+      "recommended": {
+        "physicalWidthMm": 160,
+        "physicalHeightMm": 100,
+        "spanMm": 8,
+        "zeroNorm": 0.5,
+        "heightScale": 1,
+        "lightAzDeg": 0,
+        "lightElDeg": 18,
+        "ambient": 0.42,
+        "camAzDeg": -24,
+        "camElDeg": 52,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "lowangle",
+      "label": "低角度文字",
+      "description": "LABEL 凸起字 + 凹线，9° 掠射光",
+      "file": "lowangle.png",
+      "widthPx": 360,
+      "heightPx": 150,
+      "nodataRaw": 65535,
+      "recommended": {
+        "physicalWidthMm": 180,
+        "physicalHeightMm": 70,
+        "spanMm": 8,
+        "zeroNorm": 0.5,
+        "heightScale": 1,
+        "lightAzDeg": 18,
+        "lightElDeg": 9,
+        "ambient": 0.4,
+        "camAzDeg": -18,
+        "camElDeg": 48,
+        "zoom": 1
+      }
+    }
+  ]
+}
