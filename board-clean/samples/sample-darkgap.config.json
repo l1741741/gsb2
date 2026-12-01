@@ -1,0 +1,100 @@
+{
+  "image": "board.png",
+  "outputDir": "out-darkgap",
+  "coordinateSpace": "original",
+  "feather": 5,
+  "regions": [
+    {
+      "id": "stamp-1",
+      "kind": "stamp",
+      "label": "右上角红色图章",
+      "shape": "rect",
+      "x": 928,
+      "y": 66,
+      "width": 168,
+      "height": 192,
+      "feather": 6
+    },
+    {
+      "id": "photo-1",
+      "kind": "photo",
+      "label": "左侧照片",
+      "shape": "rect",
+      "x": 172,
+      "y": 162,
+      "width": 386,
+      "height": 286,
+      "feather": 5
+    },
+    {
+      "id": "stamp-2",
+      "kind": "stamp",
+      "label": "压在照片上的图章",
+      "shape": "rect",
+      "x": 414,
+      "y": 244,
+      "width": 112,
+      "height": 112,
+      "feather": 5
+    },
+    {
+      "id": "pencil-1",
+      "kind": "pencil",
+      "label": "中部淡铅笔线草图",
+      "shape": "rect",
+      "x": 596,
+      "y": 498,
+      "width": 338,
+      "height": 226,
+      "feather": 4
+    }
+  ],
+  "blankSamples": [
+    {
+      "id": "b1",
+      "label": "左上空白",
+      "shape": "rect",
+      "x": 36,
+      "y": 36,
+      "width": 130,
+      "height": 86
+    },
+    {
+      "id": "b2",
+      "label": "右上空白",
+      "shape": "rect",
+      "x": 1234,
+      "y": 36,
+      "width": 130,
+      "height": 86
+    },
+    {
+      "id": "b3",
+      "label": "左下空白",
+      "shape": "rect",
+      "x": 36,
+      "y": 880,
+      "width": 150,
+      "height": 84
+    },
+    {
+      "id": "b5",
+      "label": "右下空白",
+      "shape": "rect",
+      "x": 1224,
+      "y": 880,
+      "width": 140,
+      "height": 84
+    },
+    {
+      "id": "b6",
+      "label": "右中空白",
+      "shape": "rect",
+      "x": 1080,
+      "y": 470,
+      "width": 150,
+      "height": 90
+    }
+  ],
+  "note": "故意移除暗阴影内的 b4：阴影区应被标记为缺少空白依据的未确信区域"
+}

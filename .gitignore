@@ -42,3 +42,10 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- board-clean 运行期输出（样本 PNG 与配置保留，处理产物可重新生成） ----
+board-clean/samples/out/
+board-clean/samples/out-darkgap/
+board-clean/samples/out-edge/
+board-clean/samples/out-gray/
+

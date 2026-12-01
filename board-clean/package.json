@@ -1,0 +1,22 @@
+{
+  "name": "gsb2-board-clean",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "旧展板扫描件本地排版清稿工具：明暗纠正、保护区域分层处理、未确信区域提示与并排定位",
+  "bin": {
+    "board-clean": "src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "gen-samples": "node src/cli.js gen-samples --out samples",
+    "process": "node src/cli.js process --config samples/sample.config.json",
+    "process-darkgap": "node src/cli.js process --config samples/sample-darkgap.config.json",
+    "serve": "node web/server.js",
+    "verify": "node src/cli.js gen-samples --out samples && npm test && node src/cli.js process --config samples/sample.config.json && node src/cli.js process --config samples/sample-darkgap.config.json && node src/cli.js process --config samples/sample-gray.config.json && node src/cli.js process --config samples/edge.config.json"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

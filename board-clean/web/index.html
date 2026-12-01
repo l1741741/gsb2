@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>展板扫描清稿工作台 · board-clean</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">板</span>
+      <div>
+        <h1>旧展板扫描清稿工作台</h1>
+        <p>本地处理 · 原图坐标标注 · 明暗纠正 · 图章/照片/淡线例外保留</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btn-open" class="btn">打开 PNG</button>
+      <input id="file-input" type="file" accept="image/png,image/*" hidden />
+      <button id="btn-sample-board" class="btn">载入示例展板</button>
+      <button id="btn-sample-edge" class="btn">载入边缘样本</button>
+      <button id="btn-run" class="btn btn-primary">运行处理</button>
+      <button id="btn-download-config" class="btn">下载配置 JSON</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage-card">
+      <div class="toolbar">
+        <span class="tool-label">标注工具：</span>
+        <button class="tool-btn active" data-tool="blank" title="在空白纸处拖框，作为明暗纠正的采样依据">空白采样 B</button>
+        <button class="tool-btn" data-tool="stamp" title="红色/彩色图章：保留印泥颜色，纸底清白">图章 S</button>
+        <button class="tool-btn" data-tool="photo" title="照片：整区保留亮度修正后的彩色连续调">照片 P</button>
+        <button class="tool-btn" data-tool="pencil" title="淡铅笔线：区内更强的细线保留">淡线 L</button>
+        <span class="tool-hint" id="tool-hint">在图上按住鼠标拖出矩形；坐标为原图像素。</span>
+        <span class="coord-readout" id="coord-readout">坐标 —</span>
+      </div>
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="annot-canvas"></canvas>
+        <div class="empty-hint" id="empty-hint">
+          还没有载入图片。<br />
+          可点击右上角「载入示例展板」（需先在 board-clean 目录执行 <code>npm run gen-samples</code>），<br />
+          或直接打开自己的灰度 / 彩色 PNG。
+        </div>
+      </div>
+      <div class="stage-footer">
+        <span id="image-meta">未载入图像</span>
+        <span class="legend">
+          <i style="background:#0a8c4c"></i>空白采样
+          <i style="background:#e03b3b"></i>图章
+          <i style="background:#2f6fed"></i>照片
+          <i style="background:#169e54"></i>淡线
+        </span>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <section class="panel">
+        <h2>标注清单 <span id="count-badge" class="badge">0</span></h2>
+        <ul id="annotation-list" class="anno-list"></ul>
+        <div class="panel-row">
+          <button id="btn-clear" class="btn btn-ghost">清空标注</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>配置 JSON（原图坐标）</h2>
+        <textarea id="config-editor" spellcheck="false"></textarea>
+        <div class="panel-row">
+          <button id="btn-apply-json" class="btn btn-small">应用 JSON 到标注</button>
+        </div>
+      </section>
+
+      <section class="panel" id="report-panel" hidden>
+        <h2>处理报告</h2>
+        <p id="report-summary" class="summary"></p>
+        <div id="warning-list" class="warning-list"></div>
+        <div class="panel-row">
+          <button id="btn-download-report" class="btn btn-small">下载 report.json</button>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <section class="results" id="results-section" hidden>
+    <div class="results-head">
+      <h2>输出（与原图同尺寸、同坐标）</h2>
+      <div class="actions">
+        <button class="btn btn-small" data-download="clean">下载 排版清稿</button>
+        <button class="btn btn-small" data-download="corrected">下载 亮度修正图</button>
+        <button class="btn btn-small" data-download="uncertainty">下载 未确信区域图</button>
+        <button class="btn btn-small" data-download="compare">下载 并排定位页</button>
+      </div>
+    </div>
+    <div class="compare-block">
+      <h3>并排定位页（四图同坐标 + 网格 + 编号）</h3>
+      <canvas id="compare-canvas" class="result-canvas"></canvas>
+    </div>
+    <div class="result-grid">
+      <figure>
+        <figcaption>① 原图</figcaption>
+        <canvas id="canvas-original" class="result-canvas"></canvas>
+      </figure>
+      <figure>
+        <figcaption>② 亮度修正图</figcaption>
+        <canvas id="canvas-corrected" class="result-canvas"></canvas>
+      </figure>
+      <figure>
+        <figcaption>③ 排版清稿</figcaption>
+        <canvas id="canvas-clean" class="result-canvas"></canvas>
+      </figure>
+      <figure>
+        <figcaption>④ 未确信区域图</figcaption>
+        <canvas id="canvas-uncertainty" class="result-canvas"></canvas>
+      </figure>
+    </div>
+    <p class="coord-tip">把鼠标移到任意输出图上可读取原图像素坐标；四张图与标注画布共用同一坐标系。</p>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
