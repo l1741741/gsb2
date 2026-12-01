@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { circle, group, rectangle, sprite } from '../src/scene.js';
+import { circle, group, polygon, rectangle, sprite, text } from '../src/scene.js';
 import { CanvasRenderer } from '../src/renderer.js';
 
 class RecordingContext {
@@ -53,6 +53,10 @@ class RecordingContext {
   fill() { this.commands.push(['fill', this.fillStyle, this.globalAlpha]); }
   stroke() { this.commands.push(['stroke', this.strokeStyle, this.lineWidth]); }
   drawImage(...args) { this.commands.push(['drawImage', ...args]); }
+  fillText(value, x, y) { this.commands.push(['fillText', value, x, y, this.font, this.textAlign, this.textBaseline, this.fillStyle]); }
+  moveTo(x, y) { this.commands.push(['moveTo', x, y]); }
+  lineTo(x, y) { this.commands.push(['lineTo', x, y]); }
+  closePath() { this.commands.push(['closePath']); }
 }
 
 test('renders children in ascending z order and preserves insertion order for ties', () => {
@@ -127,4 +131,49 @@ test('rejects invalid dimensions and non-finite transforms', () => {
   assert.throws(() => rectangle({ width: -1, height: 2 }), /width/);
   assert.throws(() => circle({ radius: -2 }), /radius/);
   assert.throws(() => group({ x: Number.NaN }), /x/);
+});
+
+test('draws text with its font, alignment, and fill', () => {
+  const context = new RecordingContext();
+  const scene = group({ children: [
+    text({ text: '极性:吸', x: 5, y: 7, font: '12px monospace', fill: '#123456', align: 'center', baseline: 'middle' }),
+  ] });
+
+  new CanvasRenderer(context).render(scene, { clear: false });
+
+  assert.ok(context.commands.some((command) =>
+    command[0] === 'fillText'
+    && command[1] === '极性:吸'
+    && command[2] === 0
+    && command[3] === 0
+    && command[4] === '12px monospace'
+    && command[5] === 'center'
+    && command[6] === 'middle'
+    && command[7] === '#123456'));
+});
+
+test('draws polygons as closed paths through every declared point', () => {
+  const context = new RecordingContext();
+  const scene = group({ children: [
+    polygon({ points: [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 5, y: 8 }], fill: '#0af', stroke: '#036', lineWidth: 2 }),
+  ] });
+
+  new CanvasRenderer(context).render(scene, { clear: false });
+
+  const names = context.commands.map(([name]) => name);
+  assert.deepEqual(
+    ['beginPath', 'moveTo', 'lineTo', 'lineTo', 'closePath'].every((name) => names.includes(name)),
+    true,
+  );
+  assert.ok(context.commands.some((command) => command[0] === 'moveTo' && command[1] === 0 && command[2] === 0));
+  assert.ok(context.commands.some((command) => command[0] === 'lineTo' && command[1] === 10 && command[2] === 0));
+  assert.ok(context.commands.some((command) => command[0] === 'lineTo' && command[1] === 5 && command[2] === 8));
+  assert.ok(context.commands.some((command) => command[0] === 'fill' && command[1] === '#0af'));
+  assert.ok(context.commands.some((command) => command[0] === 'stroke' && command[1] === '#036' && command[2] === 2));
+});
+
+test('rejects malformed text and polygon nodes', () => {
+  assert.throws(() => text({}), /text/);
+  assert.throws(() => polygon({ points: [{ x: 0, y: 0 }] }), /three/);
+  assert.throws(() => polygon({ points: [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: Number.NaN, y: 1 }] }), /points\[2\]\.x/);
 });

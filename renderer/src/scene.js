@@ -82,6 +82,45 @@ export function circle(options = {}) {
   };
 }
 
+export function text(options = {}) {
+  if (typeof options.text !== 'string') {
+    throw new TypeError('text content is required');
+  }
+  return {
+    type: 'text',
+    ...transform(options),
+    text: options.text,
+    font: options.font ?? '16px sans-serif',
+    fill: options.fill ?? '#000000',
+    align: options.align ?? 'left',
+    baseline: options.baseline ?? 'alphabetic',
+  };
+}
+
+export function polygon(options = {}) {
+  const { points } = options;
+  if (!Array.isArray(points) || points.length < 3) {
+    throw new TypeError('polygon requires at least three points');
+  }
+  const checked = points.map((point, index) => {
+    if (!point || typeof point !== 'object') {
+      throw new TypeError(`polygon point ${index} must be an object with x and y`);
+    }
+    return {
+      x: finiteNumber(point.x, `points[${index}].x`),
+      y: finiteNumber(point.y, `points[${index}].y`),
+    };
+  });
+  return {
+    type: 'polygon',
+    ...transform(options),
+    points: checked,
+    fill: options.fill ?? null,
+    stroke: options.stroke ?? null,
+    lineWidth: nonNegativeNumber(options.lineWidth ?? 1, 'lineWidth'),
+  };
+}
+
 export function sprite(options = {}) {
   if (!options.image) throw new TypeError('sprite image is required');
   if (options.width === undefined || options.height === undefined) {

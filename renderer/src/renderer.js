@@ -41,6 +41,12 @@ export class CanvasRenderer {
         case 'circle':
           this.#drawCircle(node);
           break;
+        case 'text':
+          this.#drawText(node);
+          break;
+        case 'polygon':
+          this.#drawPolygon(node);
+          break;
         case 'sprite':
           this.#drawSprite(node);
           break;
@@ -77,6 +83,35 @@ export class CanvasRenderer {
     if (node.fill === null && (node.stroke === null || node.lineWidth === 0)) return;
     context.beginPath();
     context.arc(0, 0, node.radius, 0, Math.PI * 2);
+    if (node.fill !== null) {
+      context.fillStyle = node.fill;
+      context.fill();
+    }
+    if (node.stroke !== null && node.lineWidth > 0) {
+      context.strokeStyle = node.stroke;
+      context.lineWidth = node.lineWidth;
+      context.stroke();
+    }
+  }
+
+  #drawText(node) {
+    const context = this.context;
+    context.font = node.font;
+    context.textAlign = node.align;
+    context.textBaseline = node.baseline;
+    context.fillStyle = node.fill;
+    context.fillText(node.text, 0, 0);
+  }
+
+  #drawPolygon(node) {
+    const context = this.context;
+    if (node.fill === null && (node.stroke === null || node.lineWidth === 0)) return;
+    context.beginPath();
+    context.moveTo(node.points[0].x, node.points[0].y);
+    for (let i = 1; i < node.points.length; i += 1) {
+      context.lineTo(node.points[i].x, node.points[i].y);
+    }
+    context.closePath();
     if (node.fill !== null) {
       context.fillStyle = node.fill;
       context.fill();

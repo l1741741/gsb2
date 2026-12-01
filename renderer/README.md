@@ -21,7 +21,7 @@ Open `http://localhost:4173/demo/` to inspect the static scene. The server runs 
 
 ## Current API
 
-`src/scene.js` exports `group`, `rectangle`, `circle`, and `sprite` factories. Nodes can have local position, rotation, scale, opacity, visibility, and z-index. Groups draw children in ascending z-index order; equal z-index values retain insertion order.
+`src/scene.js` exports `group`, `rectangle`, `circle`, `sprite`, `text`, and `polygon` factories. Nodes can have local position, rotation, scale, opacity, visibility, and z-index. Groups draw children in ascending z-index order; equal z-index values retain insertion order.
 
 `src/renderer.js` exports `CanvasRenderer`. A renderer accepts a Canvas 2D context and draws a root node. It clears the canvas by default; `render(root, { clear: false })` draws without clearing. The renderer does not provide a camera, update loop, input system, animation system, tile map, or asset loader.
 
