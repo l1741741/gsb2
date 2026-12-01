@@ -1,0 +1,17 @@
+{
+  "name": "unmatte",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "从两张不同底色的合成图反解 RGBA 前景（un-matte / alpha 恢复）",
+  "bin": {
+    "unmatte": "src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "selftest": "node src/cli.js selftest --out ./.selftest-out"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
