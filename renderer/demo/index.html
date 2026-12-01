@@ -3,22 +3,186 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Canvas Scene Renderer — Scene Preview</title>
+    <title>蜂巢搬运 · Hive Haul</title>
     <style>
-      :root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; }
-      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #101923; color: #e7eef4; }
-      main { width: min(960px, calc(100vw - 32px)); }
-      h1 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
-      p { margin: 0 0 16px; color: #a9bac8; font-size: 14px; }
-      canvas { display: block; width: 100%; height: auto; border: 1px solid #405462; border-radius: 10px; background: #132638; }
+      :root {
+        color-scheme: dark;
+        font-family: ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+        --floor: #132638;
+        --panel: #101923;
+        --ink: #e7eef4;
+        --muted: #a9bac8;
+        --line: #2a4152;
+        --accent: #f0c45a;
+        --good: #9ee6a6;
+        --bad: #ff9d9d;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at 20% 0%, #16283a 0%, #0c141c 55%, #080d12 100%);
+        color: var(--ink);
+      }
+      .app {
+        width: min(1180px, calc(100vw - 32px));
+        margin: 0 auto;
+        padding: 24px 0 48px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 24px;
+      }
+      header { grid-column: 1 / -1; display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+      h1 { margin: 0; font-size: 22px; font-weight: 650; letter-spacing: 0.02em; }
+      .tagline { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+      .board-wrap { position: relative; }
+      canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid #2c4356;
+        border-radius: 14px;
+        background: #0b1117;
+        touch-action: none;
+      }
+      .win {
+        position: absolute;
+        inset: auto 18px 18px auto;
+        background: rgba(10, 24, 16, 0.92);
+        border: 1px solid var(--good);
+        color: var(--good);
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        backdrop-filter: blur(6px);
+      }
+      .panel {
+        background: linear-gradient(180deg, rgba(23, 38, 53, 0.9), rgba(13, 22, 31, 0.9));
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .panel + .panel { margin-top: 14px; }
+      h2 { margin: 0 0 4px; font-size: 16px; font-weight: 650; }
+      .subtitle { margin: 0 0 12px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+      .hint { margin: 0 0 14px; color: #8fb0c4; font-size: 12px; line-height: 1.55; }
+      .scenarios { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+      button {
+        font: inherit;
+        color: var(--ink);
+        background: #17293a;
+        border: 1px solid #2f4b61;
+        border-radius: 8px;
+        padding: 8px 10px;
+        cursor: pointer;
+        text-align: left;
+        transition: border-color 120ms ease, background 120ms ease;
+      }
+      button:hover:not(:disabled) { border-color: #4f7c99; background: #1b3146; }
+      button:disabled { opacity: 0.45; cursor: default; }
+      button.scenario.active { border-color: var(--accent); background: #22303a; }
+      .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .controls button { text-align: center; }
+      .stats { display: flex; gap: 16px; margin-bottom: 12px; }
+      .stat { display: flex; flex-direction: column; gap: 2px; }
+      .stat .label { color: var(--muted); font-size: 11px; letter-spacing: 0.04em; }
+      .stat .value { font-variant-numeric: tabular-nums; font-size: 20px; font-weight: 650; }
+      .workers { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+      .worker {
+        display: grid;
+        grid-template-columns: 12px 1fr auto;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 9px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .worker.active { border-color: #7fb4d6; background: rgba(127, 180, 214, 0.1); }
+      .worker .dot { width: 10px; height: 10px; border-radius: 50%; }
+      .worker .name { font-size: 13px; }
+      .worker .detail { color: var(--muted); font-size: 12px; }
+      .status {
+        margin: 0;
+        min-height: 46px;
+        padding: 9px 11px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .status.error { color: var(--bad); border-color: #64353b; background: rgba(120, 40, 48, 0.14); }
+      .status.good { color: var(--good); border-color: #2f5c3c; background: rgba(40, 100, 60, 0.12); }
+      .legend { display: grid; gap: 6px; margin-top: 14px; color: var(--muted); font-size: 12px; }
+      .legend span { display: flex; align-items: center; gap: 8px; }
+      .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+      .replay-mode { color: var(--accent); }
+      @media (max-width: 900px) {
+        .app { grid-template-columns: 1fr; }
+        header { align-items: start; }
+      }
     </style>
   </head>
   <body>
-    <main>
-      <h1>Canvas Scene Renderer</h1>
-      <p>静态 2D 场景预览：场景树、局部变换、层级顺序与 Canvas 2D 绘制。</p>
-      <canvas id="scene" width="960" height="540" aria-label="夜色海湾场景预览"></canvas>
+    <main class="app">
+      <header>
+        <div>
+          <h1>蜂巢搬运 · Hive Haul</h1>
+          <p class="tagline">双人轮流协作，把带朝向的三节长件送进定位底座。不是对战，动作要落在格子上。</p>
+        </div>
+      </header>
+
+      <section class="board-wrap" aria-label="棋盘">
+        <canvas id="board" width="960" height="760"></canvas>
+        <div id="win-panel" class="win" hidden>归位成功</div>
+      </section>
+
+      <aside>
+        <section class="panel">
+          <div class="scenarios" id="scenario-buttons"></div>
+          <h2 id="level-title"></h2>
+          <p class="subtitle" id="level-subtitle"></p>
+          <p class="hint" id="level-hint"></p>
+          <div class="stats">
+            <div class="stat"><span class="label">步数</span><span class="value" id="move-count">0</span></div>
+            <div class="stat"><span class="label">交接</span><span class="value" id="handoff-count">0</span></div>
+          </div>
+          <ul class="workers" id="turn-list"></ul>
+          <p class="status" id="status"></p>
+          <div class="controls" style="margin-top: 12px;">
+            <button type="button" id="undo">撤销 (U)</button>
+            <button type="button" id="restart">重开 (R)</button>
+            <button type="button" id="grip" style="grid-column: 1 / -1;">扶住 / 松开 (G)</button>
+            <button type="button" id="handoff" style="grid-column: 1 / -1;">交接当前端点 (空格)</button>
+            <button type="button" id="rotate-head-cw">绕前端 ↻ (1，Shift 120°)</button>
+            <button type="button" id="rotate-head-ccw">绕前端 ↺ (2，Shift 120°)</button>
+            <button type="button" id="rotate-tail-cw">绕后端 ↻ (4，Shift 120°)</button>
+            <button type="button" id="rotate-tail-ccw">绕后端 ↺ (5，Shift 120°)</button>
+            <button type="button" id="replay" style="grid-column: 1 / -1;">回放解法</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>操作</h2>
+          <p class="hint" id="help">
+            点击搬运者或按 Tab 查看当前回合。<br>
+            空手时点击相邻格移动；按 G 在把手格上扶住 / 松开。<br>
+            两端都扶住后：方向键或 Q/E 平移，<br>
+            1 / 2 绕前端转 60°，4 / 5 绕后端转 60°；<br>按住 Shift 转为 120°。<br>
+            空格把当前端点交给另一位（两人换位）。
+          </p>
+          <div class="legend">
+            <span><i class="swatch" style="background:#c9a25e"></i>长件（深色圆头是前端）</span>
+            <span><i class="swatch" style="background:rgba(240,196,90,0.28);border:1px dashed #f0c45a"></i>定位底座</span>
+            <span><i class="swatch" style="background:#3c2a35;border:1px solid #6d4353"></i>障碍</span>
+            <span><i class="swatch" style="background:#1f4b4a;border:1px solid #3f8a86"></i>单向传送带</span>
+          </div>
+        </section>
+      </aside>
     </main>
-    <script type="module" src="./main.js"></script>
+    <script type="module" src="./game.js"></script>
   </body>
 </html>
