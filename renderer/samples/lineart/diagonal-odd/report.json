@@ -1,0 +1,177 @@
+{
+  "tool": {
+    "name": "lineart-shrink",
+    "version": "1.0.0"
+  },
+  "generatedAt": "2026-12-01T20:27:51.939Z",
+  "input": {
+    "path": null,
+    "sample": "diagonal-odd",
+    "width": 101,
+    "height": 67,
+    "fileHash": null,
+    "pixelHashBefore": "95c99def89e3bf369e41cdc66709ade7b8cd1496b3a16809346708979123260b"
+  },
+  "outputPaths": {
+    "linePreserving": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/diagonal-odd/line-preserving.png",
+    "plain": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/diagonal-odd/plain.png",
+    "source": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/diagonal-odd/input.png",
+    "preview": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/diagonal-odd/preview.png",
+    "diff": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/diagonal-odd/diff.png",
+    "breaks": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/diagonal-odd/breaks.png",
+    "report": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/diagonal-odd/report.json"
+  },
+  "alignment": {
+    "coordinateSpace": "source-pixels",
+    "sourceSize": {
+      "width": 101,
+      "height": 67
+    },
+    "crop": {
+      "x": 0,
+      "y": 0,
+      "width": 101,
+      "height": 67,
+      "trimmed": false,
+      "trimmedBounds": {
+        "x": 2,
+        "y": 0,
+        "width": 96,
+        "height": 66
+      }
+    },
+    "targetSize": {
+      "width": 41,
+      "height": 27
+    },
+    "scale": {
+      "x": 0.40594059405940597,
+      "y": 0.40298507462686567
+    },
+    "outputToSource": {
+      "formula": "source = crop.origin + (output_index + 0.5) / scale - 0.5"
+    },
+    "placement": {
+      "offsetX": 0,
+      "offsetY": 0,
+      "widthInSource": 101,
+      "heightInSource": 67
+    },
+    "note": "Output pixels are drawn at actual size; preview zoom is display-only and never changes the PNG."
+  },
+  "options": {
+    "shrink": {
+      "filter": "kaiser",
+      "kaiserAlpha": 4.5,
+      "lineBand": 0,
+      "lineGain": 1,
+      "inkThreshold": 0.62,
+      "solidAlpha": 0.6,
+      "maxAlpha": 1
+    },
+    "connectivity": {
+      "alphaThreshold": 0.35,
+      "minSourcePixels": 6,
+      "minOutputPixels": 2,
+      "minShare": 0.04,
+      "connectivity": 8
+    },
+    "zoom": 8
+  },
+  "regions": {
+    "coordinateSpace": "source-pixels",
+    "entries": [],
+    "outputPixelsProtected": 0,
+    "outputPixelsIgnored": 0
+  },
+  "results": {
+    "plain": {
+      "width": 41,
+      "height": 27,
+      "pixels": 1107,
+      "opaquePixels": 0,
+      "partialPixels": 812,
+      "transparentPixels": 295,
+      "dirtyTransparentPixels": 0,
+      "meanAlpha": 0.10711160706378306,
+      "file": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/diagonal-odd/plain.png",
+      "breaks": [
+        {
+          "sourceComponent": {
+            "bounds": {
+              "x": 3,
+              "y": 1,
+              "width": 94,
+              "height": 64
+            },
+            "pixels": 834,
+            "centroid": {
+              "x": 49.091127098321344,
+              "y": 32.55875299760192
+            }
+          },
+          "outputFragments": [
+            {
+              "bounds": {
+                "x": 3,
+                "y": 3,
+                "width": 20,
+                "height": 12
+              },
+              "pixels": 50,
+              "sourceShare": 0.6424904498426263,
+              "centroid": {
+                "x": 13.14,
+                "y": 9.24
+              }
+            },
+            {
+              "bounds": {
+                "x": 25,
+                "y": 16,
+                "width": 13,
+                "height": 8
+              },
+              "pixels": 25,
+              "sourceShare": 0.3575095501573736,
+              "centroid": {
+                "x": 31.22,
+                "y": 19.98
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "linePreserving": {
+      "width": 41,
+      "height": 27,
+      "pixels": 1107,
+      "opaquePixels": 0,
+      "partialPixels": 812,
+      "transparentPixels": 295,
+      "dirtyTransparentPixels": 0,
+      "meanAlpha": 0.15200595143206333,
+      "file": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/diagonal-odd/line-preserving.png",
+      "liftedPixels": 185,
+      "liftedCoverage": 49.6817,
+      "faintLiftedPixels": 0,
+      "faintLiftedMeanAlpha": 0,
+      "breaks": []
+    },
+    "breaksIntroducedByLinePass": []
+  },
+  "checks": {
+    "sourceUntouched": true,
+    "transparentPixelsClean": true,
+    "faintLiftRestrained": true,
+    "widenOnly": true,
+    "noBreaksIntroduced": true,
+    "sourceOnlyBreaks": true
+  },
+  "findings": [
+    "plain shrink broke 1 line that the line-preserving result kept joined"
+  ],
+  "warnings": [],
+  "verdict": "pass"
+}

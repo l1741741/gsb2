@@ -1,0 +1,129 @@
+{
+  "tool": {
+    "name": "lineart-shrink",
+    "version": "1.0.0"
+  },
+  "generatedAt": "2026-12-01T20:27:52.064Z",
+  "input": {
+    "path": null,
+    "sample": "crossing-lines",
+    "width": 89,
+    "height": 89,
+    "fileHash": null,
+    "pixelHashBefore": "45b298df4fc23696cd71323fa7260cbdc3e920bac0688a50d104aaca2a75e1a5"
+  },
+  "outputPaths": {
+    "linePreserving": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/crossing-lines/line-preserving.png",
+    "plain": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/crossing-lines/plain.png",
+    "source": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/crossing-lines/input.png",
+    "preview": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/crossing-lines/preview.png",
+    "diff": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/crossing-lines/diff.png",
+    "breaks": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/crossing-lines/breaks.png",
+    "report": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/crossing-lines/report.json"
+  },
+  "alignment": {
+    "coordinateSpace": "source-pixels",
+    "sourceSize": {
+      "width": 89,
+      "height": 89
+    },
+    "crop": {
+      "x": 0,
+      "y": 0,
+      "width": 89,
+      "height": 89,
+      "trimmed": false,
+      "trimmedBounds": {
+        "x": 6,
+        "y": 6,
+        "width": 77,
+        "height": 77
+      }
+    },
+    "targetSize": {
+      "width": 35,
+      "height": 35
+    },
+    "scale": {
+      "x": 0.39325842696629215,
+      "y": 0.39325842696629215
+    },
+    "outputToSource": {
+      "formula": "source = crop.origin + (output_index + 0.5) / scale - 0.5"
+    },
+    "placement": {
+      "offsetX": 0,
+      "offsetY": 0,
+      "widthInSource": 89,
+      "heightInSource": 89
+    },
+    "note": "Output pixels are drawn at actual size; preview zoom is display-only and never changes the PNG."
+  },
+  "options": {
+    "shrink": {
+      "filter": "kaiser",
+      "kaiserAlpha": 4.5,
+      "lineBand": 0,
+      "lineGain": 1,
+      "inkThreshold": 0.62,
+      "solidAlpha": 0.6,
+      "maxAlpha": 1
+    },
+    "connectivity": {
+      "alphaThreshold": 0.35,
+      "minSourcePixels": 6,
+      "minOutputPixels": 2,
+      "minShare": 0.04,
+      "connectivity": 8
+    },
+    "zoom": 8
+  },
+  "regions": {
+    "coordinateSpace": "source-pixels",
+    "entries": [],
+    "outputPixelsProtected": 0,
+    "outputPixelsIgnored": 0
+  },
+  "results": {
+    "plain": {
+      "width": 35,
+      "height": 35,
+      "pixels": 1225,
+      "opaquePixels": 0,
+      "partialPixels": 901,
+      "transparentPixels": 324,
+      "dirtyTransparentPixels": 0,
+      "meanAlpha": 0.0677454981992797,
+      "file": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/crossing-lines/plain.png",
+      "breaks": []
+    },
+    "linePreserving": {
+      "width": 35,
+      "height": 35,
+      "pixels": 1225,
+      "opaquePixels": 0,
+      "partialPixels": 901,
+      "transparentPixels": 324,
+      "dirtyTransparentPixels": 0,
+      "meanAlpha": 0.09086834733893558,
+      "file": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/crossing-lines/line-preserving.png",
+      "liftedPixels": 86,
+      "liftedCoverage": 28.3234,
+      "faintLiftedPixels": 0,
+      "faintLiftedMeanAlpha": 0,
+      "breaks": []
+    },
+    "breaksIntroducedByLinePass": []
+  },
+  "checks": {
+    "sourceUntouched": true,
+    "transparentPixelsClean": true,
+    "faintLiftRestrained": true,
+    "widenOnly": true,
+    "noBreaksIntroduced": true,
+    "sourceOnlyBreaks": true
+  },
+  "findings": [],
+  "warnings": [],
+  "verdict": "pass"
+}

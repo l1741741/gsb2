@@ -1,0 +1,32 @@
+{
+  "coordinateSpace": "source",
+  "regions": [
+    {
+      "id": "keep-facial-detail",
+      "type": "protect",
+      "shape": "ellipse",
+      "cx": 62,
+      "cy": 44,
+      "rx": 16,
+      "ry": 12,
+      "note": "眼睛与五官：即使源峰值偏软也强制保留"
+    },
+    {
+      "id": "cast-shadow-floor",
+      "type": "ignore",
+      "shape": "rect",
+      "x": 10,
+      "y": 46,
+      "width": 76,
+      "height": 20,
+      "note": "柔和投影：不允许被保线处理硬化"
+    },
+    {
+      "id": "deliberate-gap",
+      "type": "ignore",
+      "shape": "polygon",
+      "points": [[38, 54], [58, 54], [58, 64], [38, 64]],
+      "note": "画师刻意留出的断笔位置，断线检查对此保持沉默"
+    }
+  ]
+}

@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "demo": "python3 -m http.server 4173"
+    "demo": "python3 -m http.server 4173",
+    "lineart:shrink": "node tools/lineart/cli.js shrink",
+    "lineart:samples": "node tools/lineart/generate-samples.js",
+    "lineart:list": "node tools/lineart/cli.js samples"
   }
 }

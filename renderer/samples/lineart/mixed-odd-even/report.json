@@ -1,0 +1,129 @@
+{
+  "tool": {
+    "name": "lineart-shrink",
+    "version": "1.0.0"
+  },
+  "generatedAt": "2026-12-01T20:27:52.550Z",
+  "input": {
+    "path": null,
+    "sample": "mixed-odd-even",
+    "width": 99,
+    "height": 65,
+    "fileHash": null,
+    "pixelHashBefore": "9a9e5340eddbf4c5c00dbe96cf858830c66458b85f572852e6108fef50a92433"
+  },
+  "outputPaths": {
+    "linePreserving": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/mixed-odd-even/line-preserving.png",
+    "plain": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/mixed-odd-even/plain.png",
+    "source": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/mixed-odd-even/input.png",
+    "preview": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/mixed-odd-even/preview.png",
+    "diff": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/mixed-odd-even/diff.png",
+    "breaks": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/mixed-odd-even/breaks.png",
+    "report": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/mixed-odd-even/report.json"
+  },
+  "alignment": {
+    "coordinateSpace": "source-pixels",
+    "sourceSize": {
+      "width": 99,
+      "height": 65
+    },
+    "crop": {
+      "x": 0,
+      "y": 0,
+      "width": 99,
+      "height": 65,
+      "trimmed": false,
+      "trimmedBounds": {
+        "x": 2,
+        "y": 2,
+        "width": 94,
+        "height": 60
+      }
+    },
+    "targetSize": {
+      "width": 36,
+      "height": 24
+    },
+    "scale": {
+      "x": 0.36363636363636365,
+      "y": 0.36923076923076925
+    },
+    "outputToSource": {
+      "formula": "source = crop.origin + (output_index + 0.5) / scale - 0.5"
+    },
+    "placement": {
+      "offsetX": 0,
+      "offsetY": 0,
+      "widthInSource": 99,
+      "heightInSource": 65
+    },
+    "note": "Output pixels are drawn at actual size; preview zoom is display-only and never changes the PNG."
+  },
+  "options": {
+    "shrink": {
+      "filter": "kaiser",
+      "kaiserAlpha": 4.5,
+      "lineBand": 0,
+      "lineGain": 1,
+      "inkThreshold": 0.62,
+      "solidAlpha": 0.6,
+      "maxAlpha": 1
+    },
+    "connectivity": {
+      "alphaThreshold": 0.35,
+      "minSourcePixels": 6,
+      "minOutputPixels": 2,
+      "minShare": 0.04,
+      "connectivity": 8
+    },
+    "zoom": 8
+  },
+  "regions": {
+    "coordinateSpace": "source-pixels",
+    "entries": [],
+    "outputPixelsProtected": 0,
+    "outputPixelsIgnored": 0
+  },
+  "results": {
+    "plain": {
+      "width": 36,
+      "height": 24,
+      "pixels": 864,
+      "opaquePixels": 0,
+      "partialPixels": 796,
+      "transparentPixels": 68,
+      "dirtyTransparentPixels": 0,
+      "meanAlpha": 0.0930918663761801,
+      "file": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/mixed-odd-even/plain.png",
+      "breaks": []
+    },
+    "linePreserving": {
+      "width": 36,
+      "height": 24,
+      "pixels": 864,
+      "opaquePixels": 0,
+      "partialPixels": 796,
+      "transparentPixels": 68,
+      "dirtyTransparentPixels": 0,
+      "meanAlpha": 0.135570987654321,
+      "file": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/mixed-odd-even/line-preserving.png",
+      "liftedPixels": 174,
+      "liftedCoverage": 36.7036,
+      "faintLiftedPixels": 0,
+      "faintLiftedMeanAlpha": 0,
+      "breaks": []
+    },
+    "breaksIntroducedByLinePass": []
+  },
+  "checks": {
+    "sourceUntouched": true,
+    "transparentPixelsClean": true,
+    "faintLiftRestrained": true,
+    "widenOnly": true,
+    "noBreaksIntroduced": true,
+    "sourceOnlyBreaks": true
+  },
+  "findings": [],
+  "warnings": [],
+  "verdict": "pass"
+}

@@ -1,0 +1,139 @@
+{
+  "generated": [
+    {
+      "id": "diagonal-odd",
+      "title": "斜线：奇尺寸、细线、贴边",
+      "source": {
+        "width": 101,
+        "height": 67
+      },
+      "target": {
+        "width": 41,
+        "height": 27
+      }
+    },
+    {
+      "id": "crossing-lines",
+      "title": "交叉线：X 与 +，含半透明交叉",
+      "source": {
+        "width": 89,
+        "height": 89
+      },
+      "target": {
+        "width": 35,
+        "height": 35
+      }
+    },
+    {
+      "id": "soft-shadow",
+      "title": "半透明软边与柔和投影",
+      "source": {
+        "width": 96,
+        "height": 72
+      },
+      "target": {
+        "width": 48,
+        "height": 36
+      }
+    },
+    {
+      "id": "edge-touching",
+      "title": "贴边线条与奇尺寸",
+      "source": {
+        "width": 63,
+        "height": 63
+      },
+      "target": {
+        "width": 27,
+        "height": 27
+      }
+    },
+    {
+      "id": "already-broken",
+      "title": "本来断开的笔触：不应误报",
+      "source": {
+        "width": 80,
+        "height": 80
+      },
+      "target": {
+        "width": 32,
+        "height": 32
+      }
+    },
+    {
+      "id": "thin-break",
+      "title": "细线被普通缩小断开、保线修复",
+      "source": {
+        "width": 101,
+        "height": 67
+      },
+      "target": {
+        "width": 40,
+        "height": 26
+      }
+    },
+    {
+      "id": "mixed-odd-even",
+      "title": "奇偶混合：边框、圆角与细线",
+      "source": {
+        "width": 99,
+        "height": 65
+      },
+      "target": {
+        "width": 36,
+        "height": 24
+      }
+    }
+  ],
+  "runs": [
+    {
+      "id": "diagonal-odd",
+      "source": "101x67",
+      "target": "41x27",
+      "breaks": 0,
+      "verdict": "pass"
+    },
+    {
+      "id": "crossing-lines",
+      "source": "89x89",
+      "target": "35x35",
+      "breaks": 0,
+      "verdict": "pass"
+    },
+    {
+      "id": "soft-shadow",
+      "source": "96x72",
+      "target": "48x36",
+      "breaks": 0,
+      "verdict": "pass"
+    },
+    {
+      "id": "edge-touching",
+      "source": "63x63",
+      "target": "27x27",
+      "breaks": 0,
+      "verdict": "pass"
+    },
+    {
+      "id": "already-broken",
+      "source": "80x80",
+      "target": "32x32",
+      "breaks": 0,
+      "verdict": "pass"
+    },
+    {
+      "id": "thin-break",
+      "source": "101x67",
+      "target": "40x26",
+      "breaks": 0,
+      "verdict": "pass"
+    },
+    {
+      "id": "mixed-odd-even",
+      "source": "99x65",
+      "target": "36x24",
+      "breaks": 0,
+      "verdict": "pass"
+    }
+  ]
+}

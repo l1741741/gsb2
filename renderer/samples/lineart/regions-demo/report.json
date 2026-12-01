@@ -1,0 +1,192 @@
+{
+  "tool": {
+    "name": "lineart-shrink",
+    "version": "1.0.0"
+  },
+  "generatedAt": "2026-12-01T20:25:38.424Z",
+  "input": {
+    "path": null,
+    "sample": "soft-shadow",
+    "width": 96,
+    "height": 72,
+    "fileHash": null,
+    "pixelHashBefore": "d4f3b5c42eee1a56ab6ca4697d3829020e640de1cb19bc43c6b53189e31b7829"
+  },
+  "outputPaths": {
+    "linePreserving": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/regions-demo/line-preserving.png",
+    "plain": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/regions-demo/plain.png",
+    "source": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/regions-demo/input.png",
+    "preview": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/regions-demo/preview.png",
+    "diff": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/regions-demo/diff.png",
+    "breaks": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/regions-demo/breaks.png",
+    "report": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/regions-demo/report.json"
+  },
+  "alignment": {
+    "coordinateSpace": "source-pixels",
+    "sourceSize": {
+      "width": 96,
+      "height": 72
+    },
+    "crop": {
+      "x": 0,
+      "y": 0,
+      "width": 96,
+      "height": 72,
+      "trimmed": false,
+      "trimmedBounds": {
+        "x": 9,
+        "y": 20,
+        "width": 73,
+        "height": 47
+      }
+    },
+    "targetSize": {
+      "width": 48,
+      "height": 36
+    },
+    "scale": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "outputToSource": {
+      "formula": "source = crop.origin + (output_index + 0.5) / scale - 0.5"
+    },
+    "placement": {
+      "offsetX": 0,
+      "offsetY": 0,
+      "widthInSource": 96,
+      "heightInSource": 72
+    },
+    "note": "Output pixels are drawn at actual size; preview zoom is display-only and never changes the PNG."
+  },
+  "options": {
+    "shrink": {
+      "filter": "kaiser",
+      "kaiserAlpha": 4.5,
+      "lineBand": 0,
+      "lineGain": 1,
+      "inkThreshold": 0.62,
+      "solidAlpha": 0.6,
+      "maxAlpha": 1
+    },
+    "connectivity": {
+      "alphaThreshold": 0.35,
+      "minSourcePixels": 6,
+      "minOutputPixels": 2,
+      "minShare": 0.04,
+      "connectivity": 8
+    },
+    "zoom": 8
+  },
+  "regions": {
+    "coordinateSpace": "source-pixels",
+    "entries": [
+      {
+        "id": "keep-facial-detail",
+        "type": "protect",
+        "shape": "ellipse",
+        "note": "眼睛与五官：即使源峰值偏软也强制保留",
+        "bounds": {
+          "minX": 46,
+          "minY": 32,
+          "maxX": 78,
+          "maxY": 56
+        },
+        "cx": 62,
+        "cy": 44,
+        "rx": 16,
+        "ry": 12
+      },
+      {
+        "id": "cast-shadow-floor",
+        "type": "ignore",
+        "shape": "rect",
+        "note": "柔和投影：不允许被保线处理硬化",
+        "bounds": {
+          "minX": 10,
+          "minY": 46,
+          "maxX": 86,
+          "maxY": 66
+        },
+        "x": 10,
+        "y": 46,
+        "width": 76,
+        "height": 20
+      },
+      {
+        "id": "deliberate-gap",
+        "type": "ignore",
+        "shape": "polygon",
+        "note": "画师刻意留出的断笔位置，断线检查对此保持沉默",
+        "bounds": {
+          "minX": 38,
+          "minY": 54,
+          "maxX": 58,
+          "maxY": 64
+        },
+        "points": [
+          [
+            38,
+            54
+          ],
+          [
+            58,
+            54
+          ],
+          [
+            58,
+            64
+          ],
+          [
+            38,
+            64
+          ]
+        ]
+      }
+    ],
+    "outputPixelsProtected": 164,
+    "outputPixelsIgnored": 376
+  },
+  "results": {
+    "plain": {
+      "width": 48,
+      "height": 36,
+      "pixels": 1728,
+      "opaquePixels": 0,
+      "partialPixels": 1005,
+      "transparentPixels": 723,
+      "dirtyTransparentPixels": 0,
+      "meanAlpha": 0.09647104212055192,
+      "file": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/regions-demo/plain.png",
+      "breaks": []
+    },
+    "linePreserving": {
+      "width": 48,
+      "height": 36,
+      "pixels": 1728,
+      "opaquePixels": 0,
+      "partialPixels": 1005,
+      "transparentPixels": 723,
+      "dirtyTransparentPixels": 0,
+      "meanAlpha": 0.11190087145969499,
+      "file": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/regions-demo/line-preserving.png",
+      "liftedPixels": 170,
+      "liftedCoverage": 26.5607,
+      "faintLiftedPixels": 6,
+      "faintLiftedMeanAlpha": 0.0269,
+      "breaks": []
+    },
+    "breaksIntroducedByLinePass": []
+  },
+  "checks": {
+    "sourceUntouched": true,
+    "transparentPixelsClean": true,
+    "faintLiftRestrained": true,
+    "widenOnly": true,
+    "noBreaksIntroduced": true,
+    "sourceOnlyBreaks": true
+  },
+  "findings": [],
+  "warnings": [],
+  "verdict": "pass"
+}

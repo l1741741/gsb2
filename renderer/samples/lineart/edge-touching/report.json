@@ -1,0 +1,177 @@
+{
+  "tool": {
+    "name": "lineart-shrink",
+    "version": "1.0.0"
+  },
+  "generatedAt": "2026-12-01T20:27:52.279Z",
+  "input": {
+    "path": null,
+    "sample": "edge-touching",
+    "width": 63,
+    "height": 63,
+    "fileHash": null,
+    "pixelHashBefore": "9ebba06414fbf90418e2905f73504dc04a659b43dd261333416e898dd96fce69"
+  },
+  "outputPaths": {
+    "linePreserving": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/edge-touching/line-preserving.png",
+    "plain": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/edge-touching/plain.png",
+    "source": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/edge-touching/input.png",
+    "preview": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/edge-touching/preview.png",
+    "diff": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/edge-touching/diff.png",
+    "breaks": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/edge-touching/breaks.png",
+    "report": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/edge-touching/report.json"
+  },
+  "alignment": {
+    "coordinateSpace": "source-pixels",
+    "sourceSize": {
+      "width": 63,
+      "height": 63
+    },
+    "crop": {
+      "x": 0,
+      "y": 0,
+      "width": 63,
+      "height": 63,
+      "trimmed": false,
+      "trimmedBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 63,
+        "height": 63
+      }
+    },
+    "targetSize": {
+      "width": 27,
+      "height": 27
+    },
+    "scale": {
+      "x": 0.42857142857142855,
+      "y": 0.42857142857142855
+    },
+    "outputToSource": {
+      "formula": "source = crop.origin + (output_index + 0.5) / scale - 0.5"
+    },
+    "placement": {
+      "offsetX": 0,
+      "offsetY": 0,
+      "widthInSource": 63,
+      "heightInSource": 63
+    },
+    "note": "Output pixels are drawn at actual size; preview zoom is display-only and never changes the PNG."
+  },
+  "options": {
+    "shrink": {
+      "filter": "kaiser",
+      "kaiserAlpha": 4.5,
+      "lineBand": 0,
+      "lineGain": 1,
+      "inkThreshold": 0.62,
+      "solidAlpha": 0.6,
+      "maxAlpha": 1
+    },
+    "connectivity": {
+      "alphaThreshold": 0.35,
+      "minSourcePixels": 6,
+      "minOutputPixels": 2,
+      "minShare": 0.04,
+      "connectivity": 8
+    },
+    "zoom": 8
+  },
+  "regions": {
+    "coordinateSpace": "source-pixels",
+    "entries": [],
+    "outputPixelsProtected": 0,
+    "outputPixelsIgnored": 0
+  },
+  "results": {
+    "plain": {
+      "width": 27,
+      "height": 27,
+      "pixels": 729,
+      "opaquePixels": 0,
+      "partialPixels": 581,
+      "transparentPixels": 148,
+      "dirtyTransparentPixels": 0,
+      "meanAlpha": 0.10601683746200813,
+      "file": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/edge-touching/plain.png",
+      "breaks": [
+        {
+          "sourceComponent": {
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "width": 63,
+              "height": 63
+            },
+            "pixels": 552,
+            "centroid": {
+              "x": 33.46557971014493,
+              "y": 32.59057971014493
+            }
+          },
+          "outputFragments": [
+            {
+              "bounds": {
+                "x": 24,
+                "y": 14,
+                "width": 3,
+                "height": 13
+              },
+              "pixels": 20,
+              "sourceShare": 0.5947265624999999,
+              "centroid": {
+                "x": 26,
+                "y": 22.15
+              }
+            },
+            {
+              "bounds": {
+                "x": 3,
+                "y": 3,
+                "width": 4,
+                "height": 4
+              },
+              "pixels": 12,
+              "sourceShare": 0.4052734375000001,
+              "centroid": {
+                "x": 5.166666666666667,
+                "y": 4.833333333333333
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "linePreserving": {
+      "width": 27,
+      "height": 27,
+      "pixels": 729,
+      "opaquePixels": 0,
+      "partialPixels": 581,
+      "transparentPixels": 148,
+      "dirtyTransparentPixels": 0,
+      "meanAlpha": 0.14918098926813525,
+      "file": "/Users/lichao/works/gsb2/tasks/45204/repo/renderer/samples/lineart/edge-touching/line-preserving.png",
+      "liftedPixels": 144,
+      "liftedCoverage": 31.4653,
+      "faintLiftedPixels": 0,
+      "faintLiftedMeanAlpha": 0,
+      "breaks": []
+    },
+    "breaksIntroducedByLinePass": []
+  },
+  "checks": {
+    "sourceUntouched": true,
+    "transparentPixelsClean": true,
+    "faintLiftRestrained": true,
+    "widenOnly": true,
+    "noBreaksIntroduced": true,
+    "sourceOnlyBreaks": true
+  },
+  "findings": [
+    "plain shrink broke 1 line that the line-preserving result kept joined"
+  ],
+  "warnings": [],
+  "verdict": "pass"
+}
