@@ -1,0 +1,3489 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>临电抢修 · 俯视停电检修练习</title>
+    <style>
+:root {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --bg-2: #0e1826;
+  --panel: #131f2e;
+  --panel-2: #182739;
+  --border: #26374a;
+  --border-strong: #35506b;
+  --text: #e6eef7;
+  --muted: #93a7bb;
+  --faint: #64788d;
+  --amber: #ffc857;
+  --amber-deep: #b9822f;
+  --blue: #5aa9ff;
+  --green: #4ade80;
+  --red: #f87171;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--sans);
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(90, 169, 255, 0.08), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(255, 200, 87, 0.06), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+button { font-family: inherit; }
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(24, 39, 57, 0.9), rgba(19, 31, 46, 0.75));
+  backdrop-filter: blur(6px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; min-width: 240px; }
+.brand-mark {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: grid; place-items: center;
+  background: linear-gradient(145deg, #2a3f57, #16263a);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  flex: none;
+}
+.brand h1 { font-size: 17px; margin: 0; font-weight: 700; letter-spacing: 0.02em; }
+.brand p { margin: 1px 0 0; font-size: 12px; color: var(--muted); }
+
+.level-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.level-tab {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  padding: 7px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+  display: flex; align-items: center; gap: 7px;
+}
+.level-tab .tab-id {
+  font-family: var(--mono); font-size: 11px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 5px; padding: 1px 5px;
+}
+.level-tab:hover { border-color: var(--border-strong); color: var(--text); transform: translateY(-1px); }
+.level-tab.active {
+  background: linear-gradient(145deg, #2b4a68, #1d3349);
+  border-color: var(--blue);
+  color: #fff;
+  box-shadow: 0 0 0 1px rgba(90, 169, 255, 0.35), 0 6px 16px rgba(20, 60, 110, 0.4);
+}
+.level-tab.completed .tab-id { background: rgba(74, 222, 128, 0.18); color: var(--green); }
+
+.header-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 16px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 16px 20px 32px;
+  align-items: start;
+}
+
+.board-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  position: relative;
+  min-width: 0;
+}
+
+.board-hud {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 2px 4px 10px;
+}
+.hud-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+  border-radius: 999px;
+  padding: 4px 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.hud-pill strong { color: var(--text); font-family: var(--mono); }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.status-dot.playing { background: var(--blue); box-shadow: 0 0 8px var(--blue); animation: blink 1.4s infinite; }
+.status-dot.won { background: var(--green); box-shadow: 0 0 8px var(--green); }
+.status-dot.lost { background: var(--red); box-shadow: 0 0 8px var(--red); }
+@keyframes blink { 50% { opacity: 0.45; } }
+
+.canvas-wrap {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0c1520;
+  border: 1px solid #1d2c3e;
+}
+#board {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+.toast-bar {
+  min-height: 38px;
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 6px 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.toast-bar .toast-icon { flex: none; }
+.toast-bar.error { color: #ffb4b4; }
+.toast-bar.error .toast-icon { color: var(--red); }
+.toast-bar.info { color: #cfe3f7; }
+
+.result-overlay {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  background: rgba(7, 12, 20, 0.72);
+  backdrop-filter: blur(3px);
+  z-index: 5;
+  padding: 16px;
+}
+.result-overlay[hidden] { display: none; }
+.result-card {
+  width: min(420px, 100%);
+  background: linear-gradient(160deg, #1b2c40, #122031);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 26px 24px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.result-card .result-emoji { font-size: 40px; line-height: 1; }
+.result-card h2 { margin: 10px 0 6px; font-size: 22px; }
+.result-card.won h2 { color: var(--green); }
+.result-card.lost h2 { color: var(--red); }
+.result-card p { margin: 0 0 18px; color: var(--muted); font-size: 13.5px; }
+.result-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+.sidebar { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 15px;
+}
+.panel h3 {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--faint);
+  text-transform: uppercase;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px;
+}
+
+.battery-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; }
+.battery-value { font-family: var(--mono); font-size: 20px; font-weight: 700; }
+.battery-value small { font-size: 12px; color: var(--muted); font-weight: 500; }
+.battery-bar {
+  height: 14px; border-radius: 7px; background: #0a131e;
+  border: 1px solid var(--border); overflow: hidden; position: relative;
+}
+.battery-fill {
+  height: 100%; border-radius: 6px;
+  background: linear-gradient(90deg, #2f9e63, #4ade80);
+  transition: width 0.35s ease, background 0.35s ease;
+}
+.battery-fill.mid { background: linear-gradient(90deg, #b9822f, var(--amber)); }
+.battery-fill.low { background: linear-gradient(90deg, #b33838, var(--red)); animation: blink 1s infinite; }
+.battery-note { margin-top: 7px; font-size: 11.5px; color: var(--faint); }
+
+.objective {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 9px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  margin-bottom: 6px;
+  background: var(--bg-2);
+}
+.objective:last-child { margin-bottom: 0; }
+.objective .obj-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: #46586c; }
+.objective.powered .obj-dot { background: var(--green); box-shadow: 0 0 8px rgba(74, 222, 128, 0.8); }
+.objective.done { border-color: rgba(74, 222, 128, 0.35); }
+.objective .obj-name { font-weight: 600; font-size: 13px; }
+.objective .obj-state { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.objective.done .obj-state { color: var(--green); }
+
+.device-list { display: flex; flex-direction: column; gap: 4px; max-height: 210px; overflow-y: auto; }
+.device-row {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12.5px; padding: 5px 7px; border-radius: 8px;
+  color: var(--muted);
+}
+.device-row .d-id { font-family: var(--mono); font-size: 11px; color: var(--faint); width: 34px; flex: none; }
+.device-row .d-name { color: var(--text); }
+.device-row .d-state { margin-left: auto; font-size: 11.5px; white-space: nowrap; }
+.device-row.live .d-state { color: #8fd8ff; }
+.device-row.on .d-state { color: var(--green); }
+.device-row.off .d-state { color: var(--red); }
+.device-row.auto .d-state { color: var(--amber); }
+
+.team-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.team-card {
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+  border-radius: 11px;
+  padding: 9px 10px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+  transition: all 0.15s ease;
+}
+.team-card:hover { border-color: var(--border-strong); }
+.team-card.selected { border-color: var(--team-color, var(--blue)); box-shadow: 0 0 0 1px var(--team-color, var(--blue)), 0 6px 16px rgba(0,0,0,0.3); }
+.team-card .t-top { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 13px; }
+.team-chip { width: 12px; height: 12px; border-radius: 50%; background: var(--team-color); box-shadow: 0 0 7px var(--team-color); }
+.team-card .t-pos { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 3px; }
+.team-card .t-key { font-size: 10.5px; color: var(--faint); margin-top: 2px; }
+
+.action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.tool-switch {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  margin-bottom: 10px;
+  padding: 4px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.tool-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  padding: 8px 6px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.tool-btn:hover { color: var(--text); }
+.tool-btn.active {
+  background: linear-gradient(145deg, #2b4a68, #1d3349);
+  border-color: var(--blue);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(20, 60, 110, 0.45);
+}
+.tool-btn.active[data-tool="cable"] {
+  background: linear-gradient(145deg, #6b5320, #4a3a16);
+  border-color: var(--amber);
+  box-shadow: 0 4px 12px rgba(120, 85, 20, 0.45);
+}
+.btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--panel-2);
+  color: var(--text);
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+}
+.btn:hover:not(:disabled) { border-color: var(--blue); background: #1e3247; transform: translateY(-1px); }
+.btn:active:not(:disabled) { transform: translateY(0); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn.primary {
+  background: linear-gradient(145deg, #f0b94e, #d99a2b);
+  border-color: #ffd98a;
+  color: #241a06;
+}
+.btn.primary:hover:not(:disabled) { background: linear-gradient(145deg, #ffc857, #e8a832); border-color: #ffe3ad; }
+.btn.green { background: linear-gradient(145deg, #2f9e63, #27804f); border-color: #5ee89a; color: #062114; }
+.btn.green:hover:not(:disabled) { background: linear-gradient(145deg, #37b572, #2c9159); }
+.btn.danger:hover:not(:disabled) { border-color: var(--red); }
+.btn.full { grid-column: 1 / -1; }
+.btn.small { padding: 6px 10px; font-size: 12px; }
+
+.log-panel { padding-bottom: 10px; }
+.log-list {
+  max-height: 230px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 7px;
+  font-size: 12px;
+}
+.log-entry { border-left: 2px solid var(--border-strong); padding: 2px 0 2px 9px; }
+.log-entry .log-turn { font-family: var(--mono); font-size: 10.5px; color: var(--blue); font-weight: 700; }
+.log-entry p { margin: 2px 0 0; color: var(--muted); white-space: pre-wrap; }
+.log-entry.terminal-won { border-left-color: var(--green); }
+.log-entry.terminal-lost { border-left-color: var(--red); }
+.log-empty { color: var(--faint); font-size: 12px; }
+
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(5, 9, 16, 0.72);
+  backdrop-filter: blur(4px);
+  display: grid; place-items: center;
+  padding: 20px;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal {
+  width: min(760px, 100%);
+  max-height: 86vh;
+  overflow-y: auto;
+  background: linear-gradient(165deg, #18283c, #101c2c);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  padding: 22px 24px;
+}
+.modal header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.modal h2 { margin: 0; font-size: 18px; }
+.modal .close-x {
+  width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--panel-2); color: var(--muted); cursor: pointer; font-size: 16px;
+}
+.modal .close-x:hover { color: var(--text); border-color: var(--red); }
+.modal h4 { margin: 18px 0 8px; font-size: 13.5px; color: var(--amber); }
+.modal p, .modal li { color: #c3d2e2; font-size: 13px; }
+.modal ul { margin: 6px 0; padding-left: 20px; }
+.terrain-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 6px 0; }
+.terrain-table th, .terrain-table td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
+.terrain-table th { background: var(--panel-2); color: var(--muted); font-weight: 700; }
+.tag-yes { color: var(--green); font-weight: 700; }
+.tag-no { color: var(--red); font-weight: 700; }
+.terrain-swatch {
+  display: inline-block; width: 14px; height: 14px; border-radius: 4px;
+  border: 1px solid; vertical-align: -2px; margin-right: 6px;
+}
+.terrain-char { font-family: var(--mono); font-size: 10px; color: var(--faint); margin-left: 5px; }
+.kbd {
+  font-family: var(--mono); font-size: 11px;
+  border: 1px solid var(--border-strong); border-bottom-width: 2px;
+  background: var(--bg-2); border-radius: 5px; padding: 1px 6px; color: var(--text);
+}
+.replay-textarea {
+  width: 100%; min-height: 190px;
+  background: #0a131e; color: #bfe3ff;
+  border: 1px solid var(--border); border-radius: 10px;
+  font-family: var(--mono); font-size: 11.5px;
+  padding: 10px; resize: vertical;
+}
+.modal-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.file-label { position: relative; overflow: hidden; }
+.file-label input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.form-msg { margin-top: 10px; font-size: 12.5px; min-height: 18px; }
+.form-msg.ok { color: var(--green); }
+.form-msg.err { color: #ffb4b4; }
+
+footer.foot {
+  max-width: 1320px; margin: 0 auto; padding: 0 20px 28px;
+  color: var(--faint); font-size: 12px;
+  display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
+}
+footer.foot a { color: var(--blue); text-decoration: none; }
+footer.foot a:hover { text-decoration: underline; }
+
+/* 浏览器规则测试页 */
+.test-page { max-width: 900px; margin: 0 auto; padding: 28px 20px; }
+.test-summary { font-size: 16px; font-weight: 700; margin: 16px 0; }
+.test-summary.pass { color: var(--green); }
+.test-summary.fail { color: var(--red); }
+.test-item { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; background: var(--panel); }
+.test-item .t-name { font-weight: 600; font-size: 13.5px; }
+.test-item .t-result { float: right; font-family: var(--mono); font-size: 12px; }
+.test-item.pass { border-left: 3px solid var(--green); }
+.test-item.fail { border-left: 3px solid var(--red); }
+.test-item.fail .t-detail { color: #ffb4b4; font-family: var(--mono); font-size: 12px; margin-top: 6px; white-space: pre-wrap; }
+
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb { background: #2c4057; border-radius: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@media (max-width: 1020px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { order: 2; }
+  .header-actions { margin-left: 0; }
+}
+
+</style>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M13 2 L4 14 h6 l-1 8 9-12 h-6 z" fill="#ffc857" stroke="#ffe3ad" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>临电抢修 · 停电检修练习</h1>
+          <p>两支小队 · 方格布线 · 电池倒计时 · 原创关卡</p>
+        </div>
+      </div>
+      <nav class="level-tabs" id="level-tabs" aria-label="关卡选择"></nav>
+      <div class="header-actions">
+        <button class="btn" id="btn-rules" type="button">📖 规则</button>
+        <a class="btn" href="./tests.html" target="_blank" rel="noopener">🧪 规则测试</a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="board-card" aria-label="游戏棋盘">
+        <div class="board-hud">
+          <span class="hud-pill" id="hud-turn"><strong>回合 0</strong></span>
+          <span class="hud-pill" id="hud-status"><span class="status-dot playing"></span>演练进行中</span>
+          <span class="hud-pill" id="level-briefing" style="max-width:520px;overflow:hidden;text-overflow:ellipsis;display:inline-block"></span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="board" width="768" height="512" aria-label="俯视厂区方格地图：点击格子移动小队，点击线段敷设电缆"></canvas>
+          <div class="result-overlay" id="result-overlay" hidden>
+            <div class="result-card won" id="result-card" role="dialog" aria-live="polite">
+              <div class="result-emoji" id="result-emoji">⚡</div>
+              <h2 id="result-title">抢修成功</h2>
+              <p id="result-text"></p>
+              <div class="result-actions">
+                <button class="btn primary" id="btn-result-undo" type="button">↩ 撤销一步</button>
+                <button class="btn" id="btn-result-restart" type="button">↻ 重新开始</button>
+                <button class="btn green" id="btn-result-export" type="button">导出回放</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="toast-bar" id="message-line">操作提示加载中…</div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel">
+          <h3>🔋 电池与负载结算</h3>
+          <div class="battery-head">
+            <div class="battery-value" id="battery-value">100<small> / 100 电量</small></div>
+          </div>
+          <div class="battery-bar"><div class="battery-fill" id="battery-fill" style="width:100%"></div></div>
+          <div class="battery-note" id="battery-note">每回合固定待机损耗；通电负载按需求追加扣减。</div>
+        </section>
+
+        <section class="panel">
+          <h3>🎯 检查点目标</h3>
+          <div id="objective-list"></div>
+        </section>
+
+        <section class="panel">
+          <h3>👷 两支小队</h3>
+          <div class="team-list" id="team-list"></div>
+        </section>
+
+        <section class="panel">
+          <h3>🔌 设备与线网</h3>
+          <div class="device-list" id="device-list"></div>
+        </section>
+
+        <section class="panel">
+          <h3>🎮 操作</h3>
+          <div class="tool-switch" role="group" aria-label="选择操作工具">
+            <button class="tool-btn active" id="tool-move" type="button">🚶 移动 <span class="kbd">M</span></button>
+            <button class="tool-btn" id="tool-cable" type="button">🔌 电缆 <span class="kbd">C</span></button>
+          </div>
+          <div class="action-grid">
+            <button class="btn" id="btn-undo" type="button">↩ 撤销 <span class="kbd">Z</span></button>
+            <button class="btn" id="btn-restart" type="button">↻ 重开</button>
+            <button class="btn primary full" id="btn-demo" type="button">▶ 自动演示解法</button>
+            <button class="btn" id="btn-export" type="button">⬇ 导出回放</button>
+            <button class="btn" id="btn-import" type="button">⬆ 导入回放</button>
+          </div>
+        </section>
+
+        <section class="panel log-panel">
+          <h3>📜 回合结算日志</h3>
+          <div class="log-list" id="log-list"></div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      <span>纯本地 Canvas 2D + 原生 ES 模块，无第三方依赖、无网络请求；可离线打开并随时重开。</span>
+      <span>规则测试：<a href="./tests.html">tests.html</a> 或仓库根目录 <code>npm test</code>。</span>
+    </footer>
+
+    <!-- 规则模态框 -->
+    <div class="modal-backdrop" id="rules-modal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+        <header>
+          <h2 id="rules-title">演练规则</h2>
+          <button class="close-x" type="button" data-close-modal aria-label="关闭">✕</button>
+        </header>
+
+        <h4>目标</h4>
+        <p>厂区停电，<strong>应急电池车是唯一通电电源</strong>。指挥甲乙两支小队，在电池电量耗尽前，
+          把临时电缆接到所有<strong>检查点</strong>，并让每个检查点连续完成规定回合的供电确认（进度点见图标底部）。</p>
+
+        <h4>每回合一个动作（非法动作不消费回合）</h4>
+        <ul>
+          <li><strong>移动</strong>（默认“移动”工具，或按 <span class="kbd">M</span>）：选中一支小队，点击上下左右相邻的可行走格子（或用 <span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> / 方向键）移动一格。</li>
+          <li><strong>改接一处</strong>：切到“电缆”工具（<span class="kbd">C</span>）后点击线段或相邻格，敷设/拆除一段电缆；在“移动”工具下点击脚下的手动刀闸合闸/分闸、点击脚下的非必要负载（灯塔、水泵、风机、监控屏）断开/投入（点击设备即可，无需切工具）。</li>
+          <li>操作距离硬约束：电缆操作要求所选小队站在该线段的任一端点格；设备操作要求小队站在设备所在格。点击相邻设备格会先移动过去，再点一次才操作。</li>
+          <li>选中小队：点击棋盘上的队徽或右侧小队卡片，或按 <span class="kbd">1</span> / <span class="kbd">2</span>。撤销：<span class="kbd">Ctrl/⌘+Z</span> 或“撤销”按钮。</li>
+        </ul>
+
+        <h4>线网与通电</h4>
+        <ul>
+          <li>每段电缆只连接相邻两格；只有从<strong>通电电源</strong>出发、沿已敷设电缆与闭合桥接设备可达的格子才带电。</li>
+          <li><strong>成环不会凭空产生电</strong>：没有电源接入的环路始终不带电；环路接上电源后可正常供电并提供冗余。</li>
+          <li>普通格子与电源格把所有接入电缆连为一体；<strong>负载格是终端</strong>，不向后桥接；手动刀闸由玩家分合；<strong>交流接触器</strong>在结算时自动响应。</li>
+          <li>依赖设备的同回合响应规则：每回合先做一次可达性 BFS，随后按设备 id 字典序检查接触器——线圈所在格可达（得电）即闭合触点；每有新闭合就重新 BFS，按“响应波次”迭代到稳定。因此 K1 下游的 K2 会在同一回合、更晚的波次闭合，顺序完全确定。</li>
+        </ul>
+
+        <h4>回合结算顺序（固定）</h4>
+        <ul>
+          <li>① 网络求解与接触器波次响应 → ② 检查点供电确认（通电 +1 封顶，断电清零）→ ③ 胜负判定（全部检查点达标即胜利，优先于电量扣减）→ ④ 电池扣减：每回合待机损耗 + 所有通电且投入的负载/接触器线圈需求；未胜利且电量归零即失败。</li>
+        </ul>
+
+        <h4>地形限制</h4>
+        <table class="terrain-table">
+          <thead><tr><th>地形</th><th>小队通行</th><th>电缆敷设</th><th>说明</th></tr></thead>
+          <tbody id="terrain-table-body"></tbody>
+        </table>
+
+        <h4>关卡提示</h4>
+        <ul>
+          <li><strong>L1 首接检查点</strong>：学会逐段敷线与合闸。</li>
+          <li><strong>L2 桥架渡水</strong>：积水与灌木的硬限制；注意 K1 接触器自动闭合。</li>
+          <li><strong>L3 舍负保检</strong>：灯塔与排水泵已预接通电，预算不足——先派两队断开非必要负载。</li>
+          <li><strong>L4 环路迷局</strong>：迷宫 + K1→K2 依赖链；左上预制环路不接电源，不要浪费回合。</li>
+        </ul>
+        <p>每关都有“▶ 自动演示解法”，可随时观看标准操作；“导出回放”保存指令序列 JSON，“导入回放”可校验并复现。</p>
+      </div>
+    </div>
+
+    <!-- 回放模态框 -->
+    <div class="modal-backdrop" id="replay-modal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="replay-title">
+        <header>
+          <h2 id="replay-title">回放导出 / 导入</h2>
+          <button class="close-x" type="button" data-close-modal aria-label="关闭">✕</button>
+        </header>
+        <p>回放是一段确定性的指令序列（JSON），只包含当前未撤销的有效操作。导出后可离线保存、分享；
+          导入时引擎会逐条重放并校验结果。</p>
+        <textarea class="replay-text" id="replay-text" spellcheck="false" placeholder="回放 JSON 将显示在这里；也可粘贴或选择文件导入…"></textarea>
+        <div class="modal-actions">
+          <button class="btn primary" id="btn-download-replay" type="button">⬇ 下载 .json</button>
+          <button class="btn" id="btn-copy-replay" type="button">📋 复制 JSON</button>
+          <label class="btn file-label">📂 选择回放文件
+            <input type="file" id="replay-file" accept=".json,application/json">
+          </label>
+          <button class="btn green" id="btn-import-run" type="button">✓ 校验并载入</button>
+        </div>
+        <div class="form-msg" id="replay-msg"></div>
+      </div>
+    </div>
+
+    <script type="module">
+// 由 build-standalone.mjs 自动生成的单文件离线版本，请勿手改。
+const mod_src_engine_terrain_js = (() => {
+  const __exports = {};
+  // 地形定义：网格字符 -> 地形规则。
+  // 规则是硬约束：小队移动看 walkable，电缆敷设看 cableable；
+  // 非法动作在引擎校验阶段被拒绝，不修改状态、不消费回合。
+  
+  const TERRAIN = Object.freeze({
+    yard: {
+      key: 'yard',
+      char: '.',
+      name: '检修空地',
+      walkable: true,
+      cableable: true,
+      fill: '#43534b',
+      fillAlt: '#485950',
+      edge: '#5b6f64',
+      note: '硬质空地：小队可通行，临时电缆可沿地面敷设。',
+    },
+    road: {
+      key: 'road',
+      char: 'R',
+      name: '厂区道路',
+      walkable: true,
+      cableable: true,
+      fill: '#333c47',
+      fillAlt: '#37414d',
+      edge: '#4d5a68',
+      note: '沥青道路：小队可通行，电缆可沿电缆沟敷设。',
+    },
+    shrub: {
+      key: 'shrub',
+      char: 'S',
+      name: '绿化灌木',
+      walkable: true,
+      cableable: false,
+      fill: '#2e4b39',
+      fillAlt: '#33533f',
+      edge: '#41684e',
+      note: '绿化带：小队可以步行穿过，但灌木下禁止敷设临时电缆，必须绕行。',
+    },
+    water: {
+      key: 'water',
+      char: 'W',
+      name: '积水沟',
+      walkable: false,
+      cableable: false,
+      fill: '#23506e',
+      fillAlt: '#275a7c',
+      edge: '#3f7ea6',
+      note: '积水区域：人员不能进入，电缆也不能经过（溺水与漏电风险）。',
+    },
+    wall: {
+      key: 'wall',
+      char: '#',
+      name: '建筑围墙',
+      walkable: false,
+      cableable: false,
+      fill: '#2a2e36',
+      fillAlt: '#30353e',
+      edge: '#525a68',
+      note: '建筑与围墙：实体阻挡，人员与线路都不能通过。',
+    },
+    bridge: {
+      key: 'bridge',
+      char: 'B',
+      name: '架空桥架',
+      walkable: true,
+      cableable: true,
+      fill: '#6e5836',
+      fillAlt: '#7a623c',
+      edge: '#9c7f4e',
+      note: '架空桥架：跨越积水沟的唯一通道，小队与电缆都可经过。',
+    },
+  });
+  
+  const TERRAIN_ORDER = ['yard', 'road', 'shrub', 'water', 'wall', 'bridge'];
+  
+  const CHAR_MAP = new Map();
+  for (const terrain of Object.values(TERRAIN)) CHAR_MAP.set(terrain.char, terrain.key);
+  
+  function inBounds(level, x, y) {
+    return Number.isInteger(x) && Number.isInteger(y)
+      && x >= 0 && y >= 0 && x < level.cols && y < level.rows;
+  }
+  
+  function terrainKeyAt(level, x, y) {
+    if (!inBounds(level, x, y)) return null;
+    const char = level.map[y][x];
+    return CHAR_MAP.get(char) ?? null;
+  }
+  
+  function terrainAt(level, x, y) {
+    const key = terrainKeyAt(level, x, y);
+    return key ? TERRAIN[key] : null;
+  }
+  
+  function cellKey(x, y) {
+    return `${x},${y}`;
+  }
+  
+  // 规范化的无向边键，保证同一相邻边无论方向都得到同一个键。
+  function edgeKey(a, b) {
+    const ka = cellKey(a.x, a.y);
+    const kb = cellKey(b.x, b.y);
+    return ka < kb ? `${ka}|${kb}` : `${kb}|${ka}`;
+  }
+  
+  function parseEdgeKey(key) {
+    const [p, q] = String(key).split('|');
+    const [x1, y1] = p.split(',').map(Number);
+    const [x2, y2] = q.split(',').map(Number);
+    return [{ x: x1, y: y1 }, { x: x2, y: y2 }];
+  }
+  
+  function isAdjacent(a, b) {
+    return Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1;
+  }
+  
+  const DIRS = Object.freeze({
+    N: { dx: 0, dy: -1, label: '北' },
+    S: { dx: 0, dy: 1, label: '南' },
+    E: { dx: 1, dy: 0, label: '东' },
+    W: { dx: -1, dy: 0, label: '西' },
+  });
+  
+  function dirBetween(a, b) {
+    for (const [dir, d] of Object.entries(DIRS)) {
+      if (a.x + d.dx === b.x && a.y + d.dy === b.y) return dir;
+    }
+    return null;
+  }
+  
+  __exports.TERRAIN = TERRAIN;
+  __exports.TERRAIN_ORDER = TERRAIN_ORDER;
+  __exports.inBounds = inBounds;
+  __exports.terrainKeyAt = terrainKeyAt;
+  __exports.terrainAt = terrainAt;
+  __exports.cellKey = cellKey;
+  __exports.edgeKey = edgeKey;
+  __exports.parseEdgeKey = parseEdgeKey;
+  __exports.isAdjacent = isAdjacent;
+  __exports.DIRS = DIRS;
+  __exports.dirBetween = dirBetween;
+  return __exports;
+})();
+
+const mod_src_engine_levels_js = (() => {
+  const __exports = {};
+  // 原创关卡定义（虚构的“青岚园区”停电检修演练，不对应任何真实组织或地点）。
+  //
+  // 每张关卡包含：
+  //   map     地形字符网格（. 空地 / R 道路 / S 灌木 / W 积水 / # 墙 / B 桥架）
+  //   devices 电源、手动刀闸、自动接触器、检查点与非必要负载
+  //   teams   两支小队的出生点与配色
+  //   demo    标准解法指令序列（由路径构建器生成，全部通过引擎校验，可用于自动演示与测试）
+  //
+  // 关卡设计意图：
+  //   L1 首接检查点 —— 教学：移动、逐段敷设、刀闸、双检查点。
+  //   L2 桥架渡水   —— 地形限制：积水/灌木/墙的通行与电缆规则；接触器 K1 同回合依赖响应。
+  //   L3 舍负保检   —— 电池预算紧张且照明灯塔/排水泵已预接通电，必须先派人断开非必要负载。
+  //   L4 环路迷局   —— 围墙/水道迷宫、K1→K2 接触器链、一段不接电源的孤立环路干扰。
+  
+  
+  
+  const moveCmd = (team, dir) => ({ t: 'move', team, dir });
+  const layCmd = (team, a, b) => ({ t: 'cable', team, a: { ...a }, b: { ...b }, op: 'lay' });
+  const switchCmd = (team, id) => ({ t: 'switch', team, id });
+  const loadCmd = (team, id) => ({ t: 'load', team, id });
+  
+  // 沿格子路径步行（每格一条移动指令）。cells[0] 必须是小队当前所在格。
+  function walkPath(team, cells) {
+    const commands = [];
+    for (let i = 1; i < cells.length; i += 1) {
+      commands.push(moveCmd(team, mod_src_engine_terrain_js.dirBetween(cells[i - 1], cells[i])));
+    }
+    return commands;
+  }
+  
+  // 边敷边走：从 cells[0]（小队当前格）出发，对每条相邻边先“敷设电缆”
+  // （操作时小队位于该边起点），再移动到下一格；最后一段敷完后小队停在倒数第二格。
+  function layPath(team, cells) {
+    const commands = [];
+    for (let i = 1; i < cells.length; i += 1) {
+      commands.push(layCmd(team, cells[i - 1], cells[i]));
+      if (i < cells.length - 1) {
+        commands.push(moveCmd(team, mod_src_engine_terrain_js.dirBetween(cells[i - 1], cells[i])));
+      }
+    }
+    return commands;
+  }
+  
+  // 敷设到目标设备格的最后一段后，再走进设备格（用于就地操作刀闸/负载）。
+  function layToDeviceAndEnter(team, cells) {
+    const last = cells[cells.length - 1];
+    const before = cells[cells.length - 2];
+    return [
+      ...layPath(team, cells),
+      moveCmd(team, mod_src_engine_terrain_js.dirBetween(before, last)),
+    ];
+  }
+  
+  const TEAM_A = { id: 'A', name: '甲组', color: '#5aa9ff' };
+  const TEAM_B = { id: 'B', name: '乙组', color: '#ffb454' };
+  
+  // ---------------------------------------------------------------------------
+  // L1 首接检查点
+  // ---------------------------------------------------------------------------
+  const l1Map = [
+    '...##......',
+    '...##......',
+    '......SS...',
+    '...........',
+    '...........',
+    '...........',
+    '..WW.......',
+  ];
+  
+  const l1Demo = [
+    // 甲组：从出生点走到电池车格，沿第 3 行敷到 1 号刀闸，合闸后转向一号检查点。
+    ...walkPath('A', [{ x: 1, y: 2 }, { x: 1, y: 3 }]),
+    ...layPath('A', [{ x: 1, y: 3 }, { x: 2, y: 3 }, { x: 3, y: 3 }, { x: 4, y: 3 }, { x: 5, y: 3 }]),
+    moveCmd('A', 'E'), // 从 (4,3) 走进刀闸格 (5,3)
+    switchCmd('A', 'SW1'),
+    ...layPath('A', [
+      { x: 5, y: 3 }, { x: 6, y: 3 }, { x: 7, y: 3 }, { x: 8, y: 3 },
+      { x: 8, y: 2 }, { x: 8, y: 1 },
+    ]),
+    // 乙组：上到电池车，沿第 4 行一路敷到二号检查点，最后走进检查点完成第二次确认。
+    ...walkPath('B', [{ x: 1, y: 4 }, { x: 1, y: 3 }]),
+    ...layPath('B', [
+      { x: 1, y: 3 }, { x: 1, y: 4 }, { x: 2, y: 4 }, { x: 3, y: 4 }, { x: 4, y: 4 },
+      { x: 5, y: 4 }, { x: 6, y: 4 }, { x: 7, y: 4 }, { x: 8, y: 4 }, { x: 9, y: 4 },
+      { x: 10, y: 4 }, { x: 10, y: 5 },
+    ]),
+    moveCmd('B', 'S'),
+  ];
+  
+  const level1 = {
+    id: 'L1',
+    name: '首接检查点',
+    tagline: '教学关 · 移动与逐段接线',
+    briefing: '厂区停电，应急电池车是唯一电源。派出甲乙两组，把临时电缆逐段敷到两个检查点；'
+      + '检查点需要连续 2 个回合通电才完成确认。每回合只能移动一格或改接一处。',
+    hint: '电缆要一段一段敷：小队站在某段电缆的端点格才能敷设该段；敷完一段后走进下一格继续。'
+      + '手动刀闸必须由站在它格子上的小队合上。',
+    cols: 11,
+    rows: 7,
+    map: l1Map,
+    battery: { capacity: 100, idleDraw: 1 },
+    teams: [
+      { ...TEAM_A, x: 1, y: 2 },
+      { ...TEAM_B, x: 1, y: 4 },
+    ],
+    devices: [
+      { id: 'BAT', kind: 'source', name: '应急电池车', x: 1, y: 3 },
+      { id: 'SW1', kind: 'switch', name: '1号刀闸', x: 5, y: 3, closed: false },
+      { id: 'CP1', kind: 'load', loadType: 'checkpoint', name: '一号检查点', x: 8, y: 1, demand: 1, need: 2, essential: true },
+      { id: 'CP2', kind: 'load', loadType: 'checkpoint', name: '二号检查点', x: 10, y: 5, demand: 1, need: 2, essential: true },
+      { id: 'LAMP', kind: 'load', loadType: 'lamp', name: '照明灯塔', x: 2, y: 5, demand: 2, enabled: true, essential: false },
+    ],
+    cables: [],
+    demo: l1Demo,
+  };
+  
+  // ---------------------------------------------------------------------------
+  // L2 桥架渡水
+  // ---------------------------------------------------------------------------
+  const l2Map = [
+    '..S..W......',
+    '.....W.....#',
+    '..S..W......',
+    '.....W......',
+    '.....B......',
+    '.....W......',
+    '.....W....S.',
+    '.....W......',
+  ];
+  
+  const l2Demo = [
+    // 甲组：电池 -> 1号刀闸（先敷到、走进、合闸）-> 经桥架敷到 K1 ->
+    // 走进 K1 敷出 -> 到 (9,4) -> 北上一号检查点 -> 走进确认。
+    ...walkPath('A', [{ x: 1, y: 3 }, { x: 1, y: 4 }]),
+    ...layPath('A', [{ x: 1, y: 4 }, { x: 2, y: 4 }, { x: 3, y: 4 }]),
+    moveCmd('A', 'E'),
+    switchCmd('A', 'SW1'),
+    ...layPath('A', [{ x: 3, y: 4 }, { x: 4, y: 4 }, { x: 5, y: 4 }, { x: 6, y: 4 }, { x: 7, y: 4 }]),
+    moveCmd('A', 'E'), // 走进接触器 K1 格
+    ...layPath('A', [{ x: 7, y: 4 }, { x: 8, y: 4 }, { x: 9, y: 4 }]),
+    moveCmd('A', 'E'), // 走进 (9,4)
+    ...layPath('A', [
+      { x: 9, y: 4 }, { x: 9, y: 3 }, { x: 9, y: 2 }, { x: 9, y: 1 }, { x: 10, y: 1 },
+    ]),
+    moveCmd('A', 'E'), // 从 (9,1) 走进一号检查点 (10,1)
+    // 乙组：沿已敷好的走廊穿过桥架与 K1，南下二号检查点。
+    ...walkPath('B', [{ x: 1, y: 5 }, { x: 1, y: 4 }]),
+    ...walkPath('B', [
+      { x: 1, y: 4 }, { x: 2, y: 4 }, { x: 3, y: 4 }, { x: 4, y: 4 }, { x: 5, y: 4 },
+      { x: 6, y: 4 }, { x: 7, y: 4 }, { x: 8, y: 4 }, { x: 9, y: 4 },
+    ]),
+    ...layPath('B', [{ x: 9, y: 4 }, { x: 9, y: 5 }, { x: 9, y: 6 }, { x: 9, y: 7 }]),
+    moveCmd('B', 'S'), // 走进二号检查点 (9,7)
+  ];
+  
+  const level2 = {
+    id: 'L2',
+    name: '桥架渡水',
+    tagline: '地形规则 · 接触器依赖响应',
+    briefing: '一道积水沟纵贯厂区，只有 (5,4) 的架空桥架能让人和电缆通过；灌木带禁止敷线。'
+      + '走廊上的交流接触器 K1 是自动设备：线圈得电后同一回合内闭合触点，把电送到下游。',
+    hint: '蓝色积水格人与线都不能过，绿色灌木人能走但电缆不能敷；棕色桥架是跨水唯一通道。'
+      + '接触器不用手动操作——把电缆接到它的线圈侧，结算时它会按波次自动闭合。',
+    cols: 12,
+    rows: 8,
+    map: l2Map,
+    battery: { capacity: 112, idleDraw: 1 },
+    teams: [
+      { ...TEAM_A, x: 1, y: 3 },
+      { ...TEAM_B, x: 1, y: 5 },
+    ],
+    devices: [
+      { id: 'BAT', kind: 'source', name: '应急电池车', x: 1, y: 4 },
+      { id: 'SW1', kind: 'switch', name: '1号刀闸', x: 3, y: 4, closed: false },
+      { id: 'K1', kind: 'contactor', name: '交流接触器 K1', x: 7, y: 4, coilDemand: 1 },
+      { id: 'CP1', kind: 'load', loadType: 'checkpoint', name: '一号检查点', x: 10, y: 1, demand: 1, need: 2, essential: true },
+      { id: 'CP2', kind: 'load', loadType: 'checkpoint', name: '二号检查点', x: 9, y: 7, demand: 1, need: 2, essential: true },
+      { id: 'LAMP', kind: 'load', loadType: 'lamp', name: '远处照明灯塔', x: 10, y: 7, demand: 2, enabled: true, essential: false },
+    ],
+    cables: [],
+    demo: l2Demo,
+  };
+  
+  // ---------------------------------------------------------------------------
+  // L3 舍负保检（必须断开非必要负载）
+  // ---------------------------------------------------------------------------
+  const l3Map = [
+    '............',
+    '.....SS.....',
+    '.....SS..##.',
+    '............',
+    '............',
+    '..........S.',
+    '....WW......',
+    '............',
+  ];
+  
+  const l3InitialCables = [
+    [{ x: 1, y: 4 }, { x: 1, y: 3 }],
+    [{ x: 1, y: 3 }, { x: 2, y: 3 }],
+    [{ x: 2, y: 3 }, { x: 2, y: 2 }], // 电池 -> 照明灯塔
+    [{ x: 1, y: 4 }, { x: 1, y: 5 }],
+    [{ x: 1, y: 5 }, { x: 2, y: 5 }],
+    [{ x: 2, y: 5 }, { x: 2, y: 6 }], // 电池 -> 排水泵
+  ];
+  
+  const l3Demo = [
+    // 第一步：两组分头赶到已通电的非必要负载旁，拉开它们的开关（每步都消耗电池）。
+    ...walkPath('A', [{ x: 1, y: 3 }, { x: 2, y: 3 }]),
+    moveCmd('A', 'N'), // 走进照明灯塔格 (2,2)
+    loadCmd('A', 'LAMP'),
+    ...walkPath('B', [{ x: 1, y: 5 }, { x: 2, y: 5 }]),
+    moveCmd('B', 'S'), // 走进排水泵格 (2,6)
+    loadCmd('B', 'PUMP'),
+  
+    // 甲组北上回到电池侧，沿中央走廊敷到 1 号刀闸并合闸，再绕开灌木块北上一号检查点，
+    // 随后东进二号检查点。
+    ...walkPath('A', [{ x: 2, y: 2 }, { x: 2, y: 3 }, { x: 2, y: 4 }, { x: 1, y: 4 }]),
+    ...layPath('A', [{ x: 1, y: 4 }, { x: 2, y: 4 }, { x: 3, y: 4 }, { x: 4, y: 4 }, { x: 5, y: 4 }]),
+    moveCmd('A', 'E'),
+    switchCmd('A', 'SW1'),
+    ...layPath('A', [
+      { x: 5, y: 4 }, { x: 5, y: 3 }, { x: 6, y: 3 }, { x: 7, y: 3 },
+      { x: 7, y: 2 }, { x: 7, y: 1 }, { x: 8, y: 1 }, { x: 9, y: 1 },
+    ]),
+    ...layPath('A', [
+      { x: 8, y: 1 }, { x: 8, y: 2 }, { x: 8, y: 3 }, { x: 8, y: 4 },
+      { x: 9, y: 4 }, { x: 10, y: 4 },
+    ]),
+  
+    // 乙组从排水泵格退回普通接线格 (2,5)（负载本身不向后桥接），
+    // 绕开 (4,6)-(5,6) 积水，沿南线敷到三号检查点并完成 3 次确认。
+    ...walkPath('B', [{ x: 2, y: 6 }, { x: 2, y: 5 }]),
+    ...layPath('B', [
+      { x: 2, y: 5 }, { x: 3, y: 5 }, { x: 3, y: 6 }, { x: 3, y: 7 },
+      { x: 4, y: 7 }, { x: 5, y: 7 }, { x: 6, y: 7 }, { x: 7, y: 7 }, { x: 8, y: 7 },
+    ]),
+    moveCmd('B', 'E'), // 走进三号检查点 (8,7)：第 2 次确认
+    moveCmd('B', 'N'), // 离开一格再结算：第 3 次确认，全部完成即胜利
+  ];
+  
+  const level3 = {
+    id: 'L3',
+    name: '舍负保检',
+    tagline: '电池预算 · 断开非必要负载',
+    briefing: '电池车电量有限，而照明灯塔（耗电 2/回合）和排水泵（耗电 2/回合）已经通过预装线路'
+      + '通电。三个检查点各需连续 3 回合确认。若不先断开非必要负载，电池会在接线完成前耗尽。',
+    hint: '先让两队分别走到照明灯塔和排水泵所在格，用“操作负载”把它们断开；'
+      + '检查点是必保负载，不能断开。注意负载格是终端，线路不要从负载格向后延伸。',
+    cols: 12,
+    rows: 8,
+    map: l3Map,
+    battery: { capacity: 150, idleDraw: 1 },
+    teams: [
+      { ...TEAM_A, x: 1, y: 3 },
+      { ...TEAM_B, x: 1, y: 5 },
+    ],
+    devices: [
+      { id: 'BAT', kind: 'source', name: '应急电池车', x: 1, y: 4 },
+      { id: 'LAMP', kind: 'load', loadType: 'lamp', name: '照明灯塔', x: 2, y: 2, demand: 2, enabled: true, essential: false },
+      { id: 'PUMP', kind: 'load', loadType: 'pump', name: '排水泵', x: 2, y: 6, demand: 2, enabled: true, essential: false },
+      { id: 'SW1', kind: 'switch', name: '中央刀闸', x: 5, y: 4, closed: false },
+      { id: 'CP1', kind: 'load', loadType: 'checkpoint', name: '北检查点', x: 9, y: 1, demand: 1, need: 3, essential: true },
+      { id: 'CP2', kind: 'load', loadType: 'checkpoint', name: '东检查点', x: 10, y: 4, demand: 1, need: 3, essential: true },
+      { id: 'CP3', kind: 'load', loadType: 'checkpoint', name: '南检查点', x: 8, y: 7, demand: 1, need: 3, essential: true },
+    ],
+    cables: l3InitialCables,
+    demo: l3Demo,
+  };
+  
+  // ---------------------------------------------------------------------------
+  // L4 环路迷局
+  // ---------------------------------------------------------------------------
+  const l4Map = [
+    '....#...W...',
+    '....#...W...',
+    '....#...W...',
+    '........W...',
+    '........B...',
+    '....#...W...',
+    '....#...W...',
+    '....#...W...',
+  ];
+  
+  // 左上角一段预制环路：只在环内互连，没有任何边接到电池，属于孤立环路。
+  const l4LoopCables = [
+    [{ x: 2, y: 1 }, { x: 3, y: 1 }],
+    [{ x: 3, y: 1 }, { x: 3, y: 2 }],
+    [{ x: 3, y: 2 }, { x: 2, y: 2 }],
+    [{ x: 2, y: 2 }, { x: 2, y: 1 }],
+  ];
+  
+  const l4Demo = [
+    // 甲组打通主走廊：电池 -> SW1 -> K1 -> K2（敷设 K1-K2 那段的同一结算里，
+    // K1、K2 按依赖波次依次闭合）-> 桥架过水道 -> 北上一号检查点。
+    ...walkPath('A', [{ x: 1, y: 3 }, { x: 1, y: 4 }]),
+    ...layPath('A', [{ x: 1, y: 4 }, { x: 2, y: 4 }, { x: 3, y: 4 }]),
+    moveCmd('A', 'E'),
+    switchCmd('A', 'SW1'),
+    ...layPath('A', [{ x: 3, y: 4 }, { x: 4, y: 4 }, { x: 5, y: 4 }, { x: 6, y: 4 }]),
+    moveCmd('A', 'E'), // 走进 K1 (6,4)
+    ...layPath('A', [{ x: 6, y: 4 }, { x: 7, y: 4 }]), // K1-K2
+    moveCmd('A', 'E'), // 走进 K2 (7,4)
+    ...layPath('A', [{ x: 7, y: 4 }, { x: 8, y: 4 }, { x: 9, y: 4 }]),
+    moveCmd('A', 'E'), // 走进 (9,4)
+    ...layPath('A', [{ x: 9, y: 4 }, { x: 9, y: 3 }, { x: 9, y: 2 }, { x: 9, y: 1 }, { x: 10, y: 1 }]),
+    moveCmd('A', 'E'), // 走进一号检查点 (10,1)
+    // 乙组沿走廊南下二号检查点。
+    ...walkPath('B', [{ x: 1, y: 5 }, { x: 1, y: 4 }]),
+    ...walkPath('B', [
+      { x: 1, y: 4 }, { x: 2, y: 4 }, { x: 3, y: 4 }, { x: 4, y: 4 }, { x: 5, y: 4 },
+      { x: 6, y: 4 }, { x: 7, y: 4 }, { x: 8, y: 4 }, { x: 9, y: 4 },
+    ]),
+    ...layPath('B', [{ x: 9, y: 4 }, { x: 9, y: 5 }, { x: 9, y: 6 }, { x: 9, y: 7 }, { x: 10, y: 7 }]),
+    moveCmd('B', 'E'), // 走进二号检查点 (10,7)
+  ];
+  
+  const level4 = {
+    id: 'L4',
+    name: '环路迷局',
+    tagline: '综合关 · 依赖链与孤立环路',
+    briefing: '围墙把厂区切成三段，东侧积水沟只在 (8,4) 有桥架。主走廊上 K1、K2 两台接触器首尾'
+      + '相接，必须依次得电。左上角有一段已经围成环的预制线路和监控屏——它没有接到电池，'
+      + '成环也不会凭空产生电。',
+    hint: '先闭合中央刀闸，再逐段把电缆接到 K1、K2 的线圈侧；观察结算日志里的“响应波”。'
+      + '左上环路与电池之间没有任何电缆相连，去接它只会浪费回合。',
+    cols: 12,
+    rows: 8,
+    map: l4Map,
+    battery: { capacity: 150, idleDraw: 1 },
+    teams: [
+      { ...TEAM_A, x: 1, y: 3 },
+      { ...TEAM_B, x: 1, y: 5 },
+    ],
+    devices: [
+      { id: 'BAT', kind: 'source', name: '应急电池车', x: 1, y: 4 },
+      { id: 'SW1', kind: 'switch', name: '中央刀闸', x: 3, y: 4, closed: false },
+      { id: 'K1', kind: 'contactor', name: '接触器 K1', x: 6, y: 4, coilDemand: 1 },
+      { id: 'K2', kind: 'contactor', name: '接触器 K2', x: 7, y: 4, coilDemand: 1 },
+      { id: 'CP1', kind: 'load', loadType: 'checkpoint', name: '北检查点', x: 10, y: 1, demand: 1, need: 2, essential: true },
+      { id: 'CP2', kind: 'load', loadType: 'checkpoint', name: '南检查点', x: 10, y: 7, demand: 1, need: 2, essential: true },
+      { id: 'MON', kind: 'load', loadType: 'monitor', name: '环路监控屏', x: 2, y: 1, demand: 1, enabled: true, essential: false },
+    ],
+    cables: l4LoopCables,
+    demo: l4Demo,
+  };
+  
+  const LEVELS = Object.freeze([level1, level2, level3, level4]);
+  
+  function getLevel(id) {
+    return LEVELS.find((level) => level.id === id) ?? null;
+  }
+  
+  __exports.walkPath = walkPath;
+  __exports.layPath = layPath;
+  __exports.LEVELS = LEVELS;
+  __exports.getLevel = getLevel;
+  return __exports;
+})();
+
+const mod_src_engine_engine_js = (() => {
+  const __exports = {};
+  // 临电抢修 —— 纯规则引擎（不依赖 DOM，可在 Node 与浏览器中运行）。
+  //
+  // 回合模型（每个成功指令 = 一个回合）：
+  //   1. 校验指令；非法指令直接返回错误，状态不变、回合数不增。
+  //   2. 应用改动（移动 / 敷设或拆除一段电缆 / 手动刀闸 / 非必要负载分合）。
+  //   3. resolveTurn 按固定管线结算：
+  //        a. 网络求解：从通电电源出发做可达性 BFS；接触器按确定性波次响应
+  //           （线圈所在格可达即闭合触点，闭合后立刻扩展网络，迭代至稳定）。
+  //        b. 检查点供电确认：通电则进度 +1（封顶 need），断电则进度清零。
+  //        c. 胜负判定：所有必保检查点达到 need => won（优先于电池耗尽判定）。
+  //        d. 电池结算：每回合固定待机损耗 + 所有通电负载/接触器线圈需求，扣减电量；
+  //           未获胜且电量归零 => lost(reason='battery-depleted')。
+  //
+  // 关键不变量：
+  //   - 只有与通电电源连通的导线/设备才带电；成环只是冗余，不会产生电源。
+  //   - 结算顺序与设备响应顺序完全确定，同状态同指令永远得到同结果。
+  
+  
+  
+  const ENGINE_VERSION = 1;
+  
+  function ok() {
+    return { ok: true };
+  }
+  
+  function fail(code, message, details = {}) {
+    return { ok: false, code, message, details };
+  }
+  
+  function createGame(level) {
+    const devices = {};
+    for (const def of level.devices) {
+      devices[def.id] = {
+        id: def.id,
+        kind: def.kind,
+        // 手动刀闸的初始分合由关卡定义；接触器每回合重新求解，这里只记录最近结果。
+        closed: def.kind === 'switch' ? Boolean(def.closed) : false,
+        enabled: def.kind === 'load' ? (def.enabled ?? true) : true,
+        powered: false,
+        progress: 0,
+      };
+    }
+    return {
+      levelId: level.id,
+      turn: 0,
+      status: 'playing', // playing | won | lost
+      reason: null, // 'battery-depleted' | null
+      battery: {
+        energy: level.battery.capacity,
+        capacity: level.battery.capacity,
+        idleDraw: level.battery.idleDraw ?? 1,
+      },
+      teams: level.teams.map((team) => ({
+        id: team.id,
+        name: team.name,
+        color: team.color,
+        x: team.x,
+        y: team.y,
+      })),
+      cables: new Set((level.cables ?? []).map(([a, b]) => mod_src_engine_terrain_js.edgeKey(a, b))),
+      devices,
+      log: [],
+      lastReport: null,
+    };
+  }
+  
+  // 把状态归一化为可深比较的纯数据（Set -> 排序数组），供测试与回放校验使用。
+  function snapshotState(state) {
+    return {
+      levelId: state.levelId,
+      turn: state.turn,
+      status: state.status,
+      reason: state.reason,
+      battery: { ...state.battery },
+      teams: state.teams.map((t) => ({ ...t })),
+      cables: [...state.cables].sort(),
+      devices: Object.fromEntries(
+        Object.entries(state.devices)
+          .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+          .map(([id, rt]) => [id, { ...rt }]),
+      ),
+      logLength: state.log.length,
+    };
+  }
+  
+  function findTeam(state, teamId) {
+    return state.teams.find((t) => t.id === teamId) ?? null;
+  }
+  
+  function findDeviceDef(level, id) {
+    return level.devices.find((d) => d.id === id) ?? null;
+  }
+  
+  // 纯校验：不修改 state。所有拒绝都必须是“明确原因 + 不消费回合”。
+  function validateCommand(state, level, cmd) {
+    if (!cmd || typeof cmd !== 'object') {
+      return fail('BAD_COMMAND', '指令格式无效');
+    }
+    const team = findTeam(state, cmd.team);
+    if (!team) {
+      return fail('UNKNOWN_TEAM', `没有这支小队：${String(cmd.team)}`);
+    }
+    if (state.status !== 'playing') {
+      return fail(
+        'GAME_OVER',
+        state.status === 'won' ? '本关已经完成，可撤销或重新开始' : '电池已经耗尽，本关结束',
+      );
+    }
+  
+    switch (cmd.t) {
+      case 'move': {
+        const dir = mod_src_engine_terrain_js.DIRS[cmd.dir];
+        if (!dir) return fail('BAD_DIRECTION', `移动方向无效：${String(cmd.dir)}`);
+        const nx = team.x + dir.dx;
+        const ny = team.y + dir.dy;
+        if (!mod_src_engine_terrain_js.inBounds(level, nx, ny)) {
+          return fail('OUT_OF_BOUNDS', `${team.name} 前方超出地图范围`);
+        }
+        const terrain = mod_src_engine_terrain_js.TERRAIN[mod_src_engine_terrain_js.terrainKeyAt(level, nx, ny)];
+        if (!terrain.walkable) {
+          return fail(
+            'TERRAIN_BLOCKED_MOVE',
+            `${team.name} 不能进入「${terrain.name}」格（${nx},${ny}）：${terrain.note}`,
+            { x: nx, y: ny, terrain: terrain.key },
+          );
+        }
+        return ok();
+      }
+  
+      case 'cable': {
+        const { a, b, op } = cmd;
+        if (!a || !b || !Number.isInteger(a.x) || !Number.isInteger(a.y)
+          || !Number.isInteger(b.x) || !Number.isInteger(b.y)) {
+          return fail('BAD_EDGE', '电缆端点坐标无效');
+        }
+        if (!mod_src_engine_terrain_js.inBounds(level, a.x, a.y) || !mod_src_engine_terrain_js.inBounds(level, b.x, b.y)) {
+          return fail('OUT_OF_BOUNDS', '电缆端点超出地图范围');
+        }
+        if (!mod_src_engine_terrain_js.isAdjacent(a, b)) {
+          return fail('NOT_ADJACENT', '一段电缆只能连接上下左右相邻的两个格子');
+        }
+        const key = mod_src_engine_terrain_js.edgeKey(a, b);
+        const hasCable = state.cables.has(key);
+        if (op === 'lay') {
+          if (hasCable) return fail('CABLE_ALREADY_LAID', '这两个格子之间已经有一段电缆');
+          for (const cell of [a, b]) {
+            const terrain = mod_src_engine_terrain_js.TERRAIN[mod_src_engine_terrain_js.terrainKeyAt(level, cell.x, cell.y)];
+            if (!terrain.cableable) {
+              return fail(
+                'CABLE_TERRAIN_BLOCKED',
+                `电缆不能经过「${terrain.name}」格（${cell.x},${cell.y}）：${terrain.note}`,
+                { x: cell.x, y: cell.y, terrain: terrain.key },
+              );
+            }
+          }
+        } else if (op === 'cut') {
+          if (!hasCable) return fail('CABLE_NOT_LAID', '这两个格子之间没有电缆可拆除');
+        } else {
+          return fail('BAD_OP', `电缆操作类型无效：${String(op)}`);
+        }
+        const atEndpoint = (team.x === a.x && team.y === a.y)
+          || (team.x === b.x && team.y === b.y);
+        if (!atEndpoint) {
+          return fail(
+            'OUT_OF_RANGE',
+            `${team.name} 必须站在该电缆的任一端点格（当前位于 ${team.x},${team.y}）才能${op === 'lay' ? '敷设' : '拆除'}`,
+            { team: { x: team.x, y: team.y } },
+          );
+        }
+        return ok();
+      }
+  
+      case 'switch':
+      case 'load': {
+        const def = findDeviceDef(level, cmd.id);
+        if (!def) return fail('DEVICE_NOT_FOUND', `找不到设备：${String(cmd.id)}`);
+        if (cmd.t === 'switch' && def.kind !== 'switch') {
+          return fail('DEVICE_NOT_OPERABLE', `「${def.name}」不是可手动操作的刀闸`);
+        }
+        if (cmd.t === 'load') {
+          if (def.kind !== 'load') {
+            return fail('DEVICE_NOT_OPERABLE', `「${def.name}」不是可分合的负载`);
+          }
+          if (def.essential) {
+            return fail('ESSENTIAL_LOAD', `「${def.name}」是必保检查点，供电确认期间不能断开`);
+          }
+        }
+        const teamHere = team.x === def.x && team.y === def.y;
+        if (!teamHere) {
+          return fail(
+            'OUT_OF_RANGE',
+            `${team.name} 需要先移动到「${def.name}」所在格（${def.x},${def.y}）才能操作（当前 ${team.x},${team.y}）`,
+          );
+        }
+        return ok();
+      }
+  
+      default:
+        return fail('UNKNOWN_COMMAND', `未知指令类型：${String(cmd.t)}`);
+    }
+  }
+  
+  // 网络求解。
+  // 返回 { reach:Set<mod_src_engine_terrain_js.cellKey>, poweredIds:Set<deviceId>, closures:Map<id,bool>, responses:[...] }
+  //
+  // 确定性依赖响应规则（同一回合内）：
+  //   1. 手动刀闸的分合是玩家给定状态；接触器每回合开始视为断开。
+  //   2. 以所有通电电源格为种子做 BFS。普通格/电源/已闭合桥接设备允许电流继续穿过；
+  //      负载格是终端，不向后桥接；断开的刀闸/接触器同样阻断。
+  //   3. 每轮 BFS 后，按设备 id 字典序检查所有接触器：若其所在格已可达（线圈得电），
+  //      则在该响应波次闭合触点。只要有新闭合就重新 BFS，直到一轮内没有新闭合。
+  //   4. 闭合是单调的，因此最终网络与波次顺序无关；但日志按“波次 + id 序”记录，
+  //      使“同一回合内有先后依赖的设备如何响应”可复现、可测试。
+  function solveNetwork(state, level) {
+    const devByCell = new Map();
+    for (const def of level.devices) devByCell.set(mod_src_engine_terrain_js.cellKey(def.x, def.y), def);
+  
+    const bridgeClosed = new Map();
+    for (const def of level.devices) {
+      if (def.kind === 'switch') bridgeClosed.set(def.id, Boolean(state.devices[def.id]?.closed));
+      if (def.kind === 'contactor') bridgeClosed.set(def.id, false);
+    }
+  
+    const responses = [];
+    let reach = new Set();
+    let wave = 0;
+  
+    const incidentCableNeighbors = (x, y) => {
+      const neighbors = [];
+      for (const dir of Object.values(mod_src_engine_terrain_js.DIRS)) {
+        const nx = x + dir.dx;
+        const ny = y + dir.dy;
+        if (!mod_src_engine_terrain_js.inBounds(level, nx, ny)) continue;
+        if (state.cables.has(mod_src_engine_terrain_js.edgeKey({ x, y }, { x: nx, y: ny }))) {
+          neighbors.push({ x: nx, y: ny });
+        }
+      }
+      return neighbors;
+    };
+  
+    const bfs = () => {
+      const seen = new Set();
+      const queue = [];
+      for (const def of level.devices) {
+        if (def.kind === 'source') {
+          const key = mod_src_engine_terrain_js.cellKey(def.x, def.y);
+          if (!seen.has(key)) {
+            seen.add(key);
+            queue.push({ x: def.x, y: def.y });
+          }
+        }
+      }
+      while (queue.length > 0) {
+        const cell = queue.shift();
+        const def = devByCell.get(mod_src_engine_terrain_js.cellKey(cell.x, cell.y));
+        let passThrough = true;
+        if (def) {
+          if (def.kind === 'load') passThrough = false;
+          else if (def.kind === 'switch' || def.kind === 'contactor') {
+            passThrough = bridgeClosed.get(def.id) === true;
+          }
+        }
+        if (!passThrough) continue;
+        for (const next of incidentCableNeighbors(cell.x, cell.y)) {
+          const key = mod_src_engine_terrain_js.cellKey(next.x, next.y);
+          if (!seen.has(key)) {
+            seen.add(key);
+            queue.push(next);
+          }
+        }
+      }
+      return seen;
+    };
+  
+    // 安全上限：关卡设备数很少，波次不可能超过接触器数量 + 1。
+    const maxWaves = level.devices.filter((d) => d.kind === 'contactor').length + 2;
+    for (;;) {
+      wave += 1;
+      reach = bfs();
+      const contactors = level.devices
+        .filter((d) => d.kind === 'contactor')
+        .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+      let closedAny = false;
+      for (const contactor of contactors) {
+        const already = bridgeClosed.get(contactor.id);
+        if (!already && reach.has(mod_src_engine_terrain_js.cellKey(contactor.x, contactor.y))) {
+          bridgeClosed.set(contactor.id, true);
+          closedAny = true;
+          responses.push({ id: contactor.id, name: contactor.name, wave });
+        }
+      }
+      if (!closedAny) break;
+      if (wave > maxWaves) {
+        throw new Error('contactor response did not converge');
+      }
+    }
+  
+    const poweredIds = new Set();
+    for (const def of level.devices) {
+      if (reach.has(mod_src_engine_terrain_js.cellKey(def.x, def.y))) poweredIds.add(def.id);
+    }
+  
+    return { reach, poweredIds, closures: bridgeClosed, responses };
+  }
+  
+  function commandSummary(cmd, level) {
+    const team = level.teams.find((t) => t.id === cmd.team);
+    const teamName = team?.name ?? cmd.team;
+    switch (cmd.t) {
+      case 'move':
+        return `${teamName} 向${mod_src_engine_terrain_js.DIRS[cmd.dir]?.label ?? cmd.dir}移动一格`;
+      case 'cable': {
+        const verb = cmd.op === 'lay' ? '敷设' : '拆除';
+        return `${teamName} ${verb}电缆（${cmd.a.x},${cmd.a.y}）—（${cmd.b.x},${cmd.b.y}）`;
+      }
+      case 'switch': {
+        const def = findDeviceDef(level, cmd.id);
+        return `${teamName} 操作刀闸「${def?.name ?? cmd.id}」`;
+      }
+      case 'load': {
+        const def = findDeviceDef(level, cmd.id);
+        return `${teamName} 操作负载「${def?.name ?? cmd.id}」`;
+      }
+      default:
+        return String(cmd.t);
+    }
+  }
+  
+  // 应用已通过校验的指令并结算一个回合。调用方负责先 validateCommand；
+  // 本函数内部再校验一次，保证直接调用也不会产生非法状态。
+  function applyCommand(state, level, cmd) {
+    const check = validateCommand(state, level, cmd);
+    if (!check.ok) return { ok: false, error: check };
+  
+    const team = findTeam(state, cmd.team);
+    const lines = [];
+  
+    switch (cmd.t) {
+      case 'move': {
+        const dir = mod_src_engine_terrain_js.DIRS[cmd.dir];
+        team.x += dir.dx;
+        team.y += dir.dy;
+        lines.push(`${team.name} 向${dir.label}移动到（${team.x},${team.y}）。`);
+        break;
+      }
+      case 'cable': {
+        const key = mod_src_engine_terrain_js.edgeKey(cmd.a, cmd.b);
+        if (cmd.op === 'lay') {
+          state.cables.add(key);
+          lines.push(`${team.name} 在（${cmd.a.x},${cmd.a.y}）—（${cmd.b.x},${cmd.b.y}）敷设了一段临时电缆。`);
+        } else {
+          state.cables.delete(key);
+          lines.push(`${team.name} 拆除了（${cmd.a.x},${cmd.a.y}）—（${cmd.b.x},${cmd.b.y}）之间的电缆。`);
+        }
+        break;
+      }
+      case 'switch': {
+        const rt = state.devices[cmd.id];
+        const def = findDeviceDef(level, cmd.id);
+        rt.closed = !rt.closed;
+        lines.push(`${team.name} ${rt.closed ? '合上' : '拉开'}了手动刀闸「${def.name}」。`);
+        break;
+      }
+      case 'load': {
+        const rt = state.devices[cmd.id];
+        const def = findDeviceDef(level, cmd.id);
+        rt.enabled = !rt.enabled;
+        lines.push(`${team.name} ${rt.enabled ? '重新投入' : '临时断开'}了非必要负载「${def.name}」。`);
+        break;
+      }
+    }
+  
+    const report = resolveTurn(state, level, cmd, lines);
+    return { ok: true, report };
+  }
+  
+  // 回合结算管线（顺序见文件头注释）。
+  function resolveTurn(state, level, cmd = null, actionLines = []) {
+    state.turn += 1;
+    const lines = [...actionLines];
+  
+    // a. 网络求解与依赖设备响应
+    const net = solveNetwork(state, level);
+    for (const def of level.devices) {
+      const rt = state.devices[def.id];
+      rt.powered = net.poweredIds.has(def.id);
+      if (def.kind === 'contactor') rt.closed = net.closures.get(def.id) === true;
+    }
+    for (const response of net.responses) {
+      lines.push(`第 ${response.wave} 响应波：接触器「${response.name}」线圈得电，主触点闭合。`);
+    }
+  
+    const poweredNames = level.devices
+      .filter((d) => net.poweredIds.has(d.id) && d.kind !== 'source')
+      .map((d) => d.name);
+    if (poweredNames.length > 0) {
+      lines.push(`线网已与通电电源连通，带电设备：${poweredNames.join('、')}。`);
+    } else {
+      lines.push('当前线网没有任何设备与通电电源连通（孤立线路/环路不带电）。');
+    }
+  
+    // b. 检查点供电确认（通电且未被断开才累计；断电立即清零，规则简单一致）
+    const checkpoints = level.devices.filter(
+      (d) => d.kind === 'load' && d.loadType === 'checkpoint',
+    );
+    const cpUpdates = [];
+    for (const cp of checkpoints) {
+      const rt = state.devices[cp.id];
+      const need = cp.need ?? 1;
+      if (rt.powered && rt.enabled !== false) {
+        rt.progress = Math.min(need, rt.progress + 1);
+      } else {
+        rt.progress = 0;
+      }
+      cpUpdates.push({
+        id: cp.id,
+        name: cp.name,
+        progress: rt.progress,
+        need,
+        powered: rt.powered,
+      });
+      if (rt.progress >= need) {
+        lines.push(`检查点「${cp.name}」供电确认完成（${rt.progress}/${need}）。`);
+      } else if (rt.powered) {
+        lines.push(`检查点「${cp.name}」供电确认 ${rt.progress}/${need}。`);
+      } else {
+        lines.push(`检查点「${cp.name}」未通电，确认进度清零（0/${need}）。`);
+      }
+    }
+  
+    // c. 胜负判定（先于电池扣减：完成最后一个检查点的回合即胜利，
+    //    即使同一回合的耗电恰好把电池用到 0，也视为抢修成功）
+    const allComplete = checkpoints.length > 0
+      && checkpoints.every((cp) => state.devices[cp.id].progress >= (cp.need ?? 1));
+    if (allComplete && state.status === 'playing') {
+      state.status = 'won';
+      lines.push('全部检查点已获得稳定临时供电，演练成功！');
+    }
+  
+    // d. 电池与负载按回合结算
+    const energyBefore = state.battery.energy;
+    const drawItems = [{ id: '__idle__', name: '电源车待机损耗', demand: state.battery.idleDraw }];
+    let draw = state.battery.idleDraw;
+    for (const def of level.devices) {
+      const rt = state.devices[def.id];
+      if (!rt.powered) continue;
+      if (def.kind === 'load' && rt.enabled !== false) {
+        const demand = def.demand ?? 1;
+        draw += demand;
+        drawItems.push({ id: def.id, name: def.name, demand });
+      } else if (def.kind === 'contactor') {
+        const demand = def.coilDemand ?? 1;
+        draw += demand;
+        drawItems.push({ id: def.id, name: `${def.name} 线圈`, demand });
+      }
+    }
+    state.battery.energy = Math.max(0, energyBefore - draw);
+    lines.push(
+      `本回合耗电 ${draw}（${drawItems.map((i) => `${i.name} ${i.demand}`).join(' + ')}），`
+      + `电池剩余 ${state.battery.energy}/${state.battery.capacity}。`,
+    );
+  
+    if (state.status === 'playing' && state.battery.energy <= 0) {
+      state.status = 'lost';
+      state.reason = 'battery-depleted';
+      lines.push('电池电量耗尽，临时供电中断，演练失败。可撤销上一步或重新开始。');
+    }
+  
+    const report = {
+      turn: state.turn,
+      command: cmd ? commandSummary(cmd, level) : null,
+      lines,
+      responses: net.responses.map((r) => ({ ...r })),
+      poweredIds: [...net.poweredIds].sort(),
+      poweredCells: [...net.reach].sort(),
+      draw,
+      drawItems,
+      energyBefore,
+      energyAfter: state.battery.energy,
+      checkpoints: cpUpdates,
+      status: state.status,
+      reason: state.reason,
+    };
+    state.lastReport = report;
+    state.log.push({ turn: state.turn, lines, report });
+    return report;
+  }
+  
+  // 关卡定义自检：地图、坐标、设备、小队出生点是否合法。
+  function validateLevelDefinition(level) {
+    const problems = [];
+    if (!level || typeof level !== 'object') return ['关卡定义为空'];
+    if (!level.id) problems.push('缺少 id');
+    if (!Number.isInteger(level.cols) || !Number.isInteger(level.rows)) {
+      problems.push('cols/rows 必须是整数');
+      return problems;
+    }
+    if (!Array.isArray(level.map) || level.map.length !== level.rows) {
+      problems.push(`map 行数应为 ${level.rows}`);
+    }
+    const validChars = new Set(['.', 'R', 'S', 'W', '#', 'B']);
+    level.map?.forEach((row, y) => {
+      if (typeof row !== 'string' || row.length !== level.cols) {
+        problems.push(`第 ${y} 行长度应为 ${level.cols}`);
+        return;
+      }
+      for (let x = 0; x < row.length; x += 1) {
+        if (!validChars.has(row[x])) problems.push(`地图 (${x},${y}) 含未知字符「${row[x]}」`);
+      }
+    });
+    const seenCells = new Set();
+    for (const d of level.devices ?? []) {
+      if (!d.id || !d.kind) problems.push(`设备缺少 id/kind：${JSON.stringify(d)}`);
+      if (!mod_src_engine_terrain_js.inBounds(level, d.x, d.y)) problems.push(`设备 ${d.id} 坐标越界 (${d.x},${d.y})`);
+      const key = mod_src_engine_terrain_js.cellKey(d.x, d.y);
+      if (seenCells.has(key)) problems.push(`多个设备占用同一格 (${d.x},${d.y})`);
+      seenCells.add(key);
+      const terrain = mod_src_engine_terrain_js.terrainKeyAt(level, d.x, d.y);
+      if (terrain && !mod_src_engine_terrain_js.TERRAIN[terrain].cableable) {
+        problems.push(`设备 ${d.id} 放在电缆不可通行的「${mod_src_engine_terrain_js.TERRAIN[terrain].name}」格`);
+      }
+    }
+    for (const team of level.teams ?? []) {
+      if (!team.id || !team.name) problems.push('小队缺少 id/name');
+      if (!mod_src_engine_terrain_js.inBounds(level, team.x, team.y)) problems.push(`小队 ${team.id} 出生点越界`);
+      const terrain = mod_src_engine_terrain_js.terrainKeyAt(level, team.x, team.y);
+      if (terrain && !mod_src_engine_terrain_js.TERRAIN[terrain].walkable) {
+        problems.push(`小队 ${team.id} 出生在不可通行的「${mod_src_engine_terrain_js.TERRAIN[terrain].name}」格`);
+      }
+    }
+    for (const [a, b] of level.cables ?? []) {
+      if (!mod_src_engine_terrain_js.inBounds(level, a.x, a.y) || !mod_src_engine_terrain_js.inBounds(level, b.x, b.y)) {
+        problems.push(`初始电缆端点越界：${JSON.stringify([a, b])}`);
+      } else if (!mod_src_engine_terrain_js.isAdjacent(a, b)) {
+        problems.push(`初始电缆不相邻：${JSON.stringify([a, b])}`);
+      }
+    }
+    if (!level.battery || !Number.isInteger(level.battery.capacity) || level.battery.capacity <= 0) {
+      problems.push('battery.capacity 必须是正整数');
+    }
+    const cpCount = (level.devices ?? []).filter(
+      (d) => d.kind === 'load' && d.loadType === 'checkpoint',
+    ).length;
+    if (cpCount === 0) problems.push('关卡至少需要一个检查点');
+    return problems;
+  }
+  
+  __exports.ENGINE_VERSION = ENGINE_VERSION;
+  __exports.ok = ok;
+  __exports.fail = fail;
+  __exports.createGame = createGame;
+  __exports.snapshotState = snapshotState;
+  __exports.validateCommand = validateCommand;
+  __exports.solveNetwork = solveNetwork;
+  __exports.applyCommand = applyCommand;
+  __exports.resolveTurn = resolveTurn;
+  __exports.validateLevelDefinition = validateLevelDefinition;
+  return __exports;
+})();
+
+const mod_src_engine_replay_js = (() => {
+  const __exports = {};
+  // 回放格式：关卡 id + 确定性指令序列。
+  // 导出的 JSON 可离线保存、分享；导入后用同一引擎逐条重放，
+  // 应当得到与导出时一致的状态（关卡定义版本固定时）。
+  
+  
+  
+  const REPLAY_FORMAT = 'temp-power-drill-replay';
+  const REPLAY_VERSION = 1;
+  
+  class ReplayFormatError extends Error {
+    constructor(message) {
+      super(message);
+      this.name = 'ReplayFormatError';
+    }
+  }
+  
+  // session: mod_src_engine_session_js.GameSession 或 { level, commands, state }
+  function exportReplay(session) {
+    const state = session.state;
+    return {
+      format: REPLAY_FORMAT,
+      version: REPLAY_VERSION,
+      levelId: session.level.id,
+      levelName: session.level.name,
+      commands: structuredClone(session.commands),
+      summary: {
+        status: state.status,
+        turns: state.turn,
+        energyLeft: state.battery.energy,
+        batteryCapacity: state.battery.capacity,
+      },
+    };
+  }
+  
+  function parseReplay(input) {
+    const data = typeof input === 'string' ? JSON.parse(input) : input;
+    if (!data || typeof data !== 'object') {
+      throw new ReplayFormatError('回放内容不是 JSON 对象');
+    }
+    if (data.format !== REPLAY_FORMAT) {
+      throw new ReplayFormatError(`回放格式标识不匹配：${String(data.format)}`);
+    }
+    if (data.version !== REPLAY_VERSION) {
+      throw new ReplayFormatError(`不支持的回放版本：${String(data.version)}`);
+    }
+    if (!data.levelId || typeof data.levelId !== 'string') {
+      throw new ReplayFormatError('回放缺少 levelId');
+    }
+    if (!Array.isArray(data.commands)) {
+      throw new ReplayFormatError('回放缺少 commands 数组');
+    }
+    for (const [index, cmd] of data.commands.entries()) {
+      if (!cmd || typeof cmd !== 'object' || typeof cmd.t !== 'string') {
+        throw new ReplayFormatError(`第 ${index + 1} 条指令格式无效`);
+      }
+    }
+    return data;
+  }
+  
+  // 在给定关卡上重放回放。返回逐条结果与最终会话；
+  // 任何一条指令非法都会记录在 results 中并停止（正常导出的回放不应出现）。
+  function runReplay(level, replayInput) {
+    const replay = parseReplay(replayInput);
+    if (replay.levelId !== level.id) {
+      throw new ReplayFormatError(
+        `回放属于关卡 ${replay.levelId}，当前关卡是 ${level.id}`,
+      );
+    }
+    const session = new mod_src_engine_session_js.GameSession(level);
+    const results = [];
+    for (const [index, cmd] of replay.commands.entries()) {
+      const outcome = session.apply(cmd);
+      results.push({
+        index,
+        command: cmd,
+        ok: outcome.ok,
+        error: outcome.ok ? null : outcome.error,
+        status: outcome.ok ? outcome.report.status : session.state.status,
+        turn: session.state.turn,
+      });
+      if (!outcome.ok) break;
+    }
+    return { replay, session, results, ok: results.every((r) => r.ok) };
+  }
+  
+  // 生成可下载的回放文件名。
+  function replayFileName(replay, date = new Date()) {
+    const stamp = `${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}`
+      + `${String(date.getDate()).padStart(2, '0')}-${String(date.getHours()).padStart(2, '0')}`
+      + `${String(date.getMinutes()).padStart(2, '0')}`;
+    return `replay-${replay.levelId}-${stamp}.json`;
+  }
+  
+  __exports.REPLAY_FORMAT = REPLAY_FORMAT;
+  __exports.REPLAY_VERSION = REPLAY_VERSION;
+  __exports.ReplayFormatError = ReplayFormatError;
+  __exports.exportReplay = exportReplay;
+  __exports.parseReplay = parseReplay;
+  __exports.runReplay = runReplay;
+  __exports.replayFileName = replayFileName;
+  return __exports;
+})();
+
+const mod_src_engine_session_js = (() => {
+  const __exports = {};
+  // 游戏会话：持有当前状态、撤销快照栈与已提交指令序列。
+  // 撤销 = 恢复上一个成功指令之前的完整快照，并从回放指令序列中移除该指令。
+  // 非法指令不入栈、不入序列、不推进回合。
+  
+  
+  
+  
+  class GameSession {
+    constructor(level) {
+      this.level = level;
+      this.state = mod_src_engine_engine_js.createGame(level);
+      /** @type {object[]} 每个元素是某次成功指令执行前的状态快照 */
+      this.history = [];
+      /** @type {object[]} 与当前状态对应的、按顺序提交的指令（即回放脚本） */
+      this.commands = [];
+    }
+  
+    // 执行一条指令。成功时返回 { ok:true, report }；失败时返回 { ok:false, error }，
+    // 且会话状态完全不变。
+    apply(cmd) {
+      const check = mod_src_engine_engine_js.validateCommand(this.state, this.level, cmd);
+      if (!check.ok) return { ok: false, error: check };
+  
+      this.history.push(structuredClone(this.state));
+      this.commands.push(cmd);
+      const result = mod_src_engine_engine_js.applyCommand(this.state, this.level, cmd);
+      if (!result.ok) {
+        // 理论上不会发生（刚校验过）；兜底回滚快照。
+        this.state = this.history.pop();
+        this.commands.pop();
+        return result;
+      }
+      return { ok: true, report: result.report };
+    }
+  
+    undo() {
+      if (this.history.length === 0) return false;
+      this.state = this.history.pop();
+      this.commands.pop();
+      return true;
+    }
+  
+    canUndo() {
+      return this.history.length > 0;
+    }
+  
+    reset() {
+      this.state = mod_src_engine_engine_js.createGame(this.level);
+      this.history = [];
+      this.commands = [];
+    }
+  
+    toReplay() {
+      return mod_src_engine_replay_js.exportReplay(this);
+    }
+  }
+  
+  __exports.GameSession = GameSession;
+  return __exports;
+})();
+
+const mod_src_ui_icons_js = (() => {
+  const __exports = {};
+  // 纯 Canvas 2D 矢量图标：所有游戏图标都由图元绘制，不依赖任何图片或网络资源。
+  // 约定：图标绘制在以 (0,0) 为中心、约 size 像素见方的区域内；调用方负责 translate。
+  
+  function roundRectPath(ctx, x, y, w, h, r) {
+    const radius = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.arcTo(x + w, y, x + w, y + h, radius);
+    ctx.arcTo(x + w, y + h, x, y + h, radius);
+    ctx.arcTo(x, y + h, x, y, radius);
+    ctx.arcTo(x, y, x + w, y, radius);
+    ctx.closePath();
+  }
+  
+  // 确定性伪随机（装饰用，避免依赖 Math.random 造成重绘闪烁）。
+  function hash01(x, y, salt = 0) {
+    let h = (x * 374761393 + y * 668265263 + salt * 2246822519) | 0;
+    h = (h ^ (h >> 13)) * 1274126177;
+    h = h ^ (h >> 16);
+    return ((h >>> 0) % 1000) / 1000;
+  }
+  
+  function drawBatteryIcon(ctx, t = 0) {
+    // 电池车/电池：外壳 + 电极帽 + 闪电。
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#8fe3b0';
+    ctx.fillStyle = 'rgba(20,40,32,0.9)';
+    roundRectPath(ctx, -12, -7, 22, 14, 3);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#8fe3b0';
+    roundRectPath(ctx, 10, -3.5, 3.5, 7, 1.5);
+    ctx.fill();
+    const pulse = 0.85 + 0.15 * Math.sin(t / 300);
+    ctx.fillStyle = `rgba(255,209,102,${pulse})`;
+    ctx.beginPath();
+    ctx.moveTo(1, -6);
+    ctx.lineTo(-5, 1);
+    ctx.lineTo(0, 1);
+    ctx.lineTo(-2, 6);
+    ctx.lineTo(5, -1);
+    ctx.lineTo(0, -1);
+    ctx.closePath();
+    ctx.fill();
+  }
+  
+  function drawCheckpointIcon(ctx, state = {}) {
+    const { progress = 0, need = 2, powered = false } = state;
+    const accent = powered ? '#7ff0b0' : '#9fb2c4';
+    // 写字板 + 夹子。
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = accent;
+    ctx.fillStyle = powered ? 'rgba(18,46,36,0.92)' : 'rgba(24,34,46,0.92)';
+    roundRectPath(ctx, -9, -11, 18, 20, 3);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = accent;
+    roundRectPath(ctx, -4, -14, 8, 4, 1.5);
+    ctx.fill();
+    // 对勾：进度达到 1 就画一部分？这里用完整勾 + 下方进度点表达确认。
+    if (progress > 0) {
+      ctx.strokeStyle = '#4ade80';
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-5, -1);
+      ctx.lineTo(-1, 3.5);
+      ctx.lineTo(6, -5);
+      ctx.stroke();
+    } else {
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(-5, -2);
+      ctx.lineTo(5, -2);
+      ctx.moveTo(-5, 2.5);
+      ctx.lineTo(3, 2.5);
+      ctx.stroke();
+    }
+    // 进度点（画在图标底部内侧）。
+    const dots = Math.min(need, 5);
+    const gap = 7;
+    const startX = -((dots - 1) * gap) / 2;
+    for (let i = 0; i < dots; i += 1) {
+      ctx.beginPath();
+      ctx.arc(startX + i * gap, 13.5, 2.1, 0, Math.PI * 2);
+      ctx.fillStyle = i < progress ? '#4ade80' : 'rgba(255,255,255,0.22)';
+      ctx.fill();
+    }
+  }
+  
+  function drawLampIcon(ctx, state = {}) {
+    const { lit = false, t = 0 } = state;
+    const color = lit ? '#ffd166' : '#66768a';
+    // 灯杆。
+    ctx.strokeStyle = lit ? '#c9d6e2' : '#556373';
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(0, 11);
+    ctx.lineTo(0, -2);
+    ctx.moveTo(-6, 11);
+    ctx.lineTo(6, 11);
+    ctx.stroke();
+    // 灯头。
+    ctx.fillStyle = lit ? '#3a2f12' : '#232c38';
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    roundRectPath(ctx, -5, -9, 10, 7, 2.5);
+    ctx.fill();
+    ctx.stroke();
+    if (lit) {
+      const glow = 0.55 + 0.25 * Math.sin(t / 240);
+      ctx.strokeStyle = `rgba(255,209,102,${glow})`;
+      ctx.lineWidth = 2;
+      for (const [dx, dy, ex, ey] of [
+        [-7, -12, -10, -16], [0, -13, 0, -18], [7, -12, 10, -16],
+      ]) {
+        ctx.beginPath();
+        ctx.moveTo(dx, dy);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+      }
+      ctx.fillStyle = `rgba(255,209,102,${0.9})`;
+      ctx.beginPath();
+      ctx.arc(0, -5.5, 2.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  
+  function drawPumpIcon(ctx, state = {}) {
+    const { powered = false, t = 0 } = state;
+    const body = powered ? '#274055' : '#232c38';
+    const stroke = powered ? '#7fd4ff' : '#556373';
+    ctx.lineWidth = 2;
+    ctx.fillStyle = body;
+    ctx.strokeStyle = stroke;
+    roundRectPath(ctx, -10, -6, 18, 14, 3);
+    ctx.fill();
+    ctx.stroke();
+    // 出水管。
+    ctx.beginPath();
+    ctx.moveTo(8, -1);
+    ctx.lineTo(12, -1);
+    ctx.lineTo(12, 6);
+    ctx.stroke();
+    // 叶轮（通电时旋转）。
+    ctx.save();
+    ctx.translate(-1, 1);
+    if (powered) ctx.rotate(t / 120);
+    ctx.strokeStyle = powered ? '#bfe9ff' : '#66768a';
+    ctx.lineWidth = 1.8;
+    for (let i = 0; i < 3; i += 1) {
+      ctx.rotate((Math.PI * 2) / 3);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(3, -2, 5, -5);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.arc(0, 0, 2, 0, Math.PI * 2);
+    ctx.fillStyle = stroke;
+    ctx.fill();
+    ctx.restore();
+  }
+  
+  function drawFanIcon(ctx, state = {}) {
+    const { powered = false, t = 0 } = state;
+    const ring = powered ? '#8fd8ff' : '#556373';
+    ctx.strokeStyle = ring;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(0, -1, 11, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(0, -1);
+    if (powered) ctx.rotate(t / 90);
+    ctx.fillStyle = powered ? 'rgba(143,216,255,0.85)' : 'rgba(120,135,150,0.6)';
+    for (let i = 0; i < 3; i += 1) {
+      ctx.rotate((Math.PI * 2) / 3);
+      ctx.beginPath();
+      ctx.ellipse(0, -5, 3.2, 6, 0.35, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.arc(0, 0, 2.4, 0, Math.PI * 2);
+    ctx.fillStyle = ring;
+    ctx.fill();
+    ctx.restore();
+    // 底座。
+    ctx.strokeStyle = ring;
+    ctx.beginPath();
+    ctx.moveTo(0, 10);
+    ctx.lineTo(0, 13);
+    ctx.moveTo(-5, 13);
+    ctx.lineTo(5, 13);
+    ctx.stroke();
+  }
+  
+  function drawMonitorIcon(ctx, state = {}) {
+    const { powered = false, t = 0 } = state;
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = powered ? '#7fd4ff' : '#556373';
+    ctx.fillStyle = powered ? '#103044' : '#202a36';
+    roundRectPath(ctx, -11, -9, 22, 14, 2.5);
+    ctx.fill();
+    ctx.stroke();
+    if (powered) {
+      const scan = ((t / 60) % 20) - 10;
+      ctx.fillStyle = 'rgba(127,212,255,0.25)';
+      ctx.fillRect(-9, -7, 18, 2.4);
+      ctx.fillStyle = 'rgba(127,212,255,0.9)';
+      ctx.fillRect(-8, -4 + (scan > -6 && scan < 3 ? 0 : 0), 12, 1.6);
+    } else {
+      ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(-7, -3);
+      ctx.lineTo(7, -3);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = powered ? '#7fd4ff' : '#556373';
+    ctx.beginPath();
+    ctx.moveTo(0, 5);
+    ctx.lineTo(0, 9);
+    ctx.moveTo(-5, 9);
+    ctx.lineTo(5, 9);
+    ctx.stroke();
+  }
+  
+  function drawSwitchIcon(ctx, state = {}) {
+    const { closed = false } = state;
+    // 底座 + 两个触点。
+    ctx.strokeStyle = '#c9d6e2';
+    ctx.lineWidth = 2;
+    ctx.fillStyle = '#2a3747';
+    roundRectPath(ctx, -12, 6, 24, 6, 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = closed ? '#4ade80' : '#f87171';
+    ctx.beginPath();
+    ctx.arc(-8, 5, 2.6, 0, Math.PI * 2);
+    ctx.arc(8, 5, 2.6, 0, Math.PI * 2);
+    ctx.fill();
+    // 刀闸刀片：闭合时水平接通，断开时斜起。
+    ctx.strokeStyle = closed ? '#4ade80' : '#ffb454';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-8, 5);
+    if (closed) {
+      ctx.lineTo(8, 5);
+    } else {
+      ctx.lineTo(7, -7);
+    }
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(-8, 5, 3.2, 0, Math.PI * 2);
+    ctx.fillStyle = '#e8f1f8';
+    ctx.fill();
+  }
+  
+  function drawContactorIcon(ctx, state = {}) {
+    const { closed = false, powered = false } = state;
+    // 线圈（左侧锯齿）+ 触点（右侧）。
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = powered ? '#ffd166' : '#7d8ea0';
+    ctx.fillStyle = 'rgba(20,30,42,0.9)';
+    roundRectPath(ctx, -12, -11, 24, 22, 4);
+    ctx.fill();
+    ctx.stroke();
+    // 线圈符号。
+    ctx.strokeStyle = powered ? '#ffd166' : '#8fa0b2';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(-9, -5);
+    for (let i = 0; i < 3; i += 1) {
+      ctx.arc(-7.5 + i * 3, -5, 1.6, Math.PI, 0);
+    }
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-9, -5);
+    ctx.lineTo(-9, 5);
+    ctx.moveTo(-9, 5);
+    ctx.lineTo(-4, 5);
+    ctx.stroke();
+    // 主触点。
+    ctx.strokeStyle = closed ? '#4ade80' : '#f87171';
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(2, 6);
+    ctx.lineTo(9, 6);
+    ctx.moveTo(2, -2);
+    ctx.lineTo(2, 6);
+    if (closed) {
+      ctx.moveTo(2, -2);
+      ctx.lineTo(9, -2);
+      ctx.moveTo(9, -2);
+      ctx.lineTo(9, 6);
+    } else {
+      ctx.moveTo(2, -2);
+      ctx.lineTo(8, -8);
+    }
+    ctx.stroke();
+  }
+  
+  function drawHelmetBadge(ctx, team, selected, t) {
+    // 小队徽记：彩色圆底 + 白色安全帽。
+    const pulse = selected ? 1 + 0.06 * Math.sin(t / 200) : 1;
+    ctx.save();
+    ctx.scale(pulse, pulse);
+    if (selected) {
+      ctx.shadowColor = team.color;
+      ctx.shadowBlur = 14;
+    }
+    ctx.beginPath();
+    ctx.arc(0, 0, 15, 0, Math.PI * 2);
+    ctx.fillStyle = team.color;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = 'rgba(8,14,22,0.85)';
+    ctx.stroke();
+    // 安全帽。
+    ctx.fillStyle = '#f4f8fc';
+    ctx.beginPath();
+    ctx.arc(0, -1, 7.5, Math.PI, 0);
+    ctx.closePath();
+    ctx.fill();
+    roundRectPath(ctx, -10, -2.5, 20, 3.4, 1.7);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(8,14,22,0.55)';
+    ctx.fillRect(-1.2, -8, 2.4, 6);
+    ctx.restore();
+  }
+  
+  __exports.roundRectPath = roundRectPath;
+  __exports.hash01 = hash01;
+  __exports.drawBatteryIcon = drawBatteryIcon;
+  __exports.drawCheckpointIcon = drawCheckpointIcon;
+  __exports.drawLampIcon = drawLampIcon;
+  __exports.drawPumpIcon = drawPumpIcon;
+  __exports.drawFanIcon = drawFanIcon;
+  __exports.drawMonitorIcon = drawMonitorIcon;
+  __exports.drawSwitchIcon = drawSwitchIcon;
+  __exports.drawContactorIcon = drawContactorIcon;
+  __exports.drawHelmetBadge = drawHelmetBadge;
+  return __exports;
+})();
+
+const mod_src_ui_board_render_js = (() => {
+  const __exports = {};
+  // 棋盘 Canvas 渲染与指针命中测试。纯绘制模块：从 level + state + ui 推导画面，
+  // 不持有交互状态（交互由 app.js 处理）。逻辑坐标固定每格 CELL 像素，
+  // 外层按设备像素比缩放，指针坐标由 app 换算到逻辑坐标。
+  
+  
+  
+  
+  const CELL = 64;
+  const BADGE_RADIUS = 15;
+  // 棋盘底部留出标签沟槽，保证底行设备的 id 标签不会被画布边缘裁切。
+  const LABEL_GUTTER = 18;
+  
+  function boardSize(level) {
+    return { width: level.cols * CELL, height: level.rows * CELL + LABEL_GUTTER };
+  }
+  
+  // 网格区域尺寸（不含底部标签沟槽）。
+  function gridSize(level) {
+    return { width: level.cols * CELL, height: level.rows * CELL };
+  }
+  
+  function cellCenter(x, y) {
+    return { x: x * CELL + CELL / 2, y: y * CELL + CELL / 2 };
+  }
+  
+  // 小队徽记在格子内的角落实位，避免遮住设备图标。
+  function badgeOffset(teamId) {
+    return teamId === 'B' ? { dx: -16, dy: -16 } : { dx: 16, dy: 16 };
+  }
+  
+  function badgeCenter(team) {
+    const c = cellCenter(team.x, team.y);
+    const off = badgeOffset(team.id);
+    return { x: c.x + off.dx, y: c.y + off.dy };
+  }
+  
+  function cellFromPoint(level, x, y) {
+    const cx = Math.floor(x / CELL);
+    const cy = Math.floor(y / CELL);
+    if (cx < 0 || cy < 0 || cx >= level.cols || cy >= level.rows) return null;
+    return { x: cx, y: cy };
+  }
+  
+  function pointSegmentDistance(px, py, ax, ay, bx, by) {
+    const dx = bx - ax;
+    const dy = by - ay;
+    const len2 = dx * dx + dy * dy || 1;
+    let t = ((px - ax) * dx + (py - ay) * dy) / len2;
+    t = Math.max(0, Math.min(1, t));
+    const cx = ax + t * dx;
+    const cy = ay + t * dy;
+    return Math.hypot(px - cx, py - cy);
+  }
+  
+  // 命中优先级：小队徽记 > 设备 > 电缆边 > 格子。
+  function pickAt(level, state, x, y) {
+    for (const team of state.teams) {
+      const b = badgeCenter(team);
+      if (Math.hypot(x - b.x, y - b.y) <= BADGE_RADIUS + 3) {
+        return { kind: 'team', teamId: team.id };
+      }
+    }
+    for (const def of level.devices) {
+      const c = cellCenter(def.x, def.y);
+      if (Math.hypot(x - c.x, y - c.y) <= 26) {
+        return { kind: 'device', deviceId: def.id, x: def.x, y: def.y };
+      }
+    }
+    let best = null;
+    let bestDist = 14;
+    const consider = (a, b) => {
+      const ca = cellCenter(a.x, a.y);
+      const cb = cellCenter(b.x, b.y);
+      const dist = pointSegmentDistance(x, y, ca.x, ca.y, cb.x, cb.y);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = {
+          kind: 'edge',
+          a: { ...a },
+          b: { ...b },
+          key: mod_src_engine_terrain_js.edgeKey(a, b),
+          exists: state.cables.has(mod_src_engine_terrain_js.edgeKey(a, b)),
+        };
+      }
+    };
+    for (let y = 0; y < level.rows; y += 1) {
+      for (let x = 0; x < level.cols; x += 1) {
+        if (x + 1 < level.cols) consider({ x, y }, { x: x + 1, y });
+        if (y + 1 < level.rows) consider({ x, y }, { x, y: y + 1 });
+      }
+    }
+    if (best) return best;
+    const cell = cellFromPoint(level, x, y);
+    if (cell) return { kind: 'cell', x: cell.x, y: cell.y };
+    return null;
+  }
+  
+  function drawTerrain(ctx, level, time) {
+    for (let y = 0; y < level.rows; y += 1) {
+      for (let x = 0; x < level.cols; x += 1) {
+        const terrain = mod_src_engine_terrain_js.terrainAt(level, x, y);
+        if (!terrain) continue;
+        const px = x * CELL;
+        const py = y * CELL;
+        const checker = (x + y) % 2 === 0;
+        ctx.fillStyle = checker ? terrain.fill : terrain.fillAlt;
+        ctx.fillRect(px, py, CELL, CELL);
+  
+        switch (terrain.key) {
+          case 'yard': {
+            // 混凝土板缝与少量斑点。
+            ctx.strokeStyle = 'rgba(255,255,255,0.045)';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(px + 0.5, py + 0.5, CELL - 1, CELL - 1);
+            ctx.fillStyle = 'rgba(0,0,0,0.10)';
+            for (let i = 0; i < 3; i += 1) {
+              const hx = px + 8 + mod_src_ui_icons_js.hash01(x, y, i) * (CELL - 16);
+              const hy = py + 8 + mod_src_ui_icons_js.hash01(x, y, i + 9) * (CELL - 16);
+              ctx.fillRect(hx, hy, 2, 2);
+            }
+            break;
+          }
+          case 'road': {
+            ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+            ctx.strokeRect(px + 0.5, py + 0.5, CELL - 1, CELL - 1);
+            // 道路中线短划（沿格子中心方向画横竖各一小段，形成路网暗示）。
+            ctx.strokeStyle = 'rgba(230,210,140,0.28)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([7, 7]);
+            ctx.beginPath();
+            ctx.moveTo(px + 6, py + CELL / 2);
+            ctx.lineTo(px + CELL - 6, py + CELL / 2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            break;
+          }
+          case 'shrub': {
+            for (let i = 0; i < 5; i += 1) {
+              const bx = px + 12 + mod_src_ui_icons_js.hash01(x, y, i) * (CELL - 24);
+              const by = py + 12 + mod_src_ui_icons_js.hash01(x, y, i + 20) * (CELL - 24);
+              const r = 6 + mod_src_ui_icons_js.hash01(x, y, i + 40) * 5;
+              ctx.fillStyle = i % 2 ? '#3c6249' : '#35593f';
+              ctx.beginPath();
+              ctx.arc(bx, by, r, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillStyle = 'rgba(180,230,190,0.12)';
+              ctx.beginPath();
+              ctx.arc(bx - r * 0.25, by - r * 0.3, r * 0.45, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            break;
+          }
+          case 'water': {
+            // 波纹。
+            ctx.strokeStyle = 'rgba(150,210,240,0.22)';
+            ctx.lineWidth = 1.6;
+            for (let row = 0; row < 3; row += 1) {
+              const wy = py + 16 + row * 16;
+              const phase = time / 700 + x * 0.7 + y * 0.4 + row;
+              ctx.beginPath();
+              for (let k = 0; k <= CELL; k += 6) {
+                const wyy = wy + Math.sin(k / 9 + phase) * 2.2;
+                if (k === 0) ctx.moveTo(px + k, wyy);
+                else ctx.lineTo(px + k, wyy);
+              }
+              ctx.stroke();
+            }
+            break;
+          }
+          case 'wall': {
+            // 建筑/围墙：砖纹与压顶。
+            ctx.fillStyle = 'rgba(255,255,255,0.06)';
+            ctx.fillRect(px, py, CELL, 7);
+            ctx.strokeStyle = 'rgba(0,0,0,0.35)';
+            ctx.lineWidth = 1;
+            for (let row = 1; row < 4; row += 1) {
+              const ly = py + row * 16;
+              ctx.beginPath();
+              ctx.moveTo(px, ly);
+              ctx.lineTo(px + CELL, ly);
+              ctx.stroke();
+              const offset = row % 2 ? 16 : 0;
+              for (let bx = offset; bx < CELL; bx += 32) {
+                ctx.beginPath();
+                ctx.moveTo(px + bx, ly);
+                ctx.lineTo(px + bx, ly + 16);
+                ctx.stroke();
+              }
+            }
+            break;
+          }
+          case 'bridge': {
+            // 桥架木板 + 两侧钢梁。
+            ctx.strokeStyle = 'rgba(0,0,0,0.3)';
+            ctx.lineWidth = 1.5;
+            for (let i = 1; i < 4; i += 1) {
+              const ly = py + (i * CELL) / 4;
+              ctx.beginPath();
+              ctx.moveTo(px + 3, ly);
+              ctx.lineTo(px + CELL - 3, ly);
+              ctx.stroke();
+            }
+            ctx.fillStyle = '#8a7048';
+            ctx.fillRect(px, py + 2, CELL, 4);
+            ctx.fillRect(px, py + CELL - 6, CELL, 4);
+            ctx.fillStyle = 'rgba(255,235,180,0.18)';
+            ctx.fillRect(px, py + 3, CELL, 1.5);
+            ctx.fillRect(px, py + CELL - 5, CELL, 1.5);
+            break;
+          }
+          default:
+            break;
+        }
+      }
+    }
+    // 网格线。
+    ctx.strokeStyle = 'rgba(255,255,255,0.055)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = 0; x <= level.cols; x += 1) {
+      ctx.moveTo(x * CELL + 0.5, 0);
+      ctx.lineTo(x * CELL + 0.5, level.rows * CELL);
+    }
+    for (let y = 0; y <= level.rows; y += 1) {
+      ctx.moveTo(0, y * CELL + 0.5);
+      ctx.lineTo(level.cols * CELL, y * CELL + 0.5);
+    }
+    ctx.stroke();
+  }
+  
+  function drawCables(ctx, level, state, poweredCells, hover) {
+    const energized = poweredCells;
+    for (const key of state.cables) {
+      const [p, q] = key.split('|');
+      const [x1, y1] = p.split(',').map(Number);
+      const [x2, y2] = q.split(',').map(Number);
+      const a = cellCenter(x1, y1);
+      const b = cellCenter(x2, y2);
+      const live = energized.has(`${x1},${y1}`) && energized.has(`${x2},${y2}`);
+      const isHover = hover?.kind === 'edge' && hover.key === key;
+  
+      ctx.lineCap = 'round';
+      // 外护套。
+      ctx.strokeStyle = '#101820';
+      ctx.lineWidth = 11;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+      // 内芯。
+      if (live) {
+        ctx.save();
+        ctx.shadowColor = '#ffc857';
+        ctx.shadowBlur = 10;
+        ctx.strokeStyle = '#ffd166';
+        ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+        ctx.restore();
+        // 流动高光。
+        const phase = (performance.now() / 500) % 1;
+        const mx = a.x + (b.x - a.x) * phase;
+        const my = a.y + (b.y - a.y) * phase;
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.beginPath();
+        ctx.arc(mx, my, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.strokeStyle = '#74839a';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+      if (isHover) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+    }
+  }
+  
+  function deviceVisualState(def, rt, poweredCells) {
+    return {
+      powered: rt?.powered ?? false,
+      enabled: rt?.enabled ?? true,
+      closed: rt?.closed ?? false,
+      progress: rt?.progress ?? 0,
+      need: def.need ?? 1,
+      t: performance.now(),
+      inReach: poweredCells.has(`${def.x},${def.y}`),
+    };
+  }
+  
+  function drawDevicePlate(ctx, def, rt, state, poweredCells, selectedTeamId, time, level) {
+    const c = cellCenter(def.x, def.y);
+    const vs = deviceVisualState(def, rt, poweredCells);
+    const occupiedBySelected = state.teams.some(
+      (t) => t.id === selectedTeamId && t.x === def.x && t.y === def.y,
+    );
+  
+    ctx.save();
+    ctx.translate(c.x, c.y);
+  
+    // 底盘。
+    let stroke = 'rgba(220,235,250,0.28)';
+    let glow = null;
+    if (def.kind === 'source') {
+      stroke = '#4ade80';
+      glow = 'rgba(74,222,128,0.55)';
+    } else if (def.kind === 'switch') {
+      stroke = rt?.closed ? '#4ade80' : '#f87171';
+    } else if (def.kind === 'contactor') {
+      stroke = rt?.closed ? '#ffd166' : 'rgba(220,235,250,0.28)';
+      if (rt?.closed) glow = 'rgba(255,209,102,0.5)';
+    } else if (def.loadType === 'checkpoint') {
+      stroke = vs.powered ? '#7ff0b0' : 'rgba(220,235,250,0.3)';
+      if (vs.powered) glow = 'rgba(127,240,176,0.45)';
+    } else {
+      const active = vs.powered && vs.enabled;
+      stroke = active ? '#7fd4ff' : 'rgba(220,235,250,0.25)';
+      if (active) glow = 'rgba(127,212,255,0.4)';
+    }
+    if (occupiedBySelected) {
+      stroke = '#ffffff';
+    }
+    if (glow) {
+      ctx.shadowColor = glow;
+      ctx.shadowBlur = 14 + 3 * Math.sin(time / 300);
+    }
+    ctx.fillStyle = 'rgba(12,20,30,0.82)';
+    mod_src_ui_icons_js.roundRectPath(ctx, -24, -24, 48, 48, 11);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.lineWidth = occupiedBySelected ? 2.6 : 1.8;
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
+  
+    // 图标。
+    ctx.save();
+    ctx.translate(0, def.loadType === 'checkpoint' ? -3 : 0);
+    switch (def.kind) {
+      case 'source':
+        mod_src_ui_icons_js.drawBatteryIcon(ctx, time);
+        break;
+      case 'switch':
+        mod_src_ui_icons_js.drawSwitchIcon(ctx, { closed: rt?.closed ?? false });
+        break;
+      case 'contactor':
+        mod_src_ui_icons_js.drawContactorIcon(ctx, { closed: rt?.closed ?? false, powered: rt?.powered ?? false });
+        break;
+      case 'load':
+        if (def.loadType === 'checkpoint') {
+          mod_src_ui_icons_js.drawCheckpointIcon(ctx, {
+            progress: rt?.progress ?? 0,
+            need: def.need ?? 2,
+            powered: rt?.powered ?? false,
+          });
+        } else if (def.loadType === 'lamp') {
+          mod_src_ui_icons_js.drawLampIcon(ctx, { lit: (rt?.powered ?? false) && (rt?.enabled ?? true), t: time });
+        } else if (def.loadType === 'pump') {
+          mod_src_ui_icons_js.drawPumpIcon(ctx, { powered: (rt?.powered ?? false) && (rt?.enabled ?? true), t: time });
+        } else if (def.loadType === 'fan') {
+          mod_src_ui_icons_js.drawFanIcon(ctx, { powered: (rt?.powered ?? false) && (rt?.enabled ?? true), t: time });
+        } else {
+          mod_src_ui_icons_js.drawMonitorIcon(ctx, { powered: (rt?.powered ?? false) && (rt?.enabled ?? true), t: time });
+        }
+        break;
+      default:
+        break;
+    }
+    ctx.restore();
+  
+    // 非必要负载被断开时的角标。
+    if (def.kind === 'load' && def.essential === false && rt?.enabled === false) {
+      ctx.fillStyle = '#f87171';
+      ctx.beginPath();
+      ctx.arc(17, -17, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#1a0d0d';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(13.5, -20.5);
+      ctx.lineTo(20.5, -13.5);
+      ctx.stroke();
+    }
+    // 未通电负载的暗角提示（小圆点）。
+    if (def.kind === 'load' && (rt?.powered ?? false) === false && def.loadType !== 'checkpoint') {
+      ctx.fillStyle = 'rgba(148,163,184,0.9)';
+      ctx.beginPath();
+      ctx.arc(-17, -17, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  
+    // 设备短标签。默认在底板下方（底部已有 LABEL_GUTTER 容纳底行标签）；
+    // A 队徽记位于格子右下，A 站在本格时会压住下方标签，此时改到底板上方。
+    const aHere = state.teams.some((t) => t.id === 'A' && t.x === def.x && t.y === def.y);
+    const labelY = aHere ? c.y - 29 : c.y + 29;
+    ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const label = def.id;
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(6,11,18,0.85)';
+    ctx.strokeText(label, c.x, labelY);
+    ctx.fillStyle = 'rgba(226,236,246,0.92)';
+    ctx.fillText(label, c.x, labelY);
+  }
+  
+  function drawHover(ctx, level, ui) {
+    const hover = ui.hover;
+    if (!hover) return;
+    if (hover.kind === 'cell') {
+      ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+      ctx.lineWidth = 2;
+      mod_src_ui_icons_js.roundRectPath(ctx, hover.x * CELL + 2, hover.y * CELL + 2, CELL - 4, CELL - 4, 8);
+      ctx.stroke();
+    } else if (hover.kind === 'device') {
+      const c = cellCenter(hover.x, hover.y);
+      ctx.strokeStyle = 'rgba(255,255,255,0.7)';
+      ctx.lineWidth = 2;
+      mod_src_ui_icons_js.roundRectPath(ctx, c.x - 27, c.y - 27, 54, 54, 13);
+      ctx.stroke();
+    } else if (hover.kind === 'edge') {
+      // 空线段的悬停高亮（已有电缆的高亮在 drawCables 中绘制）。
+      if (!hover.exists) {
+        const a = cellCenter(hover.a.x, hover.a.y);
+        const b = cellCenter(hover.b.x, hover.b.y);
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(255,200,87,0.28)';
+        ctx.lineWidth = 16;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    } else if (hover.kind === 'team') {
+      // 选中态由徽记自身环表达。
+    }
+  }
+  
+  function drawTeams(ctx, state, ui, time) {
+    for (const team of state.teams) {
+      const b = badgeCenter(team);
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      const selected = team.id === ui.selectedTeamId;
+      if (selected) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+        ctx.lineWidth = 2;
+        const r = BADGE_RADIUS + 4 + Math.sin(time / 220) * 1.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      mod_src_ui_icons_js.drawHelmetBadge(ctx, team, selected, time);
+      ctx.restore();
+      // 小队字母角标。
+      ctx.font = '700 9px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#0b1220';
+      ctx.beginPath();
+      ctx.arc(b.x + 11, b.y - 11, 7, 0, Math.PI * 2);
+      ctx.fillStyle = team.color;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(8,14,22,0.9)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = '#0b1220';
+      ctx.fillText(team.id, b.x + 11, b.y - 10.5);
+    }
+  }
+  
+  function renderBoard(ctx, level, state, ui, time = performance.now()) {
+    const { width, height } = boardSize(level);
+    ctx.clearRect(0, 0, width, height);
+    // 底板。
+    ctx.fillStyle = '#0c1520';
+    ctx.fillRect(0, 0, width, height);
+  
+    drawTerrain(ctx, level, time);
+  
+    const poweredCells = new Set(state.lastReport?.poweredCells ?? []);
+    drawCables(ctx, level, state, poweredCells, ui.hover);
+  
+    for (const def of level.devices) {
+      drawDevicePlate(ctx, def, state.devices[def.id], state, poweredCells, ui.selectedTeamId, time, level);
+    }
+  
+    drawHover(ctx, level, ui);
+    drawTeams(ctx, state, ui, time);
+  
+    // 网格区域外框（底部沟槽不框入）。
+    const grid = gridSize(level);
+    ctx.strokeStyle = 'rgba(120,150,180,0.35)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(1, 1, grid.width - 2, grid.height - 2);
+  }
+  
+  __exports.CELL = CELL;
+  __exports.BADGE_RADIUS = BADGE_RADIUS;
+  __exports.LABEL_GUTTER = LABEL_GUTTER;
+  __exports.boardSize = boardSize;
+  __exports.gridSize = gridSize;
+  __exports.cellCenter = cellCenter;
+  __exports.badgeOffset = badgeOffset;
+  __exports.badgeCenter = badgeCenter;
+  __exports.cellFromPoint = cellFromPoint;
+  __exports.pickAt = pickAt;
+  __exports.renderBoard = renderBoard;
+  return __exports;
+})();
+
+const mod_src_ui_app_js = (() => {
+  const __exports = {};
+  // 浏览器应用控制器：把纯规则引擎接到 Canvas 棋盘与 DOM 面板上。
+  // 所有规则判定仍在 engine 中；本文件只负责交互、渲染调度与回放文件操作。
+  
+  
+  
+  
+  
+  
+  
+  const DEMO_STEP_MS = 300;
+  
+  class DrillApp {
+    constructor() {
+      this.canvas = document.querySelector('#board');
+      this.ctx = this.canvas.getContext('2d');
+      this.levelIndex = 0;
+      this.level = mod_src_engine_levels_js.LEVELS[0];
+      this.session = new mod_src_engine_session_js.GameSession(this.level);
+      this.selectedTeamId = 'A';
+      this.tool = 'move'; // 'move' | 'cable'：决定画布点击的语义
+      this.hover = null;
+      this.modalName = null;
+      this.demo = { playing: false, timer: null, index: 0, commands: [] };
+      this.completed = this._loadCompleted();
+      this.dpr = 1;
+  
+      this._cacheDom();
+      this._buildTerrainTable();
+      this._buildLevelTabs();
+      this._buildTeamCards();
+      this._setupCanvasSize();
+      this._bindEvents();
+      this.refresh();
+      this._syncToolButtons();
+      this._setDefaultMessage();
+      this._startLoop();
+  
+      // 浏览器冒烟测试钩子（CDP 脚本通过 window.__drill 驱动）。
+      window.__drill = this;
+    }
+  
+    // ---------------------------------------------------------------- DOM
+    _cacheDom() {
+      this.dom = {
+        levelTabs: document.querySelector('#level-tabs'),
+        teamList: document.querySelector('#team-list'),
+        objectiveList: document.querySelector('#objective-list'),
+        deviceList: document.querySelector('#device-list'),
+        logList: document.querySelector('#log-list'),
+        batteryFill: document.querySelector('#battery-fill'),
+        batteryValue: document.querySelector('#battery-value'),
+        batteryNote: document.querySelector('#battery-note'),
+        hudTurn: document.querySelector('#hud-turn'),
+        hudStatus: document.querySelector('#hud-status'),
+        messageLine: document.querySelector('#message-line'),
+        btnUndo: document.querySelector('#btn-undo'),
+        btnRestart: document.querySelector('#btn-restart'),
+        btnDemo: document.querySelector('#btn-demo'),
+        btnExport: document.querySelector('#btn-export'),
+        btnImport: document.querySelector('#btn-import'),
+        btnRules: document.querySelector('#btn-rules'),
+        toolMove: document.querySelector('#tool-move'),
+        toolCable: document.querySelector('#tool-cable'),
+        overlay: document.querySelector('#result-overlay'),
+        resultCard: document.querySelector('#result-card'),
+        resultEmoji: document.querySelector('#result-emoji'),
+        resultTitle: document.querySelector('#result-title'),
+        resultText: document.querySelector('#result-text'),
+        btnResultUndo: document.querySelector('#btn-result-undo'),
+        btnResultRestart: document.querySelector('#btn-result-restart'),
+        btnResultExport: document.querySelector('#btn-result-export'),
+        rulesModal: document.querySelector('#rules-modal'),
+        replayModal: document.querySelector('#replay-modal'),
+        replayText: document.querySelector('#replay-text'),
+        replayMsg: document.querySelector('#replay-msg'),
+        replayFile: document.querySelector('#replay-file'),
+        btnCopyReplay: document.querySelector('#btn-copy-replay'),
+        btnDownloadReplay: document.querySelector('#btn-download-replay'),
+        btnImportRun: document.querySelector('#btn-import-run'),
+        terrainBody: document.querySelector('#terrain-table-body'),
+        levelBriefing: document.querySelector('#level-briefing'),
+      };
+    }
+  
+    _buildTerrainTable() {
+      this.dom.terrainBody.innerHTML = mod_src_engine_terrain_js.TERRAIN_ORDER.map((key) => {
+        const t = mod_src_engine_terrain_js.TERRAIN[key];
+        return `<tr>
+          <td><span class="terrain-swatch" style="background:${t.fill};border-color:${t.edge}"></span>${t.name}
+            <code class="terrain-char">${t.char}</code></td>
+          <td class="${t.walkable ? 'tag-yes' : 'tag-no'}">${t.walkable ? '可通行' : '不可通行'}</td>
+          <td class="${t.cableable ? 'tag-yes' : 'tag-no'}">${t.cableable ? '可敷电缆' : '禁止敷线'}</td>
+          <td>${t.note}</td>
+        </tr>`;
+      }).join('');
+    }
+  
+    _buildLevelTabs() {
+      this.dom.levelTabs.innerHTML = mod_src_engine_levels_js.LEVELS.map((level, i) => `
+        <button class="level-tab" data-index="${i}" type="button">
+          <span class="tab-id">${level.id}</span>${level.name}
+        </button>`).join('');
+      this.dom.levelTabs.querySelectorAll('.level-tab').forEach((btn) => {
+        btn.addEventListener('click', () => this.loadLevel(Number(btn.dataset.index)));
+      });
+    }
+  
+    _buildTeamCards() {
+      this.dom.teamList.innerHTML = this.level.teams.map((team) => `
+        <button class="team-card" data-team="${team.id}" type="button"
+          style="--team-color:${team.color}">
+          <div class="t-top"><span class="team-chip"></span>${team.name}
+            <span style="margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--faint)">${team.id} 队</span>
+          </div>
+          <div class="t-pos" data-pos="${team.id}">坐标 –</div>
+          <div class="t-key">按 <span class="kbd">${team.id === 'A' ? '1' : '2'}</span> 选择 · 方向键移动</div>
+        </button>`).join('');
+      this.dom.teamList.querySelectorAll('.team-card').forEach((card) => {
+        card.addEventListener('click', () => this.selectTeam(card.dataset.team));
+      });
+    }
+  
+    _setupCanvasSize() {
+      const { width, height } = mod_src_ui_board_render_js.boardSize(this.level);
+      this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      this.canvas.width = Math.round(width * this.dpr);
+      this.canvas.height = Math.round(height * this.dpr);
+    }
+  
+    _bindEvents() {
+      this.canvas.addEventListener('pointermove', (e) => this._onPointerMove(e));
+      this.canvas.addEventListener('pointerleave', () => { this.hover = null; this._setDefaultMessage(); });
+      this.canvas.addEventListener('click', (e) => this._onCanvasClick(e));
+  
+      this.dom.btnUndo.addEventListener('click', () => this.undo());
+      this.dom.btnRestart.addEventListener('click', () => this.restart());
+      this.dom.btnDemo.addEventListener('click', () => this.toggleDemo());
+      this.dom.btnExport.addEventListener('click', () => this.openReplayModal());
+      this.dom.btnImport.addEventListener('click', () => this.openImportModal());
+      this.dom.btnRules.addEventListener('click', () => this.openModal('rules'));
+      this.dom.toolMove.addEventListener('click', () => this.setTool('move'));
+      this.dom.toolCable.addEventListener('click', () => this.setTool('cable'));
+  
+      this.dom.btnResultUndo.addEventListener('click', () => this.undo());
+      this.dom.btnResultRestart.addEventListener('click', () => this.restart());
+      this.dom.btnResultExport.addEventListener('click', () => this.openReplayModal());
+  
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => this.closeModal());
+      });
+      document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) this.closeModal();
+        });
+      });
+  
+      this.dom.btnCopyReplay.addEventListener('click', () => this._copyReplay());
+      this.dom.btnDownloadReplay.addEventListener('click', () => this._downloadReplay());
+      this.dom.btnImportRun.addEventListener('click', () => this._runImportedReplay());
+      this.dom.replayFile.addEventListener('change', (e) => this._readReplayFile(e));
+  
+      window.addEventListener('keydown', (e) => this._onKeyDown(e));
+    }
+  
+    // -------------------------------------------------------------- 关卡/会话
+    loadLevel(index) {
+      this.stopDemo();
+      this.levelIndex = index;
+      this.level = mod_src_engine_levels_js.LEVELS[index];
+      this.session = new mod_src_engine_session_js.GameSession(this.level);
+      this.selectedTeamId = this.level.teams[0].id;
+      this.tool = 'move';
+      this.hover = null;
+      this.modalName = null;
+      this._setupCanvasSize();
+      this._buildTeamCards();
+      this.closeModal();
+      this._setDefaultMessage();
+      this.refresh();
+    }
+  
+    restart() {
+      this.loadLevel(this.levelIndex);
+      this._flashMessage('已重新开始本关。', 'info');
+    }
+  
+    selectTeam(id) {
+      if (!this.level.teams.some((t) => t.id === id)) return;
+      this.selectedTeamId = id;
+      this.refresh();
+    }
+  
+    undo() {
+      this.stopDemo();
+      if (this.session.undo()) {
+        this._flashMessage('已撤销上一步，状态与回放序列都已回退。', 'info');
+        this.refresh();
+      }
+    }
+  
+    // -------------------------------------------------------------- 动作分发
+    dispatch(cmd) {
+      const result = this.session.apply(cmd);
+      if (!result.ok) {
+        this._showError(result.error.message);
+        this.refresh();
+        return result;
+      }
+      const firstLine = result.report.lines[0] ?? '动作已执行';
+      this._flashMessage(firstLine, 'info');
+      if (this.session.state.status === 'won') {
+        this.completed.add(this.level.id);
+        this._saveCompleted();
+      }
+      this.refresh();
+      return result;
+    }
+  
+    _currentTeam() {
+      return this.session.state.teams.find((t) => t.id === this.selectedTeamId)
+        ?? this.session.state.teams[0];
+    }
+  
+    setTool(tool) {
+      this.tool = tool === 'cable' ? 'cable' : 'move';
+      this._syncToolButtons();
+      this._flashMessage(this.tool === 'cable'
+        ? '电缆工具：点击线段敷设/拆除；或点击与所选小队相邻的格子，在小队所在格与该格之间敷一段。'
+        : '移动工具：点击相邻格子移动所选小队；点击脚下的设备可操作。', 'info');
+    }
+  
+    _syncToolButtons() {
+      this.dom.toolMove?.classList.toggle('active', this.tool === 'move');
+      this.dom.toolCable?.classList.toggle('active', this.tool === 'cable');
+    }
+  
+    _moveTowardCell(cell) {
+      const team = this._currentTeam();
+      const dist = Math.abs(cell.x - team.x) + Math.abs(cell.y - team.y);
+      if (dist === 0) return;
+      if (dist !== 1) {
+        this._showError('每回合只能移动一格：请点击与所选小队相邻的格子，或使用方向键 / WASD。');
+        return;
+      }
+      const dir = mod_src_engine_terrain_js.dirBetween(team, cell);
+      if (dir) this.dispatch({ t: 'move', team: this.selectedTeamId, dir });
+    }
+  
+    _cableAtEdge(pick) {
+      this.dispatch({
+        t: 'cable',
+        team: this.selectedTeamId,
+        a: pick.a,
+        b: pick.b,
+        op: pick.exists ? 'cut' : 'lay',
+      });
+    }
+  
+    _cableTowardCell(cell) {
+      const team = this._currentTeam();
+      if (Math.abs(cell.x - team.x) + Math.abs(cell.y - team.y) !== 1) {
+        this._showError('电缆只能从所选小队所在格敷向相邻格；请先把小队移动到线段端点格。');
+        return;
+      }
+      const exists = this.session.state.cables.has(mod_src_engine_terrain_js.edgeKey(team, cell));
+      this.dispatch({
+        t: 'cable',
+        team: this.selectedTeamId,
+        a: { x: team.x, y: team.y },
+        b: cell,
+        op: exists ? 'cut' : 'lay',
+      });
+    }
+  
+    _onCanvasClick(event) {
+      if (this.demo.playing) return;
+      const p = this._toLogical(event);
+      const pick = mod_src_ui_board_render_js.pickAt(this.level, this.session.state, p.x, p.y);
+      if (!pick) return;
+      if (pick.kind === 'team') {
+        this.selectTeam(pick.teamId);
+        return;
+      }
+      if (pick.kind === 'device') {
+        this._handleDeviceClick(pick.deviceId);
+        return;
+      }
+      if (this.tool === 'cable') {
+        if (pick.kind === 'edge') this._cableAtEdge(pick);
+        else if (pick.kind === 'cell') this._cableTowardCell(pick);
+        return;
+      }
+      // 移动工具下，电缆中心线的边命中也按指针所在格子处理，避免“想移动却敷了线”。
+      const cell = pick.kind === 'cell' ? pick : mod_src_ui_board_render_js.cellFromPoint(this.level, p.x, p.y);
+      if (cell) this._moveTowardCell(cell);
+    }
+  
+    _handleDeviceClick(id) {
+      const def = this.level.devices.find((d) => d.id === id);
+      if (!def) return;
+      const team = this._currentTeam();
+      const here = team.x === def.x && team.y === def.y;
+      const adjacent = Math.abs(team.x - def.x) + Math.abs(team.y - def.y) === 1;
+      if (!here && adjacent) {
+        // 点击相邻设备格 = 移动过去（移动是本回合动作）；到位后再点设备才操作。
+        const dir = mod_src_engine_terrain_js.dirBetween(team, { x: def.x, y: def.y });
+        this.dispatch({ t: 'move', team: this.selectedTeamId, dir });
+        return;
+      }
+      if (!here) {
+        this._showError(`${team.name} 需要先到达「${def.name}」所在格（${def.x},${def.y}）才能操作，当前位于（${team.x},${team.y}）。`);
+        return;
+      }
+      if (def.kind === 'switch') {
+        this.dispatch({ t: 'switch', team: this.selectedTeamId, id });
+      } else if (def.kind === 'load' && def.essential !== true) {
+        this.dispatch({ t: 'load', team: this.selectedTeamId, id });
+      } else if (def.kind === 'load' && def.essential === true) {
+        this._flashMessage(`「${def.name}」是必保检查点，不能断开；保持通电直到确认完成。`, 'info');
+      } else if (def.kind === 'contactor') {
+        this._flashMessage(`「${def.name}」是自动接触器：线圈所在格通电后，结算时按响应波次自动闭合。`, 'info');
+      } else if (def.kind === 'source') {
+        this._flashMessage('应急电池车是本关唯一电源；电池电量每回合按待机与负载结算。', 'info');
+      }
+    }
+  
+    _onKeyDown(event) {
+      const target = event.target;
+      const typing = target && (target.tagName === 'TEXTAREA' || target.tagName === 'INPUT'
+        || target.isContentEditable);
+      if (event.key === 'Escape' && this.modalName) { this.closeModal(); return; }
+      if (typing || this.modalName) return;
+  
+      const key = event.key.toLowerCase();
+      if (key === '1') { this.selectTeam(this.level.teams[0].id); return; }
+      if (key === '2' && this.level.teams[1]) { this.selectTeam(this.level.teams[1].id); return; }
+      if (key === 'm') { this.setTool('move'); return; }
+      if (key === 'c') { this.setTool('cable'); return; }
+      if ((event.ctrlKey || event.metaKey) && key === 'z') {
+        event.preventDefault();
+        this.undo();
+        return;
+      }
+      const moveMap = {
+        arrowup: 'N', w: 'N',
+        arrowdown: 'S', s: 'S',
+        arrowleft: 'W', a: 'W',
+        arrowright: 'E', d: 'E',
+      };
+      const dir = moveMap[key];
+      if (dir) {
+        event.preventDefault();
+        if (this.demo.playing) return;
+        this.tool = 'move';
+        this._syncToolButtons();
+        this.dispatch({ t: 'move', team: this.selectedTeamId, dir });
+      }
+    }
+  
+    // -------------------------------------------------------------- 指针
+    _toLogical(event) {
+      const rect = this.canvas.getBoundingClientRect();
+      const { width, height } = mod_src_ui_board_render_js.boardSize(this.level);
+      return {
+        x: ((event.clientX - rect.left) / rect.width) * width,
+        y: ((event.clientY - rect.top) / rect.height) * height,
+      };
+    }
+  
+    _onPointerMove(event) {
+      const p = this._toLogical(event);
+      this.hover = mod_src_ui_board_render_js.pickAt(this.level, this.session.state, p.x, p.y);
+      this.canvas.style.cursor = this.hover?.kind === 'team' ? 'pointer'
+        : this.hover?.kind === 'device' ? 'pointer'
+          : this.hover?.kind === 'edge' ? 'pointer' : 'crosshair';
+      this._updateHoverMessage();
+    }
+  
+    _updateHoverMessage() {
+      if (this.stickyError) return;
+      const h = this.hover;
+      if (!h) { this._setDefaultMessage(); return; }
+      if (h.kind === 'team') {
+        const team = this.session.state.teams.find((t) => t.id === h.teamId);
+        this._setMessage(`选择${team?.name ?? h.teamId}（${h.teamId} 队）作为当前操作小队。`, 'info');
+      } else if (h.kind === 'device') {
+        const def = this.level.devices.find((d) => d.id === h.deviceId);
+        const rt = this.session.state.devices[h.deviceId];
+        const stateText = this._deviceStateText(def, rt);
+        this._setMessage(`「${def.name}」[${def.id}]：${stateText}。点击查看/操作。`, 'info');
+      } else if (h.kind === 'edge') {
+        this._setMessage(
+          h.exists
+            ? `已有电缆（${h.a.x},${h.a.y}）—（${h.b.x},${h.b.y}）：点击拆除（需所选小队在端点格）。`
+            : `空线段（${h.a.x},${h.a.y}）—（${h.b.x},${h.b.y}）：点击敷设（需所选小队在端点格，且两端地形允许）。`,
+          'info',
+        );
+      } else if (h.kind === 'cell') {
+        const terrain = mod_src_engine_terrain_js.terrainAt(this.level, h.x, h.y);
+        this._setMessage(`格子（${h.x},${h.y}）· ${terrain?.name ?? '未知地形'}：${terrain?.note ?? ''}`, 'info');
+      }
+    }
+  
+    _setDefaultMessage() {
+      this.stickyError = false;
+      this.dom.messageLine.className = 'toast-bar';
+      this.dom.messageLine.textContent = '默认“移动”工具：点击相邻格移动所选小队，点击脚下设备操作；按 C 切到“电缆”工具后点击线段/相邻格敷拆电缆。快捷键 1/2 选队，WASD/方向键移动，M/C 切工具，Ctrl+Z 撤销。';
+    }
+  
+    _setMessage(text, kind = 'info') {
+      this.stickyError = false;
+      this.dom.messageLine.className = `toast-bar ${kind}`;
+      this.dom.messageLine.textContent = text;
+    }
+  
+    _showError(text) {
+      this.stickyError = true;
+      this.dom.messageLine.className = 'toast-bar error';
+      this.dom.messageLine.textContent = `✕ ${text}（非法动作不消费回合）`;
+    }
+  
+    _flashMessage(text, kind) {
+      this.stickyError = false;
+      this.dom.messageLine.className = `toast-bar ${kind}`;
+      this.dom.messageLine.textContent = kind === 'error' ? `✕ ${text}` : `✓ ${text}`;
+    }
+  
+    // -------------------------------------------------------------- 自动演示
+    toggleDemo() {
+      if (this.demo.playing) { this.stopDemo(); this._flashMessage('演示已停止。', 'info'); return; }
+      this.startDemo();
+    }
+  
+    startDemo() {
+      this.stopDemo();
+      this.session = new mod_src_engine_session_js.GameSession(this.level);
+      this.selectedTeamId = this.level.teams[0].id;
+      this.demo = { playing: true, timer: null, index: 0, commands: [...this.level.demo] };
+      this.refresh();
+      this._demoStep();
+    }
+  
+    _demoStep() {
+      if (!this.demo.playing) return;
+      if (this.demo.index >= this.demo.commands.length) {
+        this.demo.playing = false;
+        this.refresh();
+        return;
+      }
+      const cmd = this.demo.commands[this.demo.index++];
+      const result = this.session.apply(cmd);
+      this.refresh();
+      if (!result.ok) {
+        this.stopDemo();
+        this._showError(`自动演示在第 ${this.demo.index} 条指令失败：${result.error.message}`);
+        return;
+      }
+      this.demo.timer = setTimeout(() => this._demoStep(), DEMO_STEP_MS);
+    }
+  
+    stopDemo() {
+      if (this.demo.timer) clearTimeout(this.demo.timer);
+      this.demo.timer = null;
+      this.demo.playing = false;
+      if (this.dom?.btnDemo) this.dom.btnDemo.textContent = '▶ 自动演示解法';
+    }
+  
+    // 供浏览器冒烟测试使用：同步跑完当前关卡 demo。
+    runDemoFast() {
+      this.stopDemo();
+      this.session = new mod_src_engine_session_js.GameSession(this.level);
+      for (const cmd of this.level.demo) {
+        const r = this.session.apply(cmd);
+        if (!r.ok) throw new Error(`demo 指令失败: ${r.error.code} ${r.error.message}`);
+      }
+      if (this.session.state.status === 'won') {
+        this.completed.add(this.level.id);
+        this._saveCompleted();
+      }
+      this.refresh();
+      return this.session.state;
+    }
+  
+    // -------------------------------------------------------------- 模态/回放
+    openModal(name) {
+      this.modalName = name;
+      if (name === 'replay') {
+        this.dom.replayText.value = JSON.stringify(this.session.toReplay(), null, 2);
+        this.dom.replayMsg.textContent = '';
+        this.dom.replayMsg.className = 'form-msg';
+      }
+      const modal = name === 'rules' ? this.dom.rulesModal : this.dom.replayModal;
+      modal.hidden = false;
+    }
+  
+    openReplayModal() { this.openModal('replay'); }
+    openImportModal() {
+      this.dom.replayText.value = '';
+      this.dom.replayMsg.textContent = '选择回放 JSON 文件，或把回放内容粘贴到上方文本框，然后点“校验并载入”。';
+      this.dom.replayMsg.className = 'form-msg';
+      this.openModal('replay');
+      this.dom.replayText.focus();
+    }
+  
+    closeModal() {
+      this.modalName = null;
+      this.dom?.rulesModal && (this.dom.rulesModal.hidden = true);
+      this.dom?.replayModal && (this.dom.replayModal.hidden = true);
+    }
+  
+    async _copyReplay() {
+      const text = this.dom.replayText.value;
+      try {
+        await navigator.clipboard.writeText(text);
+        this._replayMsg('回放 JSON 已复制到剪贴板。', true);
+      } catch {
+        this.dom.replayText.select();
+        document.execCommand('copy');
+        this._replayMsg('已选中文本并尝试复制（可手动 Cmd/Ctrl+C）。', true);
+      }
+    }
+  
+    _downloadReplay() {
+      const text = this.dom.replayText.value || JSON.stringify(this.session.toReplay(), null, 2);
+      let name = 'replay.json';
+      try { name = mod_src_engine_replay_js.replayFileName(mod_src_engine_replay_js.parseReplay(text)); } catch { /* 用默认名 */ }
+      const blob = new Blob([text], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      this._replayMsg(`已导出 ${name}（离线 JSON，可随时导入重放）。`, true);
+    }
+  
+    _readReplayFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        this.dom.replayText.value = String(reader.result ?? '');
+        this._replayMsg(`已读取文件 ${file.name}，点击“校验并载入”。`, true);
+      };
+      reader.onerror = () => this._replayMsg('文件读取失败。', false);
+      reader.readAsText(file);
+    }
+  
+    _runImportedReplay() {
+      const text = this.dom.replayText.value.trim();
+      if (!text) { this._replayMsg('请先选择文件或粘贴回放 JSON。', false); return; }
+      let replay;
+      try {
+        replay = mod_src_engine_replay_js.parseReplay(text);
+      } catch (e) {
+        this._replayMsg(`回放格式无效：${e.message}`, false);
+        return;
+      }
+      // 回放属于其它关卡时先切换关卡。
+      if (replay.levelId !== this.level.id) {
+        const target = mod_src_engine_levels_js.getLevel(replay.levelId);
+        if (!target) { this._replayMsg(`找不到回放对应的关卡：${replay.levelId}`, false); return; }
+        this.loadLevel(mod_src_engine_levels_js.LEVELS.indexOf(target));
+      }
+      const result = mod_src_engine_replay_js.runReplay(this.level, replay);
+      if (!result.ok) {
+        const bad = result.results.find((r) => !r.ok);
+        this._replayMsg(`回放第 ${(bad?.index ?? 0) + 1} 条指令无法执行：${bad?.error?.message ?? '未知错误'}`, false);
+        return;
+      }
+      this.session = result.session;
+      this.selectedTeamId = this.level.teams[0].id;
+      this.closeModal();
+      this.refresh();
+      const s = this.session.state;
+      this._flashMessage(`回放校验通过：${replay.commands.length} 条指令，最终状态 ${s.status}（${s.turn} 回合，余电 ${s.battery.energy}）。`, s.status === 'lost' ? 'error' : 'info');
+    }
+  
+    _replayMsg(text, ok) {
+      this.dom.replayMsg.textContent = text;
+      this.dom.replayMsg.className = `form-msg ${ok ? 'ok' : 'err'}`;
+    }
+  
+    // -------------------------------------------------------------- 面板刷新
+    refresh() {
+      const s = this.session.state;
+      const level = this.level;
+  
+      // 关卡页签
+      this.dom.levelTabs.querySelectorAll('.level-tab').forEach((btn, i) => {
+        btn.classList.toggle('active', i === this.levelIndex);
+        btn.classList.toggle('completed', this.completed.has(mod_src_engine_levels_js.LEVELS[i].id));
+      });
+      this.dom.levelBriefing.textContent = `${level.name} · ${level.tagline} —— ${level.briefing}`;
+  
+      // HUD
+      this.dom.hudTurn.textContent = `回合 ${s.turn}`;
+      const statusEl = this.dom.hudStatus;
+      const statusText = { playing: '演练进行中', won: '演练成功', lost: '电池耗尽' }[s.status];
+      statusEl.innerHTML = `<span class="status-dot ${s.status}"></span>${statusText}`;
+  
+      // 电池
+      const ratio = s.battery.energy / s.battery.capacity;
+      this.dom.batteryFill.style.width = `${Math.max(0, ratio * 100)}%`;
+      this.dom.batteryFill.className = 'battery-fill' + (ratio <= 0.25 ? ' low' : ratio <= 0.5 ? ' mid' : '');
+      this.dom.batteryValue.innerHTML = `${s.battery.energy}<small> / ${s.battery.capacity} 电量</small>`;
+      this.dom.batteryNote.textContent = `每回合固定待机损耗 ${s.battery.idleDraw}；通电负载按需求追加扣减。当前回合耗电 ${s.lastReport?.draw ?? 0}。`;
+  
+      // 目标
+      const cps = level.devices.filter((d) => d.loadType === 'checkpoint');
+      this.dom.objectiveList.innerHTML = cps.map((cp) => {
+        const rt = s.devices[cp.id];
+        const need = cp.need ?? 1;
+        const done = rt.progress >= need;
+        return `<div class="objective ${rt.powered ? 'powered' : ''} ${done ? 'done' : ''}">
+          <span class="obj-dot"></span>
+          <span class="obj-name">${cp.name}</span>
+          <span class="obj-state">${rt.powered ? `确认 ${rt.progress}/${need}` : `未通电 0/${need}`}</span>
+        </div>`;
+      }).join('');
+  
+      // 设备列表
+      this.dom.deviceList.innerHTML = level.devices.map((def) => {
+        const rt = s.devices[def.id];
+        const stateText = this._deviceStateText(def, rt);
+        let cls = '';
+        if (def.kind === 'source') cls = 'on';
+        else if (def.kind === 'switch') cls = rt.closed ? 'on' : 'off';
+        else if (def.kind === 'contactor') cls = 'auto';
+        else if (def.loadType === 'checkpoint') cls = rt.powered ? 'on' : '';
+        else cls = !rt.enabled ? 'off' : rt.powered ? 'live' : '';
+        return `<div class="device-row ${cls}">
+          <span class="d-id">${def.id}</span>
+          <span class="d-name">${def.name}</span>
+          <span class="d-state">${stateText}</span>
+        </div>`;
+      }).join('');
+  
+      // 小队卡片
+      this.dom.teamList.querySelectorAll('.team-card').forEach((card) => {
+        const id = card.dataset.team;
+        const team = s.teams.find((t) => t.id === id);
+        card.classList.toggle('selected', id === this.selectedTeamId);
+        card.querySelector('[data-pos]').textContent = `坐标 (${team.x}, ${team.y})${id === this.selectedTeamId ? ' · 当前操作' : ''}`;
+      });
+  
+      // 按钮状态
+      this.dom.btnUndo.disabled = !this.session.canUndo();
+      this.dom.btnDemo.textContent = this.demo.playing ? '⏸ 停止演示' : '▶ 自动演示解法';
+  
+      // 日志（只渲染最近 24 个回合条目）
+      const entries = s.log.slice(-24);
+      if (entries.length === 0) {
+        this.dom.logList.innerHTML = '<div class="log-empty">尚无结算记录。执行第一个动作后，这里会显示网络求解、设备响应与电池结算。</div>';
+      } else {
+        this.dom.logList.innerHTML = entries.map((entry) => {
+          const terminal = entry.report.status === 'won' ? 'terminal-won'
+            : entry.report.status === 'lost' ? 'terminal-lost' : '';
+          return `<div class="log-entry ${terminal}">
+            <span class="log-turn">T${entry.turn}</span>
+            <p>${entry.lines.map((line) => this._escapeHtml(line)).join('<br>')}</p>
+          </div>`;
+        }).join('');
+        this.dom.logList.scrollTop = this.dom.logList.scrollHeight;
+      }
+  
+      // 终态遮罩
+      if (s.status === 'playing') {
+        this.dom.overlay.hidden = true;
+      } else {
+        this.dom.overlay.hidden = false;
+        this.dom.resultCard.className = `result-card ${s.status}`;
+        if (s.status === 'won') {
+          this.dom.resultEmoji.textContent = '⚡';
+          this.dom.resultTitle.textContent = '抢修成功，检查点全部通电！';
+          this.dom.resultText.textContent = `${level.name} 用时 ${s.turn} 回合完成，电池剩余 ${s.battery.energy}/${s.battery.capacity}。可导出回放保存本次操作。`;
+        } else {
+          this.dom.resultEmoji.textContent = '🔋';
+          this.dom.resultTitle.textContent = '电池耗尽，供电中断';
+          const cpDone = cps.filter((cp) => s.devices[cp.id].progress >= (cp.need ?? 1)).length;
+          this.dom.resultText.textContent = `${level.name} 在第 ${s.turn} 回合耗尽电量，已完成 ${cpDone}/${cps.length} 个检查点确认。撤销一步调整策略，或重新开始。`;
+        }
+      }
+    }
+  
+    _deviceStateText(def, rt) {
+      if (def.kind === 'source') return `电源 · 余电 ${this.session.state.battery.energy}`;
+      if (def.kind === 'switch') return rt.closed ? '已合闸（导通）' : '分闸（断开）';
+      if (def.kind === 'contactor') return rt.closed ? '触点闭合（自动）' : '触点断开（自动）';
+      if (def.loadType === 'checkpoint') {
+        const need = def.need ?? 1;
+        return rt.powered ? `通电确认 ${rt.progress}/${need}` : `未通电 0/${need}`;
+      }
+      if (!rt.enabled) return '已手动断开';
+      if (rt.powered) return `通电 · 耗电 ${def.demand ?? 1}/回合`;
+      return `待通电 · 需求 ${def.demand ?? 1}`;
+    }
+  
+    _escapeHtml(text) {
+      return String(text).replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+      })[ch]);
+    }
+  
+    // -------------------------------------------------------------- 渲染循环
+    _startLoop() {
+      const loop = (now) => {
+        this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+        mod_src_ui_board_render_js.renderBoard(this.ctx, this.level, this.session.state, {
+          selectedTeamId: this.selectedTeamId,
+          hover: this.hover,
+          time: now,
+        }, now);
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+  
+    _loadCompleted() {
+      try {
+        return new Set(JSON.parse(localStorage.getItem('drill-completed') ?? '[]'));
+      } catch { return new Set(); }
+    }
+  
+    _saveCompleted() {
+      try {
+        localStorage.setItem('drill-completed', JSON.stringify([...this.completed]));
+      } catch { /* 隐私模式或 file:// 限制时忽略 */ }
+    }
+  }
+  
+  __exports.DrillApp = DrillApp;
+  return __exports;
+})();
+
+const mod_src_main_js = (() => {
+  const __exports = {};
+  
+  
+  // 离线、无第三方依赖的临电抢修演练入口。
+  // 规则引擎位于 ../engine，可被 Node 测试与 tests.html 直接复用。
+  new mod_src_ui_app_js.DrillApp();
+  
+
+  return __exports;
+})();
+
+</script>
+  </body>
+</html>

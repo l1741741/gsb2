@@ -1,9 +1,41 @@
-# gsb2
-gsb2 任务工作仓库
+# gsb2 / 临电抢修
 
-## 子项目
+本仓库包含 GSB2 任务工作区的两个部分：
 
-- [`renderer/`](renderer/)：零依赖 Canvas 2D 场景图基线（`group/rectangle/circle/polyline/text/sprite`）。
-- [`blackout/`](blackout/)：停电检修练习。俯视方格策略游戏，含引擎、三张原创关卡、离线交互演示与规则测试，渲染复用 `renderer`。
+- **`game/` —— 《临电抢修》俯视停电检修练习（本任务交付物）**：两支小队在电池用完前，
+  通过逐段敷设电缆、操作刀闸与接触器、断开非必要负载，为检查点接通临时供电。
+  纯方格 + Canvas 2D 矢量图标 + 4 张原创关卡；零第三方运行时依赖，可离线运行，
+  支持撤销与回放导出/导入，并附带耗尽、重连、孤立环路等规则测试。
+  详见 [`game/README.md`](game/README.md)。
+- **`renderer/` —— 独立 Canvas 2D 场景基线**：无依赖的场景树渲染器与 Node 测试
+  （提交 `ee8d8bf` 的基线，保持可用）。
 
-每个子项目目录下的 README 有各自的运行与测试说明；两个项目都只依赖 Node.js 内置能力与浏览器原生 Canvas，无需安装第三方包。
+## 快速运行（Node.js 20+）
+
+```sh
+npm test          # 全部 45 项测试：渲染基线 6 + 游戏规则/关卡/回放/渲染 39
+npm run demo      # 启动 game/ 零依赖静态服务器（默认 4174，占用自动顺延），按提示打开浏览器
+npm run verify    # 校验 4 张关卡的标准解法与电池配平
+```
+
+macOS 也可以双击仓库根目录的 **`启动临电抢修.command`**。
+不想起服务器时，运行 `npm run build:standalone` 后双击生成的 `game/standalone.html`
+（CSS/JS 全内联，`file://` 直接可玩）；仓库中已包含一份构建好的 `game/standalone.html`。
+
+浏览器内规则测试页：服务器启动后访问 `/tests.html`（与 `npm test` 共用同一批规则检查）。
+
+## 目录要点
+
+```
+game/src/engine/   纯规则引擎（地形、指令校验、网络求解、回合结算、关卡、会话、回放）
+game/src/ui/       Canvas 棋盘渲染、矢量图标、浏览器控制器
+game/tests/        Node 测试与浏览器测试页共用的规则检查集
+game/scripts/      关卡验证、单文件打包、CDP 浏览器冒烟
+renderer/          Canvas 场景树基线及其测试
+```
+
+## 规则一句话
+
+每回合只能移动一格或改接一处；线网只有与通电电源连通才带电，成环不产生电；
+电池与负载按回合结算，接触器等依赖设备按确定性波次在同一回合响应；
+非法动作拒绝且不消费回合；状态可撤销，操作序列可导出为回放 JSON。

@@ -1,0 +1,19 @@
+{
+  "name": "temp-power-drill-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "俯视停电检修练习：两支小队在电池耗尽前为检查点接通临时供电（方格 + Canvas 图标 + 原创关卡）",
+  "scripts": {
+    "test": "node --test renderer/tests/renderer.test.js game/tests/engine.test.js game/tests/levels.test.js game/tests/replay.test.js game/tests/render.test.js",
+    "test:game": "node --test game/tests/engine.test.js game/tests/levels.test.js game/tests/replay.test.js game/tests/render.test.js",
+    "demo": "node game/server.mjs",
+    "start": "node game/server.mjs",
+    "verify": "node game/scripts/verify-levels.mjs",
+    "build:standalone": "node game/scripts/build-standalone.mjs",
+    "smoke:browser": "node game/scripts/browser-smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

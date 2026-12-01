@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>规则测试 · 临电抢修</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="test-page">
+      <header class="brand" style="margin-bottom:8px">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M13 2 L4 14 h6 l-1 8 9-12 h-6 z" fill="#ffc857" stroke="#ffe3ad" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>临电抢修 · 规则测试页</h1>
+          <p>与 <code>npm test</code> 中的 engine 测试共用同一批检查；覆盖耗尽、重连、孤立环路、依赖响应、地形拒绝与撤销回放。</p>
+        </div>
+      </header>
+      <p><a id="back-link" href="./index.html" style="color:var(--blue)">← 返回游戏</a>
+        &nbsp;·&nbsp; 也可在仓库根目录运行 <code>npm test</code>（Node 20+，无需安装依赖）。</p>
+      <div id="summary" class="test-summary">正在运行…</div>
+      <div id="results"></div>
+    </div>
+    <script type="module" src="./tests/browser-run.js"></script>
+  </body>
+</html>

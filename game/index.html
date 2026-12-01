@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>临电抢修 · 俯视停电检修练习</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M13 2 L4 14 h6 l-1 8 9-12 h-6 z" fill="#ffc857" stroke="#ffe3ad" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>临电抢修 · 停电检修练习</h1>
+          <p>两支小队 · 方格布线 · 电池倒计时 · 原创关卡</p>
+        </div>
+      </div>
+      <nav class="level-tabs" id="level-tabs" aria-label="关卡选择"></nav>
+      <div class="header-actions">
+        <button class="btn" id="btn-rules" type="button">📖 规则</button>
+        <a class="btn" href="./tests.html" target="_blank" rel="noopener">🧪 规则测试</a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="board-card" aria-label="游戏棋盘">
+        <div class="board-hud">
+          <span class="hud-pill" id="hud-turn"><strong>回合 0</strong></span>
+          <span class="hud-pill" id="hud-status"><span class="status-dot playing"></span>演练进行中</span>
+          <span class="hud-pill" id="level-briefing" style="max-width:520px;overflow:hidden;text-overflow:ellipsis;display:inline-block"></span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="board" width="768" height="512" aria-label="俯视厂区方格地图：点击格子移动小队，点击线段敷设电缆"></canvas>
+          <div class="result-overlay" id="result-overlay" hidden>
+            <div class="result-card won" id="result-card" role="dialog" aria-live="polite">
+              <div class="result-emoji" id="result-emoji">⚡</div>
+              <h2 id="result-title">抢修成功</h2>
+              <p id="result-text"></p>
+              <div class="result-actions">
+                <button class="btn primary" id="btn-result-undo" type="button">↩ 撤销一步</button>
+                <button class="btn" id="btn-result-restart" type="button">↻ 重新开始</button>
+                <button class="btn green" id="btn-result-export" type="button">导出回放</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="toast-bar" id="message-line">操作提示加载中…</div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel">
+          <h3>🔋 电池与负载结算</h3>
+          <div class="battery-head">
+            <div class="battery-value" id="battery-value">100<small> / 100 电量</small></div>
+          </div>
+          <div class="battery-bar"><div class="battery-fill" id="battery-fill" style="width:100%"></div></div>
+          <div class="battery-note" id="battery-note">每回合固定待机损耗；通电负载按需求追加扣减。</div>
+        </section>
+
+        <section class="panel">
+          <h3>🎯 检查点目标</h3>
+          <div id="objective-list"></div>
+        </section>
+
+        <section class="panel">
+          <h3>👷 两支小队</h3>
+          <div class="team-list" id="team-list"></div>
+        </section>
+
+        <section class="panel">
+          <h3>🔌 设备与线网</h3>
+          <div class="device-list" id="device-list"></div>
+        </section>
+
+        <section class="panel">
+          <h3>🎮 操作</h3>
+          <div class="tool-switch" role="group" aria-label="选择操作工具">
+            <button class="tool-btn active" id="tool-move" type="button">🚶 移动 <span class="kbd">M</span></button>
+            <button class="tool-btn" id="tool-cable" type="button">🔌 电缆 <span class="kbd">C</span></button>
+          </div>
+          <div class="action-grid">
+            <button class="btn" id="btn-undo" type="button">↩ 撤销 <span class="kbd">Z</span></button>
+            <button class="btn" id="btn-restart" type="button">↻ 重开</button>
+            <button class="btn primary full" id="btn-demo" type="button">▶ 自动演示解法</button>
+            <button class="btn" id="btn-export" type="button">⬇ 导出回放</button>
+            <button class="btn" id="btn-import" type="button">⬆ 导入回放</button>
+          </div>
+        </section>
+
+        <section class="panel log-panel">
+          <h3>📜 回合结算日志</h3>
+          <div class="log-list" id="log-list"></div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      <span>纯本地 Canvas 2D + 原生 ES 模块，无第三方依赖、无网络请求；可离线打开并随时重开。</span>
+      <span>规则测试：<a href="./tests.html">tests.html</a> 或仓库根目录 <code>npm test</code>。</span>
+    </footer>
+
+    <!-- 规则模态框 -->
+    <div class="modal-backdrop" id="rules-modal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+        <header>
+          <h2 id="rules-title">演练规则</h2>
+          <button class="close-x" type="button" data-close-modal aria-label="关闭">✕</button>
+        </header>
+
+        <h4>目标</h4>
+        <p>厂区停电，<strong>应急电池车是唯一通电电源</strong>。指挥甲乙两支小队，在电池电量耗尽前，
+          把临时电缆接到所有<strong>检查点</strong>，并让每个检查点连续完成规定回合的供电确认（进度点见图标底部）。</p>
+
+        <h4>每回合一个动作（非法动作不消费回合）</h4>
+        <ul>
+          <li><strong>移动</strong>（默认“移动”工具，或按 <span class="kbd">M</span>）：选中一支小队，点击上下左右相邻的可行走格子（或用 <span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> / 方向键）移动一格。</li>
+          <li><strong>改接一处</strong>：切到“电缆”工具（<span class="kbd">C</span>）后点击线段或相邻格，敷设/拆除一段电缆；在“移动”工具下点击脚下的手动刀闸合闸/分闸、点击脚下的非必要负载（灯塔、水泵、风机、监控屏）断开/投入（点击设备即可，无需切工具）。</li>
+          <li>操作距离硬约束：电缆操作要求所选小队站在该线段的任一端点格；设备操作要求小队站在设备所在格。点击相邻设备格会先移动过去，再点一次才操作。</li>
+          <li>选中小队：点击棋盘上的队徽或右侧小队卡片，或按 <span class="kbd">1</span> / <span class="kbd">2</span>。撤销：<span class="kbd">Ctrl/⌘+Z</span> 或“撤销”按钮。</li>
+        </ul>
+
+        <h4>线网与通电</h4>
+        <ul>
+          <li>每段电缆只连接相邻两格；只有从<strong>通电电源</strong>出发、沿已敷设电缆与闭合桥接设备可达的格子才带电。</li>
+          <li><strong>成环不会凭空产生电</strong>：没有电源接入的环路始终不带电；环路接上电源后可正常供电并提供冗余。</li>
+          <li>普通格子与电源格把所有接入电缆连为一体；<strong>负载格是终端</strong>，不向后桥接；手动刀闸由玩家分合；<strong>交流接触器</strong>在结算时自动响应。</li>
+          <li>依赖设备的同回合响应规则：每回合先做一次可达性 BFS，随后按设备 id 字典序检查接触器——线圈所在格可达（得电）即闭合触点；每有新闭合就重新 BFS，按“响应波次”迭代到稳定。因此 K1 下游的 K2 会在同一回合、更晚的波次闭合，顺序完全确定。</li>
+        </ul>
+
+        <h4>回合结算顺序（固定）</h4>
+        <ul>
+          <li>① 网络求解与接触器波次响应 → ② 检查点供电确认（通电 +1 封顶，断电清零）→ ③ 胜负判定（全部检查点达标即胜利，优先于电量扣减）→ ④ 电池扣减：每回合待机损耗 + 所有通电且投入的负载/接触器线圈需求；未胜利且电量归零即失败。</li>
+        </ul>
+
+        <h4>地形限制</h4>
+        <table class="terrain-table">
+          <thead><tr><th>地形</th><th>小队通行</th><th>电缆敷设</th><th>说明</th></tr></thead>
+          <tbody id="terrain-table-body"></tbody>
+        </table>
+
+        <h4>关卡提示</h4>
+        <ul>
+          <li><strong>L1 首接检查点</strong>：学会逐段敷线与合闸。</li>
+          <li><strong>L2 桥架渡水</strong>：积水与灌木的硬限制；注意 K1 接触器自动闭合。</li>
+          <li><strong>L3 舍负保检</strong>：灯塔与排水泵已预接通电，预算不足——先派两队断开非必要负载。</li>
+          <li><strong>L4 环路迷局</strong>：迷宫 + K1→K2 依赖链；左上预制环路不接电源，不要浪费回合。</li>
+        </ul>
+        <p>每关都有“▶ 自动演示解法”，可随时观看标准操作；“导出回放”保存指令序列 JSON，“导入回放”可校验并复现。</p>
+      </div>
+    </div>
+
+    <!-- 回放模态框 -->
+    <div class="modal-backdrop" id="replay-modal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="replay-title">
+        <header>
+          <h2 id="replay-title">回放导出 / 导入</h2>
+          <button class="close-x" type="button" data-close-modal aria-label="关闭">✕</button>
+        </header>
+        <p>回放是一段确定性的指令序列（JSON），只包含当前未撤销的有效操作。导出后可离线保存、分享；
+          导入时引擎会逐条重放并校验结果。</p>
+        <textarea class="replay-text" id="replay-text" spellcheck="false" placeholder="回放 JSON 将显示在这里；也可粘贴或选择文件导入…"></textarea>
+        <div class="modal-actions">
+          <button class="btn primary" id="btn-download-replay" type="button">⬇ 下载 .json</button>
+          <button class="btn" id="btn-copy-replay" type="button">📋 复制 JSON</button>
+          <label class="btn file-label">📂 选择回放文件
+            <input type="file" id="replay-file" accept=".json,application/json">
+          </label>
+          <button class="btn green" id="btn-import-run" type="button">✓ 校验并载入</button>
+        </div>
+        <div class="form-msg" id="replay-msg"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

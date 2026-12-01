@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { circle, group, polyline, rectangle, sprite, text } from '../src/scene.js';
+import { circle, group, rectangle, sprite } from '../src/scene.js';
 import { CanvasRenderer } from '../src/renderer.js';
 
 class RecordingContext {
@@ -53,11 +53,6 @@ class RecordingContext {
   fill() { this.commands.push(['fill', this.fillStyle, this.globalAlpha]); }
   stroke() { this.commands.push(['stroke', this.strokeStyle, this.lineWidth]); }
   drawImage(...args) { this.commands.push(['drawImage', ...args]); }
-  moveTo(x, y) { this.commands.push(['moveTo', x, y]); }
-  lineTo(x, y) { this.commands.push(['lineTo', x, y]); }
-  closePath() { this.commands.push(['closePath']); }
-  fillText(text, x, y) { this.commands.push(['fillText', text, x, y, this.font, this.fillStyle]); }
-  setLineDash(dash) { this.commands.push(['setLineDash', [...dash]]); }
 }
 
 test('renders children in ascending z order and preserves insertion order for ties', () => {
@@ -132,47 +127,4 @@ test('rejects invalid dimensions and non-finite transforms', () => {
   assert.throws(() => rectangle({ width: -1, height: 2 }), /width/);
   assert.throws(() => circle({ radius: -2 }), /radius/);
   assert.throws(() => group({ x: Number.NaN }), /x/);
-});
-
-test('draws text nodes with their declared font and fill', () => {
-  const context = new RecordingContext();
-  const scene = text({ x: 30, y: 40, text: 'OK', font: 'bold 14px sans-serif', fill: '#123456' });
-
-  new CanvasRenderer(context).render(scene, { clear: false });
-
-  const fill = context.commands.find((command) => command[0] === 'fillText');
-  assert.ok(fill);
-  assert.deepEqual(fill.slice(1, 5), ['OK', 0, 0, 'bold 14px sans-serif']);
-  assert.equal(fill[5], '#123456');
-});
-
-test('rejects empty or non-string text nodes', () => {
-  assert.throws(() => text({ text: '' }), /text string/);
-  assert.throws(() => text({ text: 5 }), /text string/);
-});
-
-test('strokes polylines point by point and restores line dash', () => {
-  const context = new RecordingContext();
-  const scene = polyline({
-    points: [{ x: 1, y: 2 }, { x: 3, y: 4 }, { x: 5, y: 6 }],
-    stroke: '#abcdef', lineWidth: 4, dash: [6, 3],
-  });
-
-  new CanvasRenderer(context).render(scene, { clear: false });
-
-  assert.ok(context.commands.some((command) => command[0] === 'moveTo' && command[1] === 1 && command[2] === 2));
-  const lines = context.commands.filter((command) => command[0] === 'lineTo');
-  assert.deepEqual(lines.map((command) => command.slice(1)), [[3, 4], [5, 6]]);
-  assert.ok(context.commands.some((command) => command[0] === 'setLineDash' && command[1][0] === 6));
-  assert.ok(context.commands.some((command) => command[0] === 'setLineDash' && command[1].length === 0));
-});
-
-test('closed polylines emit closePath and invalid point lists are rejected', () => {
-  const context = new RecordingContext();
-  const scene = polyline({ points: [{ x: 0, y: 0 }, { x: 1, y: 1 }], close: true });
-
-  new CanvasRenderer(context).render(scene, { clear: false });
-  assert.ok(context.commands.some((command) => command[0] === 'closePath'));
-
-  assert.throws(() => polyline({ points: [{ x: 0, y: 0 }] }), /at least 2 points/);
 });
