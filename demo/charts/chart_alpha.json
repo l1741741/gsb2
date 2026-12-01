@@ -1,0 +1,439 @@
+{
+  "chart_id": "museum-card-24-alpha",
+  "coordinate_origin": "top-left",
+  "source": null,
+  "patches": [
+    {
+      "id": "P01",
+      "name": "深肤色/Dark Skin",
+      "reference": "#735244",
+      "reference_rgb": [
+        115,
+        82,
+        68
+      ],
+      "rect": [
+        32,
+        284,
+        45,
+        45
+      ],
+      "role": "fit",
+      "note": ""
+    },
+    {
+      "id": "P02",
+      "name": "浅肤色/Light Skin",
+      "reference": "#C29682",
+      "reference_rgb": [
+        194,
+        150,
+        130
+      ],
+      "rect": [
+        86,
+        284,
+        45,
+        45
+      ],
+      "role": "fit",
+      "note": ""
+    },
+    {
+      "id": "P03",
+      "name": "蓝天/Blue Sky",
+      "reference": "#577294",
+      "reference_rgb": [
+        87,
+        114,
+        148
+      ],
+      "rect": [
+        140,
+        284,
+        45,
+        45
+      ],
+      "role": "fit",
+      "note": ""
+    },
+    {
+      "id": "P04",
+      "name": "树叶绿/Foliage",
+      "reference": "#425C2A",
+      "reference_rgb": [
+        66,
+        92,
+        42
+      ],
+      "rect": [
+        194,
+        284,
+        45,
+        45
+      ],
+      "role": "fit",
+      "note": ""
+    },
+    {
+      "id": "P05",
+      "name": "蓝花(保留)/Blue Flower",
+      "reference": "#584E9A",
+      "reference_rgb": [
+        88,
+        78,
+        154
+      ],
+      "rect": [
+        248,
+        284,
+        45,
+        45
+      ],
+      "role": "holdout",
+      "note": ""
+    },
+    {
+      "id": "P06",
+      "name": "蓝绿/Bluish Green",
+      "reference": "#43948D",
+      "reference_rgb": [
+        67,
+        148,
+        141
+      ],
+      "rect": [
+        302,
+        284,
+        45,
+        45
+      ],
+      "role": "fit",
+      "note": ""
+    },
+    {
+      "id": "P07",
+      "name": "橙色(反光目标)/Orange",
+      "reference": "#C87424",
+      "reference_rgb": [
+        200,
+        116,
+        36
+      ],
+      "rect": [
+        32,
+        338,
+        45,
+        45
+      ],
+      "role": "fit",
+      "note": ""
+    },
+    {
+      "id": "P08",
+      "name": "紫蓝(反光目标)/Purplish Blue",
+      "reference": "#505BA6",
+      "reference_rgb": [
+        80,
+        91,
+        166
+      ],
+      "rect": [
+        86,
+        338,
+        45,
+        45
+      ],
+      "role": "fit",
+      "note": ""
+    },
+    {
+      "id": "P09",
+      "name": "中红/Moderate Red",
+      "reference": "#B03E43",
+      "reference_rgb": [
+        176,
+        62,
+        67
+      ],
+      "rect": [
+        140,
+        338,
+        45,
+        45
+      ],
+      "role": "fit",
+      "note": ""
+    },
+    {
+      "id": "P10",
+      "name": "紫色(保留)/Purple",
+      "reference": "#5C3C69",
+      "reference_rgb": [
+        92,
+        60,
+        105
+      ],
+      "rect": [
+        194,
+        338,
+        45,
+        45
+      ],
+      "role": "holdout",
+      "note": ""
+    },
+    {
+      "id": "P11",
+      "name": "黄绿/Yellow Green",
+      "reference": "#9FC14B",
+      "reference_rgb": [
+        159,
+        193,
+        75
+      ],
+      "rect": [
+        248,
+        338,
+        45,
+        45
+      ],
+      "role": "fit",
+      "note": ""
+    },
+    {
+      "id": "P12",
+      "name": "橙黄/Orange Yellow",
+      "reference": "#E0A338",
+      "reference_rgb": [
+        224,
+        163,
+        56
+      ],
+      "rect": [
+        302,
+        338,
+        45,
+        45
+      ],
+      "role": "fit",
+      "note": ""
+    },
+    {
+      "id": "P13",
+      "name": "钴蓝/Blue",
+      "reference": "#383D96",
+      "reference_rgb": [
+        56,
+        61,
+        150
+      ],
+      "rect": [
+        32,
+        392,
+        45,
+        45
+      ],
+      "role": "fit",
+      "note": ""
+    },
+    {
+      "id": "P14",
+      "name": "绿色/Green",
+      "reference": "#448949",
+      "reference_rgb": [
+        68,
+        137,
+        73
+      ],
+      "rect": [
+        86,
+        392,
+        45,
+        45
+      ],
+      "role": "fit",
+      "note": ""
+    },
+    {
+      "id": "P15",
+      "name": "红色/Red",
+      "reference": "#A63D3C",
+      "reference_rgb": [
+        166,
+        61,
+        60
+      ],
+      "rect": [
+        140,
+        392,
+        45,
+        45
+      ],
+      "role": "fit",
+      "note": ""
+    },
+    {
+      "id": "P16",
+      "name": "黄色(过曝目标)/Yellow",
+      "reference": "#E2B43E",
+      "reference_rgb": [
+        226,
+        180,
+        62
+      ],
+      "rect": [
+        194,
+        392,
+        45,
+        45
+      ],
+      "role": "fit",
+      "note": ""
+    },
+    {
+      "id": "P17",
+      "name": "品红(保留)/Magenta",
+      "reference": "#A84586",
+      "reference_rgb": [
+        168,
+        69,
+        134
+      ],
+      "rect": [
+        248,
+        392,
+        45,
+        45
+      ],
+      "role": "holdout",
+      "note": ""
+    },
+    {
+      "id": "P18",
+      "name": "青色/Cyan",
+      "reference": "#5392A3",
+      "reference_rgb": [
+        83,
+        146,
+        163
+      ],
+      "rect": [
+        302,
+        392,
+        45,
+        45
+      ],
+      "role": "fit",
+      "note": ""
+    },
+    {
+      "id": "P19",
+      "name": "白(过曝目标)/White",
+      "reference": "#E4E4E0",
+      "reference_rgb": [
+        228,
+        228,
+        224
+      ],
+      "rect": [
+        32,
+        446,
+        45,
+        45
+      ],
+      "role": "fit",
+      "note": ""
+    },
+    {
+      "id": "P20",
+      "name": "中性灰8/Neutral 8",
+      "reference": "#C8C8C4",
+      "reference_rgb": [
+        200,
+        200,
+        196
+      ],
+      "rect": [
+        86,
+        446,
+        45,
+        45
+      ],
+      "role": "fit",
+      "note": ""
+    },
+    {
+      "id": "P21",
+      "name": "中性灰7/Neutral 7",
+      "reference": "#A2A29E",
+      "reference_rgb": [
+        162,
+        162,
+        158
+      ],
+      "rect": [
+        140,
+        446,
+        45,
+        45
+      ],
+      "role": "fit",
+      "note": ""
+    },
+    {
+      "id": "P22",
+      "name": "中性灰6/Neutral 6",
+      "reference": "#7A7A78",
+      "reference_rgb": [
+        122,
+        122,
+        120
+      ],
+      "rect": [
+        194,
+        446,
+        45,
+        45
+      ],
+      "role": "fit",
+      "note": ""
+    },
+    {
+      "id": "P23",
+      "name": "中性灰5/Neutral 5",
+      "reference": "#555554",
+      "reference_rgb": [
+        85,
+        85,
+        84
+      ],
+      "rect": [
+        248,
+        446,
+        45,
+        45
+      ],
+      "role": "fit",
+      "note": ""
+    },
+    {
+      "id": "P24",
+      "name": "黑/Black",
+      "reference": "#343434",
+      "reference_rgb": [
+        52,
+        52,
+        52
+      ],
+      "rect": [
+        302,
+        446,
+        45,
+        45
+      ],
+      "role": "fit",
+      "note": ""
+    }
+  ]
+}

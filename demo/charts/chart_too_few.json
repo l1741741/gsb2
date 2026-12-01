@@ -1,0 +1,61 @@
+{
+  "chart_id": "too-few-3",
+  "coordinate_origin": "top-left",
+  "source": null,
+  "patches": [
+    {
+      "id": "S1",
+      "name": "小表色块1",
+      "reference": "#735244",
+      "reference_rgb": [
+        115,
+        82,
+        68
+      ],
+      "rect": [
+        929,
+        479,
+        59,
+        59
+      ],
+      "role": "fit",
+      "note": ""
+    },
+    {
+      "id": "S2",
+      "name": "小表色块2",
+      "reference": "#C29682",
+      "reference_rgb": [
+        194,
+        150,
+        130
+      ],
+      "rect": [
+        999,
+        479,
+        59,
+        59
+      ],
+      "role": "fit",
+      "note": ""
+    },
+    {
+      "id": "S3",
+      "name": "小表色块3",
+      "reference": "#577294",
+      "reference_rgb": [
+        87,
+        114,
+        148
+      ],
+      "rect": [
+        1069,
+        479,
+        59,
+        59
+      ],
+      "role": "fit",
+      "note": ""
+    }
+  ]
+}

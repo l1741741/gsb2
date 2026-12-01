@@ -20,9 +20,9 @@ data.json
 *.sqlite3
 tmp/
 
-# 色卡工具的本地运行产物（合成数据、校正输出、参数文件）
-tests/data/
-tests/output/
+# colorcal 演示运行产物（合成照片与色块表在 demo/images、demo/charts 中保留；
+# demo/output 为 run_demo.py 可重新生成的校正结果）
+demo/output/
 
 # ---- 依赖与构建产物 ----
 node_modules/
