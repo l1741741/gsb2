@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>钟楼机械联动 — 离线示范</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0a1219;
+        --panel: #101c26;
+        --panel-2: #16242f;
+        --line: #294051;
+        --text: #dce9f2;
+        --dim: #8ba2b3;
+        --brass: #e8b95c;
+        --good: #63d6a0;
+        --bad: #e05d5d;
+        --warn: #e8b95c;
+        font-family: ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(1200px 700px at 50% -10%, #16242f 0%, var(--bg) 70%);
+        color: var(--text);
+      }
+      header {
+        padding: 18px 24px 10px;
+        display: flex;
+        align-items: baseline;
+        gap: 16px;
+        flex-wrap: wrap;
+        max-width: 1440px;
+        margin: 0 auto;
+      }
+      h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: .02em; }
+      .sub { color: var(--dim); font-size: 13px; }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(540px, 1fr) 380px;
+        gap: 18px;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 24px 28px;
+        align-items: start;
+      }
+      @media (max-width: 1080px) {
+        .layout { grid-template-columns: 1fr; }
+      }
+      .stage {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+      .tab {
+        border: 1px solid var(--line);
+        background: var(--panel-2);
+        color: var(--dim);
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .tab[aria-selected="true"] {
+        color: #151006;
+        background: var(--brass);
+        border-color: var(--brass);
+        font-weight: 600;
+      }
+      .tab .order { opacity: .65; margin-right: 6px; }
+      aside { display: flex; flex-direction: column; gap: 14px; }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px 16px;
+      }
+      .card h2 {
+        margin: 0 0 8px;
+        font-size: 13px;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--dim);
+        font-weight: 600;
+      }
+      .brief { font-size: 13.5px; line-height: 1.65; color: #c6d6e1; }
+      .lesson {
+        margin-top: 8px;
+        font-size: 12.5px;
+        color: var(--brass);
+        border-left: 2px solid rgba(232,185,92,.5);
+        padding-left: 10px;
+        line-height: 1.55;
+      }
+      .dial-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .dial {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+        background: var(--panel-2);
+      }
+      .dial .name { font-size: 12px; color: var(--dim); display: flex; justify-content: space-between; }
+      .dial .value { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; margin: 2px 0; }
+      .dial .meta { font-size: 11.5px; color: var(--dim); line-height: 1.5; }
+      .dial.on { border-color: var(--good); box-shadow: inset 0 0 0 1px rgba(99,214,160,.25); }
+      .dial.on .value { color: var(--good); }
+      .dial.locked .value { color: var(--bad); }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        color: var(--dim);
+      }
+      .pill.good { color: var(--good); border-color: rgba(99,214,160,.45); }
+      .pill.bad { color: var(--bad); border-color: rgba(224,93,93,.45); }
+      .pill.warn { color: var(--warn); border-color: rgba(232,185,92,.45); }
+      .inventory { display: flex; flex-wrap: wrap; gap: 8px; }
+      .cog {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--line);
+        background: var(--panel-2);
+        border-radius: 10px;
+        padding: 7px 10px;
+        cursor: pointer;
+        font-size: 13px;
+        color: var(--text);
+      }
+      .cog[aria-pressed="true"] { border-color: var(--brass); box-shadow: 0 0 0 1px rgba(232,185,92,.45); }
+      .cog.placed { opacity: .45; }
+      .cog svg { display: block; }
+      .cog small { color: var(--dim); font-size: 11px; }
+      .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .controls .wide { grid-column: 1 / -1; }
+      button.act {
+        border: 1px solid var(--line);
+        background: var(--panel-2);
+        color: var(--text);
+        border-radius: 9px;
+        padding: 9px 10px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      button.act:hover:not(:disabled) { border-color: #46657c; }
+      button.act:disabled { opacity: .4; cursor: not-allowed; }
+      button.act.primary { background: rgba(232,185,92,.16); border-color: rgba(232,185,92,.55); color: var(--brass); }
+      button.act.danger { color: var(--bad); }
+      .shaft-list { display: flex; flex-direction: column; gap: 6px; }
+      .shaft-row {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: 8px;
+        align-items: center;
+        font-size: 12px;
+        padding: 5px 0;
+        border-bottom: 1px dashed rgba(41,64,81,.6);
+      }
+      .shaft-row:last-child { border-bottom: 0; }
+      .shaft-row .dir { font-variant-numeric: tabular-nums; color: var(--dim); }
+      .shaft-row .ratio { font-variant-numeric: tabular-nums; color: var(--text); }
+      .log {
+        max-height: 150px;
+        overflow: auto;
+        font-size: 12px;
+        color: var(--dim);
+        line-height: 1.7;
+        font-variant-numeric: tabular-nums;
+      }
+      .log b { color: var(--text); font-weight: 500; }
+      .banner {
+        display: none;
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 13px;
+        line-height: 1.5;
+        margin-bottom: 10px;
+      }
+      .banner.show { display: block; }
+      .banner.good { background: rgba(99,214,160,.12); border: 1px solid rgba(99,214,160,.5); color: var(--good); }
+      .banner.bad { background: rgba(224,93,93,.1); border: 1px solid rgba(224,93,93,.5); color: #f09a9a; }
+      .saved { display: flex; flex-direction: column; gap: 6px; }
+      .saved-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 12px;
+        padding: 6px 8px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel-2);
+      }
+      .saved-item .meta { color: var(--dim); font-size: 11px; }
+      .saved-item button { font-size: 11px; padding: 4px 8px; }
+      .hintbox { margin-top: 8px; font-size: 12px; color: var(--dim); line-height: 1.6; }
+      details.hints { margin-top: 10px; }
+      details.hints summary {
+        cursor: pointer;
+        font-size: 12px;
+        color: var(--dim);
+        list-style: none;
+      }
+      details.hints summary::-webkit-details-marker { display: none; }
+      details.hints summary::before { content: '▸ '; }
+      details.hints[open] summary::before { content: '▾ '; }
+      details.hints .hintbox { color: #b7c9d6; }
+      details.hints .hintbox p { margin: 4px 0; }
+      .hintbox p { margin: 3px 0; }
+      .foot { color: var(--dim); font-size: 11.5px; line-height: 1.6; padding: 0 24px 24px; max-width: 1440px; margin: 0 auto; }
+      kbd {
+        background: #1b2b37; border: 1px solid var(--line); border-radius: 4px;
+        padding: 1px 5px; font-size: 11px; color: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>钟楼机械联动</h1>
+      <span class="sub">装齿轮 · 改方向 · 配齿比 · 两只表盘同时到位</span>
+    </header>
+    <div class="layout">
+      <section class="stage" aria-label="机械盘面">
+        <canvas id="plate" width="960" height="640" aria-label="钟楼机械联动盘面"></canvas>
+        <div class="tabs" id="tabs" role="tablist" aria-label="关卡"></div>
+      </section>
+      <aside>
+        <div class="banner" id="banner" role="status"></div>
+        <div class="card">
+          <h2 id="level-title">关卡</h2>
+          <div class="brief" id="brief"></div>
+          <div class="lesson" id="lesson"></div>
+          <details class="hints" id="hints">
+            <summary>提示（卡住时再看）</summary>
+            <div class="hintbox" id="hint-list"></div>
+          </details>
+        </div>
+        <div class="card">
+          <h2>表盘</h2>
+          <div class="dial-grid" id="dials"></div>
+        </div>
+        <div class="card">
+          <h2>可用齿轮</h2>
+          <div class="inventory" id="inventory"></div>
+          <div class="hintbox" id="interaction-hint"></div>
+        </div>
+        <div class="card">
+          <h2>操作</h2>
+          <div class="controls">
+            <button class="act" id="crank-ccw">逆时针 1 圈</button>
+            <button class="act" id="crank-cw">顺时针 1 圈</button>
+            <button class="act wide primary" id="crank-3">顺时针 3 圈（一步到位）</button>
+            <button class="act" id="undo">撤销</button>
+            <button class="act danger" id="reset">复位</button>
+            <button class="act wide" id="replay">重放记录</button>
+          </div>
+          <div class="hintbox">
+            曲柄每「1 圈」是一次离散操作；同一时刻两只表盘都到目标才算过关。
+          </div>
+        </div>
+        <div class="card">
+          <h2>传动状态</h2>
+          <div class="shaft-list" id="shafts"></div>
+        </div>
+        <div class="card">
+          <h2>记录</h2>
+          <div class="controls">
+            <button class="act" id="save">保存玩法记录</button>
+            <button class="act" id="download">导出 JSON</button>
+            <button class="act wide" id="import-btn">导入 JSON…</button>
+          </div>
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+          <div class="saved" id="saved" style="margin-top:10px"></div>
+          <div class="log" id="log" style="margin-top:10px"></div>
+        </div>
+      </aside>
+    </div>
+    <div class="foot">
+      数值全部以精确有理数（BigInt）计算，重放只按操作顺序推进，与帧率无关。快捷键：
+      <kbd>←</kbd>/<kbd>→</kbd> 转曲柄，<kbd>Z</kbd> 撤销，<kbd>R</kbd> 复位，<kbd>Space</kbd> 重放。
+    </div>
+    <script type="module" src="./clockwork.js"></script>
+  </body>
+</html>
