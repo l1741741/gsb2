@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Route Lab · 四季街区路线色觉对照生成器</title>
+    <style>
+      :root {
+        --chrome-bg: #0e1722;
+        --panel-bg: #141f2c;
+        --panel-2: #1a2838;
+        --line: #2a3d52;
+        --text: #e6eef6;
+        --muted: #93a8bb;
+        --accent: #4ea1ff;
+        --accent-2: #34d399;
+        --blocker: #f25555;
+        --major: #f5a623;
+        --minor: #4cc2ff;
+        --info: #8fa6b8;
+        --open-bg: rgba(242, 85, 85, 0.16);
+        --mit-bg: rgba(52, 211, 153, 0.14);
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        background: var(--chrome-bg);
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-size: 13.5px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      header.topbar {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 16px;
+        background: linear-gradient(180deg, #162434, #111c29);
+        border-bottom: 1px solid var(--line);
+      }
+      header.topbar .logo {
+        width: 30px; height: 30px; border-radius: 8px; flex: 0 0 auto;
+        background: conic-gradient(from 210deg, #27a35b, #d83a34, #e8910c, #2f6fd0, #27a35b);
+        box-shadow: inset 0 0 0 2px rgba(10, 20, 30, 0.55);
+      }
+      header.topbar h1 { font-size: 16px; font-weight: 700; margin: 0; letter-spacing: 0.02em; }
+      header.topbar .sub { color: var(--muted); font-size: 12px; margin-left: 2px; }
+      header.topbar .spacer { flex: 1; }
+      .layout {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 296px minmax(0, 1fr) 392px;
+      }
+      aside.panel {
+        overflow-y: auto;
+        background: var(--panel-bg);
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      aside.controls { border-right: 1px solid var(--line); }
+      aside.findings { border-left: 1px solid var(--line); padding: 0; }
+      section.card {
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px;
+      }
+      section.card h2 {
+        margin: 0 0 10px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      select, button, input[type="text"] {
+        font: inherit;
+        color: var(--text);
+        background: #0f1a27;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 7px 9px;
+        width: 100%;
+        outline: none;
+      }
+      select:focus, button:focus-visible { border-color: var(--accent); }
+      button { cursor: pointer; transition: background .12s, border-color .12s, transform .05s; }
+      button:hover { border-color: #4a6886; background: #17263a; }
+      button:active { transform: translateY(1px); }
+      button.primary {
+        background: linear-gradient(180deg, #2f7fe0, #2466c2);
+        border-color: #3d8bf0;
+        font-weight: 700;
+      }
+      button.primary:hover { background: linear-gradient(180deg, #3b8bf0, #2a72d4); }
+      button.ghost { background: transparent; }
+      .btn-row { display: flex; gap: 8px; }
+      .btn-row button { flex: 1; }
+      .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+      .btn-grid button { padding: 6px 8px; font-size: 12px; text-align: left; }
+      .btn-grid button.active { border-color: var(--accent); background: #16314f; color: #cfe6ff; }
+      .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #0f1a27; border: 1px solid var(--line); border-radius: 9px; padding: 3px; margin-bottom: 10px; }
+      .seg button { border: none; background: transparent; padding: 7px; border-radius: 7px; }
+      .seg button.active { background: #24405e; color: #eaf4ff; font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+      label.field { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+      label.field select { margin-top: 5px; }
+      label.check { display: flex; align-items: center; gap: 8px; padding: 5px 0; cursor: pointer; color: var(--text); }
+      label.check input { width: 16px; height: 16px; accent-color: var(--accent); }
+      .style-row {
+        display: grid;
+        grid-template-columns: 18px 1fr;
+        gap: 8px;
+        align-items: center;
+        padding: 7px 0;
+        border-top: 1px dashed var(--line);
+      }
+      .style-row:first-of-type { border-top: none; }
+      .swatch { width: 16px; height: 16px; border-radius: 5px; border: 1px solid rgba(255,255,255,.35); position: relative; }
+      .swatch.locked::after {
+        content: ""; position: absolute; right: -5px; bottom: -5px; width: 8px; height: 7px;
+        background: #ffd400; border-radius: 2px; box-shadow: 0 0 0 1.5px var(--panel-2);
+      }
+      .style-row .name { font-size: 12px; margin-bottom: 3px; display: flex; justify-content: space-between; gap: 6px; }
+      .style-row .name .prot { color: #ffd400; font-size: 10.5px; white-space: nowrap; }
+      .style-row select { padding: 4px 6px; font-size: 12px; }
+      .readout { color: var(--muted); font-size: 11.5px; margin-top: 8px; line-height: 1.5; }
+      .export-stack { display: flex; flex-direction: column; gap: 7px; }
+      .export-stack button { text-align: left; padding: 8px 10px; }
+      .stage-wrap { position: relative; min-width: 0; min-height: 0; background: #08101a; }
+      #stage { position: absolute; inset: 0; }
+      #stage .route-sheet { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+      #stage .route-sheet.dragging { cursor: grabbing; }
+      #stage.compare { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; padding: 10px; }
+      .view-panel { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #0a141f; min-width: 0; min-height: 0; }
+      .view-panel .caption {
+        position: absolute; top: 8px; left: 10px; z-index: 2;
+        background: rgba(10, 18, 28, 0.78); color: #eaf2fa;
+        font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+        border: 1px solid rgba(255,255,255,.14); pointer-events: none;
+      }
+      .view-panel svg { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+      .stage-hint {
+        position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+        background: rgba(10, 18, 28, 0.82); color: var(--muted);
+        border: 1px solid var(--line); border-radius: 999px;
+        padding: 5px 14px; font-size: 11.5px; pointer-events: none; z-index: 5;
+        white-space: nowrap;
+      }
+      .loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
+      .findings-head { padding: 14px 14px 10px; position: sticky; top: 0; background: var(--panel-bg); z-index: 3; border-bottom: 1px solid var(--line); }
+      .findings-head h2 { margin: 0; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+      #summary-badge { font-size: 11px; font-weight: 600; color: var(--muted); }
+      .summary-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px 0; }
+      .chip { font-size: 11.5px; border-radius: 999px; padding: 3px 10px; border: 1px solid var(--line); color: var(--muted); }
+      .chip.open { color: #ffb4b4; background: var(--open-bg); border-color: rgba(242,85,85,.4); }
+      .chip.mit { color: #9ff0d2; background: var(--mit-bg); border-color: rgba(52,211,153,.35); }
+      .zoom-cards { padding: 10px 14px 0; display: flex; flex-direction: column; gap: 8px; }
+      .zoom-card { border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; background: var(--panel-2); }
+      .zoom-card .zc-title { font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+      .zoom-levels { display: flex; flex-wrap: wrap; gap: 4px; }
+      .zoom-level { font-size: 10.5px; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+      .zoom-level.pass { color: #9ff0d2; border-color: rgba(52,211,153,.4); background: rgba(52,211,153,.1); }
+      .zoom-level.fail { color: #ffb4b4; border-color: rgba(242,85,85,.4); background: rgba(242,85,85,.1); }
+      .finding-list { padding: 12px 14px 24px; display: flex; flex-direction: column; gap: 8px; }
+      .finding-card {
+        text-align: left; width: 100%; display: block;
+        background: var(--panel-2); border: 1px solid var(--line);
+        border-left: 3px solid var(--info); border-radius: 10px;
+        padding: 10px 11px; cursor: pointer; color: var(--text);
+      }
+      .finding-card:hover { border-color: #4a6886; }
+      .finding-card.sev-blocker { border-left-color: var(--blocker); }
+      .finding-card.sev-major { border-left-color: var(--major); }
+      .finding-card.sev-minor { border-left-color: var(--minor); }
+      .finding-card.sev-info { border-left-color: var(--info); }
+      .finding-card.active { outline: 2px solid var(--accent); }
+      .finding-top { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }
+      .sev-tag { font-size: 10px; font-weight: 700; padding: 1.5px 7px; border-radius: 999px; white-space: nowrap; }
+      .sev-blocker .sev-tag, .sev-tag.sev-blocker { background: var(--open-bg); color: #ff9d9d; }
+      .sev-tag.sev-major { background: rgba(245,166,35,.16); color: #ffce7a; }
+      .sev-tag.sev-minor { background: rgba(76,194,255,.14); color: #a5e2ff; }
+      .sev-tag.sev-info { background: rgba(143,166,184,.16); color: #c3d2e0; }
+      .status-tag { font-size: 10px; padding: 1.5px 7px; border-radius: 999px; margin-left: auto; white-space: nowrap; }
+      .status-tag.open { background: var(--open-bg); color: #ff9d9d; }
+      .status-tag.mitigated { background: var(--mit-bg); color: #9ff0d2; }
+      .finding-title { font-size: 12.5px; font-weight: 700; line-height: 1.45; }
+      .finding-detail { font-size: 11.5px; color: var(--muted); line-height: 1.55; margin-top: 4px; }
+      .finding-rec { font-size: 11.5px; color: #bcd2e6; line-height: 1.55; margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--line); }
+      .finding-actions { display: flex; gap: 6px; margin-top: 8px; }
+      .finding-actions button { width: auto; flex: 0 0 auto; padding: 4px 10px; font-size: 11.5px; border-radius: 7px; }
+      .toast {
+        position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px);
+        background: #1d3147; border: 1px solid #3d5d80; color: #eaf4ff;
+        padding: 10px 18px; border-radius: 10px; font-size: 13px;
+        opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 50;
+        max-width: 70vw; box-shadow: 0 10px 30px rgba(0,0,0,.5);
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      @media (max-width: 1280px) {
+        .layout { grid-template-columns: 264px minmax(0,1fr) 330px; }
+      }
+      @media (max-width: 1020px) {
+        body { overflow: auto; }
+        .layout { grid-template-columns: 1fr; grid-auto-rows: auto; }
+        aside.panel { overflow: visible; }
+        .stage-wrap { height: 70vh; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="logo" aria-hidden="true"></div>
+      <h1>Route Lab · 本地矢量路线样张生成器</h1>
+      <span class="sub">四季街区示意图 · 昼/夜 × 色觉模拟对照 · 零依赖本地运行</span>
+      <div class="spacer"></div>
+      <button id="btn-import" style="width:auto;padding:8px 14px;">导入本地路线 JSON</button>
+      <input type="file" id="file-input" accept=".json,application/json" hidden>
+    </header>
+
+    <div class="layout">
+      <aside class="panel controls">
+        <section class="card">
+          <h2>1 · 路线样例</h2>
+          <select id="sample-select" aria-label="选择样例"></select>
+          <div class="btn-grid" id="scenario-buttons"></div>
+        </section>
+
+        <section class="card">
+          <h2>2 · 对照条件</h2>
+          <div class="seg" id="bg-seg" role="group" aria-label="背景切换">
+            <button type="button" data-bg="day" class="active">☀ 白天</button>
+            <button type="button" data-bg="night">☾ 夜里</button>
+          </div>
+          <label class="field">视觉模拟（仅作用于预览与“当前视图”导出）
+            <select id="sim-select"></select>
+          </label>
+          <label class="check"><input type="checkbox" id="chk-compare"> 2×2 并排对照（昼/夜 × 正常/绿盲）</label>
+        </section>
+
+        <section class="card">
+          <h2>3 · 当前方案（只改线形/标记）</h2>
+          <label class="check"><input type="checkbox" id="chk-lanes" checked> 共享路段车道分离</label>
+          <label class="check"><input type="checkbox" id="chk-halos" checked> 路线背景色光晕</label>
+          <label class="check"><input type="checkbox" id="chk-overlays" checked> 重叠高亮（走廊带/交点环）</label>
+          <label class="check"><input type="checkbox" id="chk-legend" checked> 图例</label>
+          <label class="check"><input type="checkbox" id="chk-labels" checked> 路线名称标签</label>
+          <div style="height:8px"></div>
+          <button id="btn-recommend" class="primary">应用推荐线形 / 标记组合</button>
+          <div id="style-list" style="margin-top:10px"></div>
+        </section>
+
+        <section class="card">
+          <h2>4 · 缩放相机</h2>
+          <div class="btn-row">
+            <button id="zoom-out" type="button">－ 缩小</button>
+            <button id="zoom-in" type="button">放大 ＋</button>
+            <button id="zoom-reset" type="button">全图</button>
+          </div>
+          <div class="readout" id="zoom-readout"></div>
+        </section>
+
+        <section class="card">
+          <h2>5 · 导出当前方案</h2>
+          <div class="export-stack">
+            <button id="export-svg" type="button">导出当前视图 SVG（含所选模拟滤镜）</button>
+            <button id="export-svg-canonical" type="button">导出方案 SVG（保护色原色 · 当前背景）</button>
+            <button id="export-compare" type="button">导出 2×2 昼/夜对照 SVG</button>
+            <button id="export-json" type="button">导出冲突清单 JSON</button>
+            <button id="export-md" type="button">导出冲突清单 Markdown</button>
+          </div>
+        </section>
+      </aside>
+
+      <main class="stage-wrap">
+        <div id="stage"></div>
+        <div class="stage-hint">拖拽平移 · 滚轮以光标为中心缩放 · 点击右侧问题或图中交点环定位</div>
+      </main>
+
+      <aside class="panel findings">
+        <div class="findings-head">
+          <h2>冲突清单 <span id="summary-badge"></span></h2>
+        </div>
+        <div class="summary-chips" id="summary-chips"></div>
+        <div class="zoom-cards" id="zoom-cards"></div>
+        <div class="finding-list" id="finding-list"></div>
+      </aside>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

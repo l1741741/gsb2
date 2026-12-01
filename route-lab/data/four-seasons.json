@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "title": "四季街区路线样张 · 昼/夜色觉友好对照",
+    "subtitle": "四条季节路线：受保护既定颜色 + 允许线形/标记组合；含共享后分流、极近双线与相邻交点",
+    "unit": "设计单位（示意比例，1 单位约 1 m）",
+    "viewBox": [0, 0, 1200, 800],
+    "cssReferenceWidth": 1000,
+    "legendPosition": "top-center"
+  },
+  "backgrounds": {
+    "day": { "base": "#eef2ee", "ink": "#2c3a33", "muted": "#5c6b62", "halo": "#ffffff", "emphasis": "#b45309" },
+    "night": { "base": "#0d1a25", "ink": "#d7e3ec", "muted": "#8fa6b8", "halo": "#0a141d", "emphasis": "#fbbf24" }
+  },
+  "map": {
+    "water": [
+      { "points": [[0, 758], [1200, 758], [1200, 800], [0, 800]], "fillKey": "water" }
+    ],
+    "parks": [
+      { "x": 36, "y": 36, "width": 250, "height": 104, "fillKey": "park", "radius": 14 },
+      { "x": 176, "y": 556, "width": 208, "height": 150, "fillKey": "park", "radius": 14 }
+    ],
+    "blocks": [
+      { "x": 306, "y": 40, "width": 232, "height": 92 },
+      { "x": 576, "y": 40, "width": 296, "height": 92 },
+      { "x": 930, "y": 40, "width": 236, "height": 60 },
+      { "x": 40, "y": 200, "width": 92, "height": 170 },
+      { "x": 176, "y": 200, "width": 230, "height": 86 },
+      { "x": 470, "y": 176, "width": 250, "height": 96 },
+      { "x": 800, "y": 176, "width": 84, "height": 96 },
+      { "x": 40, "y": 470, "width": 92, "height": 80 },
+      { "x": 176, "y": 470, "width": 230, "height": 64 },
+      { "x": 470, "y": 470, "width": 250, "height": 64 },
+      { "x": 800, "y": 360, "width": 84, "height": 58 },
+      { "x": 940, "y": 360, "width": 226, "height": 58 },
+      { "x": 470, "y": 640, "width": 96, "height": 90 },
+      { "x": 610, "y": 640, "width": 140, "height": 90 },
+      { "x": 800, "y": 660, "width": 84, "height": 70 },
+      { "x": 940, "y": 660, "width": 226, "height": 70 }
+    ],
+    "roads": [
+      { "points": [[0, 150], [1200, 150]] },
+      { "points": [[0, 170], [150, 170]] },
+      { "points": [[0, 300], [1200, 300]] },
+      { "points": [[0, 430], [1200, 430]] },
+      { "points": [[0, 560], [420, 560]] },
+      { "points": [[0, 600], [1200, 600]] },
+      { "points": [[0, 700], [320, 700]] },
+      { "points": [[150, 0], [150, 800]] },
+      { "points": [[300, 0], [300, 800]] },
+      { "points": [[420, 0], [420, 800]] },
+      { "points": [[590, 0], [590, 800]] },
+      { "points": [[760, 0], [760, 800]] },
+      { "points": [[905, 0], [905, 800]] },
+      { "points": [[1000, 0], [1000, 800]] }
+    ]
+  },
+  "routes": [
+    {
+      "id": "spring",
+      "name": "春 · 樱道线",
+      "season": "春",
+      "color": "#27a35b",
+      "protectedColor": true,
+      "allowedCombos": ["solid-circle", "dotted-diamond", "shortdash-none", "dashdot-triangle"],
+      "style": { "combo": "solid-circle" },
+      "geometry": [[1005, 110], [1005, 260], [1005, 430], [1005, 600], [1005, 720]],
+      "labels": [{ "at": [1044, 104], "text": "春 · 樱道线" }]
+    },
+    {
+      "id": "summer",
+      "name": "夏 · 榴火线",
+      "season": "夏",
+      "color": "#d83a34",
+      "protectedColor": true,
+      "allowedCombos": ["dashed-square", "solid-circle", "dashdot-triangle", "shortdash-none"],
+      "style": { "combo": "dashed-square" },
+      "geometry": [[30, 170], [150, 170], [150, 430], [420, 430], [590, 430], [760, 430], [760, 300], [905, 300], [905, 150], [1120, 150], [1170, 100]],
+      "labels": [{ "at": [44, 128], "text": "夏 · 榴火线" }]
+    },
+    {
+      "id": "autumn",
+      "name": "秋 · 银杏线",
+      "season": "秋",
+      "color": "#e8910c",
+      "protectedColor": true,
+      "allowedCombos": ["dashed-square", "dashdot-triangle", "dotted-diamond", "solid-none"],
+      "style": { "combo": "dashed-square" },
+      "geometry": [[300, 770], [300, 560], [420, 560], [420, 430], [590, 430], [760, 430], [905, 430], [905, 600], [1080, 600], [1170, 690]],
+      "labels": [{ "at": [236, 742], "text": "秋 · 银杏线" }]
+    },
+    {
+      "id": "winter",
+      "name": "冬 · 雪线",
+      "season": "冬",
+      "color": "#2f6fd0",
+      "protectedColor": true,
+      "allowedCombos": ["solid-circle", "dashdot-triangle", "dotted-diamond", "dashed-square", "solid-none"],
+      "style": { "combo": "solid-circle" },
+      "geometry": [[1000, 110], [1000, 260], [1000, 430], [1000, 600], [1000, 720]],
+      "labels": [{ "at": [858, 748], "text": "冬 · 雪线" }]
+    }
+  ],
+  "scenarios": [
+    { "id": "shared-split", "title": "共享后分流（夏/秋 中央走廊）", "center": [590, 430], "zoom": 2.0 },
+    { "id": "close-lines", "title": "极近双线（春/冬 间距 5 单位）", "center": [1002.5, 380], "zoom": 3.0 },
+    { "id": "near-crossings", "title": "相邻交点簇（y=150 / y=600）", "center": [1002.5, 150], "zoom": 3.2 },
+    { "id": "full", "title": "全图概览", "center": [600, 400], "zoom": 1.0 }
+  ]
+}
