@@ -20,12 +20,6 @@ data.json
 *.sqlite3
 tmp/
 
-# audio_redactor 运行期产物（样本与遮盖输出，不入库）
-audio_redactor/sample_data/
-audio_redactor/demo_out/
-audio_redactor/out/
-**/redact_out/
-
 # ---- 依赖与构建产物 ----
 node_modules/
 __pycache__/
