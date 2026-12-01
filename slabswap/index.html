@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>双层石板交换</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #0b0e17;
+      color: #e5e7eb;
+      font-family: system-ui, -apple-system, "PingFang SC", sans-serif;
+    }
+    h1 { font-size: 20px; margin: 0 0 8px; }
+    #level-name { font-weight: 600; }
+    #turn { color: #9ca3af; margin-left: 12px; }
+    #level-hint { color: #9ca3af; margin: 4px 0 12px; }
+    #message { min-height: 1.4em; color: #fbbf24; margin: 10px 0; }
+    canvas { background: #11151f; border-radius: 8px; display: block; }
+    .toolbar { margin: 12px 0; display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      background: #1f2735; color: #e5e7eb; border: 1px solid #374151;
+      border-radius: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer;
+    }
+    button:hover { background: #2a3446; }
+    .help { color: #6b7280; font-size: 13px; line-height: 1.8; }
+    .legend span { display: inline-block; margin-right: 14px; }
+    .swatch {
+      display: inline-block; width: 12px; height: 12px; border-radius: 3px;
+      margin-right: 4px; vertical-align: -1px;
+    }
+  </style>
+</head>
+<body>
+  <h1>双层石板交换</h1>
+  <div><span id="level-name"></span><span id="turn"></span></div>
+  <div id="level-hint"></div>
+  <canvas id="board"></canvas>
+  <div id="message"></div>
+  <div class="toolbar">
+    <button id="btn-undo">撤销 (Z)</button>
+    <button id="btn-replay">回放 (R)</button>
+    <button id="btn-reset">重开 (N)</button>
+    <button id="btn-level-1">第一关</button>
+    <button id="btn-level-2">第二关</button>
+  </div>
+  <div class="help">
+    方向键 / WASD 移动 · 空格 站在紫色交换格上交换所在窗口 · Z 撤销 · R 回放 · N 重开<br>
+    交换会把粉色窗口里的角色和箱子整体换到另一层（格子坐标与相互位置不变）；
+    若换完会撞墙或被关闭的门夹住，整个交换不生效。<br>
+    <span class="legend">
+      <span><span class="swatch" style="background:#facc15"></span>角色</span>
+      <span><span class="swatch" style="background:#c2703d"></span>箱子</span>
+      <span><span class="swatch" style="background:#8b5cf6"></span>交换格</span>
+      <span><span class="swatch" style="background:#22d3ee"></span>压力机关</span>
+      <span><span class="swatch" style="background:#ef4444"></span>关闭的门</span>
+      <span><span class="swatch" style="background:#34d399"></span>出口</span>
+    </span>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
