@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>影子机关 · 倒走留影回合制关卡</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">🌑 影子机关 <span class="brand-sub">Shadow Echo Tiles · TypeScript 确定性回合引擎</span></div>
+      <nav class="level-tabs" id="levelTabs" aria-label="选择关卡"></nav>
+    </header>
+
+    <main class="layout">
+      <section class="stage-card">
+        <div class="stage-head">
+          <div class="stage-title">
+            <h1 id="levelName"></h1>
+            <p id="levelBrief"></p>
+          </div>
+          <div class="hud">
+            <div class="budget" id="budgetBox" title="每关累计允许倒走的回合步数；每次倒走按步数扣减">
+              <span class="hud-label">倒走预算</span>
+              <span class="budget-pips" id="budgetPips"></span>
+              <span class="budget-text" id="budgetText"></span>
+            </div>
+            <div class="turn" id="turnText">回合 0</div>
+          </div>
+        </div>
+
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="board" aria-label="关卡棋盘"></canvas>
+          <div class="banner" id="banner" hidden>
+            <div class="banner-card">
+              <div class="banner-emoji">🎉</div>
+              <div class="banner-title" id="bannerTitle">关卡完成</div>
+              <div class="banner-actions">
+                <button class="btn primary" id="bannerRestart">重开本关</button>
+                <button class="btn accent" id="bannerReplay">回放本局操作</button>
+              </div>
+            </div>
+          </div>
+          <div class="toast" id="toast" hidden></div>
+        </div>
+
+        <div class="controls">
+          <div class="dpad" aria-label="方向控制">
+            <button class="btn dir g-up" data-act="up" aria-label="向上">↑</button>
+            <button class="btn dir g-left" data-act="left" aria-label="向左">←</button>
+            <button class="btn wait-btn g-wait" data-act="wait">等待<span class="key">Space</span></button>
+            <button class="btn dir g-right" data-act="right" aria-label="向右">→</button>
+            <button class="btn dir g-down" data-act="down" aria-label="向下">↓</button>
+          </div>
+          <div class="actions">
+            <button class="btn primary" data-act="rewind1">↩ 倒走 1 步<span class="key">R</span></button>
+            <button class="btn" data-act="rewind2">↩ 倒走 2 步</button>
+            <button class="btn" data-act="rewind3">↩ 倒走 3 步</button>
+            <button class="btn" data-act="restart">⟳ 重开<span class="key">N</span></button>
+            <button class="btn" data-act="replay">▶ 回放我的操作</button>
+            <button class="btn accent" data-act="solution">★ 播放参考解法</button>
+            <button class="btn ghost" data-act="copy">复制操作序列</button>
+          </div>
+        </div>
+        <p class="hint" id="levelHint"></p>
+      </section>
+
+      <aside class="side">
+        <section class="panel replay-panel" id="replayPanel" hidden>
+          <h2>回放 <span class="rp-title" id="rpTitle"></span></h2>
+          <div class="replay-transport">
+            <button class="btn small" id="rpFirst" title="回到第一帧">⏮</button>
+            <button class="btn small" id="rpPrev" title="上一帧">◀ 帧</button>
+            <button class="btn small primary" id="rpPlay">⏸ 暂停</button>
+            <button class="btn small" id="rpNext" title="下一帧">帧 ▶</button>
+            <button class="btn small" id="rpExit">退出</button>
+          </div>
+          <input type="range" id="rpScrub" min="0" max="0" value="0" aria-label="回放帧进度" />
+          <div class="replay-meta" id="rpMeta"></div>
+        </section>
+
+        <section class="panel timeline-panel">
+          <h2>可读操作时间轴 <span class="count" id="timelineCount"></span></h2>
+          <ol class="timeline" id="timeline" aria-live="polite"></ol>
+        </section>
+
+        <section class="panel rules">
+          <h2>结算规则（每次操作结果一致）</h2>
+          <ul>
+            <li>每回合先用<b>回合开始时</b>的机关状态判定通行；所有移动结算后，才结算开关与门。</li>
+            <li>玩家先行动，影子按诞生顺序在<b>同一回合</b>行动；单位之间不碰撞，可以同格。</li>
+            <li>影子被关闭的门或墙挡住时<b>原地停留、该旧操作不消耗</b>，下一回合重试；通路后继续，绝不跳步。</li>
+            <li>影子的旧操作走完后不会消失，会留在原地继续占格、按住开关。</li>
+            <li>门格被任意单位占用时，门保持开启：不关门、不推挤单位。</li>
+            <li>倒走按步数消耗<b>本关预算</b>；重开清零。相同命令序列在引擎中永远得到相同帧。</li>
+          </ul>
+          <p class="keys-help">键盘：WASD / 方向键移动 · Space 等待 · R 倒走 1 步 · 1/2/3 倒走对应步数 · N 重开</p>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      纯 TypeScript 确定性回合引擎 · 两关 · 事件顺序测试：<code>game/test/engine.test.ts</code>（<code>npm test</code>，25 项断言用例）
+    </footer>
+
+    <script type="module" src="./dist/src/ui/main.js"></script>
+  </body>
+</html>

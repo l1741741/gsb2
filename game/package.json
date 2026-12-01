@@ -1,0 +1,21 @@
+{
+  "name": "shadow-echo-tiles",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "回合制图块解谜：倒走留下影子，影子按旧操作前进并替玩家按住机关（确定性事件顺序引擎）",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "test:run": "node --test dist/test/*.test.js",
+    "trace": "node scripts/trace.mjs",
+    "smoke": "node scripts/ui-smoke.mjs",
+    "serve": "python3 -m http.server 4180",
+    "start": "npm run build && python3 -m http.server 4180"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "jsdom": "^31.0.1",
+    "typescript": "^5.7.2"
+  }
+}

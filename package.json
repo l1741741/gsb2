@@ -1,0 +1,14 @@
+{
+  "name": "gsb2-task-45205",
+  "version": "1.0.0",
+  "private": true,
+  "description": "任务 45205 仓库：renderer/ 为 Canvas 2D 场景基线；game/ 为本任务交付的 TypeScript 影子倒走回合制关卡。",
+  "scripts": {
+    "install:game": "npm --prefix game install",
+    "build": "npm --prefix game run build",
+    "test": "npm --prefix game test",
+    "smoke": "npm --prefix game run smoke",
+    "serve": "npm --prefix game run serve",
+    "start": "npm --prefix game start"
+  }
+}
