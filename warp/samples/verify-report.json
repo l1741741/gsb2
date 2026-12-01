@@ -1,0 +1,115 @@
+{
+  "generatedAt": "2026-12-01T18:25:00.604Z",
+  "samplesDir": "/Users/lichao/works/gsb2/tasks/45196/repo/warp/samples",
+  "tmpDir": "/var/folders/45/0r74nkvx4s934wlhfq8md3bm0000gn/T/warp-verify-zljs4W",
+  "cases": {
+    "straight": {
+      "elapsedMs": 82,
+      "meshRMSE": 0.997,
+      "meshNodeMax": 5.69,
+      "guideMaxRms": 0.008,
+      "guideMax": 0.01,
+      "foldCount": 0,
+      "conflictOk": true,
+      "conflictErrors": [],
+      "coverage": {
+        "width": 840,
+        "height": 630,
+        "trustedRatio": 0.6271,
+        "interpolatedRatio": 0.3725,
+        "invalidRatio": 0.0004,
+        "invalidSource": 198,
+        "invalidFold": 0
+      },
+      "pixelMAE": 10.36,
+      "pixelMaxAbs": 244,
+      "crop": {
+        "mode": "none"
+      }
+    },
+    "curved": {
+      "elapsedMs": 71,
+      "meshRMSE": 1.758,
+      "meshNodeMax": 9.19,
+      "guideMaxRms": 0.056,
+      "guideMax": 0.14,
+      "foldCount": 0,
+      "conflictOk": true,
+      "conflictErrors": [],
+      "coverage": {
+        "width": 840,
+        "height": 630,
+        "trustedRatio": 0.6271,
+        "interpolatedRatio": 0.3725,
+        "invalidRatio": 0.0003,
+        "invalidSource": 165,
+        "invalidFold": 0
+      },
+      "pixelMAE": 14.38,
+      "pixelMaxAbs": 244,
+      "crop": {
+        "mode": "none"
+      }
+    },
+    "sparse-h": {
+      "elapsedMs": 73,
+      "meshRMSE": 16.568,
+      "meshNodeMax": 53.31,
+      "guideMaxRms": 0.028,
+      "guideMax": 0.07,
+      "foldCount": 0,
+      "conflictOk": true,
+      "conflictErrors": [],
+      "coverage": {
+        "width": 840,
+        "height": 630,
+        "trustedRatio": 0.3492,
+        "interpolatedRatio": 0.5317,
+        "invalidRatio": 0.119,
+        "invalidSource": 63000,
+        "invalidFold": 0
+      },
+      "pixelMAE": 34.93,
+      "pixelMaxAbs": 244,
+      "crop": {
+        "mode": "none"
+      }
+    },
+    "conflict": {
+      "elapsedMs": 321,
+      "meshRMSE": 30.96,
+      "meshNodeMax": 199.83,
+      "guideMaxRms": 10.853,
+      "guideMax": 19.45,
+      "foldCount": 12,
+      "conflictOk": false,
+      "conflictErrors": [
+        "横向辅助线 H3 与 H4 在图中相交或重叠：同族直线不应交叉，标注相互冲突（或其中一条描错了线）",
+        "辅助线 H3 曲线贴合残差 RMS=10.9px（硬阈值 7.2px）：标注之间或与平滑弯曲模型冲突，无法在不折叠图面的情况下同时拉直",
+        "辅助线 H3 最大偏差 19.4px，存在明显矛盾标注",
+        "辅助线 H4 曲线贴合残差 RMS=10.6px（硬阈值 7.2px）：标注之间或与平滑弯曲模型冲突，无法在不折叠图面的情况下同时拉直",
+        "辅助线 H4 最大偏差 18.7px，存在明显矛盾标注",
+        "网格有 12 个单元翻转（有向面积/雅可比非正）：横纵约束冲突或弯曲超出模型范围"
+      ],
+      "coverage": {
+        "width": 840,
+        "height": 630,
+        "trustedRatio": 0.6175,
+        "interpolatedRatio": 0.3592,
+        "invalidRatio": 0.0232,
+        "invalidSource": 6024,
+        "invalidFold": 6260
+      },
+      "pixelMAE": 33.24,
+      "pixelMaxAbs": 244,
+      "crop": {
+        "mode": "none"
+      }
+    }
+  },
+  "checks": {
+    "total": 32,
+    "failed": 0
+  },
+  "failures": []
+}

@@ -1,0 +1,17 @@
+{
+  "name": "gsb2-poster-warp-corrector",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地海报/宣传册弯曲变形校正工具：标注横纵辅助线 -> 平滑网格求解 -> 无折叠校验 -> 有效区域掩膜与可复现工程",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "samples": "node cli.js samples --out samples",
+    "verify": "node scripts/verify.mjs",
+    "web": "python3 -m http.server 4189"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

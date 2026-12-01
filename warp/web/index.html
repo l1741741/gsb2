@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>海报弯曲校正工具 · 本地辅助线变形校正</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">⌁</span>
+        <div>
+          <h1>海报弯曲校正工具</h1>
+          <p class="subtitle">标注横/纵辅助线 → 平滑网格拉直非均匀弯曲 · 全程本地处理，图片不上传</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-open" class="btn primary">① 打开 PNG</button>
+        <button id="btn-open-project" class="btn">打开工程 JSON</button>
+        <select id="sample-select" class="select" aria-label="载入内置样例">
+          <option value="">载入弯曲样例…</option>
+          <option value="straight">平直输入（对照）</option>
+          <option value="curved">弯曲网格 + 横纵线</option>
+          <option value="sparse-h">仅横线（约束不足）</option>
+          <option value="conflict">冲突辅助线（应报警）</option>
+        </select>
+        <input type="file" id="file-png" accept="image/png,image/*" hidden>
+        <input type="file" id="file-project" accept=".json,application/json" hidden>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card toolbar-card" aria-label="工具与参数">
+        <div class="tool-group" role="group" aria-label="标注工具">
+          <button class="btn tool" data-tool="select">↖ 选择/拖动</button>
+          <button class="btn tool" data-tool="h">— 画横线</button>
+          <button class="btn tool" data-tool="v">│ 画竖线</button>
+        </div>
+        <div class="tool-group">
+          <label class="field">裁切
+            <select id="crop-mode" class="select">
+              <option value="none">完整画布（标出无效区）</option>
+              <option value="frame">裁到辅助线外框</option>
+              <option value="valid">裁到最大有效矩形</option>
+            </select>
+          </label>
+          <label class="field">网格细分
+            <select id="guide-subdiv" class="select">
+              <option value="3">疏 (3)</option>
+              <option value="5" selected>中 (5)</option>
+              <option value="8">密 (8)</option>
+            </select>
+          </label>
+          <label class="field slider-field">平滑 <span id="smooth-value">0.06</span>
+            <input type="range" id="smoothness" min="0" max="0.2" step="0.01" value="0.06">
+          </label>
+          <button id="btn-solve" class="btn primary">② 求解校正</button>
+        </div>
+        <div class="tool-group export-group">
+          <button id="btn-export-corrected" class="btn" disabled>导出校正图 PNG</button>
+          <button id="btn-export-mask" class="btn" disabled>导出有效区域图</button>
+          <button id="btn-export-project" class="btn accent" disabled>③ 导出工程/参数 JSON</button>
+        </div>
+        <div id="status" class="status" role="status">请先打开一张 PNG，或从右上角载入内置样例。</div>
+      </section>
+
+      <div class="panes">
+        <section class="card pane">
+          <div class="pane-head">
+            <h2>标注预览（源图 + 辅助线坐标）</h2>
+            <div class="toggles">
+              <label><input type="checkbox" id="toggle-guides" checked> 辅助线</label>
+              <label><input type="checkbox" id="toggle-mesh" checked> 拟合网格</label>
+              <label><input type="checkbox" id="toggle-crop-frame" checked> 裁切框</label>
+            </div>
+          </div>
+          <div class="canvas-wrap checker" id="input-wrap">
+            <canvas id="input-canvas"></canvas>
+            <div id="input-hint" class="canvas-hint">打开图片后，选择「画横线/画竖线」，沿海报上本该平直的线条拖拽绘制；坐标按原图像素保留。</div>
+          </div>
+          <div class="coord-readout" id="coord-readout">x: –, y: –</div>
+        </section>
+
+        <section class="card pane">
+          <div class="pane-head">
+            <h2>校正结果（输出网格与目标直线对照）</h2>
+            <div class="toggles">
+              <label><input type="checkbox" id="toggle-target-grid" checked> 目标网格</label>
+              <label><input type="checkbox" id="toggle-mask-overlay"> 有效区叠加</label>
+            </div>
+          </div>
+          <div class="canvas-wrap checker" id="output-wrap">
+            <canvas id="output-canvas"></canvas>
+            <div id="output-hint" class="canvas-hint">求解后在此显示校正图：同色辅助线变为水平/竖直目标线；透明/深色区域为无来源或折叠区。</div>
+          </div>
+          <div class="legend">
+            <span><i class="sw sw-trusted"></i>可信</span>
+            <span><i class="sw sw-interp"></i>约束间插值/边缘推测</span>
+            <span><i class="sw sw-invalid"></i>无来源/折叠（不输出真实像素）</span>
+          </div>
+        </section>
+      </div>
+
+      <div class="side-grid">
+        <section class="card">
+          <div class="pane-head"><h2>辅助线列表</h2><span class="muted" id="guide-count">0 条</span></div>
+          <div id="guide-list" class="guide-list">
+            <p class="muted small">尚未标注。每条线可设置目标位置（校正后所在的归一化行/列）、反向或删除。</p>
+          </div>
+        </section>
+        <section class="card">
+          <div class="pane-head"><h2>求解诊断</h2></div>
+          <div id="diagnostics" class="diagnostics">
+            <p class="muted small">求解后显示每条线的贴合残差、网格折叠数、覆盖比例与冲突判定。</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="card help-card">
+        <h2>使用要点</h2>
+        <ol class="help-list">
+          <li><b>打开 PNG</b>（或拖入窗口）。手机拍的宣传册海报即可，无需预先裁四角。</li>
+          <li>选「画横线」沿海报中<b>本该水平</b>的印刷线（如栏线、表格线）拖一条曲线；选「画竖线」同理画竖直方向。建议横、纵各给 3 条以上并覆盖画面不同位置。</li>
+          <li>在列表里核对每条线的<b>目标位置</b>（0–1 归一化坐标，默认按绘制顺序均分）；线色在左右两图中一致，便于对照。</li>
+          <li>选择裁切方式：<b>完整画布</b>会保留并标记约束不足的边缘；<b>辅助线外框</b>裁到最外横/纵线；<b>最大有效矩形</b>自动避开无来源/折叠区。</li>
+          <li>点「求解校正」。若标注相互冲突（如同族线相交、方向标反、残差过大），诊断会红色报警且折叠区进入掩膜，不会静默产出折叠图面。</li>
+          <li>导出<b>校正图</b>（无效区透明）、<b>有效区域图</b>（白/琥珀/黑三级）和<b>工程 JSON</b>（含全部标注坐标、参数、求解网格与原图）；用「打开工程 JSON」或命令行 <code>node cli.js correct params.json</code> 可逐字节复现。</li>
+        </ol>
+        <p class="muted small">命令行与样例生成见 <code>warp/README.md</code>；所有计算均在本机浏览器/Node 内完成。</p>
+      </section>
+    </main>
+
+    <div id="banner" class="banner hidden" role="alert"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

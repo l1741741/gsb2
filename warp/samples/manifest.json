@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2026-12-01T18:24:58.966Z",
+  "cases": [
+    {
+      "kind": "straight",
+      "dir": "samples/straight",
+      "image": "input.png",
+      "posterReference": "poster-original.png",
+      "project": "project.json",
+      "guides": 11,
+      "horizontal": 5,
+      "vertical": 6,
+      "imageSize": [
+        960,
+        720
+      ],
+      "outputSize": [
+        840,
+        630
+      ]
+    },
+    {
+      "kind": "curved",
+      "dir": "samples/curved",
+      "image": "input.png",
+      "posterReference": "poster-original.png",
+      "project": "project.json",
+      "guides": 11,
+      "horizontal": 5,
+      "vertical": 6,
+      "imageSize": [
+        960,
+        720
+      ],
+      "outputSize": [
+        840,
+        630
+      ]
+    },
+    {
+      "kind": "sparse-h",
+      "dir": "samples/sparse-h",
+      "image": "input.png",
+      "posterReference": "poster-original.png",
+      "project": "project.json",
+      "guides": 5,
+      "horizontal": 5,
+      "vertical": 0,
+      "imageSize": [
+        960,
+        720
+      ],
+      "outputSize": [
+        840,
+        630
+      ]
+    },
+    {
+      "kind": "conflict",
+      "dir": "samples/conflict",
+      "image": "input.png",
+      "posterReference": "poster-original.png",
+      "project": "project.json",
+      "guides": 11,
+      "horizontal": 5,
+      "vertical": 6,
+      "imageSize": [
+        960,
+        720
+      ],
+      "outputSize": [
+        840,
+        630
+      ]
+    }
+  ]
+}

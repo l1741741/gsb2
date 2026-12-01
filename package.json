@@ -1,0 +1,15 @@
+{
+  "name": "gsb2-task-45196",
+  "version": "1.0.0",
+  "private": true,
+  "description": "任务 45196：本地海报弯曲变形校正工具（warp/）；renderer/ 为 Canvas 2D 场景基线",
+  "scripts": {
+    "test": "cd warp && npm test",
+    "test:warp": "cd warp && npm test",
+    "verify": "cd warp && npm run verify",
+    "samples": "cd warp && npm run samples",
+    "web": "cd warp && npm run web",
+    "test:renderer": "cd renderer && npm test"
+  },
+  "license": "MIT"
+}
