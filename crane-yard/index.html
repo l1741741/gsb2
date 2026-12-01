@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>仓桥起重机 · 双轨回合练习</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">🏗️</span>
+        <div>
+          <strong>仓桥起重机</strong>
+          <small>俯视回合练习 · TypeScript + Canvas 2D</small>
+        </div>
+      </div>
+      <nav class="levels" id="levelTabs" aria-label="关卡选择">
+        <button class="level-tab active" data-level="l1-handover">关卡一 · 交接中继</button>
+        <button class="level-tab" data-level="l2-sync-heavy">关卡二 · 双机大件</button>
+      </nav>
+      <div class="top-actions">
+        <button id="btnUndo" class="btn" title="撤销最近一步 (Ctrl/⌘+Z)">↶ 撤销</button>
+        <button id="btnReset" class="btn">↺ 重置</button>
+        <button id="btnSolution" class="btn primary">▶ 内置通关回放</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="stage-card">
+        <div class="stage-head">
+          <div class="stage-title">
+            <h1 id="levelName">关卡一</h1>
+            <p id="levelTagline"></p>
+          </div>
+          <div class="step-badge">步数<strong id="stepCount">0</strong></div>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="board" width="1040" height="640" aria-label="仓桥起重机俯视棋盘"></canvas>
+          <div class="win-overlay hidden" id="winOverlay">
+            <div class="win-card">
+              <h2>✅ 关卡完成</h2>
+              <p id="winText"></p>
+              <div class="win-actions">
+                <button id="winReplay" class="btn primary">回放我的对局</button>
+                <button id="winNext" class="btn">下一关 →</button>
+                <button id="winClose" class="btn">继续观察</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="message-bar info" id="messageBar" role="status" aria-live="polite">
+          选择吊车与指令开始练习；悬停指令可预览落点与冲突原因。失败指令不消耗步数。
+        </div>
+        <div class="key-hint">
+          快捷键：<kbd>1</kbd>/<kbd>2</kbd> 选吊车 · <kbd>←</kbd><kbd>→</kbd> 移动 ·
+          <kbd>↑</kbd><kbd>↓</kbd> 升降 · <kbd>G</kbd> 挂钩 · <kbd>R</kbd> 落放 ·
+          <kbd>H</kbd> 交接 · <kbd>Ctrl/⌘+Z</kbd> 撤销 · <kbd>Esc</kbd> 取消预览
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>目标与现场</h2>
+          <ul id="goalList" class="goal-list"></ul>
+          <div id="craneInfo" class="crane-info"></div>
+        </section>
+
+        <section class="panel">
+          <h2>指令面板 <span class="panel-sub" id="selectedLabel"></span></h2>
+          <div class="crane-switch">
+            <button id="selectA" class="crane-btn crane-a active">● 1 号机 A（上轨）</button>
+            <button id="selectB" class="crane-btn crane-b">● 2 号机 B（下轨）</button>
+          </div>
+          <div class="cmd-grid" id="cmdGrid"></div>
+          <div class="preview-card" id="previewCard">
+            <div class="preview-title">🔍 指令预览 / 冲突原因</div>
+            <div id="previewBody" class="preview-body">将鼠标悬停或聚焦在指令按钮上，这里会显示预测落点；合法时画布出现绿色虚线幽灵，冲突时显示红色原因并高亮格子。</div>
+            <div class="preview-actions">
+              <button id="btnConfirmArm" class="btn primary small" disabled>执行预览指令</button>
+              <button id="btnCancelArm" class="btn small" disabled>清除预览</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>确定性回放</h2>
+          <div class="replay-controls">
+            <button id="rpFirst" class="btn small" title="第一帧">⏮</button>
+            <button id="rpPrev" class="btn small" title="上一帧">◀</button>
+            <button id="rpPlay" class="btn small primary" title="播放/暂停">▶</button>
+            <button id="rpNext" class="btn small" title="下一帧">▶|</button>
+            <input type="range" id="rpScrub" min="0" max="0" value="0" aria-label="回放进度" />
+          </div>
+          <div class="replay-meta">
+            <span id="rpFrame">帧 0 / 0</span>
+            <span id="rpSource">实时对局</span>
+          </div>
+          <div class="replay-io">
+            <button id="rpExport" class="btn small">导出回放 JSON</button>
+            <button id="rpImport" class="btn small">导入回放文件</button>
+            <button id="rpLoadText" class="btn small">载入文本</button>
+            <input type="file" id="rpFile" accept="application/json,.json" hidden />
+          </div>
+          <textarea id="rpJson" class="rp-json" rows="3" placeholder="回放 JSON 会显示在这里；也可以粘贴 {levelId, actions:[...]} 后点“载入文本”"></textarea>
+          <button id="rpExit" class="btn small">退出回放，回到实时对局</button>
+        </section>
+
+        <details class="panel rules-panel" open>
+          <summary>规则与关卡提示</summary>
+          <ul id="rulesList" class="rules-list"></ul>
+        </details>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      纯 TypeScript 离散规则引擎 · 状态不依赖动画 · 每步指令可撤销 · 回放由动作日志确定性重放
+    </footer>
+
+    <script type="module" src="./build/src/main.js"></script>
+  </body>
+</html>

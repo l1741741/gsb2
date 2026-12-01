@@ -1,0 +1,20 @@
+{
+  "name": "crane-yard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "仓桥起重机俯视回合练习：双轨双机、交接中继与双机同步大件（TypeScript + Canvas 2D，零运行时依赖）",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.json && node --test tests/*.test.ts",
+    "test:engine": "node --test tests/engine.test.ts tests/levels.test.ts tests/replay.test.ts",
+    "test:browser": "npm run build && node tests/browser.smoke.mjs",
+    "demo": "npm run build && python3 -m http.server 4176",
+    "verify:solutions": "node --test tests/levels.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "5.9.3"
+  }
+}
