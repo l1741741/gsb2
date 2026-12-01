@@ -1,0 +1,159 @@
+:root {
+  --bg: #0b0e13;
+  --panel: #121722;
+  --panel-2: #0d1117;
+  --border: #232c38;
+  --text: #d5dde8;
+  --muted: #8b98a9;
+  --accent: #4dd0e1;
+  --accent-2: #ffb74d;
+  --danger: #ff6b6b;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+body { min-height: 100vh; display: flex; flex-direction: column; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 18px;
+  background: linear-gradient(180deg, #141b27, #10151f);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.brand { font-size: 16px; font-weight: 700; letter-spacing: 0.5px; }
+.brand .sub {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 8px;
+}
+.file-meta { color: var(--muted); font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+.badge {
+  margin-left: auto;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid #2c4a52;
+  color: #8fe3ee;
+  background: rgba(77, 208, 225, 0.08);
+  white-space: nowrap;
+}
+.badge.warn { border-color: #5a4423; color: #ffce8a; background: rgba(255, 183, 77, 0.08); }
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.toolbar label { color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.toolbar input[type="number"] {
+  width: 92px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+.toolbar input[type="number"]:focus { outline: none; border-color: var(--accent); }
+
+button {
+  background: #1b2432;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+button:hover { background: #243044; border-color: #3a475c; }
+button:active { transform: translateY(1px); }
+button.zoom-btn { min-width: 38px; font-size: 15px; padding: 4px 10px; }
+
+.sep { width: 1px; height: 22px; background: var(--border); margin: 0 2px; }
+.chk { cursor: pointer; user-select: none; }
+.chk input { accent-color: var(--accent); }
+.hint { color: #66738a; font-size: 11px; margin-left: auto; }
+
+.stage {
+  flex: 1;
+  padding: 14px 18px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.canvas-card {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--panel-2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+#wave { display: block; width: 100%; height: 460px; cursor: crosshair; touch-action: none; }
+
+.mini-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--panel-2);
+}
+#mini { display: block; width: 100%; height: 64px; cursor: pointer; touch-action: none; }
+
+.loading, .error {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.loading { background: rgba(77, 208, 225, 0.12); color: #8fe3ee; border: 1px solid #2c4a52; }
+.error {
+  top: auto; bottom: 12px; left: 12px; right: auto;
+  background: rgba(255, 107, 107, 0.12);
+  color: #ff9c9c;
+  border: 1px solid #5a2b2b;
+  max-width: 70%;
+  white-space: pre-wrap;
+}
+.hidden { display: none !important; }
+
+.statusbar {
+  display: flex;
+  gap: 22px;
+  padding: 8px 18px 12px;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  flex-wrap: wrap;
+}
+.statusbar span b { color: var(--text); font-weight: 600; }
+
+@media (max-width: 720px) {
+  #wave { height: 320px; }
+  .hint { display: none; }
+}
