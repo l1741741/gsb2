@@ -1,0 +1,7 @@
+# Generated run outputs (reports, previews, PNGs). Regenerate with `npm run all`.
+out/
+
+# The repository-wide ignore rule excludes any directory named bin/.
+# Re-include this tool's CLI entry points so they can be committed.
+!bin/
+!bin/**

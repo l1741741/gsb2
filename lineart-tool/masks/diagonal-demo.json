@@ -1,0 +1,9 @@
+{
+  "protect": [
+    { "x": 20, "y": 90, "width": 80, "height": 70, "label": "mid diagonal crossing" }
+  ],
+  "ignore": [
+    { "x": 320, "y": 10, "width": 70, "height": 70, "label": "parallel pair (leave alone)" },
+    { "x": 0.1, "y": 0.1, "width": 0.1, "height": 0.1, "unit": "normalized", "label": "top-left corner" }
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "generatedBy": "lineart-tool/samples/generate.js",
+  "samples": [
+    {
+      "id": "diagonal",
+      "width": 451,
+      "height": 299,
+      "description": "thin diagonal hairlines, crossings, a pre-broken stroke, edge-touching strokes",
+      "strokes": [
+        {
+          "id": "diag-main",
+          "a": [
+            6,
+            8
+          ],
+          "b": [
+            444,
+            290
+          ],
+          "halfWidth": 0.55
+        },
+        {
+          "id": "diag-cross",
+          "a": [
+            8,
+            270
+          ],
+          "b": [
+            300,
+            6
+          ],
+          "halfWidth": 0.42
+        },
+        {
+          "id": "pair-a",
+          "a": [
+            330,
+            60
+          ],
+          "b": [
+            440,
+            20
+          ],
+          "halfWidth": 0.38
+        },
+        {
+          "id": "pair-b",
+          "a": [
+            336,
+            74
+          ],
+          "b": [
+            446,
+            34
+          ],
+          "halfWidth": 0.38
+        },
+        {
+          "id": "prebroken-left",
+          "a": [
+            40,
+            200
+          ],
+          "b": [
+            150,
+            245
+          ],
+          "halfWidth": 0.5
+        },
+        {
+          "id": "prebroken-right",
+          "a": [
+            162,
+            250
+          ],
+          "b": [
+            260,
+            290
+          ],
+          "halfWidth": 0.5
+        },
+        {
+          "id": "edge-left",
+          "a": [
+            2,
+            20
+          ],
+          "b": [
+            2,
+            160
+          ],
+          "halfWidth": 0.45
+        },
+        {
+          "id": "edge-right",
+          "a": [
+            448,
+            150
+          ],
+          "b": [
+            448,
+            280
+          ],
+          "halfWidth": 0.45
+        }
+      ],
+      "intentionallyDisconnected": [
+        {
+          "gap": [
+            [
+              150,
+              245
+            ],
+            [
+              162,
+              250
+            ]
+          ],
+          "reason": "drawn as two separate strokes"
+        }
+      ],
+      "softAreas": [],
+      "suggestedTargets": [
+        [
+          113,
+          75
+        ],
+        [
+          120,
+          80
+        ],
+        [
+          97,
+          64
+        ]
+      ]
+    },
+    {
+      "id": "crossing",
+      "width": 360,
+      "height": 240,
+      "description": "fan of hairlines crossed by two long strokes; every crossing is genuinely connected",
+      "strokes": [
+        {
+          "id": "fan-0",
+          "a": [
+            20,
+            12
+          ],
+          "b": [
+            90,
+            228
+          ],
+          "halfWidth": 0.45
+        },
+        {
+          "id": "fan-1",
+          "a": [
+            70,
+            12
+          ],
+          "b": [
+            140,
+            228
+          ],
+          "halfWidth": 0.45
+        },
+        {
+          "id": "fan-2",
+          "a": [
+            120,
+            12
+          ],
+          "b": [
+            190,
+            228
+          ],
+          "halfWidth": 0.45
+        },
+        {
+          "id": "fan-3",
+          "a": [
+            170,
+            12
+          ],
+          "b": [
+            240,
+            228
+          ],
+          "halfWidth": 0.45
+        },
+        {
+          "id": "fan-4",
+          "a": [
+            220,
+            12
+          ],
+          "b": [
+            290,
+            228
+          ],
+          "halfWidth": 0.45
+        },
+        {
+          "id": "fan-5",
+          "a": [
+            270,
+            12
+          ],
+          "b": [
+            340,
+            228
+          ],
+          "halfWidth": 0.45
+        },
+        {
+          "id": "fan-6",
+          "a": [
+            320,
+            12
+          ],
+          "b": [
+            390,
+            228
+          ],
+          "halfWidth": 0.45
+        },
+        {
+          "id": "cross-horizontal",
+          "a": [
+            4,
+            120
+          ],
+          "b": [
+            356,
+            118
+          ],
+          "halfWidth": 0.6
+        },
+        {
+          "id": "cross-diagonal",
+          "a": [
+            30,
+            235
+          ],
+          "b": [
+            330,
+            5
+          ],
+          "halfWidth": 0.5
+        }
+      ],
+      "intentionallyDisconnected": [],
+      "softAreas": [],
+      "suggestedTargets": [
+        [
+          91,
+          61
+        ],
+        [
+          90,
+          60
+        ],
+        [
+          97,
+          65
+        ]
+      ]
+    },
+    {
+      "id": "soft",
+      "width": 400,
+      "height": 260,
+      "description": "hard hairline plus wide soft shadow bands that must not be hardened",
+      "strokes": [
+        {
+          "id": "hard-diag",
+          "a": [
+            20,
+            30
+          ],
+          "b": [
+            380,
+            230
+          ],
+          "halfWidth": 0.5
+        },
+        {
+          "id": "halo-line",
+          "a": [
+            334,
+            22
+          ],
+          "b": [
+            386,
+            86
+          ],
+          "halfWidth": 0.45
+        }
+      ],
+      "intentionallyDisconnected": [],
+      "softAreas": [
+        {
+          "id": "soft-band",
+          "a": [
+            20,
+            190
+          ],
+          "b": [
+            380,
+            70
+          ],
+          "radius": 14,
+          "strength": 0.55
+        },
+        {
+          "id": "halo",
+          "a": [
+            330,
+            20
+          ],
+          "b": [
+            390,
+            90
+          ],
+          "radius": 12,
+          "strength": 0.4
+        }
+      ],
+      "suggestedTargets": [
+        [
+          100,
+          65
+        ],
+        [
+          80,
+          52
+        ],
+        [
+          133,
+          87
+        ]
+      ]
+    },
+    {
+      "id": "edge",
+      "width": 203,
+      "height": 151,
+      "description": "strokes touching and crossing all borders, stale RGB under alpha=0",
+      "strokes": [
+        {
+          "id": "frame",
+          "a": [
+            3,
+            3
+          ],
+          "b": [
+            200,
+            148
+          ],
+          "halfWidth": 0.48
+        },
+        {
+          "id": "corner-diag-a",
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            202,
+            150
+          ],
+          "halfWidth": 0.4
+        },
+        {
+          "id": "corner-diag-b",
+          "a": [
+            202,
+            0
+          ],
+          "b": [
+            0,
+            150
+          ],
+          "halfWidth": 0.4
+        }
+      ],
+      "intentionallyDisconnected": [],
+      "softAreas": [],
+      "hiddenUndercolourRegion": {
+        "x": 120,
+        "y": 90,
+        "width": 70,
+        "height": 50
+      },
+      "suggestedTargets": [
+        [
+          61,
+          45
+        ],
+        [
+          81,
+          60
+        ],
+        [
+          101,
+          75
+        ]
+      ]
+    }
+  ]
+}

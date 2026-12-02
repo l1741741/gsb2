@@ -1,0 +1,21 @@
+{
+  "name": "gsb2-lineart-tool",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline thin-line-preserving downscaler and connectivity QA for transparent line-art PNGs",
+  "bin": {
+    "lineart-shrink": "./bin/lineart-shrink.js",
+    "lineart-gallery": "./bin/make-gallery.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "samples": "node samples/generate.js",
+    "sweep": "node scripts/sweep.js",
+    "verify": "node scripts/verify-manifest.js",
+    "all": "node samples/generate.js && node scripts/sweep.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
