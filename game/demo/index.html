@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>轨道巡检调度 — 回合制演示</title>
+    <style>
+      :root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; }
+      body { margin: 0; background: #101923; color: #e7eef4; }
+      main { max-width: 1180px; margin: 0 auto; padding: 20px; }
+      h1 { font-size: 20px; margin: 0 0 6px; }
+      p.hint { color: #a9bac8; font-size: 13px; margin: 0 0 16px; }
+      .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: start; }
+      .board-wrap { background: #132638; border: 1px solid #405462; border-radius: 10px; padding: 12px; overflow: auto; }
+      canvas { display: block; max-width: 100%; height: auto; }
+      .panel { display: flex; flex-direction: column; gap: 10px; }
+      .card { background: #16293a; border: 1px solid #33495a; border-radius: 10px; padding: 12px; }
+      .card h2 { font-size: 13px; margin: 0 0 8px; color: #cfe0ec; text-transform: none; }
+      button, select {
+        width: 100%; padding: 9px 10px; border-radius: 7px; border: 1px solid #445c6e;
+        background: #213c4e; color: #eaf2f8; font-size: 13px; cursor: pointer;
+      }
+      button:hover { background: #2a4c62; }
+      button.danger { border-color: #7d4238; background: #46261f; }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      #status { font-size: 12px; line-height: 1.55; color: #cfe0ec; white-space: normal; }
+      #log {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;
+        color: #9fd0b6; max-height: 220px; overflow: auto; white-space: pre-wrap;
+        background: #0d1822; border-radius: 7px; padding: 8px;
+      }
+      .legend { font-size: 11px; color: #9fb4c4; line-height: 1.7; }
+      .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>轨道巡检调度 · 回合制</h1>
+      <p class="hint">
+        点击岔道圆点扳道、点击信号机切灯；绿色虚线为下一回合拟走路线。
+        所有车辆同回合一齐计算，对向换格、抢同格、车尾占路由联锁统一判定。
+      </p>
+      <div class="layout">
+        <div class="board-wrap">
+          <canvas id="board" aria-label="轨道调度棋盘"></canvas>
+        </div>
+        <div class="panel">
+          <div class="card">
+            <h2>关卡</h2>
+            <select id="level"></select>
+          </div>
+          <div class="card">
+            <h2>调度动作</h2>
+            <div class="grid2">
+              <button id="commit">提交回合</button>
+              <button id="undo-control">撤销控制</button>
+              <button id="undo-turn">撤销回合</button>
+              <button id="replay">日志回放</button>
+              <button id="restart" class="danger">关卡重开</button>
+              <button id="export-log">导出日志</button>
+            </div>
+          </div>
+          <div class="card">
+            <h2>状态分析</h2>
+            <div id="status"></div>
+          </div>
+          <div class="card">
+            <h2>操作日志</h2>
+            <div id="log"></div>
+          </div>
+          <div class="card legend">
+            <h2>图例</h2>
+            <div><span class="dot" style="background:#d9534f"></span>红灯 / <span class="dot" style="background:#4caf6d"></span>绿灯</div>
+            <div><span class="dot" style="background:#e8c766"></span>岔道（红色描边=被车占用锁定）</div>
+            <div><span class="dot" style="background:#7fd0c0"></span>巡检站点</div>
+            <div>实线=接通轨条，虚线=当前断开</div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
