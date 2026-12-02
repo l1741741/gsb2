@@ -1,0 +1,350 @@
+{
+  "generatedBy": "glass-lab/tools/contrast-sim.mjs",
+  "model": "golden-spiral gaussian gather on canonical pattern (CPU mirror of GLSL kernel)",
+  "metric": "mean adjacent horizontal black/white pair Michelson on checker cell center patches",
+  "profiles": [
+    {
+      "id": "phone-se",
+      "label": "手机 SE · 375×667 @2x"
+    },
+    {
+      "id": "phone-pro",
+      "label": "手机 · 390×844 @3x"
+    },
+    {
+      "id": "tablet",
+      "label": "平板 · 820×1180 @2x"
+    },
+    {
+      "id": "desktop",
+      "label": "桌面 · 1440×900 @1x"
+    },
+    {
+      "id": "retina",
+      "label": "桌面 Retina · 1440×900 @2x"
+    }
+  ],
+  "materials": [
+    {
+      "id": "none",
+      "name": "关闭玻璃",
+      "radiusCss": 0,
+      "scatter": 0
+    },
+    {
+      "id": "clear",
+      "name": "透明玻璃",
+      "radiusCss": 1.2,
+      "scatter": 0.02
+    },
+    {
+      "id": "frost1",
+      "name": "磨砂 Ⅰ · 细砂",
+      "radiusCss": 4.5,
+      "scatter": 0.03
+    },
+    {
+      "id": "frost2",
+      "name": "磨砂 Ⅱ · 中砂",
+      "radiusCss": 11,
+      "scatter": 0.06
+    },
+    {
+      "id": "frost3",
+      "name": "磨砂 Ⅲ · 粗砂",
+      "radiusCss": 22,
+      "scatter": 0.1
+    },
+    {
+      "id": "frost4",
+      "name": "磨砂 Ⅳ · 浓雾",
+      "radiusCss": 40,
+      "scatter": 0.16
+    }
+  ],
+  "rows": [
+    {
+      "profileId": "phone-se",
+      "materialId": "none",
+      "bw": 0.9999999999960781,
+      "radiusPat": 0,
+      "radiusDevice": 0,
+      "checkerCellDevicePx": 55
+    },
+    {
+      "profileId": "phone-se",
+      "materialId": "clear",
+      "bw": 0.9619719689546643,
+      "radiusPat": 5.12,
+      "radiusDevice": 2.4,
+      "checkerCellDevicePx": 55
+    },
+    {
+      "profileId": "phone-se",
+      "materialId": "frost1",
+      "bw": 0.9427889043023587,
+      "radiusPat": 19.2,
+      "radiusDevice": 9,
+      "checkerCellDevicePx": 55
+    },
+    {
+      "profileId": "phone-se",
+      "materialId": "frost2",
+      "bw": 0.795909833102309,
+      "radiusPat": 46.93333333333333,
+      "radiusDevice": 22,
+      "checkerCellDevicePx": 55
+    },
+    {
+      "profileId": "phone-se",
+      "materialId": "frost3",
+      "bw": 0.3117215674462409,
+      "radiusPat": 93.86666666666666,
+      "radiusDevice": 44,
+      "checkerCellDevicePx": 55
+    },
+    {
+      "profileId": "phone-se",
+      "materialId": "frost4",
+      "bw": 0.028370904027846536,
+      "radiusPat": 170.66666666666666,
+      "radiusDevice": 80,
+      "checkerCellDevicePx": 55
+    },
+    {
+      "profileId": "phone-pro",
+      "materialId": "none",
+      "bw": 0.9999999999960781,
+      "radiusPat": 0,
+      "radiusDevice": 0,
+      "checkerCellDevicePx": 85.8
+    },
+    {
+      "profileId": "phone-pro",
+      "materialId": "clear",
+      "bw": 0.9619719689546643,
+      "radiusPat": 4.9230769230769225,
+      "radiusDevice": 3.5999999999999996,
+      "checkerCellDevicePx": 85.8
+    },
+    {
+      "profileId": "phone-pro",
+      "materialId": "frost1",
+      "bw": 0.9427889043023587,
+      "radiusPat": 18.461538461538463,
+      "radiusDevice": 13.5,
+      "checkerCellDevicePx": 85.8
+    },
+    {
+      "profileId": "phone-pro",
+      "materialId": "frost2",
+      "bw": 0.8085309111942337,
+      "radiusPat": 45.12820512820513,
+      "radiusDevice": 33,
+      "checkerCellDevicePx": 85.8
+    },
+    {
+      "profileId": "phone-pro",
+      "materialId": "frost3",
+      "bw": 0.34387963179654324,
+      "radiusPat": 90.25641025641026,
+      "radiusDevice": 66,
+      "checkerCellDevicePx": 85.8
+    },
+    {
+      "profileId": "phone-pro",
+      "materialId": "frost4",
+      "bw": 0.02712950349991454,
+      "radiusPat": 164.10256410256412,
+      "radiusDevice": 120,
+      "checkerCellDevicePx": 85.8
+    },
+    {
+      "profileId": "tablet",
+      "materialId": "none",
+      "bw": 0.9999999999960781,
+      "radiusPat": 0,
+      "radiusDevice": 0,
+      "checkerCellDevicePx": 120.26666666666668
+    },
+    {
+      "profileId": "tablet",
+      "materialId": "clear",
+      "bw": 0.9619719689546643,
+      "radiusPat": 2.3414634146341458,
+      "radiusDevice": 2.4,
+      "checkerCellDevicePx": 120.26666666666668
+    },
+    {
+      "profileId": "tablet",
+      "materialId": "frost1",
+      "bw": 0.9427889043023587,
+      "radiusPat": 8.780487804878048,
+      "radiusDevice": 9,
+      "checkerCellDevicePx": 120.26666666666668
+    },
+    {
+      "profileId": "tablet",
+      "materialId": "frost2",
+      "bw": 0.8875310376469028,
+      "radiusPat": 21.46341463414634,
+      "radiusDevice": 22,
+      "checkerCellDevicePx": 120.26666666666668
+    },
+    {
+      "profileId": "tablet",
+      "materialId": "frost3",
+      "bw": 0.756249401945529,
+      "radiusPat": 42.92682926829268,
+      "radiusDevice": 44,
+      "checkerCellDevicePx": 120.26666666666668
+    },
+    {
+      "profileId": "tablet",
+      "materialId": "frost4",
+      "bw": 0.38987796287278553,
+      "radiusPat": 78.04878048780486,
+      "radiusDevice": 80,
+      "checkerCellDevicePx": 120.26666666666668
+    },
+    {
+      "profileId": "desktop",
+      "materialId": "none",
+      "bw": 0.9999999999960781,
+      "radiusPat": 0,
+      "radiusDevice": 0,
+      "checkerCellDevicePx": 88
+    },
+    {
+      "profileId": "desktop",
+      "materialId": "clear",
+      "bw": 0.9619719689546643,
+      "radiusPat": 1.5999999999999999,
+      "radiusDevice": 1.2,
+      "checkerCellDevicePx": 88
+    },
+    {
+      "profileId": "desktop",
+      "materialId": "frost1",
+      "bw": 0.9427889043023587,
+      "radiusPat": 6,
+      "radiusDevice": 4.5,
+      "checkerCellDevicePx": 88
+    },
+    {
+      "profileId": "desktop",
+      "materialId": "frost2",
+      "bw": 0.8875310376469028,
+      "radiusPat": 14.666666666666666,
+      "radiusDevice": 11,
+      "checkerCellDevicePx": 88
+    },
+    {
+      "profileId": "desktop",
+      "materialId": "frost3",
+      "bw": 0.8114271426426561,
+      "radiusPat": 29.333333333333332,
+      "radiusDevice": 22,
+      "checkerCellDevicePx": 88
+    },
+    {
+      "profileId": "desktop",
+      "materialId": "frost4",
+      "bw": 0.5920972952898,
+      "radiusPat": 53.333333333333336,
+      "radiusDevice": 40,
+      "checkerCellDevicePx": 88
+    },
+    {
+      "profileId": "retina",
+      "materialId": "none",
+      "bw": 0.9999999999960781,
+      "radiusPat": 0,
+      "radiusDevice": 0,
+      "checkerCellDevicePx": 176
+    },
+    {
+      "profileId": "retina",
+      "materialId": "clear",
+      "bw": 0.9619719689546643,
+      "radiusPat": 1.5999999999999999,
+      "radiusDevice": 2.4,
+      "checkerCellDevicePx": 176
+    },
+    {
+      "profileId": "retina",
+      "materialId": "frost1",
+      "bw": 0.9427889043023587,
+      "radiusPat": 6,
+      "radiusDevice": 9,
+      "checkerCellDevicePx": 176
+    },
+    {
+      "profileId": "retina",
+      "materialId": "frost2",
+      "bw": 0.8875310376469028,
+      "radiusPat": 14.666666666666666,
+      "radiusDevice": 22,
+      "checkerCellDevicePx": 176
+    },
+    {
+      "profileId": "retina",
+      "materialId": "frost3",
+      "bw": 0.8114271426426561,
+      "radiusPat": 29.333333333333332,
+      "radiusDevice": 44,
+      "checkerCellDevicePx": 176
+    },
+    {
+      "profileId": "retina",
+      "materialId": "frost4",
+      "bw": 0.5920972952898,
+      "radiusPat": 53.333333333333336,
+      "radiusDevice": 80,
+      "checkerCellDevicePx": 176
+    }
+  ],
+  "table": {
+    "phone-se": {
+      "none": 0.9999999999960781,
+      "clear": 0.9619719689546643,
+      "frost1": 0.9427889043023587,
+      "frost2": 0.795909833102309,
+      "frost3": 0.3117215674462409,
+      "frost4": 0.028370904027846536
+    },
+    "phone-pro": {
+      "none": 0.9999999999960781,
+      "clear": 0.9619719689546643,
+      "frost1": 0.9427889043023587,
+      "frost2": 0.8085309111942337,
+      "frost3": 0.34387963179654324,
+      "frost4": 0.02712950349991454
+    },
+    "tablet": {
+      "none": 0.9999999999960781,
+      "clear": 0.9619719689546643,
+      "frost1": 0.9427889043023587,
+      "frost2": 0.8875310376469028,
+      "frost3": 0.756249401945529,
+      "frost4": 0.38987796287278553
+    },
+    "desktop": {
+      "none": 0.9999999999960781,
+      "clear": 0.9619719689546643,
+      "frost1": 0.9427889043023587,
+      "frost2": 0.8875310376469028,
+      "frost3": 0.8114271426426561,
+      "frost4": 0.5920972952898
+    },
+    "retina": {
+      "none": 0.9999999999960781,
+      "clear": 0.9619719689546643,
+      "frost1": 0.9427889043023587,
+      "frost2": 0.8875310376469028,
+      "frost3": 0.8114271426426561,
+      "frost4": 0.5920972952898
+    }
+  },
+  "printedTable": "Node 参考模型 · 黑白棋盘 Michelson 对比度（0–1）\n材质              phone-se     phone-pro        tablet       desktop        retina\n关玻璃              1.000         1.000         1.000         1.000         1.000\n透明               0.962         0.962         0.962         0.962         0.962\n细砂               0.943         0.943         0.943         0.943         0.943\n中砂               0.796         0.809         0.888         0.888         0.888\n粗砂               0.312         0.344         0.756         0.811         0.811\n浓雾               0.028         0.027         0.390         0.592         0.592"
+}

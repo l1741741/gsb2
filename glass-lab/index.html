@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>展柜磨砂玻璃材质比较台 · 离线 WebGL2</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="title-block">
+        <h1>展柜磨砂玻璃材质比较台</h1>
+        <p>浏览器内离线三维材质比对：透明 / 四档磨砂 / 关玻璃，同一相机与灯光；边缘覆盖受控，分辨率对比度可统计，双材质对照图可导出。</p>
+      </div>
+      <div class="topbadges">
+        <span class="badge">WebGL2 自研管线</span>
+        <span class="badge">零 CDN / 零外部资源</span>
+        <span class="badge" id="glBadge">初始化中…</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="stage-col">
+        <div class="stage-card">
+          <div class="stage-wrap" id="stageWrap">
+            <canvas id="stage" aria-label="展柜玻璃材质三维比较场景"></canvas>
+            <div class="stage-overlay overlay-tl">
+              <span id="matBadge" class="mat-badge">中砂 Ⅱ</span>
+              <span id="shotBadge" class="shot-badge">主视角</span>
+            </div>
+            <div class="stage-overlay overlay-bl">
+              拖拽旋转 · 滚轮缩放 · 右键 / Shift 拖拽平移 · 快捷键 <b>1–6</b> 切换材质
+            </div>
+            <div id="glError" class="gl-error hidden" role="alert"></div>
+          </div>
+          <div class="stage-toolbar">
+            <div class="btn-group" id="shotButtons" role="group" aria-label="镜头预设"></div>
+            <label class="chk"><input type="checkbox" id="coverageToggle"> 显示覆盖边界</label>
+            <label class="sel">渲染倍率
+              <select id="dprSelect">
+                <option value="auto" selected>自动（≤2x）</option>
+                <option value="1">1x</option>
+                <option value="1.5">1.5x</option>
+                <option value="2">2x</option>
+              </select>
+            </label>
+            <button id="resetCam" class="btn ghost">重置镜头</button>
+          </div>
+        </div>
+
+        <div class="panel" id="measurePanel">
+          <div class="panel-head">
+            <h2>不同设备分辨率下的测试图案对比度</h2>
+            <div class="panel-actions">
+              <button id="runMeasure" class="btn primary">运行分辨率扫描</button>
+              <button id="exportCsv" class="btn ghost" disabled>导出 CSV</button>
+              <button id="edgeCheck" class="btn ghost">边缘一致性自检</button>
+            </div>
+          </div>
+          <p class="panel-note" id="measureProgress">
+            测量使用独立的干净正交「测光机位」：同一块 1600×1200 标准图案板 + 同一套玻璃 shader 与档位参数，
+            避开展台三维物体的取样遮挡；缓冲 = 设备 CSS 视口 × DPR，磨砂半径按 CSS 像素 × DPR 缩放。
+            主指标为黑白棋盘单元中央 60% 区域平均亮度的相邻对 Michelson 对比度（0–1，越高越清晰）。页面打开后自动运行一次。
+          </p>
+          <div class="measure-body">
+            <div class="table-scroll">
+              <table id="measureTable" class="matrix-table" aria-label="对比度矩阵"></table>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chart" width="900" height="300" aria-label="对比度随分辨率变化折线图"></canvas>
+            </div>
+          </div>
+          <div id="measureSummary" class="summary"></div>
+          <div id="edgeResult" class="edge-result" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <aside class="side-col">
+        <div class="panel">
+          <h2>① 材质切换</h2>
+          <div class="material-grid" id="materialButtons"></div>
+          <p class="material-desc" id="materialDesc"></p>
+          <div class="lock-note">🔒 相机机位、轨道状态与两盏灯光在所有材质间完全保持不变；切换只替换玻璃合成 pass，背景、遮挡与前后关系不变。</div>
+        </div>
+
+        <div class="panel">
+          <h2>② 双材质对照图</h2>
+          <label class="field">材质 A
+            <select id="exportA"></select>
+          </label>
+          <label class="field">材质 B
+            <select id="exportB"></select>
+          </label>
+          <label class="field">选定镜头
+            <select id="exportShot"></select>
+          </label>
+          <label class="field">输出分辨率
+            <select id="exportSize"></select>
+          </label>
+          <button id="exportCompare" class="btn primary block">导出 A / B 对照图（PNG）</button>
+          <p class="hint">两幅帧均由离屏渲染管线直接输出，再合成为带标注的并排 PNG；<strong>不截取页面，工具界面不会入图</strong>。</p>
+          <div id="exportStatus" class="export-status" aria-live="polite"></div>
+        </div>
+
+        <div class="panel">
+          <h2>③ 本地可复现图样与遮挡例子</h2>
+          <div class="assets">
+            <a class="asset-card" href="./assets/color-grid.png" download="color-grid.png">
+              <img src="./assets/color-grid.png" alt="标准彩色格测试图案缩略图">
+              <span>标准彩色格 PNG · 1600×1200</span>
+            </a>
+            <a class="asset-card" href="./assets/occlusion-card.png" download="occlusion-card.png">
+              <img src="./assets/occlusion-card.png" alt="遮挡示例卡片缩略图">
+              <span>遮挡示例卡片 PNG · 512×512</span>
+            </a>
+          </div>
+          <ul class="doc-list">
+            <li><button class="link-btn" data-shot="occlusion">▶ 打开「遮挡示例」镜头</button>：玻璃覆盖区内，小测试卡被不透明遮挡片部分挡住，深度顺序正确。</li>
+            <li><button class="link-btn" data-shot="edge">▶ 打开「边缘特写」镜头</button>：移动相机观察玻璃边缘附近的失真与覆盖截断。</li>
+            <li>重新生成产物：<code>npm run pattern</code>（图样 PNG + manifest）、<code>npm run sim</code>（Node 参考对比度矩阵 JSON）、<code>npm test</code>（指标与参考模型测试）。</li>
+            <li>浏览器端到端自查（测量 / 边缘 / 导出）：<code>npm run check:browser</code>，需要本机 Chrome。</li>
+          </ul>
+        </div>
+
+        <details class="panel docs">
+          <summary>④ 技术近似与已知无法显示的情况</summary>
+          <div class="docs-body">
+            <p><b>磨砂模型（近似）。</b>磨砂效果 = 屏幕空间 32  tap 黄金螺旋高斯加权卷积（半径/σ 按档位参数）+ 乳白散射颜色混合 + 解析高光。它不是基于微表面 BSDF、粗糙度物理或光线追踪的透射散射，不模拟真实磨砂的角分布、多次散射与波长相关。</p>
+            <p><b>折射模型（近似）。</b>透明档的偏移来自平面平行板折射方向的屏幕投影 + 经验强度，不做 Snell 逐光线求交、厚度位移与色散；玻璃几何为单平面 + 金属框，未建模实体侧边厚度。</p>
+            <p><b>边缘保证（本工具的刻意设计）。</b>玻璃效果只在玻璃四边形片元上执行；每个卷积采样都经过当帧「覆盖掩码 + 玻璃深度」门控并按有效权重归一化，所有采样 UV 与纹理寻址均 clamp。因此覆盖范围外的像素与「关玻璃」帧逐像素一致，相机移动时不会 wrap / 采入画面另一边。代价是：边缘处卷积被覆盖边界截断，且不会还原真实玻璃边缘光路可能采到的、来自覆盖范围外的内容——这是题设要求与物理玻璃之间的已知差异。</p>
+            <p><b>光照与色彩。</b>固定主光 + 补光 + 环境光的 Blinn-Phong 近似；无阴影贴图、无全局光照、无反射探针，玻璃反射为解析 Fresnel + 高光，不反射场景。色彩为 sRGB 字节域直出（无线性工作流 / ICC / 色调映射），对比度指标基于 sRGB 亮度而非线性光。</p>
+            <p><b>已知无法正确显示。</b>玻璃焦散、厚玻璃真实折射与全反射、磨砂后的真实散景/景深、HDR/广色域输出、多层玻璃叠加；软件渲染（SwiftShader）下高分辨率扫描较慢但数值趋势一致。需要支持 WebGL2 的现代浏览器（Chrome / Edge / Firefox / Safari 15+）。</p>
+            <p><b>测量口径。</b>数值来自固定正交机位对同一图案的回读统计；不同 GPU 的纹理过滤/驱动可能带来 ±1–3% 差异，材料档位间的单调分离是设计与测试保证的目标（见 <code>glass-lab/tests</code> 与 <code>assets/contrast-reference.json</code>）。</p>
+          </div>
+        </details>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      本地运行：仓库根目录执行 <code>npm run serve</code>（或 <code>python3 -m http.server 8123</code>），浏览器打开 <code>http://127.0.0.1:8123/glass-lab/</code>。无需联网。
+    </footer>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "gsb2-glass-material-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "展柜磨砂玻璃离线三维材质比较台（WebGL2，零外部依赖）",
+  "scripts": {
+    "serve": "node glass-lab/tools/serve.mjs 8123",
+    "serve:py": "python3 -m http.server 8123",
+    "pattern": "node glass-lab/tools/generate-patterns.mjs",
+    "sim": "node glass-lab/tools/contrast-sim.mjs",
+    "test": "node --test renderer/tests/renderer.test.js glass-lab/tests/metrics.test.js glass-lab/tests/app-smoke.test.js",
+    "check:browser": "node glass-lab/tools/browser-check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

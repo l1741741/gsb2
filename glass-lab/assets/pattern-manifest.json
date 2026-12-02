@@ -1,0 +1,173 @@
+{
+  "generatedBy": "glass-lab/tools/generate-patterns.mjs",
+  "generatorSource": "glass-lab/src/pattern-data.js",
+  "note": "浏览器内三维场景的测试板与遮挡卡片由同一像素函数生成；修改规格后请重新运行本脚本。",
+  "pattern": {
+    "width": 1600,
+    "height": 1200,
+    "background": [
+      22,
+      28,
+      40
+    ],
+    "border": [
+      236,
+      240,
+      248
+    ],
+    "colorGrid": {
+      "x": 96,
+      "y": 72,
+      "cols": 12,
+      "rows": 6,
+      "cellW": 117.33333333333333,
+      "cellH": 110,
+      "hueStep": 30,
+      "sat": 0.8,
+      "lightStart": 0.24,
+      "lightStep": 0.115
+    },
+    "grayRamp": {
+      "x": 96,
+      "y": 772,
+      "steps": 16,
+      "w": 1408,
+      "h": 96
+    },
+    "checker": {
+      "x": 96,
+      "y": 908,
+      "cols": 12,
+      "rows": 2,
+      "cellW": 117.33333333333333,
+      "cellH": 120
+    }
+  },
+  "occlusionCard": {
+    "width": 512,
+    "height": 512,
+    "checker": {
+      "x": 24,
+      "y": 24,
+      "cols": 8,
+      "rows": 6,
+      "cell": 56
+    },
+    "colorStrip": {
+      "y": 384,
+      "h": 104,
+      "colors": [
+        [
+          229,
+          72,
+          77
+        ],
+        [
+          63,
+          157,
+          91
+        ],
+        [
+          59,
+          130,
+          246
+        ],
+        [
+          245,
+          179,
+          1
+        ],
+        [
+          176,
+          97,
+          224
+        ]
+      ]
+    }
+  },
+  "materials": [
+    {
+      "id": "none",
+      "name": "关闭玻璃",
+      "radiusCss": 0,
+      "scatter": 0,
+      "taps": 0
+    },
+    {
+      "id": "clear",
+      "name": "透明玻璃",
+      "radiusCss": 1.2,
+      "scatter": 0.02,
+      "taps": 16
+    },
+    {
+      "id": "frost1",
+      "name": "磨砂 Ⅰ · 细砂",
+      "radiusCss": 4.5,
+      "scatter": 0.03,
+      "taps": 20
+    },
+    {
+      "id": "frost2",
+      "name": "磨砂 Ⅱ · 中砂",
+      "radiusCss": 11,
+      "scatter": 0.06,
+      "taps": 24
+    },
+    {
+      "id": "frost3",
+      "name": "磨砂 Ⅲ · 粗砂",
+      "radiusCss": 22,
+      "scatter": 0.1,
+      "taps": 28
+    },
+    {
+      "id": "frost4",
+      "name": "磨砂 Ⅳ · 浓雾",
+      "radiusCss": 40,
+      "scatter": 0.16,
+      "taps": 32
+    }
+  ],
+  "deviceProfiles": [
+    {
+      "id": "phone-se",
+      "label": "手机 SE · 375×667 @2x",
+      "cssW": 375,
+      "cssH": 667,
+      "dpr": 2
+    },
+    {
+      "id": "phone-pro",
+      "label": "手机 · 390×844 @3x",
+      "cssW": 390,
+      "cssH": 844,
+      "dpr": 3
+    },
+    {
+      "id": "tablet",
+      "label": "平板 · 820×1180 @2x",
+      "cssW": 820,
+      "cssH": 1180,
+      "dpr": 2
+    },
+    {
+      "id": "desktop",
+      "label": "桌面 · 1440×900 @1x",
+      "cssW": 1440,
+      "cssH": 900,
+      "dpr": 1
+    },
+    {
+      "id": "retina",
+      "label": "桌面 Retina · 1440×900 @2x",
+      "cssW": 1440,
+      "cssH": 900,
+      "dpr": 2
+    }
+  ],
+  "files": {
+    "color-grid.png": "1600x1200 RGBA",
+    "occlusion-card.png": "512x512 RGBA"
+  }
+}
