@@ -1,0 +1,15 @@
+[project]
+name = "ircheck"
+version = "0.1.0"
+description = "本地对数扫频脉冲响应检查工具（仅标准库，无第三方依赖）"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Proprietary" }
+authors = [{ name = "gsb2" }]
+dependencies = []
+
+[project.scripts]
+ircheck = "ircheck.cli:main"
+
+[tool.unittest]
+start-dir = "tests"
