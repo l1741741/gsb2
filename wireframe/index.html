@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>零件线框矢量工具 · Mesh → SVG Wireframe</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar">
+        <header class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="30" height="30">
+              <path d="M4 26 L16 5 L28 26 Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M16 5 L16 26 M4 26 L28 26" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" opacity=".7"/>
+            </svg>
+          </div>
+          <div>
+            <h1>线框矢量工具</h1>
+            <p>三角面模型 → 可编辑 SVG 示意</p>
+          </div>
+        </header>
+
+        <section class="panel">
+          <h2>1 · 模型输入</h2>
+          <div class="segmented" role="group" aria-label="自带模型">
+            <button type="button" class="seg-btn active" data-model="stair">阶梯块</button>
+            <button type="button" class="seg-btn" data-model="plate">带孔件</button>
+          </div>
+          <label class="file-btn" for="file-input">
+            <input type="file" id="file-input" accept=".obj,.stl,application/obj,model/stl" hidden>
+            选择本地网格（.obj / .stl）
+          </label>
+          <p class="hint" id="model-meta">—</p>
+          <p class="hint">也可以把 .obj / .stl 文件拖到画布上。</p>
+        </section>
+
+        <section class="panel">
+          <h2>2 · 相机与旋转</h2>
+          <div class="preset-grid">
+            <button type="button" class="preset-btn" data-view="front">正视</button>
+            <button type="button" class="preset-btn" data-view="back">后视</button>
+            <button type="button" class="preset-btn" data-view="left">左视</button>
+            <button type="button" class="preset-btn" data-view="right">右视</button>
+            <button type="button" class="preset-btn" data-view="top">俯视</button>
+            <button type="button" class="preset-btn" data-view="iso">等轴测</button>
+          </div>
+          <label class="slider-row">
+            <span>方位角 <output id="yaw-out">35°</output></span>
+            <input type="range" id="yaw" min="-180" max="180" step="1" value="35">
+          </label>
+          <label class="slider-row">
+            <span>俯仰角 <output id="pitch-out">22°</output></span>
+            <input type="range" id="pitch" min="-89" max="89" step="1" value="22">
+          </label>
+          <label class="slider-row">
+            <span>缩放 <output id="zoom-out">1.00×</output></span>
+            <input type="range" id="zoom" min="0.4" max="4" step="0.01" value="1">
+          </label>
+          <div class="check-row">
+            <label><input type="checkbox" id="auto-rotate"> 自动旋转预览</label>
+            <button type="button" class="link-btn" id="reset-view">重置视角</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>3 · 线型分层</h2>
+          <div class="layer-row" data-layer="outline">
+            <label class="layer-check"><input type="checkbox" id="show-outline" checked> 可见轮廓</label>
+            <input type="color" id="color-outline" value="#141c2b" aria-label="轮廓颜色">
+            <input type="range" id="width-outline" min="0.6" max="5" step="0.1" value="2.6" aria-label="轮廓线宽">
+          </div>
+          <div class="layer-row" data-layer="crease">
+            <label class="layer-check"><input type="checkbox" id="show-crease" checked> 折边（硬边）</label>
+            <input type="color" id="color-crease" value="#3d4a5f" aria-label="折边颜色">
+            <input type="range" id="width-crease" min="0.4" max="4" step="0.1" value="1.7" aria-label="折边线宽">
+          </div>
+          <div class="layer-row" data-layer="mesh">
+            <label class="layer-check"><input type="checkbox" id="show-mesh"> 面内三角分割线</label>
+            <input type="color" id="color-mesh" value="#9aa7b8" aria-label="三角线颜色">
+            <input type="range" id="width-mesh" min="0.3" max="3" step="0.1" value="0.9" aria-label="三角线线宽">
+          </div>
+          <div class="layer-row" data-layer="hidden">
+            <label class="layer-check"><input type="checkbox" id="show-hidden" checked> 遮挡边（虚线）</label>
+            <input type="color" id="color-hidden" value="#b3402f" aria-label="遮挡边颜色">
+            <input type="range" id="width-hidden" min="0.6" max="4" step="0.1" value="1.6" aria-label="遮挡边线宽">
+          </div>
+          <label class="slider-row">
+            <span>折边判定阈值 <output id="angle-out">28°</output></span>
+            <input type="range" id="crease-angle" min="5" max="60" step="1" value="28">
+          </label>
+          <p class="hint">二面角小于阈值的共面边视为面内分割线，默认不绘制，避免平整面布满三角线。</p>
+        </section>
+
+        <section class="panel">
+          <h2>4 · 编辑与导出</h2>
+          <div class="edit-card" id="edit-card">
+            <p class="hint" id="selection-info">点击画布中的任意线段可选中整条边。</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-ghost" id="hide-selected" disabled>隐藏选中边</button>
+              <button type="button" class="btn btn-ghost" id="restore-edits" disabled>恢复手动隐藏</button>
+            </div>
+          </div>
+          <label class="check-row">
+            <label><input type="checkbox" id="svg-bg"> SVG 带白色背景</label>
+          </label>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="export-svg">下载 SVG</button>
+            <button type="button" class="btn btn-secondary" id="copy-svg">复制 SVG</button>
+          </div>
+          <p class="hint" id="export-status" role="status"></p>
+        </section>
+
+        <section class="panel panel-selftest">
+          <h2>5 · 自带模型自检</h2>
+          <div class="selftest-summary" id="selftest-summary">正在运行…</div>
+          <ul class="selftest-list" id="selftest-list"></ul>
+          <button type="button" class="link-btn" id="run-selftest">重新运行自检</button>
+        </section>
+      </aside>
+
+      <main class="stage-wrap">
+        <div class="stage-toolbar">
+          <div class="chips" id="stats-chips"></div>
+          <div class="toolbar-right">
+            <span class="legend"><i class="sw sw-outline"></i>轮廓</span>
+            <span class="legend"><i class="sw sw-crease"></i>折边</span>
+            <span class="legend"><i class="sw sw-mesh"></i>三角线</span>
+            <span class="legend"><i class="sw sw-hidden"></i>遮挡虚线</span>
+          </div>
+        </div>
+        <div class="stage" id="stage">
+          <canvas id="view" aria-label="线框预览画布：拖动旋转，滚轮缩放，点击选择边"></canvas>
+          <div class="stage-hint">拖动旋转 · 滚轮缩放 · 点击线条选中边 · Delete 隐藏选中边</div>
+          <div class="drop-overlay" id="drop-overlay" hidden>松开以加载本地网格</div>
+          <div class="error-banner" id="error-banner" hidden></div>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

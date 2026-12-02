@@ -1,0 +1,16 @@
+{
+  "name": "wireframe-vector-tool",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "从三角面模型生成可编辑矢量线框示意的本地浏览器工具（正交投影 + 逐段遮挡分析 + SVG 导出）",
+  "scripts": {
+    "test": "node --test",
+    "selftest": "node tests/selftest-report.mjs",
+    "demo": "python3 -m http.server 4187"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

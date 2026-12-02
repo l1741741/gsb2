@@ -5,8 +5,6 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "demo": "python3 -m http.server 4173",
-    "wireframe": "node bin/wireframe.mjs",
-    "check:visibility": "node .dev/validate.mjs"
+    "demo": "python3 -m http.server 4173"
   }
 }

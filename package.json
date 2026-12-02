@@ -1,0 +1,11 @@
+{
+  "name": "gsb2-task-45203",
+  "version": "1.0.0",
+  "private": true,
+  "description": "任务 45203 交付：wireframe/ 零件线框矢量工具；renderer/ 为初始 Canvas 2D 基线",
+  "scripts": {
+    "test": "node --test wireframe/tests/wireframe.test.js renderer/tests/renderer.test.js",
+    "selftest": "node wireframe/tests/selftest-report.mjs",
+    "demo": "python3 -m http.server 4187 --directory wireframe"
+  }
+}
