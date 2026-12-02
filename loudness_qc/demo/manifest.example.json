@@ -1,0 +1,21 @@
+{
+  "max_true_peak_dbfs": -2.0,
+  "base_dir": "./fixtures",
+  "clips": [
+    {
+      "id": "hall-intro",
+      "file": "intro.mov",
+      "target_lufs": -23.0
+    },
+    {
+      "id": "hall-main",
+      "file": "main.mp4",
+      "target_lufs": -23.0
+    },
+    {
+      "id": "hall-quiet-bed",
+      "file": "quiet_bed.wav",
+      "target_lufs": -24.0
+    }
+  ]
+}
