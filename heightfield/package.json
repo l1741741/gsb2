@@ -1,0 +1,12 @@
+{
+  "name": "gsb2-heightfield-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "generate-data": "node tools/generate-datasets.js",
+    "render": "node tools/render-cli.js",
+    "demo": "python3 -m http.server 4174"
+  }
+}

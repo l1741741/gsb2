@@ -1,0 +1,15 @@
+{
+  "width": 192,
+  "height": 144,
+  "signed": true,
+  "endianness": "little",
+  "noDataValue": 0,
+  "physicalWidthMm": 120,
+  "physicalHeightMm": 90,
+  "amplitudeMm": 8,
+  "source": "generated:grazing",
+  "metadata": {
+    "dataset": "grazing",
+    "seed": 20261127
+  }
+}

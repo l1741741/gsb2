@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>浅浮雕高度场工作台</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+        --panel: #16222e;
+        --border: #33485a;
+        --muted: #93a8b8;
+        --accent: #6db3f2;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; background: #0e1720; color: #e7eef4;
+        display: grid; grid-template-columns: 300px 1fr;
+      }
+      aside {
+        background: var(--panel); border-right: 1px solid var(--border);
+        padding: 18px; overflow-y: auto; max-height: 100vh;
+      }
+      h1 { font-size: 17px; margin: 0 0 4px; }
+      h2 { font-size: 13px; margin: 20px 0 8px; color: var(--accent); letter-spacing: .04em; }
+      .sub { color: var(--muted); font-size: 12px; line-height: 1.5; margin-bottom: 14px; }
+      label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+      select, input[type="number"], input[type="file"] {
+        width: 100%; background: #0e1720; color: #e7eef4;
+        border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font-size: 13px;
+      }
+      input[type="range"] { width: 100%; accent-color: var(--accent); }
+      .row { display: grid; grid-template-columns: 1fr 64px; gap: 8px; align-items: center; }
+      .value { font-variant-numeric: tabular-nums; font-size: 12px; color: #cfe0ee; text-align: right; }
+      button {
+        width: 100%; margin-top: 8px; background: #1d3a55; color: #eaf2fa;
+        border: 1px solid #34608a; border-radius: 7px; padding: 9px 10px;
+        font-size: 13px; cursor: pointer;
+      }
+      button:hover { background: #264b6d; }
+      button.secondary { background: #182836; }
+      .legend { display: grid; gap: 5px; font-size: 12px; margin-top: 6px; }
+      .legend span { display: inline-flex; align-items: center; gap: 8px; }
+      .swatch { width: 13px; height: 13px; border-radius: 3px; border: 1px solid #0006; display: inline-block; }
+      main { padding: 18px; overflow: auto; }
+      .views { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+      .view {
+        background: var(--panel); border: 1px solid var(--border);
+        border-radius: 10px; padding: 12px;
+      }
+      .view h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #cfe0ee; }
+      canvas { width: 100%; height: auto; display: block; border-radius: 6px; background: #101923; }
+      .meta { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+      .status { font-size: 12px; color: var(--muted); margin-top: 10px; min-height: 18px; }
+      .status.error { color: #ff8f8f; }
+      .hint { font-size: 11px; color: #6f8496; margin-top: 4px; line-height: 1.5; }
+      .checkbox { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+      .checkbox input { accent-color: var(--accent); }
+      .checkbox label { margin: 0; }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <h1>浅浮雕高度场工作台</h1>
+      <p class="sub">离线渲染 16 位高度图。相机控制视角，灯光独立控制阴影方向，二者互不联动。</p>
+
+      <h2>数据</h2>
+      <label for="dataset">自生成检验数据</label>
+      <select id="dataset">
+        <option value="steps">台阶（边缘 / 负高度 / 无数据）</option>
+        <option value="ridges">细脊（单格笔画与阴影）</option>
+        <option value="grazing">低角度（长阴影扫掠）</option>
+      </select>
+      <label for="file">或上传 16 位 PNG / RAW 高度图</label>
+      <input id="file" type="file" accept=".png,.raw,.u16">
+      <p class="hint">PNG 取首通道为高度，alpha=0 视为无数据；RAW 需同名 .json 边车文件。</p>
+
+      <h2>实物尺寸（毫米）</h2>
+      <label for="physW">宽度</label>
+      <div class="row"><input id="physW" type="number" min="1" step="1"><span class="value" id="physWV"></span></div>
+      <label for="physH">高度</label>
+      <div class="row"><input id="physH" type="number" min="1" step="1"><span class="value" id="physHV"></span></div>
+      <label for="amp">满幅高度（归一化=1 时）</label>
+      <div class="row"><input id="amp" type="number" min="0.01" step="0.1"><span class="value" id="ampV"></span></div>
+      <label class="checkbox"><input id="signed" type="checkbox"> 有符号高度图（32768 = 零位）</label>
+
+      <h2>相机（仅视角）</h2>
+      <label>方位角 <span class="value" id="camAzV"></span></label>
+      <input id="camAz" type="range" min="0" max="360" step="1">
+      <label>仰角 <span class="value" id="camElV"></span></label>
+      <input id="camEl" type="range" min="5" max="90" step="1">
+      <label>缩放（像素 / 毫米）<span class="value" id="ppmV"></span></label>
+      <input id="ppm" type="range" min="1" max="12" step="0.1">
+
+      <h2>灯光（独立于相机）</h2>
+      <label>入射方位角 <span class="value" id="lightAzV"></span></label>
+      <input id="lightAz" type="range" min="0" max="360" step="1">
+      <label>入射仰角 <span class="value" id="lightElV"></span></label>
+      <input id="lightEl" type="range" min="2" max="90" step="1">
+      <label>高度比例 z 夸张 <span class="value" id="zV"></span></label>
+      <input id="z" type="range" min="0.25" max="6" step="0.05">
+      <label>环境光 <span class="value" id="ambV"></span></label>
+      <input id="amb" type="range" min="0" max="0.8" step="0.01">
+      <label class="checkbox"><input id="shadows" type="checkbox" checked> 启用自遮挡阴影</label>
+      <label class="checkbox"><input id="rulerOn" type="checkbox" checked> 显示物理标尺</label>
+
+      <h2>导出</h2>
+      <button id="export">导出同视角对照（明暗 / 阴影 / 分类 / 参数）</button>
+      <button id="reset" class="secondary">恢复默认参数</button>
+      <p class="status" id="status"></p>
+    </aside>
+
+    <main>
+      <div class="views">
+        <section class="view">
+          <h3>明暗渲染（光照 + 自遮挡）</h3>
+          <canvas id="shadingCanvas"></canvas>
+          <div class="meta" id="metaShading"></div>
+        </section>
+        <section class="view">
+          <h3>阴影遮罩（白 = 被遮挡）</h3>
+          <canvas id="shadowCanvas"></canvas>
+          <div class="meta" id="metaShadow"></div>
+        </section>
+        <section class="view">
+          <h3>分类对照（区域可区分）</h3>
+          <canvas id="classCanvas"></canvas>
+          <div class="legend">
+            <span><i class="swatch" style="background:#fff"></i>表面</span>
+            <span><i class="swatch" style="background:#000"></i>阴影</span>
+            <span><i class="swatch" style="background:#d62fae"></i>无数据</span>
+            <span><i class="swatch" style="background:#f0a826"></i>图像边缘</span>
+            <span><i class="swatch" style="background:#10161e"></i>背景（空）</span>
+          </div>
+          <div class="meta" id="metaClass"></div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
