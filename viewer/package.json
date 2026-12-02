@@ -1,0 +1,10 @@
+{
+  "name": "wavecache-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dependency-free Canvas waveform viewer logic for wavecache",
+  "scripts": {
+    "test": "node --test test/wave.test.js"
+  }
+}

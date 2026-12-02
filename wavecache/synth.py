@@ -1,195 +1,171 @@
-"""Deterministic synthetic PCM fixtures for verification and demos.
+"""Deterministic synthetic stereo pulse WAV generator.
 
-All fixtures are 16-bit signed stereo at 48 kHz unless noted. The pulse
-positions and amplitudes are returned in the :class:`Fixture` so tests can
-assert exact time alignment and spike preservation without re-deriving the
-signal.
+Used by the test suite and ``scripts/validate.py`` to verify spike
+preservation, per-channel alignment and tail handling without shipping any
+binary fixtures.  WAV bytes are emitted in chunks so generating a several
+minutes-long sample stays memory-bounded.
 """
 
 from __future__ import annotations
 
 import math
+import os
 import wave
 from array import array
-from dataclasses import dataclass, field
-from pathlib import Path
-from typing import Dict, List, Optional
+
+# Known pulse positions (frames) for the default 44.1 kHz / 2 s scenario.
+# Chosen to be deliberately non-aligned with the default base bucket width
+# 128 (12345 % 128 == 57, 20000 % 128 == 32).
+PULSE_L_POS = 12345
+PULSE_R_POS = 20000
+BURST_L_POS = 40000
+BURST_R_POS = 55000
 
 
-@dataclass(frozen=True)
-class Pulse:
-    frame: int
-    amplitude: int       # signed 16-bit integer domain
-    width: int = 1       # consecutive frames at the same amplitude
+def _quantize16(v: float) -> int:
+    if v >= 1.0:
+        return 32767
+    if v <= -1.0:
+        return -32768
+    return int(round(v * 32768.0))
 
 
-@dataclass
-class Fixture:
-    path: Path
-    rate: int
-    channels: int
-    frames: int
-    pulses: Dict[int, List[Pulse]] = field(default_factory=dict)
-    note: str = ""
+def pulse_scenario(
+    frame: int,
+    total_frames: int,
+    *,
+    variant: int = 0,
+):
+    """Return ``(left_float, right_float)`` for one frame.
 
-
-def _write_stereo_int16_chunked(
-    path: str | Path,
-    rate: int,
-    frames: int,
-    channels: int,
-    build_chunk,
-    chunk_frames: int = 65536,
-) -> None:
-    """Write an int16 PCM WAV in chunks; ``build_chunk(start, n) -> array('h')``."""
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with wave.open(str(path), "wb") as w:
-        w.setnchannels(channels)
-        w.setsampwidth(2)
-        w.setframerate(rate)
-        pos = 0
-        while pos < frames:
-            n = min(chunk_frames, frames - pos)
-            chunk = build_chunk(pos, n)
-            if len(chunk) != n * channels:
-                raise RuntimeError(
-                    f"chunk builder returned {len(chunk)} shorts, expected {n*channels}"
-                )
-            w.writeframesraw(chunk.tobytes())
-            pos += n
-
-
-def pulse_fixture(path: str | Path) -> Fixture:
-    """Awkward-length stereo fixture with isolated 1-sample spikes.
-
-    Frame count 143217 is not a multiple of the default base bucket 128
-    (remainder 113), so the final partial tail bucket is exercised. Pulses
-    differ per channel to prove time alignment is preserved independently.
+    Scenario: low-amplitude different-frequency sine beds on both channels
+    plus full-scale 1-sample pulses (opposite signs across channels) and a
+    couple of short bursts.  ``variant`` shifts/extends the material so an
+    overwritten file is detectably different.
     """
-    rate = 48000
-    channels = 2
-    frames = 143217
+    sr = 44100
+    shift = variant * 5000
+    l = 0.05 * math.sin(2.0 * math.pi * 220.0 * frame / sr)
+    r = 0.05 * math.sin(2.0 * math.pi * 330.0 * frame / sr + 0.7)
 
-    pulses: Dict[int, List[Pulse]] = {
-        0: [
-            Pulse(1000, 30000),     # strong positive spike, early
-            Pulse(50000, -24000),   # strong negative spike, middle
-            Pulse(140000, 18000),   # late spike (bucket 1093)
-        ],
-        1: [
-            Pulse(2500, -26000),    # different position -> channel alignment
-            Pulse(70000, 22000),
-            Pulse(143100, 15000),   # just before the final partial bucket
-        ],
-    }
+    p_l = PULSE_L_POS + shift
+    p_r = PULSE_R_POS + shift
+    b_l = BURST_L_POS + shift
+    b_r = BURST_R_POS + shift
 
-    tone_bursts = [
-        # channel, start frame, length frames, frequency Hz, amplitude
-        (0, 20000, 9600, 1000.0, 4000),    # 0.2 s 1 kHz burst
-        (1, 90000, 14400, 600.0, 3000),     # 0.3 s 600 Hz burst
-    ]
+    if frame == p_l and p_l < total_frames:
+        l = 1.0  # full-scale positive single-sample spike, left channel
+    if frame == p_r and p_r < total_frames:
+        r = -1.0  # full-scale negative single-sample spike, right channel
 
-    def build_chunk(start: int, n: int) -> array:
-        buf = array("h", [0]) * (n * channels)
-        end = start + n
-        for c, ps in pulses.items():
-            for p in ps:
-                for w in range(p.width):
-                    f = p.frame + w
-                    if start <= f < end:
-                        buf[(f - start) * channels + c] = p.amplitude
-        for c, t0, length, freq, amp in tone_bursts:
-            t1 = t0 + length
-            lo = max(start, t0)
-            hi = min(end, t1)
-            for f in range(lo, hi):
-                j = f - t0
-                v = int(amp * math.sin(2.0 * math.pi * freq * j / rate))
-                buf[(f - start) * channels + c] = v
-        return buf
+    for k in range(5):  # 5-frame +0.6 burst on left
+        if frame == b_l + k and b_l + k < total_frames:
+            l = 0.6
+    for k in range(3):  # 3-frame -0.8 burst on right
+        if frame == b_r + k and b_r + k < total_frames:
+            r = -0.8
 
-    _write_stereo_int16_chunked(path, rate, frames, channels, build_chunk)
-    return Fixture(
-        path=Path(path), rate=rate, channels=channels, frames=frames,
-        pulses=pulses, note="awkward 143217 frames; per-channel 1-sample pulses",
-    )
+    if variant >= 1:
+        # Extra marker pulse near the end for the source-change flow.
+        extra = total_frames - 2000 + variant * 100
+        if frame == extra:
+            l = -1.0
+            r = 1.0
+    return l, r
 
 
-def long_pulse_fixture(
-    path: str | Path, seconds: int = 240, rate: int = 48000
-) -> Fixture:
-    """Several-minute stereo file with sparse spikes for memory checks."""
-    channels = 2
-    frames = seconds * rate
-    pulses: Dict[int, List[Pulse]] = {0: [], 1: []}
+def write_pulse_wav(
+    path: str,
+    *,
+    sample_rate: int = 44100,
+    seconds: float = 2.0,
+    channels: int = 2,
+    variant: int = 0,
+    chunk_frames: int = 8192,
+) -> str:
+    """Write the stereo pulse scenario as 16-bit PCM WAV in chunks."""
+    path = os.path.abspath(path)
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    total_frames = int(round(sample_rate * seconds))
+    if channels != 2:
+        raise ValueError("pulse scenario is stereo-only")
 
-    # One pulse every ~7 seconds, alternating channels and signs, including
-    # pulses close to the tail so the last partial group is checked at scale.
-    spacing = rate * 7
-    f = rate * 3
-    k = 0
-    while f < frames - rate:
-        c = k % 2
-        amp = 32000 if k % 2 == 0 else -30000
-        pulses[c].append(Pulse(f, amp))
-        f += spacing
+    with wave.open(path, "wb") as wf:
+        wf.setnchannels(channels)
+        wf.setsampwidth(2)
+        wf.setframerate(sample_rate)
+        written = 0
+        while written < total_frames:
+            n = min(chunk_frames, total_frames - written)
+            block = array("h", [0]) * (n * channels)
+            for i in range(n):
+                frame = written + i
+                l, r = pulse_scenario(frame, total_frames, variant=variant)
+                block[2 * i] = _quantize16(l)
+                block[2 * i + 1] = _quantize16(r)
+            wf.writeframes(block.tobytes())
+            written += n
+    return path
+
+
+def write_long_pulse_wav(
+    path: str,
+    *,
+    seconds: float = 120.0,
+    sample_rate: int = 48000,
+    channels: int = 2,
+    chunk_frames: int = 16384,
+) -> dict:
+    """Write a minutes-long stereo sample with sparse non-aligned pulses.
+
+    One alternating full-scale pulse every 10 seconds, offset by 123 frames
+    so pulse positions are not bucket-grid aligned.  Returns pulse metadata
+    so validation can assert on exact frame positions.
+    """
+    path = os.path.abspath(path)
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    total_frames = int(round(sample_rate * seconds))
+    pulse_frames: list[tuple[int, int, int]] = []  # (frame, channel, sign)
+    period = 10 * sample_rate
+    pulse_map: dict[int, tuple[int, int]] = {}
+    k = 1
+    while k * period + 123 < total_frames - 4096:
+        pos = k * period + 123
+        channel = (k - 1) % 2
+        sign = 1 if k % 2 == 1 else -1
+        pulse_frames.append((pos, channel, sign))
+        pulse_map[pos] = (channel, sign)
         k += 1
-    # Explicit tail pulses inside the last second.
-    pulses[0].append(Pulse(frames - 37, 29000))
-    pulses[1].append(Pulse(frames - 1000, -28000))
 
-    pulse_index: Dict[int, List[tuple[int, int]]] = {
-        c: [(p.frame, p.amplitude) for p in ps] for c, ps in pulses.items()
+    with wave.open(path, "wb") as wf:
+        wf.setnchannels(channels)
+        wf.setsampwidth(2)
+        wf.setframerate(sample_rate)
+        written = 0
+        while written < total_frames:
+            n = min(chunk_frames, total_frames - written)
+            block = array("h", [0]) * (n * channels)
+            for i in range(n):
+                frame = written + i
+                l = 0.03 * math.sin(2.0 * math.pi * 196.0 * frame / sample_rate)
+                r = 0.03 * math.sin(2.0 * math.pi * 294.0 * frame / sample_rate + 1.1)
+                pulse = pulse_map.get(frame)
+                if pulse is not None:
+                    channel, sign = pulse
+                    if channel == 0:
+                        l = float(sign)
+                    else:
+                        r = float(sign)
+                block[2 * i] = _quantize16(l)
+                block[2 * i + 1] = _quantize16(r)
+            wf.writeframes(block.tobytes())
+            written += n
+
+    return {
+        "path": path,
+        "sample_rate": sample_rate,
+        "channels": channels,
+        "total_frames": total_frames,
+        "duration": total_frames / sample_rate,
+        "pulses": pulse_frames,
     }
-
-    def build_chunk(start: int, n: int) -> array:
-        buf = array("h", [0]) * (n * channels)
-        end = start + n
-        for c, items in pulse_index.items():
-            for pf, amp in items:
-                if start <= pf < end:
-                    buf[(pf - start) * channels + c] = amp
-        return buf
-
-    _write_stereo_int16_chunked(path, rate, frames, channels, build_chunk)
-    return Fixture(
-        path=Path(path), rate=rate, channels=channels, frames=frames,
-        pulses=pulses, note=f"{seconds}s sparse-pulse stereo sample",
-    )
-
-
-def demo_fixture(path: str | Path, seconds: int = 60, rate: int = 48000) -> Fixture:
-    """Musical-ish stereo demo: tones, sweeps and occasional spikes."""
-    channels = 2
-    frames = seconds * rate
-    pulses: Dict[int, List[Pulse]] = {
-        0: [Pulse(rate * 2, 26000), Pulse(rate * 37 + 1234, 22000)],
-        1: [Pulse(rate * 5, -24000), Pulse(rate * 53 + 5678, 20000)],
-    }
-
-    def build_chunk(start: int, n: int) -> array:
-        buf = array("h", [0]) * (n * channels)
-        end = start + n
-        for f in range(start, end):
-            t = f / rate
-            # Left: 220 Hz root with slow amplitude envelope + 880 Hz blips.
-            env = 0.25 + 0.2 * math.sin(2 * math.pi * 0.1 * t)
-            l = int(9000 * env * math.sin(2 * math.pi * 220 * t))
-            l += int(2500 * math.sin(2 * math.pi * 1320 * t) *
-                     (0.5 + 0.5 * math.sin(2 * math.pi * 0.5 * t)))
-            # Right: 330 Hz with a gentle sweep.
-            freq = 330 + 120 * math.sin(2 * math.pi * 0.05 * t)
-            r = int(8000 * env * math.sin(2 * math.pi * freq * t))
-            idx = (f - start) * channels
-            buf[idx] = max(-32768, min(32767, l))
-            buf[idx + 1] = max(-32768, min(32767, r))
-        for c, ps in pulses.items():
-            for p in ps:
-                if start <= p.frame < end:
-                    buf[(p.frame - start) * channels + c] = p.amplitude
-        return buf
-
-    _write_stereo_int16_chunked(path, rate, frames, channels, build_chunk)
-    return Fixture(path=Path(path), rate=rate, channels=channels, frames=frames,
-                   pulses=pulses, note=f"{seconds}s demo stereo with tones")

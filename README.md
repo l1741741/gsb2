@@ -1,19 +1,23 @@
 # gsb2
-gsb2 任务工作仓库
 
-## WaveCache：离线多级波形缓存工具（任务 45236）
+gsb2 任务工作仓库。
 
-纯 Python 标准库实现的 PCM WAV 多级 min/max 波形缓存 + 本地 Canvas 2D 查看器，
-支持分块读取、跨级尖峰保留、任意区间/倍率查询、缓存失效识别与内存约束验证。
+## wavecache — 离线多级波形缓存工具（本任务交付）
 
-- 使用文档：[`wavecache/README.md`](wavecache/README.md)
-- 一键验收：`python3 tests/verify_wavecache.py`
-- 快速体验：
+声效组的几秒到几分钟 PCM WAV 可滚动波形缓存：分块读取不整段加载、
+多级 min/max 金字塔保留短尖峰与尾部残桶、任意区间/倍率查询且跨级不跳区、
+源文件改动或缓存半写可识别失效、自带零依赖 Canvas 本地查看器。
 
 ```sh
-python3 -m wavecache.cli sample /tmp/demo.wav --kind demo --seconds 120
-python3 -m wavecache.cli serve /tmp/demo.wav
-# 浏览器打开 http://127.0.0.1:8765/
+python3 scripts/make_fixtures.py tmp/wvc-demo
+python3 -m wavecache.cli build tmp/wvc-demo/pulse_stereo.wav
+python3 -m wavecache.cli serve tmp/wvc-demo/pulse_stereo.wav   # 打开 http://127.0.0.1:8765/
+python3 scripts/validate.py                                   # 28 项端到端验收
 ```
 
-`renderer/` 为仓库既有的通用 Canvas 2D 场景基线，与 WaveCache 相互独立。
+详见 [`wavecache/README.md`](wavecache/README.md)。
+
+## renderer — Canvas 2D 场景基线
+
+`renderer/` 是独立的零依赖 Canvas 2D 场景图基线（`cd renderer && npm test`），
+与 wavecache 相互独立；wavecache 自带 `viewer/` 波形查看器。

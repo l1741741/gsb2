@@ -1,110 +1,79 @@
-"""Dependency-free local HTTP server + Canvas viewer assets.
+"""Local-only HTTP server: serves the Canvas viewer and the query API.
 
-The server binds loopback only and serves one configured WAV (passed on the
-command line); it never exposes arbitrary filesystem paths. The JSON API is a
-thin wrapper around :func:`wavecache.query.query_peaks`.
+The server binds to 127.0.0.1 by default and exposes no remote surface.
+Every envelope request re-checks the source stat signature; a changed
+source or corrupt cache yields HTTP 409 with a machine-readable error and
+never envelope data.  ``POST /api/rebuild`` atomically rebuilds the cache.
 """
 
 from __future__ import annotations
 
 import json
+import mimetypes
 import os
+import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
-from typing import Optional
 from urllib.parse import parse_qs, urlparse
 
-from .cache import CacheError, cache_dir_for, validate_cache
-from .query import query_peaks
-from .wav import WavReader
+from .builder import build_cache, ensure_cache
+from .store import CacheError, CacheStore, SourceChanged, cache_dir_for
 
-WEB_DIR = Path(__file__).resolve().parent / "web"
+VIEWER_DIR = os.path.abspath(
+    os.path.join(os.path.dirname(__file__), os.pardir, "viewer")
+)
 
-_STATIC = {
-    "/": ("index.html", "text/html; charset=utf-8"),
-    "/index.html": ("index.html", "text/html; charset=utf-8"),
-    "/app.js": ("app.js", "text/javascript; charset=utf-8"),
-    "/styles.css": ("styles.css", "text/css; charset=utf-8"),
+STATIC_FILES = {
+    "/": "index.html",
+    "/index.html": "index.html",
+    "/wave.js": "wave.js",
+    "/app.js": "app.js",
+    "/styles.css": "styles.css",
 }
 
 
-class ViewerState:
-    """Holds the validated manifest and a thread-safe-ish WavReader."""
+class WaveCacheState:
+    def __init__(self, wav_path: str, cache_dir: str | None = None):
+        self.wav_path = os.path.abspath(wav_path)
+        self.cache_dir = cache_dir_for(self.wav_path, cache_dir)
+        # One reentrant lock serializes API use against cache rebuilds: a
+        # rebuild atomically swaps the cache directory (and removes the old
+        # one), so an in-flight query must not touch paths mid-swap.  Local
+        # single-user tool; query critical sections are short range reads.
+        self.state_lock = threading.RLock()
+        self.store: CacheStore | None = None
+        self.rebuild_in_progress = False
 
-    def __init__(self, wav_path: str, cache_dir: Optional[str] = None):
-        self.wav_path = str(Path(wav_path).expanduser().resolve())
-        self.cache_dir = (
-            str(Path(cache_dir).expanduser().resolve())
-            if cache_dir is not None
-            else str(cache_dir_for(self.wav_path))
-        )
-        self.manifest = validate_cache(self.wav_path, self.cache_dir)
-        self.wav = WavReader(self.wav_path)
+    def open_store(self, *, rebuild_if_invalid: bool = True) -> CacheStore:
+        with self.state_lock:
+            if self.store is None:
+                store, _rebuilt = ensure_cache(self.wav_path, self.cache_dir)
+                self.store = store
+            return self.store
 
-    def close(self) -> None:
-        self.wav.close()
-
-    def check_fresh(self) -> None:
-        """Cheap per-request guard against a source replaced after startup.
-
-        Full SHA-256 / level hashes are verified at startup (and by the CLI);
-        here we only compare stat identity so drag queries stay fast. A
-        same-size/mtime-preserving edit is still caught by the startup hash
-        on the next launch or by `wavecache info`.
-        """
-        src = self.manifest.get("source", {})
-        try:
-            st = os.stat(self.wav_path)
-        except OSError as exc:
-            raise CacheError(f"source WAV unavailable: {exc}") from exc
-        if src.get("size") is not None and st.st_size != src["size"]:
-            raise CacheError(
-                "源 WAV 文件大小已变化，缓存失效；请重新运行 "
-                "`python3 -m wavecache.cli build <wav>` 或重启 serve"
-            )
-        if src.get("mtime_ns") is not None and st.st_mtime_ns != src["mtime_ns"]:
-            raise CacheError(
-                "源 WAV 文件已修改，缓存失效；请重新构建或重启 serve"
-            )
-
-    def info_payload(self) -> dict:
-        info = self.wav.info
-        return {
-            "wav": {
-                "path": info.path,
-                "name": Path(info.path).name,
-                "channels": info.channels,
-                "sample_rate": info.sample_rate,
-                "sampwidth": info.sampwidth,
-                "frames": info.frames,
-                "duration_sec": round(info.duration_sec, 6),
-                "encoding": info.encoding,
-            },
-            "cache": {
-                "dir": self.cache_dir,
-                "base_bucket": int(self.manifest["base_bucket"]),
-                "levels": [
-                    {
-                        "index": int(lv["index"]),
-                        "span": int(lv["span"]),
-                        "buckets": int(lv["buckets"]),
-                    }
-                    for lv in self.manifest["levels"]
-                ],
-            },
-        }
+    def rebuild(self) -> CacheStore:
+        with self.state_lock:
+            self.rebuild_in_progress = True
+            try:
+                build_cache(self.wav_path, self.cache_dir)
+                self.store = CacheStore.open(cache_dir=self.cache_dir, verify_checksums=True)
+                return self.store
+            finally:
+                self.rebuild_in_progress = False
 
 
-def make_handler(state: ViewerState):
-    class WaveHandler(BaseHTTPRequestHandler):
-        server_version = "WaveCache/0.1"
+def make_handler(state: WaveCacheState) -> type[BaseHTTPRequestHandler]:
+    class Handler(BaseHTTPRequestHandler):
+        server_version = "WaveCache/1.0"
+        protocol_version = "HTTP/1.1"
 
-        def log_message(self, fmt, *args):  # quiet by default
-            return
+        def log_message(self, fmt: str, *args) -> None:  # quieter logs
+            if os.environ.get("WAVECACHE_HTTP_LOG"):
+                super().log_message(fmt, *args)
 
-        # -- helpers -------------------------------------------------------
-        def _send_json(self, payload: dict, status: int = 200) -> None:
-            body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        # -- helpers ----------------------------------------------------
+
+        def _send_json(self, obj: dict, status: int = 200) -> None:
+            body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
             self.send_response(status)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
@@ -112,13 +81,21 @@ def make_handler(state: ViewerState):
             self.end_headers()
             self.wfile.write(body)
 
-        def _send_static(self, key: str) -> None:
-            filename, ctype = _STATIC[key]
-            path = WEB_DIR / filename
+        def _send_static(self, rel_name: str) -> None:
+            full = os.path.abspath(os.path.join(VIEWER_DIR, rel_name))
+            if os.path.commonpath([full, VIEWER_DIR]) != VIEWER_DIR or not os.path.isfile(full):
+                self._send_json({"error": "not_found", "path": rel_name}, 404)
+                return
+            ctype = mimetypes.guess_type(full)[0] or "application/octet-stream"
+            if full.endswith(".js"):
+                ctype = "text/javascript; charset=utf-8"
+            elif full.endswith(".html"):
+                ctype = "text/html; charset=utf-8"
             try:
-                body = path.read_bytes()
-            except OSError:
-                self.send_error(404, "viewer asset missing")
+                with open(full, "rb") as fh:
+                    body = fh.read()
+            except OSError as exc:
+                self._send_json({"error": "read_failed", "detail": str(exc)}, 500)
                 return
             self.send_response(200)
             self.send_header("Content-Type", ctype)
@@ -127,81 +104,162 @@ def make_handler(state: ViewerState):
             self.end_headers()
             self.wfile.write(body)
 
-        # -- routing -------------------------------------------------------
-        def do_GET(self) -> None:  # noqa: N802
+        def _query_params(self) -> dict:
             parsed = urlparse(self.path)
-            route = parsed.path
+            qs = parse_qs(parsed.query)
+            return {k: v[0] for k, v in qs.items()}
+
+        def _parse_interval(self, params: dict, store: CacheStore) -> tuple[int, int]:
+            total = int(store.manifest["total_frames"])
+            rate = int(store.manifest["sample_rate"])
+            if "start_frame" in params or "end_frame" in params:
+                start = int(float(params.get("start_frame", "0")))
+                end = int(float(params.get("end_frame", str(total))))
+            else:
+                start_sec = float(params.get("start", "0"))
+                end_sec = float(params.get("end", str(total / rate)))
+                start = int(round(start_sec * rate))
+                end = int(round(end_sec * rate))
+            start = max(0, min(start, total))
+            end = max(0, min(end, total))
+            if end <= start:
+                raise ValueError("interval must have end > start")
+            return start, end
+
+        def _info_payload(self, store: CacheStore) -> dict:
+            src = store.manifest["source"]
+            stale_reason = None
             try:
-                if route in _STATIC:
-                    self._send_static(route)
-                    return
-                if route.startswith("/api/"):
-                    state.check_fresh()
-                if route == "/api/info":
-                    self._send_json({"ok": True, **state.info_payload()})
-                    return
-                if route == "/api/peaks":
-                    self._handle_peaks(parse_qs(parsed.query))
-                    return
-                self.send_error(404, "unknown route")
-            except (ValueError, CacheError) as exc:
-                self._send_json({"ok": False, "error": str(exc)}, status=400)
-            except Exception as exc:  # keep the server alive
-                self._send_json({"ok": False, "error": f"internal: {exc}"},
-                                status=500)
+                store.check_source()
+                cache_valid = True
+            except SourceChanged as exc:
+                cache_valid = False
+                stale_reason = str(exc)
+            return {
+                "format": "wavecache/1",
+                "wav": {
+                    "path": store.wav_path,
+                    "sample_rate": int(store.manifest["sample_rate"]),
+                    "channels": int(store.manifest["channels"]),
+                    "bits_per_sample": int(store.manifest.get("bits_per_sample", 0)),
+                    "encoding": store.manifest.get("encoding", "pcm"),
+                    "total_frames": int(store.manifest["total_frames"]),
+                    "duration": int(store.manifest["total_frames"])
+                    / int(store.manifest["sample_rate"]),
+                },
+                "cache": {
+                    "cache_dir": store.cache_dir,
+                    "valid": cache_valid,
+                    "stale_reason": stale_reason,
+                    "base_bucket_frames": int(store.manifest["base_bucket_frames"]),
+                    "levels": [
+                        {
+                            "level": int(lv["level"]),
+                            "bucket_frames": int(lv["bucket_frames"]),
+                            "buckets": int(lv["buckets"]),
+                        }
+                        for lv in store.manifest["levels"]
+                    ],
+                },
+                "source": {
+                    "size": int(src["size"]),
+                    "mtime_ns": int(src["mtime_ns"]),
+                    "sha256": src.get("sha256"),
+                },
+                "rebuild_in_progress": state.rebuild_in_progress,
+            }
 
-        def _handle_peaks(self, qs: dict) -> None:
-            def opt_float(name: str) -> Optional[float]:
-                if name not in qs or qs[name][0] == "":
-                    return None
-                return float(qs[name][0])
+        # -- routing ----------------------------------------------------
 
-            def opt_int(name: str, default: int) -> int:
-                if name not in qs or qs[name][0] == "":
-                    return default
-                return int(qs[name][0])
+        def do_GET(self) -> None:  # noqa: N802
+            path = urlparse(self.path).path
+            if path in STATIC_FILES:
+                self._send_static(STATIC_FILES[path])
+                return
+            if path == "/api/info":
+                with state.state_lock:
+                    try:
+                        store = state.open_store()
+                        self._send_json(self._info_payload(store))
+                    except CacheError as exc:
+                        self._send_json({"error": "cache_invalid", "detail": str(exc)}, 409)
+                    except FileNotFoundError as exc:
+                        self._send_json({"error": "source_missing", "detail": str(exc)}, 404)
+                return
+            if path == "/api/envelope":
+                with state.state_lock:
+                    try:
+                        store = state.open_store()
+                        params = self._query_params()
+                        start, end = self._parse_interval(params, store)
+                        pixels = int(float(params.get("pixels", "1200")))
+                        env = store.query(start, end, pixels)
+                        self._send_json(env.to_dict())
+                    except SourceChanged as exc:
+                        self._send_json(
+                            {"error": "source_changed", "detail": str(exc),
+                             "rebuild_endpoint": "POST /api/rebuild"},
+                            409,
+                        )
+                    except CacheInvalid as exc:
+                        self._send_json({"error": "cache_invalid", "detail": str(exc)}, 409)
+                    except (ValueError, TypeError) as exc:
+                        self._send_json({"error": "bad_request", "detail": str(exc)}, 400)
+                    except CacheError as exc:
+                        self._send_json({"error": "cache_error", "detail": str(exc)}, 500)
+                return
+            self._send_json({"error": "not_found", "path": path}, 404)
 
-            width = max(1, min(opt_int("width", 1200), 4096))
-            exact_flag = qs.get("exact", ["0"])[0] in ("1", "true", "yes")
-            start_sec = opt_float("start")
-            end_sec = opt_float("end")
-            result = query_peaks(
-                state.wav,
-                state.manifest,
-                start_sec=start_sec,
-                end_sec=end_sec,
-                columns=width,
-                exact=exact_flag,
-                cache_dir=state.cache_dir,
-            )
-            self._send_json(
-                {
-                    "ok": True,
-                    "query": {
-                        "start_frame": result.start_frame,
-                        "end_frame": result.end_frame,
-                        "columns": result.columns,
-                        "mode": result.mode,
-                        "level": result.level,
-                        "span": result.span,
-                        "sample_rate": result.sample_rate,
-                        "duration_sec": round(result.duration_sec, 6),
-                    },
-                    "channels": result.normalized(),
-                }
-            )
+        def do_POST(self) -> None:  # noqa: N802
+            path = urlparse(self.path).path
+            if path == "/api/rebuild":
+                try:
+                    length = int(self.headers.get("Content-Length", "0") or 0)
+                    if length:
+                        self.rfile.read(length)  # discard optional body
+                    store = state.rebuild()
+                    self._send_json({"ok": True, **self._info_payload(store)})
+                except Exception as exc:  # build failure must be reported, not cached
+                    self._send_json({"ok": False, "error": "rebuild_failed",
+                                     "detail": str(exc)}, 500)
+                return
+            self._send_json({"error": "not_found", "path": path}, 404)
 
-    return WaveHandler
+    return Handler
 
 
 def create_server(
     wav_path: str,
     host: str = "127.0.0.1",
     port: int = 8765,
-    cache_dir: Optional[str] = None,
-) -> tuple[ThreadingHTTPServer, ViewerState]:
-    """Create (but do not serve) the HTTP server. The caller owns shutdown."""
-    state = ViewerState(wav_path, cache_dir)
-    httpd = ThreadingHTTPServer((host, port), make_handler(state))
-    httpd.daemon_threads = True
-    return httpd, state
+    cache_dir: str | None = None,
+    *,
+    build_if_missing: bool = True,
+) -> ThreadingHTTPServer:
+    state = WaveCacheState(wav_path, cache_dir)
+    if build_if_missing:
+        state.open_store()  # builds or verifies before accepting connections
+    handler = make_handler(state)
+    httpd = ThreadingHTTPServer((host, port), handler)
+    httpd.state = state  # type: ignore[attr-defined]
+    return httpd
+
+
+def serve_forever(
+    wav_path: str,
+    host: str = "127.0.0.1",
+    port: int = 8765,
+    cache_dir: str | None = None,
+) -> None:
+    httpd = create_server(wav_path, host, port, cache_dir)
+    actual_port = httpd.server_address[1]
+    print(f"WAVECACHE_READY http://{host}:{actual_port}/", flush=True)
+    print(f"source: {os.path.abspath(wav_path)}", flush=True)
+    print(f"cache:  {httpd.state.cache_dir}", flush=True)
+    print("Ctrl-C to stop.", flush=True)
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        httpd.server_close()

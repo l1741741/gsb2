@@ -43,7 +43,6 @@ coverage/
 .vscode/
 *.swp
 
-# ---- wavecache 运行期产物（多级缓存目录与临时样本） ----
+# ---- wavecache 多级波形缓存运行期产物 ----
 *.wavecache/
-*.building-*
-*.old-*
+wavecache-demo/

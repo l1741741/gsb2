@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>多级波形缓存查看器 · wavecache</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="title">
+      <span class="logo">〰</span>
+      <div>
+        <h1>多级波形缓存查看器</h1>
+        <div id="file-path" class="file-path">正在连接本地服务…</div>
+      </div>
+    </div>
+    <div class="status-group">
+      <span id="cache-badge" class="badge badge-unknown">缓存状态未知</span>
+      <button id="rebuild-btn" class="btn btn-warn" hidden>重建缓存</button>
+    </div>
+  </header>
+
+  <div id="stale-banner" class="banner" hidden>
+    <span id="stale-text"></span>
+    <button id="banner-rebuild-btn" class="btn btn-warn">立即重建</button>
+  </div>
+
+  <section class="controls">
+    <div class="control-group">
+      <button id="reset-btn" class="btn" title="回到整段">全览</button>
+      <button id="zoom-out-btn" class="btn" title="以视图中心缩小">－</button>
+      <button id="zoom-in-btn" class="btn" title="以视图中心放大">＋</button>
+    </div>
+
+    <div class="control-group interval-group">
+      <label>起始(s) <input id="start-input" type="number" step="0.001" min="0" value="0" /></label>
+      <label>结束(s) <input id="end-input" type="number" step="0.001" min="0" value="0" /></label>
+      <button id="goto-btn" class="btn btn-primary">查询区间</button>
+    </div>
+
+    <div class="control-group">
+      <label>倍率 <input id="factor-input" type="number" step="0.1" min="1" value="1" style="width:84px" /></label>
+      <button id="factor-btn" class="btn">应用倍率</button>
+    </div>
+
+    <div class="control-group readout">
+      <span id="view-readout" class="readout-text">—</span>
+    </div>
+  </section>
+
+  <main class="canvas-wrap">
+    <canvas id="wave" aria-label="波形画布"></canvas>
+    <div id="loading" class="loading">加载波形…</div>
+  </main>
+
+  <footer class="footer">
+    <span>滚轮：以光标为锚点缩放</span>
+    <span>拖拽：平移</span>
+    <span>←/→：平移 · +/-：缩放</span>
+    <span id="level-readout" class="level-readout"></span>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
