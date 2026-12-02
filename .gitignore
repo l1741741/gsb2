@@ -43,8 +43,8 @@ coverage/
 .vscode/
 *.swp
 
-# ---- audio_delivery 工具运行期产物(生成的视频/夹具/报告不入库) ----
-delivery_out/
-examples/demo_project/
-audio-delivery-selftest-*/
-
+# ---- avdelivery 运行期产物 ----
+example/clips/
+selftest-out/
+*.report.json
+*.sources.csv

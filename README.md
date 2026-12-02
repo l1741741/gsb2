@@ -1,12 +1,22 @@
 # gsb2
 gsb2 任务工作仓库
 
-## 多音轨教学视频交付工具 `audio_delivery/`
+## 目录
 
-离线 Python + 本机 ffmpeg 工具：按语言/用途归并多片段音轨，歧义与无标签轨强制显式选择，
-缺轨按清单补静音或停止，样本级防漂移拼接，输出带语言/默认轨标记的 MP4、音轨切点标记与
-逐段来源表，并自带标识音端到端自检。
+- `avdelivery/` — 离线多音轨教学视频交付检查工具（Python 标准库 + 本机 ffmpeg）。
+  读取片段清单，按输出语言与用途归并音轨，处理缺轨、起点偏移与切点长度尾差，
+  汇总后经 ffprobe 读回验证声道语言与默认/可选轨。用法见
+  [`avdelivery/README.md`](avdelivery/README.md)。
+- `example/manifest.json` — `avdelivery` 的片段清单示例。
+- `tests/` — `avdelivery` 的单元测试与端到端测试。
+- `renderer/` — 独立 Canvas 2D 场景基线（另一任务）。
 
-- 使用说明：[`audio_delivery/README.md`](audio_delivery/README.md)
-- 一键检查：`bash scripts/run_checks.sh`（单元测试 + 标识音场景矩阵）
-- 快速体验：`python3 -m audio_delivery.cli make-fixtures -o examples/demo_project`
+## avdelivery 快速验证
+
+```sh
+python3 -m unittest discover -s tests        # 单元测试（无需 ffmpeg）+ 集成测试
+python3 -m avdelivery selftest --work-dir ./selftest-out
+```
+
+`selftest` 自行生成标识音样例，覆盖同语言不同顺序、切点、缺轨、起点偏移，
+以及应被拒绝的歧义/缺失停止场景。

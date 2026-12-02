@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "missing_policy": "silence",
+  "tracks": [
+    {
+      "id": "zh",
+      "tag": "zh-CN",
+      "title": "中文讲解",
+      "purpose": "lecture",
+      "default": true
+    },
+    {
+      "id": "en",
+      "tag": "en-US",
+      "title": "English narration",
+      "purpose": "narration",
+      "default": false
+    }
+  ],
+  "output": {
+    "container": "mp4",
+    "title": "Lesson 1 — multi-language delivery",
+    "video": {
+      "width": 320,
+      "height": 180,
+      "fps": "30000/1001",
+      "preset": "veryfast",
+      "crf": 28
+    }
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "bitrate": "192k"
+  },
+  "clips": [
+    {
+      "id": "intro",
+      "path": "clips/intro.mkv",
+      "frames": 750
+    },
+    {
+      "id": "board",
+      "path": "clips/board.mp4",
+      "frames": 1800,
+      "tracks": {
+        "zh": {"title_contains": "中文"},
+        "en": {"stream": 1}
+      }
+    },
+    {
+      "id": "summary",
+      "path": "clips/summary.mkv",
+      "frames": 600,
+      "missing": {
+        "en": "stop"
+      }
+    }
+  ]
+}
