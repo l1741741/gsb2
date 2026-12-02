@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>蜂巢搬运练习 · 双人协作</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+        --panel: #16263a;
+        --line: #33506a;
+        --text: #e7eef4;
+        --muted: #9db4c6;
+        --accent: #f0b45a;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; background: #0d1826; color: var(--text);
+        display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; padding: 16px;
+      }
+      h1 { font-size: 18px; margin: 0 0 4px; }
+      .sub { color: var(--muted); font-size: 13px; margin: 0 0 12px; line-height: 1.6; }
+      canvas {
+        width: 100%; height: auto; background: #102337; border: 1px solid var(--line);
+        border-radius: 12px; display: block;
+      }
+      aside {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+        padding: 14px; display: flex; flex-direction: column; gap: 10px; overflow: auto;
+      }
+      .row { display: flex; gap: 8px; flex-wrap: wrap; }
+      button, select {
+        background: #1f3a55; color: var(--text); border: 1px solid var(--line);
+        border-radius: 8px; padding: 7px 10px; font-size: 13px; cursor: pointer;
+      }
+      button:hover { border-color: var(--accent); }
+      button.primary { background: #8a5a23; border-color: var(--accent); }
+      button:disabled { opacity: 0.45; cursor: not-allowed; }
+      .turn {
+        display: inline-flex; align-items: center; gap: 8px; font-weight: 600;
+        padding: 6px 10px; border-radius: 8px; background: #102a44;
+      }
+      .dot { width: 12px; height: 12px; border-radius: 50%; }
+      .dot.A { background: #6fc3ff; }
+      .dot.B { background: #ff9d7a; }
+      .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .pad button { padding: 10px 0; }
+      .section-title { font-size: 12px; color: var(--muted); letter-spacing: 0.08em; margin-top: 4px; }
+      #message {
+        min-height: 44px; padding: 8px 10px; border-radius: 8px; font-size: 13px;
+        background: #0f2033; border: 1px solid var(--line); line-height: 1.5;
+      }
+      #message.ok { border-color: #3f7d5a; }
+      #message.err { border-color: #a04a44; }
+      #log {
+        font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; color: var(--muted);
+        max-height: 160px; overflow: auto; background: #0f2033; border-radius: 8px; padding: 8px;
+        white-space: pre-wrap; word-break: break-all;
+      }
+      label { font-size: 12.5px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+      .victory { color: #8fe0a8; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>蜂巢搬运练习</h1>
+      <p class="sub">
+        两名搬运者轮流操作，合力把带朝向的长件送到定位底座。点击棋盘可查看格坐标；
+        右侧按钮执行动作。所有动作写入确定性日志，支持撤销、重开与同关卡回放。
+      </p>
+      <canvas id="board" width="900" height="640" aria-label="蜂巢棋盘"></canvas>
+    </main>
+    <aside>
+      <div class="row">
+        <label>关卡
+          <select id="level-select"></select>
+        </label>
+      </div>
+      <div class="row">
+        <span class="turn"><span class="dot" id="turn-dot"></span><span id="turn-label"></span></span>
+        <span id="status" style="font-size:12.5px;color:var(--muted);align-self:center;"></span>
+      </div>
+
+      <div class="section-title">六方向平移（持件时为合力搬运）</div>
+      <div class="pad" id="dir-pad"></div>
+
+      <div class="section-title">绕端点旋转 60°（仅持该端者可发起）</div>
+      <div class="row">
+        <button data-act="rotate" data-pivot="anchor" data-steps="1">绕锚点端 ↺</button>
+        <button data-act="rotate" data-pivot="anchor" data-steps="-1">绕锚点端 ↻</button>
+      </div>
+      <div class="row">
+        <button data-act="rotate" data-pivot="tail" data-steps="1">绕尾端 ↺</button>
+        <button data-act="rotate" data-pivot="tail" data-steps="-1">绕尾端 ↻</button>
+      </div>
+
+      <div class="section-title">抓件 / 放件 / 交接</div>
+      <div class="row">
+        <button data-act="grab">抓件</button>
+        <button data-act="release">放件</button>
+        <button data-act="handoff">交接（不换手）</button>
+      </div>
+
+      <div class="section-title">会话</div>
+      <div class="row">
+        <button id="btn-undo">撤销</button>
+        <button id="btn-restart">重开</button>
+        <button id="btn-replay" class="primary">回放本局</button>
+        <button id="btn-solve">自动演示解法</button>
+      </div>
+
+      <div id="message">准备就绪。</div>
+
+      <div class="section-title">动作日志（回放依据）</div>
+      <div id="log"></div>
+    </aside>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
