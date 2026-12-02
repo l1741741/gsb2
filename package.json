@@ -1,0 +1,15 @@
+{
+  "name": "gsb2-task-45237",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GSB2 任务 45237：铸件涂装面积估算离线查看器（coating/）与 Canvas 2D 基线（renderer/）",
+  "scripts": {
+    "test:renderer": "npm --prefix renderer test",
+    "test:coating": "npm --prefix coating test",
+    "test": "npm run test:renderer && npm run test:coating",
+    "verify:coating": "npm --prefix coating run verify",
+    "samples:coating": "npm --prefix coating run samples",
+    "build:viewer": "npm --prefix coating run build",
+    "serve:viewer": "npm --prefix coating run serve"
+  }
+}

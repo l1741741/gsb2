@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>铸件涂装面积估算器 · 离线表面选区</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b131d;
+        --panel: #111d2b;
+        --panel-2: #162536;
+        --line: #2a3d50;
+        --text: #e6eef6;
+        --muted: #93a9bd;
+        --accent: #4da3ff;
+        --red: #e23e3e;
+        --yellow: #ffe23d;
+        --amber: #ffb020;
+        --magenta: #ff2d95;
+        --cyan: #39e2ea;
+        --green: #46d18a;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; }
+      body {
+        font-family: ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        font-size: 13px;
+        overflow: hidden;
+      }
+      #app {
+        display: grid;
+        grid-template-columns: 292px minmax(0, 1fr) 330px;
+        height: 100vh;
+      }
+      aside {
+        background: var(--panel);
+        border-color: var(--line);
+        overflow-y: auto;
+        padding: 14px 14px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      #sidebar-left { border-right: 1px solid var(--line); }
+      #sidebar-right { border-left: 1px solid var(--line); }
+      .brand h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: .5px; }
+      .brand .sub { margin-top: 3px; color: var(--muted); font-size: 11.5px; }
+      .brand .badge { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 999px;
+        background: rgba(77,163,255,.14); color: #9cc8ff; border: 1px solid rgba(77,163,255,.35); font-size: 11px; }
+      section.card {
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 11px 12px;
+      }
+      section.card h2 {
+        margin: 0 0 9px; font-size: 12px; font-weight: 700; color: #cfe0f0;
+        letter-spacing: 1px; display: flex; align-items: center; gap: 7px;
+      }
+      section.card h2::before { content: ""; width: 3px; height: 12px; border-radius: 2px; background: var(--accent); }
+      button {
+        font: inherit; color: var(--text); background: #1d3044;
+        border: 1px solid #33506a; border-radius: 7px; padding: 7px 10px;
+        cursor: pointer; transition: background .12s, border-color .12s, transform .05s;
+      }
+      button:hover { background: #24405c; border-color: #4a6f90; }
+      button:active { transform: translateY(1px); }
+      button.primary { background: #1f6fd0; border-color: #3d8bff; font-weight: 600; width: 100%; }
+      button.primary:hover { background: #2a80e6; }
+      button.ghost { background: transparent; }
+      button.danger { border-color: #7a3540; color: #ffb3b3; }
+      button.danger:hover { background: #3a1d24; }
+      .row { display: flex; gap: 7px; align-items: center; }
+      .row + .row { margin-top: 7px; }
+      .row > button { flex: 1; }
+      label.field { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 11.5px; }
+      select, input[type="range"] {
+        font: inherit; color: var(--text); background: #0e1a28; border: 1px solid var(--line);
+        border-radius: 6px; padding: 5px 7px;
+      }
+      select:focus, input:focus { outline: 1px solid var(--accent); }
+      .unit-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+      .unit-row select { flex: 1; }
+      .sample-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+      .sample-btn { text-align: left; padding: 8px 10px; line-height: 1.35; }
+      .sample-btn .t { font-weight: 600; font-size: 12.5px; }
+      .sample-btn .d { color: var(--muted); font-size: 11px; margin-top: 2px; }
+      .sample-btn.active { border-color: var(--accent); background: #17324d; box-shadow: inset 0 0 0 1px rgba(77,163,255,.35); }
+      .hint { color: var(--muted); font-size: 11px; line-height: 1.5; margin: 9px 0 0; }
+      .kv { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: 12px; }
+      .kv dt { color: var(--muted); }
+      .kv dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; word-break: break-all; }
+      .chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px;
+        font-size: 11px; font-weight: 600; border: 1px solid transparent; }
+      .chip.ok { color: var(--green); background: rgba(70,209,138,.1); border-color: rgba(70,209,138,.3); }
+      .chip.warn { color: var(--amber); background: rgba(255,176,32,.1); border-color: rgba(255,176,32,.35); }
+      .chip.bad { color: #ff6fae; background: rgba(255,45,149,.12); border-color: rgba(255,45,149,.4); }
+      .issue-list { margin: 7px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px;
+        max-height: 150px; overflow-y: auto; }
+      .issue-list li { font-size: 11.5px; padding: 5px 7px; border-radius: 6px; background: #0e1a28;
+        border: 1px solid var(--line); cursor: pointer; line-height: 1.4; }
+      .issue-list li:hover { border-color: var(--magenta); }
+      .issue-list .m { color: #ff6fae; font-weight: 600; }
+      .issue-list .b { color: var(--amber); font-weight: 600; }
+      /* 舞台 */
+      #stage { position: relative; min-width: 0; background: #0b131d; }
+      #canvas-view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+      #canvas-view.dragging { cursor: grabbing; }
+      #toolbar {
+        position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+        display: flex; gap: 4px; padding: 5px; background: rgba(17,29,43,.92);
+        border: 1px solid var(--line); border-radius: 11px; backdrop-filter: blur(6px);
+        box-shadow: 0 6px 24px rgba(0,0,0,.35); z-index: 5; max-width: calc(100% - 24px); flex-wrap: wrap; justify-content: center;
+      }
+      .tool-btn { padding: 7px 12px; border-radius: 8px; border: 1px solid transparent; background: transparent; white-space: nowrap; }
+      .tool-btn .k { display: block; font-size: 12.5px; font-weight: 600; }
+      .tool-btn .s { display: block; font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+      .tool-btn.active { background: #1f6fd0; border-color: #5ea2ff; }
+      .tool-btn.active .s { color: #d6e8ff; }
+      #legend {
+        position: absolute; right: 12px; top: 78px; z-index: 4;
+        background: rgba(17,29,43,.88); border: 1px solid var(--line); border-radius: 10px;
+        padding: 9px 11px; display: flex; flex-direction: column; gap: 6px; font-size: 11.5px;
+      }
+      .legend-item { display: flex; align-items: center; gap: 8px; color: #c6d6e6; }
+      .swatch { width: 22px; height: 0; border-top: 3px solid; border-radius: 2px; flex: none; }
+      .swatch.dot { height: 10px; width: 10px; border: 2px solid; border-radius: 50%; background: transparent; }
+      #statusbar {
+        position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 4;
+        display: flex; justify-content: space-between; gap: 12px; pointer-events: none;
+      }
+      #status-text, #hover-info {
+        background: rgba(10,18,28,.82); border: 1px solid var(--line); border-radius: 8px;
+        padding: 6px 10px; font-size: 11.5px; color: #b9cbdc; max-width: 70%;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      #hover-info { color: #dce9f5; }
+      #drop-overlay {
+        position: absolute; inset: 10px; z-index: 20; border: 2px dashed var(--accent); border-radius: 14px;
+        background: rgba(20,60,110,.35); display: none; align-items: center; justify-content: center;
+        font-size: 22px; font-weight: 700; color: #cfe6ff; pointer-events: none;
+      }
+      body.dragging-file #drop-overlay { display: flex; }
+      #toast {
+        position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px); z-index: 60;
+        background: #1d3044; border: 1px solid #4a6f90; color: var(--text); padding: 10px 18px; border-radius: 10px;
+        opacity: 0; transition: opacity .18s, transform .18s; max-width: 80vw; box-shadow: 0 10px 30px rgba(0,0,0,.4);
+      }
+      #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      #toast.error { border-color: #a34754; background: #3a1d24; }
+      /* 右栏统计 */
+      .stat-main { text-align: center; padding: 4px 0 8px; }
+      .stat-area { font-size: 30px; font-weight: 800; color: #ff7a7a; font-variant-numeric: tabular-nums; line-height: 1.1; }
+      .stat-area .u { font-size: 14px; color: var(--muted); font-weight: 600; }
+      .stat-si { color: var(--muted); font-size: 12px; margin-top: 3px; font-variant-numeric: tabular-nums; }
+      .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+      .stat-box { background: #0e1a28; border: 1px solid var(--line); border-radius: 8px; padding: 8px; text-align: center; }
+      .stat-box .v { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .stat-box .l { font-size: 11px; color: var(--muted); margin-top: 2px; }
+      .stat-box.boundary .v { color: var(--yellow); }
+      .stat-box.faces .v { color: #9cc8ff; }
+      .check-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; cursor: pointer; font-size: 12.5px; }
+      .check-row input { accent-color: var(--accent); width: 15px; height: 15px; }
+      .angle-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+      .angle-head b { color: var(--yellow); font-size: 15px; font-variant-numeric: tabular-nums; }
+      #angle-range { width: 100%; }
+      .presets { display: flex; gap: 5px; margin-top: 7px; }
+      .presets button { flex: 1; padding: 5px 0; font-size: 11.5px; }
+      .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+      .btn-grid button { padding: 8px 6px; font-size: 12.5px; }
+      .source-card { background: #0e1a28; border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; font-size: 12px; line-height: 1.55; }
+      .source-card .big { font-size: 13px; font-weight: 700; color: #cfe0f0; }
+      .id-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; max-height: 96px; overflow-y: auto; }
+      .id-chip { background: #172c42; border: 1px solid #2c4a66; border-radius: 5px; padding: 1px 6px; font-size: 11px; font-variant-numeric: tabular-nums; }
+      #selfcheck-list { margin-top: 8px; max-height: 230px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+      .sc-row { display: flex; gap: 7px; font-size: 11.5px; padding: 4px 7px; border-radius: 6px; background: #0e1a28; border: 1px solid transparent; line-height: 1.4; }
+      .sc-row.fail { border-color: rgba(226,62,62,.5); background: #2a171c; }
+      .sc-row .mark { flex: none; font-weight: 800; }
+      .sc-row.ok .mark { color: var(--green); }
+      .sc-row.fail .mark { color: #ff7a7a; }
+      .sc-row .txt { color: #c2d3e4; }
+      .sc-row .detail { color: var(--muted); display: block; font-size: 10.5px; margin-top: 1px; }
+      .sc-summary { font-weight: 700; font-size: 12.5px; margin-top: 8px; }
+      .sc-summary.pass { color: var(--green); }
+      .sc-summary.fail { color: #ff7a7a; }
+      ::-webkit-scrollbar { width: 9px; height: 9px; }
+      ::-webkit-scrollbar-thumb { background: #2c4258; border-radius: 5px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      @media (max-width: 1180px) {
+        body { overflow: auto; }
+        #app { grid-template-columns: 1fr; height: auto; }
+        #stage { height: 62vh; min-height: 460px; order: -1; }
+        aside { overflow: visible; }
+        #canvas-view { position: absolute; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <!-- 左栏：模型与样例 -->
+      <aside id="sidebar-left">
+        <div class="brand">
+          <h1>铸件涂装面积估算器</h1>
+          <div class="sub">表面选区统计 · 折角/分组/标注边界 · 非流形检查</div>
+          <span class="badge">完全离线 · 零依赖 · Canvas 2D</span>
+        </div>
+
+        <section class="card">
+          <h2>1 · 载入带单位网格</h2>
+          <button id="btn-open-mesh" class="primary">打开本地网格（.json / .obj / .stl）</button>
+          <input id="file-mesh" type="file" accept=".json,.obj,.stl,.castmesh" hidden>
+          <label class="unit-row">
+            STL 无单位，按
+            <select id="stl-unit">
+              <option value="mm" selected>毫米 mm</option>
+              <option value="cm">厘米 cm</option>
+              <option value="m">米 m</option>
+              <option value="in">英寸 in</option>
+            </select>
+            解释
+          </label>
+          <div id="sample-list" class="sample-list"></div>
+          <p class="hint">内置 5 个自生成样例（通孔 / 倒角 / 顶点接触 / 非均匀缩放 / 非流形边）。也可直接把网格或选区文件拖进窗口。</p>
+        </section>
+
+        <section class="card">
+          <h2>模型信息</h2>
+          <dl id="model-info" class="kv"><dt>尚未载入模型</dt><dd></dd></dl>
+        </section>
+
+        <section class="card">
+          <h2>拓扑问题标记</h2>
+          <div id="topo-summary"></div>
+          <ul id="topo-issue-list" class="issue-list"></ul>
+          <p class="hint">非流形边 = 关联 ≥3 个面的边（品红）；边界边 = 仅 1 个面（橙）；仅顶点接触的部件以品红圈标出。点击条目可聚焦。</p>
+        </section>
+      </aside>
+
+      <!-- 中央：视图 -->
+      <main id="stage">
+        <canvas id="canvas-view" aria-label="三维网格查看与表面选区画布"></canvas>
+
+        <div id="toolbar" role="toolbar" aria-label="选择工具">
+          <button class="tool-btn active" data-tool="grow-replace"><span class="k">起始面扩展</span><span class="s">点击种子 · 替换选区</span></button>
+          <button class="tool-btn" data-tool="grow-add"><span class="k">加选扩展</span><span class="s">结果并入选区</span></button>
+          <button class="tool-btn" data-tool="grow-sub"><span class="k">减选扩展</span><span class="s">从选区扣除</span></button>
+          <button class="tool-btn" data-tool="face"><span class="k">单脸点选</span><span class="s">逐面加/减</span></button>
+        </div>
+
+        <div id="legend">
+          <div class="legend-item"><span class="swatch" style="border-color:#e23e3e"></span>选中涂装面（标红）</div>
+          <div class="legend-item"><span class="swatch" style="border-color:#ffe23d"></span>选区边界（计入边界长度）</div>
+          <div class="legend-item"><span class="swatch" style="border-color:#ffb020"></span>网格开放边界边</div>
+          <div class="legend-item"><span class="swatch" style="border-color:#ff2d95"></span>非流形边 / 顶点接触</div>
+          <div class="legend-item"><span class="swatch" style="border-color:#39e2ea; border-top-style:dashed"></span>标注边界（停止线）</div>
+        </div>
+
+        <div id="statusbar">
+          <div id="status-text">左键拖动旋转 · 右键/Shift+拖动平移 · 滚轮缩放 · 点击表面选起始面（Shift 加选 / Alt 减选）</div>
+          <div id="hover-info"></div>
+        </div>
+        <div id="drop-overlay">松开以载入网格或选区文件</div>
+      </main>
+
+      <!-- 右栏：统计 / 规则 / 反查 / 导出 / 自检 -->
+      <aside id="sidebar-right">
+        <section class="card">
+          <h2>选区面积与边界</h2>
+          <div class="stat-main">
+            <div class="stat-area"><span id="stat-area">0</span> <span class="u" id="stat-area-unit">mm²</span></div>
+            <div class="stat-si" id="stat-area-si">= 0 m²</div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-box boundary"><div class="v" id="stat-length">0</div><div class="l">边界长度 <span id="stat-length-unit">mm</span></div></div>
+            <div class="stat-box faces"><div class="v" id="stat-faces">0 / 0</div><div class="l">选中三角面</div></div>
+          </div>
+          <div class="row" style="margin-top:9px">
+            <label class="field" style="flex:1">显示单位
+              <select id="display-unit">
+                <option value="auto" selected>跟随模型单位</option>
+                <option value="mm">毫米 mm</option>
+                <option value="cm">厘米 cm</option>
+                <option value="m">米 m</option>
+                <option value="in">英寸 in</option>
+              </select>
+            </label>
+          </div>
+          <div class="btn-grid" style="margin-top:9px">
+            <button id="btn-clear" class="danger">清除选区</button>
+            <button id="btn-all">全选模型</button>
+            <button id="btn-invert">反选</button>
+            <button id="btn-reset-view">重置视角</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>扩展停止规则</h2>
+          <div class="angle-head">
+            <span style="color:var(--muted)">折角阈值（相邻面法向夹角）</span>
+            <b id="angle-value">40°</b>
+          </div>
+          <input id="angle-range" type="range" min="0" max="180" step="1" value="40">
+          <div class="presets">
+            <button data-angle="0">仅共面 0°</button>
+            <button data-angle="30">30°</button>
+            <button data-angle="60">60°</button>
+            <button data-angle="180">全连通 180°</button>
+          </div>
+          <label class="check-row"><input type="checkbox" id="opt-group" checked> 在已有分组边界停止</label>
+          <label class="check-row"><input type="checkbox" id="opt-anno" checked> 在标注边界（青色虚线）停止</label>
+          <label class="check-row"><input type="checkbox" id="opt-nm" checked> 在非流形边处停止</label>
+          <h2 style="margin-top:12px">显示</h2>
+          <label class="check-row"><input type="checkbox" id="disp-lines" checked> 三角网格线</label>
+          <label class="check-row"><input type="checkbox" id="disp-marks" checked> 非流形 / 边界标记</label>
+          <label class="check-row"><input type="checkbox" id="disp-anno" checked> 标注边界</label>
+          <label class="check-row"><input type="checkbox" id="disp-boundary" checked> 选区边界高亮</label>
+        </section>
+
+        <section class="card">
+          <h2>原始面反查</h2>
+          <div id="reverse-lookup">
+            <div class="source-card" style="color:var(--muted)">点击模型表面的任意三角面，这里显示它对应的原始网格面编号、分组与单位面积；选区的原始面清单在下方汇总。</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>导出与重开</h2>
+          <div class="btn-grid">
+            <button id="btn-export-png" class="primary" style="grid-column:1/-1">导出标红预览 PNG</button>
+            <button id="btn-export-sel">导出选区 .sel.json</button>
+            <button id="btn-import-sel">导入选区重开</button>
+          </div>
+          <input id="file-selection" type="file" accept=".json,application/json" hidden>
+          <p class="hint">选区文件内嵌网格描述符与统计，双击或拖入即可恢复红色选区与视角；也可在已载入同指纹网格时只导入面清单。</p>
+        </section>
+
+        <section class="card">
+          <h2>样例验证（已知面积 / 换视角）</h2>
+          <button id="btn-selfcheck" style="width:100%">重新运行全部自检</button>
+          <div id="selfcheck-summary" class="sc-summary">尚未运行</div>
+          <div id="selfcheck-list"></div>
+        </section>
+      </aside>
+    </div>
+    <div id="toast" role="status"></div>
+    <script type="module" src="./src/web/app.js"></script>
+  </body>
+</html>

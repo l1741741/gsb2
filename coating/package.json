@@ -1,0 +1,18 @@
+{
+  "name": "cast-coating-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "离线铸件涂装面积估算查看器：基于三角面表面选区统计面积与边界长度",
+  "type": "module",
+  "scripts": {
+    "pretest": "node tools/generate-samples.mjs",
+    "test": "node --test",
+    "samples": "node tools/generate-samples.mjs",
+    "verify": "node tools/verify.mjs",
+    "build": "node tools/build-standalone.mjs",
+    "serve": "python3 -m http.server 4175"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

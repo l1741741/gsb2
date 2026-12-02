@@ -1,0 +1,51 @@
+{
+  "format": "cast-coating-sample-index/1",
+  "generatedBy": "tools/generate-samples.mjs",
+  "samples": [
+    {
+      "id": "hole-casting",
+      "file": "samples/hole-casting.castmesh.json",
+      "title": "样例 1 · 带镂空通孔的铸件",
+      "units": "mm",
+      "faceCount": 64,
+      "nodeCount": 1,
+      "scenarios": 6
+    },
+    {
+      "id": "chamfer-edge",
+      "file": "samples/chamfer-edge.castmesh.json",
+      "title": "样例 2 · 45° 倒角（折角停止）",
+      "units": "mm",
+      "faceCount": 16,
+      "nodeCount": 1,
+      "scenarios": 6
+    },
+    {
+      "id": "vertex-touch",
+      "file": "samples/vertex-touch.castmesh.json",
+      "title": "样例 3 · 两片只在顶点接触",
+      "units": "mm",
+      "faceCount": 24,
+      "nodeCount": 1,
+      "scenarios": 3
+    },
+    {
+      "id": "scale-instance",
+      "file": "samples/scale-instance.castmesh.json",
+      "title": "样例 4 · 非均匀缩放实例（实际表面单位）",
+      "units": "mm",
+      "faceCount": 12,
+      "nodeCount": 2,
+      "scenarios": 4
+    },
+    {
+      "id": "nonmanifold-edge",
+      "file": "samples/nonmanifold-edge.castmesh.json",
+      "title": "样例 5 · 非流形边标记",
+      "units": "mm",
+      "faceCount": 6,
+      "nodeCount": 1,
+      "scenarios": 2
+    }
+  ]
+}
