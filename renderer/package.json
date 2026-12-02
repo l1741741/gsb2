@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "demo": "python3 -m http.server 4173"
-  }
+    "demo": "python3 -m http.server 4173",
+    "export": "node tools/export-examples.mjs ./exports"
+  },
+  "description": "Bottle label proof: axisymmetric profile + PNG sticker preview, conformal stretch analysis, seam inspection, and printable 2D proofs with reproducible placement manifests."
 }

@@ -42,3 +42,6 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- 场景运行期产物: 导出小样 ----
+renderer/exports/

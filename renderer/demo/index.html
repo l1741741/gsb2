@@ -3,22 +3,193 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Canvas Scene Renderer — Scene Preview</title>
+    <title>标签展开小样 — 瓶身贴附预览</title>
     <style>
-      :root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; }
-      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #101923; color: #e7eef4; }
-      main { width: min(960px, calc(100vw - 32px)); }
-      h1 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
-      p { margin: 0 0 16px; color: #a9bac8; font-size: 14px; }
-      canvas { display: block; width: 100%; height: auto; border: 1px solid #405462; border-radius: 10px; background: #132638; }
+      :root {
+        color-scheme: dark;
+        --bg: #0b1219;
+        --panel: #121d27;
+        --panel-2: #162431;
+        --line: #2a3b48;
+        --text: #e7eef4;
+        --muted: #9fb2bf;
+        --ok: #57c88a;
+        --confirm: #f2b84b;
+        --illegal: #f2545b;
+        --accent: #63bfe6;
+        font-family: ui-sans-serif, system-ui, "PingFang SC", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); }
+      .app { display: grid; grid-template-columns: minmax(0, 1fr) 360px; height: 100vh; }
+      .stage { position: relative; overflow: hidden; background: radial-gradient(circle at 50% 40%, #17232e, #0b1219 70%); }
+      .stage canvas { display: block; width: 100%; height: 100%; }
+      .hud { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+      .hud button {
+        background: #1b2a37cc; color: var(--text); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 12px; font-size: 12px; cursor: pointer; backdrop-filter: blur(6px);
+      }
+      .hud button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+      .hint { position: absolute; top: 16px; right: 16px; font-size: 12px; color: var(--muted); text-align: right; line-height: 1.5; }
+      aside { background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; padding: 16px 16px 32px; display: flex; flex-direction: column; gap: 14px; }
+      h1 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: .02em; }
+      h2 { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+      .panel { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+      .status { display: flex; align-items: center; gap: 10px; }
+      .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex: none; }
+      .status-text { font-size: 15px; font-weight: 600; }
+      .reasons { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+      .reasons li { font-size: 12px; line-height: 1.5; color: var(--muted); border-left: 3px solid var(--line); padding-left: 8px; }
+      .reasons li[data-severity="illegal"] { border-color: var(--illegal); color: #ffb3b7; }
+      .reasons li[data-severity="needs-confirmation"] { border-color: var(--confirm); color: #ffdf9e; }
+      label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+      label.field .row { display: flex; gap: 8px; align-items: center; }
+      input[type="number"], select {
+        background: #0d1822; border: 1px solid var(--line); color: var(--text); border-radius: 8px;
+        padding: 6px 8px; font-size: 13px; width: 100%; font-variant-numeric: tabular-nums;
+      }
+      input[type="range"] { width: 100%; accent-color: var(--accent); }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .metrics { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 12px; font-variant-numeric: tabular-nums; }
+      .metrics dt { color: var(--muted); }
+      .metrics dd { margin: 0; text-align: right; }
+      .bar { position: relative; height: 6px; border-radius: 3px; background: #22323f; overflow: hidden; margin-top: 6px; }
+      .bar .fill { position: absolute; top: 0; bottom: 0; }
+      .examples { display: flex; flex-direction: column; gap: 6px; }
+      .examples button {
+        text-align: left; background: #0d1822; color: var(--text); border: 1px solid var(--line);
+        border-radius: 9px; padding: 8px 10px; cursor: pointer; font-size: 13px; display: flex; justify-content: space-between; gap: 8px;
+      }
+      .examples button[data-active="true"] { border-color: var(--accent); }
+      .examples .tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #1b2a37; color: var(--muted); }
+      .examples .tag[data-status="normal"] { color: var(--ok); }
+      .examples .tag[data-status="needs-confirmation"] { color: var(--confirm); }
+      .examples .tag[data-status="illegal"] { color: var(--illegal); }
+      .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .actions button, .wide {
+        background: #1c3140; border: 1px solid var(--line); color: var(--text); border-radius: 10px;
+        padding: 9px 10px; font-size: 12px; cursor: pointer;
+      }
+      .actions button:hover, .wide:hover { border-color: var(--accent); }
+      .wide { width: 100%; }
+      .file { display: none; }
+      .proofPanel canvas { width: 100%; height: auto; border-radius: 8px; background: #0d1822; border: 1px solid var(--line); }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--muted); white-space: pre-wrap; }
+      .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1c3140ee; border: 1px solid var(--accent); color: var(--text); padding: 8px 14px; border-radius: 999px; font-size: 12px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+      .toast.show { opacity: 1; }
+      details summary { cursor: pointer; font-size: 12px; color: var(--muted); }
     </style>
   </head>
   <body>
-    <main>
-      <h1>Canvas Scene Renderer</h1>
-      <p>静态 2D 场景预览：场景树、局部变换、层级顺序与 Canvas 2D 绘制。</p>
-      <canvas id="scene" width="960" height="540" aria-label="夜色海湾场景预览"></canvas>
-    </main>
+    <div class="app">
+      <div class="stage">
+        <canvas id="preview" width="1200" height="900" aria-label="瓶身贴附预览"></canvas>
+        <div class="hint">拖动：绕瓶身旋转 / 上下俯仰（可转到接缝另一侧检查）<br>滚轮：缩放 · 双击：回到正视</div>
+        <div class="hud">
+          <button id="viewFront" type="button">正视</button>
+          <button id="viewSeam" type="button">看接缝</button>
+          <button id="viewBack" type="button">转到背面</button>
+        </div>
+      </div>
+      <aside>
+        <h1>标签展开小样</h1>
+        <div class="panel">
+          <h2>结论</h2>
+          <div class="status"><span class="dot" id="statusDot"></span><span class="status-text" id="statusText">—</span></div>
+          <ul class="reasons" id="reasons"></ul>
+        </div>
+
+        <div class="panel">
+          <h2>示例</h2>
+          <div class="examples" id="examples"></div>
+        </div>
+
+        <div class="panel">
+          <h2>瓶身</h2>
+          <div class="grid2">
+            <label class="field">瓶身高度 mm
+              <input id="bodyHeight" type="number" min="1" step="1" value="238">
+            </label>
+            <label class="field">截面预设
+              <select id="profilePreset">
+                <option value="base">直身 + 收肩</option>
+                <option value="waist">收腰</option>
+                <option value="tapered">锥肩</option>
+                <option value="slim">细小直身</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">贴标底边高度 mm
+            <input id="bandBottom" type="number" min="0" step="0.5">
+          </label>
+          <div class="mono" id="profileText"></div>
+        </div>
+
+        <div class="panel">
+          <h2>贴纸</h2>
+          <div class="grid2">
+            <label class="field">宽度 mm
+              <input id="labelWidth" type="number" min="1" step="0.5" value="260">
+            </label>
+            <label class="field">高度 mm
+              <input id="labelHeight" type="number" min="1" step="0.5" value="96">
+            </label>
+          </div>
+          <label class="field">接头余量 mm
+            <input id="seamAllowance" type="number" min="0" step="0.5" value="3">
+          </label>
+          <label class="field">接缝起始角
+            <div class="row">
+              <input id="startAngle" type="range" min="0" max="360" step="1" value="0">
+              <span id="startAngleValue" class="mono">0°</span>
+            </div>
+          </label>
+          <label class="field">贴纸 PNG（留空自动生成示例）
+            <input id="artworkFile" class="file" type="file" accept="image/png,image/jpeg">
+          </label>
+          <div class="actions">
+            <button id="pickArtwork" type="button">选择 PNG</button>
+            <button id="resetArtwork" type="button">用示例贴纸</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>拉伸报告</h2>
+          <dl class="metrics" id="metrics"></dl>
+          <div class="bar" title="周向拉伸范围"><span class="fill" id="hBar"></span></div>
+          <div class="bar" title="纵向/斜面拉伸范围"><span class="fill" id="vBar"></span></div>
+        </div>
+
+        <div class="panel">
+          <h2>贴标位置</h2>
+          <label class="field">底边高度
+            <input id="bandBottom2" type="range" min="0" step="0.5">
+          </label>
+          <div class="mono" id="bandText"></div>
+        </div>
+
+        <div class="panel proofPanel">
+          <h2>二维展开小样（含接头）</h2>
+          <canvas id="proof" width="640" height="300" aria-label="二维打印小样"></canvas>
+          <div class="actions" style="margin-top:10px">
+            <button id="exportPng" type="button">导出 PNG</button>
+            <button id="exportSvg" type="button">导出 SVG</button>
+          </div>
+          <button id="exportJson" class="wide" type="button" style="margin-top:8px">导出位置数据 JSON</button>
+          <input id="importFile" class="file" type="file" accept="application/json,.json">
+          <button id="importJson" class="wide" type="button" style="margin-top:8px">重新打开 JSON</button>
+        </div>
+
+        <div class="panel">
+          <h2>工作台文本报告</h2>
+          <details>
+            <summary>展开</summary>
+            <div class="mono" id="report"></div>
+          </details>
+        </div>
+      </aside>
+    </div>
+    <div class="toast" id="toast"></div>
     <script type="module" src="./main.js"></script>
   </body>
 </html>
