@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>磁力推拉谜题</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1620;
+      --panel: #16202d;
+      --line: #2b3a4b;
+      --text: #e8eef5;
+      --muted: #8fa3b8;
+      --accent: #4aa3ff;
+      --danger: #ff7b72;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    h1 { font-size: 20px; margin: 0 0 12px; }
+    canvas {
+      background: #0d141d;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      max-width: 100%;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      width: 340px;
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    button, select {
+      background: #1f2d3e;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .dpad { display: grid; grid-template-columns: repeat(3, 52px); gap: 6px; justify-content: center; }
+    .dpad button { height: 44px; font-size: 18px; padding: 0; }
+    .dpad .spacer { visibility: hidden; }
+    .pole {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+    .pole .dot { width: 14px; height: 14px; border-radius: 50%; }
+    .meta { font-size: 13px; color: var(--muted); margin: 6px 0; }
+    .status {
+      min-height: 64px;
+      background: #101a26;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .status .block { color: var(--danger); }
+    .status .ok { color: #58d68d; }
+    .legend { font-size: 12px; color: var(--muted); line-height: 1.7; }
+    .legend b { color: var(--text); }
+    kbd {
+      background: #101a26;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <h1>磁力推拉谜题 · 同时结算</h1>
+    <canvas id="board" width="640" height="420"></canvas>
+  </div>
+
+  <div class="panel">
+    <div class="row">
+      <label class="meta">关卡
+        <select id="level-select"></select>
+      </label>
+    </div>
+
+    <div class="row">
+      <span id="pole-badge" class="pole">
+        <span class="dot" id="pole-dot"></span>
+        <span id="pole-text"></span>
+      </span>
+      <button id="toggle">翻转极性 <kbd>空格</kbd></button>
+    </div>
+
+    <div class="dpad">
+      <span class="spacer"></span>
+      <button data-dir="up">↑</button>
+      <span class="spacer"></span>
+      <button data-dir="left">←</button>
+      <button data-dir="down">↓</button>
+      <button data-dir="right">→</button>
+    </div>
+
+    <p class="meta">回合 <span id="turn">0</span> · 历史动作 <span id="history-count">0</span></p>
+
+    <div class="row">
+      <button id="undo">撤销 <kbd>Z</kbd></button>
+      <button id="restart">重开 <kbd>R</kbd></button>
+      <button id="replay">回放求解 <kbd>P</kbd></button>
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <hr style="border-color: var(--line); margin: 14px 0;" />
+    <div class="legend">
+      <div><b>黄箭头</b>：零件本回合拟移动方向（吸引/排斥，同一快照同时计算）</div>
+      <div><b>红箭头 ✋</b>：被挡零件及原因（墙 / 车 / 静止零件 / 互换锁 / 串联）</div>
+      <div><b>虚框</b>：手推车拟进入格；红色表示该步非法且不耗回合</div>
+      <div><b>N / S</b>：车与零件的当前极性，异极相吸、同极相斥</div>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
