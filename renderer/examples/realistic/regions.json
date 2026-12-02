@@ -1,0 +1,105 @@
+{
+  "settings" : {
+    "gamma" : 0.84999999999999998,
+    "featherDefault" : 8,
+    "boost" : 0.55000000000000004,
+    "localRadius" : 3
+  },
+  "version" : 1,
+  "image" : {
+    "width" : 1200,
+    "height" : 1600,
+    "name" : "page.png"
+  },
+  "regions" : [
+    {
+      "feather" : 10,
+      "id" : "r-masthead",
+      "y" : 160,
+      "priority" : 3,
+      "height" : 144,
+      "label" : "顶部深蓝白字条",
+      "x" : 56,
+      "type" : "keep",
+      "width" : 1088
+    },
+    {
+      "feather" : 10,
+      "width" : 1088,
+      "height" : 228,
+      "label" : "章节标题正文与淡色小字",
+      "type" : "text",
+      "priority" : 1,
+      "id" : "r-title",
+      "x" : 56,
+      "y" : 326
+    },
+    {
+      "y" : 572,
+      "id" : "r-table",
+      "width" : 1088,
+      "type" : "text",
+      "label" : "浅底表格",
+      "priority" : 1,
+      "x" : 56,
+      "feather" : 10,
+      "height" : 392
+    },
+    {
+      "width" : 520,
+      "type" : "photo",
+      "height" : 420,
+      "feather" : 12,
+      "label" : "书库照片",
+      "priority" : 2,
+      "id" : "r-photo",
+      "y" : 1040,
+      "x" : 64
+    },
+    {
+      "y" : 1396,
+      "label" : "照片说明条",
+      "id" : "r-caption",
+      "width" : 420,
+      "height" : 52,
+      "feather" : 8,
+      "type" : "text",
+      "priority" : 1,
+      "x" : 90
+    },
+    {
+      "height" : 166,
+      "id" : "r-banner",
+      "priority" : 3,
+      "y" : 1032,
+      "x" : 616,
+      "width" : 472,
+      "feather" : 10,
+      "type" : "keep",
+      "label" : "青绿白字色块"
+    },
+    {
+      "id" : "r-right",
+      "y" : 1040,
+      "height" : 430,
+      "type" : "text",
+      "width" : 472,
+      "priority" : 1,
+      "label" : "右栏说明（与色块交叉）",
+      "feather" : 12,
+      "x" : 616
+    },
+    {
+      "label" : "红色馆藏章",
+      "id" : "r-stamp",
+      "width" : 148,
+      "y" : 1378,
+      "priority" : 3,
+      "type" : "keep",
+      "x" : 462,
+      "height" : 112,
+      "feather" : 8
+    }
+  ],
+  "schema" : "library-darkify\/regions@1"
+}

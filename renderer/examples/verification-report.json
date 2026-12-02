@@ -1,0 +1,321 @@
+{
+  "schema": "library-darkify/verification-report@1",
+  "generatedAt": "2026-12-02T18:42:16.218Z",
+  "allPassed": true,
+  "scales": [
+    {
+      "scale": 1,
+      "width": 1000,
+      "height": 1400,
+      "ok": true,
+      "checks": [
+        {
+          "name": "转换尺寸与缓冲长度保持一致",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "Alpha 通道逐像素保留，透明区域不被填黑",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "原图像素缓冲不被修改",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "交叉优先级：照片覆盖文字时照片像素原样生效",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "交叉优先级：不转换印章覆盖照片与文字（三方重叠）",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "交叉优先级：不转换色块覆盖文字区",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "文字区白纸映射为深色底",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "黑色标题映射为亮字",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "淡色小字（#9aa0a6/白纸）转换后对比度达标且源样本确实低对比",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "浅底灰字表格行（#a8abb2/#f6f7f9）转换后对比度达标",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "低对比提示瓦片检出淡色区域并给出坐标",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "处理报告包含交叉关系与明确胜者",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "区域边缘羽化平滑，无清楚矩形色块台阶",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "metrics": {
+        "paperOutputLuma": 0.01,
+        "titleOutputHighLuma": 0.87,
+        "paleNote": {
+          "sourceContrast": 2.64,
+          "outputContrast": 15.39
+        },
+        "paleTableRow": {
+          "sourceContrast": 2.15,
+          "outputContrast": 11.55
+        },
+        "hintCount": 58,
+        "edge": {
+          "maxStep": 0.1104,
+          "totalDelta": 0.902,
+          "gradualSteps": 13
+        }
+      },
+      "summary": {
+        "regionCount": 8,
+        "textCount": 4,
+        "photoCount": 1,
+        "keepCount": 3,
+        "overlapCount": 4,
+        "hintCount": 58,
+        "stillLowContrastCount": 17
+      }
+    },
+    {
+      "scale": 2,
+      "width": 2000,
+      "height": 2800,
+      "ok": true,
+      "checks": [
+        {
+          "name": "转换尺寸与缓冲长度保持一致",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "Alpha 通道逐像素保留，透明区域不被填黑",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "原图像素缓冲不被修改",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "交叉优先级：照片覆盖文字时照片像素原样生效",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "交叉优先级：不转换印章覆盖照片与文字（三方重叠）",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "交叉优先级：不转换色块覆盖文字区",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "文字区白纸映射为深色底",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "黑色标题映射为亮字",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "淡色小字（#9aa0a6/白纸）转换后对比度达标且源样本确实低对比",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "浅底灰字表格行（#a8abb2/#f6f7f9）转换后对比度达标",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "低对比提示瓦片检出淡色区域并给出坐标",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "处理报告包含交叉关系与明确胜者",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "区域边缘羽化平滑，无清楚矩形色块台阶",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "metrics": {
+        "paperOutputLuma": 0.01,
+        "titleOutputHighLuma": 0.87,
+        "paleNote": {
+          "sourceContrast": 2.64,
+          "outputContrast": 15.39
+        },
+        "paleTableRow": {
+          "sourceContrast": 2.15,
+          "outputContrast": 11.55
+        },
+        "hintCount": 65,
+        "edge": {
+          "maxStep": 0.0557,
+          "totalDelta": 0.902,
+          "gradualSteps": 23
+        }
+      },
+      "summary": {
+        "regionCount": 8,
+        "textCount": 4,
+        "photoCount": 1,
+        "keepCount": 3,
+        "overlapCount": 4,
+        "hintCount": 65,
+        "stillLowContrastCount": 14
+      }
+    },
+    {
+      "scale": 3,
+      "width": 3000,
+      "height": 4200,
+      "ok": true,
+      "checks": [
+        {
+          "name": "转换尺寸与缓冲长度保持一致",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "Alpha 通道逐像素保留，透明区域不被填黑",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "原图像素缓冲不被修改",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "交叉优先级：照片覆盖文字时照片像素原样生效",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "交叉优先级：不转换印章覆盖照片与文字（三方重叠）",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "交叉优先级：不转换色块覆盖文字区",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "文字区白纸映射为深色底",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "黑色标题映射为亮字",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "淡色小字（#9aa0a6/白纸）转换后对比度达标且源样本确实低对比",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "浅底灰字表格行（#a8abb2/#f6f7f9）转换后对比度达标",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "低对比提示瓦片检出淡色区域并给出坐标",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "处理报告包含交叉关系与明确胜者",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "区域边缘羽化平滑，无清楚矩形色块台阶",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "metrics": {
+        "paperOutputLuma": 0.01,
+        "titleOutputHighLuma": 0.87,
+        "paleNote": {
+          "sourceContrast": 2.64,
+          "outputContrast": 15.39
+        },
+        "paleTableRow": {
+          "sourceContrast": 2.15,
+          "outputContrast": 11.55
+        },
+        "hintCount": 63,
+        "edge": {
+          "maxStep": 0.0392,
+          "totalDelta": 0.902,
+          "gradualSteps": 35
+        }
+      },
+      "summary": {
+        "regionCount": 8,
+        "textCount": 4,
+        "photoCount": 1,
+        "keepCount": 3,
+        "overlapCount": 4,
+        "hintCount": 63,
+        "stillLowContrastCount": 14
+      }
+    }
+  ],
+  "codecConformance": {
+    "encoder": "ffmpeg lavfi testsrc (libpng)",
+    "decoded": "480x320",
+    "decodeOk": true,
+    "convertOk": true,
+    "outputHints": 0
+  },
+  "artifacts": [
+    "examples/library-page.png",
+    "examples/library-page-dark.png",
+    "examples/library-page-map.png",
+    "examples/library-page-compare.png",
+    "examples/regions.json"
+  ]
+}

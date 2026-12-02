@@ -1,0 +1,97 @@
+{
+  "schema": "library-darkify/regions@1",
+  "version": 1,
+  "image": {
+    "name": "library-page-s1.png",
+    "width": 1000,
+    "height": 1400
+  },
+  "settings": {
+    "featherDefault": 12,
+    "localRadius": 3,
+    "boost": 0.55,
+    "gamma": 0.85
+  },
+  "regions": [
+    {
+      "id": "r-masthead",
+      "type": "keep",
+      "label": "顶部深蓝白字条",
+      "x": 56,
+      "y": 56,
+      "width": 888,
+      "height": 112,
+      "feather": 8
+    },
+    {
+      "id": "r-title",
+      "type": "text",
+      "label": "标题、正文与淡色小字",
+      "x": 56,
+      "y": 228,
+      "width": 888,
+      "height": 230,
+      "feather": 10
+    },
+    {
+      "id": "r-table",
+      "type": "text",
+      "label": "浅底表格",
+      "x": 56,
+      "y": 472,
+      "width": 888,
+      "height": 372,
+      "feather": 8
+    },
+    {
+      "id": "r-photo",
+      "type": "photo",
+      "label": "书库照片色块",
+      "x": 64,
+      "y": 900,
+      "width": 420,
+      "height": 360,
+      "feather": 10
+    },
+    {
+      "id": "r-caption",
+      "type": "text",
+      "label": "照片内说明文字",
+      "x": 110,
+      "y": 1220,
+      "width": 300,
+      "height": 44,
+      "feather": 6
+    },
+    {
+      "id": "r-banner",
+      "type": "keep",
+      "label": "青绿白字色块",
+      "x": 520,
+      "y": 900,
+      "width": 376,
+      "height": 120,
+      "feather": 8
+    },
+    {
+      "id": "r-righttext",
+      "type": "text",
+      "label": "右栏说明文字",
+      "x": 520,
+      "y": 900,
+      "width": 376,
+      "height": 360,
+      "feather": 10
+    },
+    {
+      "id": "r-stamp",
+      "type": "keep",
+      "label": "红色馆藏章",
+      "x": 372,
+      "y": 1176,
+      "width": 128,
+      "height": 88,
+      "feather": 6
+    }
+  ]
+}

@@ -1,10 +1,20 @@
 {
-  "name": "gsb2-canvas-scene-renderer",
+  "name": "gsb2-library-darkify",
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "description": "图书馆馆藏页深色预览本地 PNG 转换工具：区域标注、优先级合成、对比度增强、无 OCR、零运行时依赖",
   "scripts": {
     "test": "node --test",
+    "smoke:app": "node scripts/app-smoke.mjs",
+    "generate": "node scripts/generate-examples.mjs",
+    "verify": "node scripts/verify.mjs",
+    "convert": "node scripts/convert-cli.mjs",
+    "serve": "python3 -m http.server 4173",
     "demo": "python3 -m http.server 4173"
-  }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
 }

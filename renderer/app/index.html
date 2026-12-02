@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>馆藏页深色预览 · 本地 PNG 转换工具</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="18" rx="3" fill="#4f8cff"/>
+          <path d="M6 8h12M6 12h8M6 16h10" stroke="#eaf1ff" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1>馆藏页深色预览转换工具</h1>
+          <p>本地 PNG · 不做文字识别 · 区域标注可保存 · 坐标可回溯</p>
+        </div>
+      </div>
+      <div class="toolbar" role="toolbar" aria-label="文件与导出">
+        <button id="btn-open" class="btn primary">打开 PNG</button>
+        <button id="btn-sample" class="btn">生成示例图</button>
+        <span class="tb-sep"></span>
+        <button id="btn-import-regions" class="btn">导入区域 JSON</button>
+        <button id="btn-save-regions" class="btn">保存区域 JSON</button>
+        <span class="tb-sep"></span>
+        <button id="btn-export-png" class="btn accent" disabled>导出深色 PNG</button>
+        <button id="btn-export-map" class="btn" disabled>导出区域图</button>
+        <button id="btn-export-report" class="btn" disabled>导出报告</button>
+      </div>
+      <input type="file" id="file-image" accept="image/png,image/*" hidden>
+      <input type="file" id="file-regions" accept=".json,application/json" hidden>
+    </header>
+
+    <main class="layout">
+      <section class="workspace" aria-label="预览与区域图">
+        <div class="compare">
+          <section class="pane" data-pane="source">
+            <div class="pane-head">
+              <span class="pane-tag tag-source">原图</span>
+              <div class="zoom-group">
+                <button class="zoom-btn" data-zoom="out" title="缩小">−</button>
+                <span class="zoom-label" id="zoom-label-source">适应</span>
+                <button class="zoom-btn" data-zoom="in" title="放大">+</button>
+                <button class="zoom-btn text" data-zoom="fit">适应</button>
+                <button class="zoom-btn text" data-zoom="one">1:1</button>
+              </div>
+            </div>
+            <div class="stage" id="stage-source">
+              <div class="canvas-wrap" id="wrap-source">
+                <canvas class="base-canvas" id="canvas-source" width="800" height="600" aria-label="原图预览"></canvas>
+                <canvas class="overlay-canvas" id="overlay-source" width="800" height="600" aria-label="原图标注层"></canvas>
+              </div>
+              <div class="empty-state" id="empty-source">
+                <p>还没有打开图片</p>
+                <button class="btn primary" data-action="open">打开 PNG</button>
+                <button class="btn" data-action="sample">载入程序生成示例</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="pane" data-pane="output">
+            <div class="pane-head">
+              <span class="pane-tag tag-output">深色预览</span>
+              <div class="zoom-group">
+                <button class="zoom-btn" data-zoom="out" data-target="output">−</button>
+                <span class="zoom-label" id="zoom-label-output">适应</span>
+                <button class="zoom-btn" data-zoom="in" data-target="output">+</button>
+                <button class="zoom-btn text" data-zoom="fit" data-target="output">适应</button>
+                <button class="zoom-btn text" data-zoom="one" data-target="output">1:1</button>
+              </div>
+            </div>
+            <div class="stage" id="stage-output">
+              <div class="canvas-wrap" id="wrap-output">
+                <canvas class="base-canvas" id="canvas-output" width="800" height="600" aria-label="深色预览"></canvas>
+                <canvas class="overlay-canvas" id="overlay-output" width="800" height="600" aria-label="深色预览标注层"></canvas>
+              </div>
+              <div class="empty-state" id="empty-output"><p>转换结果将显示在这里</p></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="map-panel">
+          <div class="pane-head">
+            <span class="pane-tag tag-map">处理区域图</span>
+            <div class="map-options">
+              <label class="check"><input type="checkbox" id="toggle-regions" checked> 区域框</label>
+              <label class="check"><input type="checkbox" id="toggle-hints" checked> 低对比提示</label>
+              <label class="check"><input type="checkbox" id="toggle-crosshair" checked> 坐标十字</label>
+            </div>
+          </div>
+          <div class="map-stage" id="map-stage">
+            <canvas id="canvas-map" width="1000" height="1400" aria-label="处理区域图"></canvas>
+          </div>
+          <div class="map-legend" id="map-legend">
+            <span><i class="sw" style="background:#4f8cff"></i>文字区 TXT · 优先 1</span>
+            <span><i class="sw" style="background:#2fbf8f"></i>照片保护 PHO · 优先 2</span>
+            <span><i class="sw" style="background:#f0a93a"></i>不转换 KEEP · 优先 3</span>
+            <span><i class="sw hatch"></i>交叉重叠（取胜者）</span>
+            <span><i class="sw hint"></i>低对比瓦片</span>
+            <span class="rule">规则：KEEP &gt; PHO &gt; TXT；同级按标注顺序后者优先；边缘内羽化</span>
+          </div>
+        </section>
+
+        <div class="statusbar" id="statusbar" role="status" aria-live="polite">
+          <span id="status-coords">坐标：—</span>
+          <span id="status-color">像素：—</span>
+          <span id="status-owner">覆盖：—</span>
+          <span class="status-right" id="status-file">未载入图像</span>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>标注工具</h2>
+          <div class="tool-grid" role="group" aria-label="标注工具">
+            <button class="tool-btn active" data-tool="select"><b>选择 / 移动</b><kbd>V</kbd></button>
+            <button class="tool-btn tool-text" data-tool="text"><b>文字区</b><kbd>T · 优先1</kbd></button>
+            <button class="tool-btn tool-photo" data-tool="photo"><b>照片保护</b><kbd>P · 优先2</kbd></button>
+            <button class="tool-btn tool-keep" data-tool="keep"><b>不转换区</b><kbd>K · 优先3</kbd></button>
+          </div>
+          <label class="range-row">新区域羽化
+            <input type="range" id="setting-feather" min="0" max="40" step="1" value="8">
+            <output id="feather-value">8px</output>
+          </label>
+          <label class="range-row">文字对比增强
+            <input type="range" id="setting-boost" min="0" max="1" step="0.05" value="0.55">
+            <output id="boost-value">0.55</output>
+          </label>
+          <p class="note">在任一侧预览上拖拽即可框选；拖动已有区域可移动。文字区做深色化与对比度拉伸；照片/不转换区保留原像素。</p>
+        </section>
+
+        <section class="panel" id="editor-panel" hidden>
+          <h2>选中区域 <span class="editor-id" id="editor-id"></span></h2>
+          <div class="type-seg" id="editor-type">
+            <button type="button" data-type="text">文字区</button>
+            <button type="button" data-type="photo">照片</button>
+            <button type="button" data-type="keep">不转换</button>
+          </div>
+          <div class="num-grid">
+            <label>X<input type="number" id="reg-x" step="1"></label>
+            <label>Y<input type="number" id="reg-y" step="1"></label>
+            <label>宽<input type="number" id="reg-w" min="1" step="1"></label>
+            <label>高<input type="number" id="reg-h" min="1" step="1"></label>
+          </div>
+          <label class="range-row">羽化
+            <input type="range" id="reg-feather" min="0" max="60" step="1">
+            <output id="reg-feather-value"></output>
+          </label>
+          <label class="field-row">优先级数字（留空用类型默认）
+            <input type="number" id="reg-priority" min="0" max="99" step="1" placeholder="自动">
+          </label>
+          <label class="field-row">备注
+            <input type="text" id="reg-label" maxlength="40" placeholder="例如：目录表格 / 书库照片">
+          </label>
+          <div class="editor-actions">
+            <button class="btn danger" id="btn-delete-region">删除区域（Del）</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>区域列表 <span class="count-badge" id="region-count">0</span></h2>
+          <ul class="region-list" id="region-list"></ul>
+        </section>
+
+        <section class="panel">
+          <h2>低对比提示 <span class="count-badge warn" id="hint-count">0</span></h2>
+          <ul class="hint-list" id="hint-list"><li class="muted">载入并转换后，这里列出低对比瓦片与坐标</li></ul>
+        </section>
+
+        <section class="panel">
+          <h2>转换报告</h2>
+          <div class="report-grid" id="report-grid">
+            <div><span>图像</span><b id="rep-size">—</b></div>
+            <div><span>交叉组</span><b id="rep-overlaps">—</b></div>
+            <div><span>提示瓦片</span><b id="rep-hints">—</b></div>
+            <div><span>转换耗时</span><b id="rep-time">—</b></div>
+          </div>
+          <p class="note" id="report-priority"></p>
+        </section>
+      </aside>
+    </main>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
