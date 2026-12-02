@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>矢量路线样张生成器 — 昼夜色觉对照</title>
+    <style>
+      :root { color-scheme: light dark; font-family: ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 24px; background: #eceae4; color: #22262b; }
+      header { max-width: 1280px; margin: 0 auto 16px; }
+      h1 { margin: 0 0 6px; font-size: 21px; }
+      p.sub { margin: 0; color: #5b626b; font-size: 13.5px; }
+      .toolbar {
+        max-width: 1280px; margin: 0 auto 18px; display: flex; flex-wrap: wrap; gap: 18px;
+        align-items: flex-end; background: #fff; border: 1px solid #d8d4ca; border-radius: 12px; padding: 14px 18px;
+      }
+      .field { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: #555c65; }
+      select, button {
+        font: inherit; font-size: 13.5px; padding: 7px 10px; border: 1px solid #c4c0b6;
+        border-radius: 8px; background: #faf9f6; color: #22262b;
+      }
+      button { cursor: pointer; }
+      button:hover { background: #f0ede6; }
+      .toggle-group { display: flex; gap: 6px; }
+      .toggle-group button[aria-pressed="true"] { background: #234; color: #f4f1e8; border-color: #234; }
+      .stage { max-width: 1280px; margin: 0 auto; display: grid; gap: 18px; }
+      .panel-frame {
+        background: #fff; border: 1px solid #d8d4ca; border-radius: 12px; padding: 10px;
+        display: flex; justify-content: center; overflow: auto;
+      }
+      .panel-frame svg { max-width: 100%; height: auto; }
+      .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; }
+      .note { font-size: 12px; color: #7a7160; }
+      .issue-line { color: #b03a24; font-weight: 600; }
+      .summary { font-size: 13px; color: #444; }
+      code { background: #efece4; padding: 1px 5px; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>矢量路线样张生成器</h1>
+      <p class="sub">同一几何、线形与图例，在昼夜背景与色觉模拟间对照。颜色（含受保护颜色）从不被自动修改；区分度通过线形与标记冗余通道恢复，无法满足的交叉点保留为问题。</p>
+    </header>
+
+    <div class="toolbar">
+      <label class="field">样例数据
+        <select id="example"></select>
+      </label>
+      <div class="field">背景
+        <div class="toggle-group" id="theme">
+          <button data-value="day" aria-pressed="true">白天</button>
+          <button data-value="night" aria-pressed="false">夜间</button>
+        </div>
+      </div>
+      <label class="field">色觉模拟
+        <select id="vision"></select>
+      </label>
+      <label class="field">缩放级别
+        <select id="zoom"></select>
+      </label>
+      <label class="field">视图
+        <div class="toggle-group" id="view">
+          <button data-value="single" aria-pressed="true">单面板</button>
+          <button data-value="sheet" aria-pressed="false">全对照</button>
+          <button data-value="zoom" aria-pressed="false">缩放条</button>
+        </div>
+      </label>
+      <div class="field">导出
+        <div class="toggle-group">
+          <button id="export-svg">下载当前 SVG</button>
+          <button id="export-json">下载冲突清单 JSON</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="stage">
+      <div class="summary" id="summary"></div>
+      <div id="frame" class="panel-frame"></div>
+      <div class="note" id="issues"></div>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

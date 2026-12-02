@@ -1,0 +1,50 @@
+{
+  "name": "sample-protected-clash",
+  "description": "两条受保护路线共享走廊且线形清单被收紧，求解器无法在允许组合内区分时必须保留为问题，不得改色。",
+  "thresholds": { "deltaE": 8, "contrast": 3 },
+  "tolerances": { "sharedPoint": 0.75, "nearGap": 6, "minScreenGap": 3, "laneSpacing": 8 },
+  "allowedDashes": ["solid"],
+  "allowedMarkers": ["none", "circle"],
+  "routes": [
+    {
+      "id": "P1",
+      "label": "老线 A",
+      "color": "#b02a37",
+      "protected": true,
+      "styleLocked": true,
+      "style": { "dash": "solid", "marker": "circle" },
+      "points": [
+        { "x": 40, "y": 150 },
+        { "x": 300, "y": 150 },
+        { "x": 460, "y": 90 }
+      ]
+    },
+    {
+      "id": "P2",
+      "label": "老线 B",
+      "color": "#9f1239",
+      "protected": true,
+      "style": { "dash": "solid", "marker": "circle" },
+      "points": [
+        { "x": 40, "y": 150 },
+        { "x": 300, "y": 150 },
+        { "x": 460, "y": 220 }
+      ]
+    },
+    {
+      "id": "P3",
+      "label": "新线 C",
+      "color": "#2563eb",
+      "style": { "dash": "solid", "marker": "circle" },
+      "points": [
+        { "x": 200, "y": 40 },
+        { "x": 200, "y": 150 },
+        { "x": 200, "y": 280 }
+      ]
+    }
+  ],
+  "testZooms": [
+    { "label": "全图 100%", "scale": 1 },
+    { "label": "缩览 35%", "scale": 0.35 }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "name": "sample-shared-split",
+  "description": "共享路段后分流样例：蓝线与橙线共享一段东西向走廊后分别向北/向南分流，绿线在走廊中部点交叉。",
+  "thresholds": { "deltaE": 8, "contrast": 3 },
+  "tolerances": { "sharedPoint": 0.75, "nearGap": 6, "minScreenGap": 3, "laneSpacing": 8 },
+  "routes": [
+    {
+      "id": "R1",
+      "label": "1 号线",
+      "color": "#2563eb",
+      "protected": true,
+      "style": { "dash": "solid", "marker": "circle" },
+      "points": [
+        { "x": 40, "y": 160 },
+        { "x": 140, "y": 160 },
+        { "x": 320, "y": 160 },
+        { "x": 400, "y": 100 },
+        { "x": 470, "y": 100 }
+      ]
+    },
+    {
+      "id": "R2",
+      "label": "2 号线",
+      "color": "#ea7316",
+      "protected": true,
+      "style": { "dash": "solid", "marker": "circle" },
+      "points": [
+        { "x": 40, "y": 160 },
+        { "x": 140, "y": 160 },
+        { "x": 320, "y": 160 },
+        { "x": 400, "y": 230 },
+        { "x": 470, "y": 230 }
+      ]
+    },
+    {
+      "id": "R3",
+      "label": "3 号线",
+      "color": "#0f9d58",
+      "style": { "dash": "solid", "marker": "square" },
+      "points": [
+        { "x": 220, "y": 40 },
+        { "x": 220, "y": 160 },
+        { "x": 220, "y": 290 }
+      ]
+    },
+    {
+      "id": "R4",
+      "label": "4 号线",
+      "color": "#7b3fb2",
+      "style": { "dash": "dashed", "marker": "triangle" },
+      "points": [
+        { "x": 60, "y": 280 },
+        { "x": 140, "y": 220 },
+        { "x": 330, "y": 160 }
+      ]
+    }
+  ],
+  "testZooms": [
+    { "label": "全图 100%", "scale": 1 },
+    { "label": "缩览 60%", "scale": 0.6 },
+    { "label": "缩览 35%", "scale": 0.35 }
+  ]
+}

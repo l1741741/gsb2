@@ -1,0 +1,48 @@
+{
+  "name": "sample-near-parallel",
+  "description": "两条极相近但不共享几何的路线：几何间距约 4 单位，红色与深绿在红/绿色盲下会混淆，必须靠线形区分。",
+  "thresholds": { "deltaE": 8, "contrast": 3 },
+  "tolerances": { "sharedPoint": 0.75, "nearGap": 6, "minScreenGap": 3, "laneSpacing": 8 },
+  "routes": [
+    {
+      "id": "N1",
+      "label": "北线",
+      "color": "#d62728",
+      "style": { "dash": "solid", "marker": "circle" },
+      "points": [
+        { "x": 40, "y": 120 },
+        { "x": 160, "y": 118 },
+        { "x": 300, "y": 124 },
+        { "x": 460, "y": 120 }
+      ]
+    },
+    {
+      "id": "N2",
+      "label": "南线",
+      "color": "#1b9e44",
+      "style": { "dash": "solid", "marker": "circle" },
+      "points": [
+        { "x": 40, "y": 124 },
+        { "x": 160, "y": 122 },
+        { "x": 300, "y": 128 },
+        { "x": 460, "y": 124 }
+      ]
+    },
+    {
+      "id": "N3",
+      "label": "联络线",
+      "color": "#0077b6",
+      "style": { "dash": "dashDot", "marker": "diamond" },
+      "points": [
+        { "x": 250, "y": 40 },
+        { "x": 250, "y": 126 },
+        { "x": 250, "y": 260 }
+      ]
+    }
+  ],
+  "testZooms": [
+    { "label": "全图 100%", "scale": 1 },
+    { "label": "缩览 60%", "scale": 0.6 },
+    { "label": "缩览 35%", "scale": 0.35 }
+  ]
+}

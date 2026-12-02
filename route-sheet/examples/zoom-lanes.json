@@ -1,0 +1,55 @@
+{
+  "name": "sample-zoom-lanes",
+  "description": "四条路线长距离共享同一走廊，用于检查多车道在缩览级别是否合并；含一个 20% 极端缩览。",
+  "thresholds": { "deltaE": 8, "contrast": 3 },
+  "tolerances": { "sharedPoint": 0.75, "nearGap": 6, "minScreenGap": 3, "laneSpacing": 8 },
+  "routes": [
+    {
+      "id": "Z1",
+      "label": "快 1",
+      "color": "#2563eb",
+      "protected": true,
+      "style": { "dash": "solid", "marker": "circle" },
+      "points": [
+        { "x": 30, "y": 150 },
+        { "x": 470, "y": 150 }
+      ]
+    },
+    {
+      "id": "Z2",
+      "label": "快 2",
+      "color": "#ea7316",
+      "protected": true,
+      "style": { "dash": "dashed", "marker": "square" },
+      "points": [
+        { "x": 30, "y": 150 },
+        { "x": 470, "y": 150 }
+      ]
+    },
+    {
+      "id": "Z3",
+      "label": "区 3",
+      "color": "#0f9d58",
+      "style": { "dash": "dotted", "marker": "triangle" },
+      "points": [
+        { "x": 30, "y": 150 },
+        { "x": 470, "y": 150 }
+      ]
+    },
+    {
+      "id": "Z4",
+      "label": "夜 4",
+      "color": "#7b3fb2",
+      "style": { "dash": "dashDot", "marker": "diamond" },
+      "points": [
+        { "x": 30, "y": 150 },
+        { "x": 470, "y": 150 }
+      ]
+    }
+  ],
+  "testZooms": [
+    { "label": "全图 100%", "scale": 1 },
+    { "label": "缩览 35%", "scale": 0.35 },
+    { "label": "极端缩览 20%", "scale": 0.2 }
+  ]
+}
