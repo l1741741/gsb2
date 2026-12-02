@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>仓桥起重机 · 俯视回合练习</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>仓桥起重机 · 俯视回合练习</h1>
+      <div class="top-controls">
+        <label>关卡
+          <select id="level-select"></select>
+        </label>
+        <label>当前吊车
+          <select id="crane-select">
+            <option value="A">A 车（上轨）</option>
+            <option value="B">B 车（下轨）</option>
+          </select>
+        </label>
+        <span class="stat">回合 <b id="turn">0</b></span>
+        <span class="stat">选中 <b id="crane">A</b></span>
+        <span class="stat" id="replay-mode"></span>
+        <button id="btn-reset" type="button">重置关卡</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="board-panel">
+        <canvas id="board" width="980" height="300"></canvas>
+        <div id="conflict" class="conflict idle">选择一个动作查看预览；冲突原因会显示在这里。</div>
+      </section>
+
+      <aside class="side-panel">
+        <section class="controls">
+          <h2>单机指令 <small>（选中吊车）</small></h2>
+          <div class="btn-row">
+            <button id="btn-left" type="button">← 左移</button>
+            <button id="btn-right" type="button">右移 →</button>
+          </div>
+          <div class="btn-row">
+            <button id="btn-lift" type="button">↑ 起升/抓取</button>
+            <button id="btn-lower" type="button">↓ 下降/放下</button>
+          </div>
+          <div class="btn-row">
+            <button id="btn-handover" type="button">⇄ 交接给另一车</button>
+          </div>
+          <h2>双机指令 <small>（大件共同托举时）</small></h2>
+          <div class="btn-row">
+            <button id="btn-sync-left" type="button">⇇ 双机左移 (Q)</button>
+            <button id="btn-sync-right" type="button">双机右移 (E) ⇉</button>
+          </div>
+          <h2>流程</h2>
+          <div class="btn-row">
+            <button id="btn-execute" type="button" class="primary">执行预览（回车）</button>
+            <button id="btn-undo" type="button">撤销 (U)</button>
+          </div>
+          <p class="hint">
+            键盘：方向键移动/升降，H 交接，Q/E 双机同移，回车执行，U 或退格撤销。
+            所有规则先做无副作用预览；被拒绝的指令不消耗回合、不进入日志。
+          </p>
+        </section>
+
+        <section class="replay-panel">
+          <h2>动作日志与确定性回放</h2>
+          <textarea id="action-log" rows="10" spellcheck="false"
+            placeholder="每行一条 JSON 动作；可手动编辑后回放"></textarea>
+          <div class="btn-row">
+            <button id="btn-replay" type="button" class="primary">回放日志</button>
+          </div>
+          <div id="replay-status" class="replay-status"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="../dist/main.js"></script>
+</body>
+</html>

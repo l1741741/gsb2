@@ -1,0 +1,17 @@
+{
+  "name": "gsb2-crane-puzzle",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Top-down turn-based gantry-crane handover puzzle (TypeScript, zero runtime dependencies).",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.json && node --test dist/tests/*.test.js",
+    "demo": "npm run build && python3 -m http.server 4174"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}
