@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Coloured Point Slice Sampler</title>
+    <link rel="stylesheet" href="./slicer.css">
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>彩色点云 · 平面切片样张</h1>
+        <p class="sub">本地数据 · 给定厚度内的点分布与可见性 · 输出可反查源点</p>
+      </div>
+      <div class="dataset-bar">
+        <label class="file-button">
+          导入点数据
+          <input id="file" type="file" accept=".json,.csv,application/json,text/csv">
+        </label>
+        <button id="load-fixture" type="button">载入内置斜层样本</button>
+        <button id="shuffle" type="button" disabled>打乱输入排列</button>
+        <button id="export-png" type="button" disabled>导出 PNG</button>
+        <button id="export-report" type="button" disabled>导出报告</button>
+        <button id="export-csv" type="button" disabled>导出反查表</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="viewer-panels">
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>3D 点云与切片平面</h2>
+            <span class="hint">拖拽旋转 · 滚轮缩放</span>
+          </div>
+          <canvas id="cloud" width="560" height="480" aria-label="三维点云与切片平面视图"></canvas>
+          <div class="legend">
+            <span><i class="swatch inside"></i>切片内</span>
+            <span><i class="swatch outside"></i>切片外</span>
+            <span><i class="swatch plane"></i>切片平面</span>
+            <span><i class="swatch picked"></i>反查命中</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>切片样张</h2>
+            <span id="slice-size" class="hint">—</span>
+          </div>
+          <div class="slice-frame">
+            <canvas id="slice" width="560" height="480" aria-label="切片样张"></canvas>
+            <div id="slice-tip" class="tip" hidden></div>
+          </div>
+          <div class="axis-row">
+            <span id="axis-u">u: —</span>
+            <span id="axis-v">v: —</span>
+            <span id="axis-d">depth: —</span>
+          </div>
+          <div class="readout" id="readout">尚未载入数据。</div>
+        </div>
+      </section>
+
+      <section class="controls">
+        <fieldset>
+          <legend>切片平面</legend>
+          <div class="control-grid">
+            <label>原点 X <output data-for="origin-x"></output>
+              <input id="origin-x" type="range" min="-120" max="120" step="0.5" value="0" data-key="origin-x">
+              <input id="origin-x-num" type="number" step="0.5" value="0" data-key="origin-x-num">
+            </label>
+            <label>原点 Y <output data-for="origin-y"></output>
+              <input id="origin-y" type="range" min="-120" max="120" step="0.5" value="0" data-key="origin-y">
+              <input id="origin-y-num" type="number" step="0.5" value="0" data-key="origin-y-num">
+            </label>
+            <label>原点 Z <output data-for="origin-z"></output>
+              <input id="origin-z" type="range" min="-40" max="200" step="0.5" value="0" data-key="origin-z">
+              <input id="origin-z-num" type="number" step="0.5" value="0" data-key="origin-z-num">
+            </label>
+            <label>法向方位角 <output data-for="az"></output>
+              <input id="az" type="range" min="-180" max="180" step="1" value="90" data-key="az">
+              <input id="az-num" type="number" step="1" value="90" data-key="az-num">
+            </label>
+            <label>法向仰角 <output data-for="el"></output>
+              <input id="el" type="range" min="-90" max="90" step="1" value="90" data-key="el">
+              <input id="el-num" type="number" step="1" value="90" data-key="el-num">
+            </label>
+            <label>厚度 mm <output data-for="thickness"></output>
+              <input id="thickness" type="range" min="0.5" max="60" step="0.5" value="12" data-key="thickness">
+              <input id="thickness-num" type="number" min="0.01" step="0.5" value="12" data-key="thickness-num">
+            </label>
+            <label>栅格单元 mm <output data-for="cell"></output>
+              <input id="cell" type="range" min="1" max="20" step="0.5" value="6" data-key="cell">
+              <input id="cell-num" type="number" min="0.1" step="0.5" value="6" data-key="cell-num">
+            </label>
+            <label>像素放大
+              <select id="scale" data-key="scale">
+                <option value="1" selected>1×（与导出一致）</option>
+                <option value="2">2×</option>
+                <option value="3">3×</option>
+                <option value="4">4×</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>显示与边界</legend>
+          <div class="radio-row">
+            <label><input type="radio" name="display" value="nearest" checked data-key="display">最近点</label>
+            <label><input type="radio" name="display" value="count" data-key="display">数量积累</label>
+          </div>
+          <div class="radio-row">
+            <label><input type="radio" name="boundary" value="inclusive" checked data-key="boundary">边界纳入</label>
+            <label><input type="radio" name="boundary" value="exclusive" data-key="boundary">边界排除</label>
+          </div>
+          <label class="select-row">空白单元
+            <select id="empty" data-key="empty">
+              <option value="gap" selected>透明留空</option>
+              <option value="marker">浅色棋盘标记</option>
+            </select>
+          </label>
+          <p class="policy-note">
+            空白单元永远不会被画成黑色；反查会明确标注 <code>kind: empty</code>。
+            边界纳入 / 排除只影响 <code>|d| = 厚度/2</code> 的点，报告会逐一列出。
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>自检</legend>
+          <button id="run-checks" type="button" disabled>运行一致性自检</button>
+          <div id="checks" class="checks">载入数据后可运行。</div>
+        </fieldset>
+      </section>
+    </main>
+
+    <footer>
+      <span>全部在本地运行；不读取网络、不上传数据。</span>
+      <span>单位 mm · 平面坐标 u / v · 有符号深度 d</span>
+    </footer>
+
+    <script type="module" src="./slicer.js"></script>
+  </body>
+</html>

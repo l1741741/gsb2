@@ -1,10 +1,13 @@
 {
-  "name": "gsb2-canvas-scene-renderer",
+  "name": "gsb2-coloured-point-slice-sampler",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "demo": "python3 -m http.server 4173"
+    "demo": "python3 -m http.server 4173",
+    "fixtures": "node tools/generate-fixtures.mjs",
+    "fixtures:check": "node tools/generate-fixtures.mjs --check",
+    "slice": "node tools/slice-cli.mjs"
   }
 }
