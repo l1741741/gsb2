@@ -1,0 +1,8 @@
+id,name,start,end,pad_before,pad_after,cue,cue_at,cues,enabled
+P01,开场呼吸练习,00:00:08.000,00:00:12.500,1.5,1.0,beep,start,,true
+P02,站姿准备,00:00:40.000,00:00:43.000,0.8,1.2,tone:880:0.2,start,,true
+P03,相邻动作A,00:01:02.000,00:01:03.200,0.9,1.2,double,start,,true
+P04,相邻动作B,00:01:03.800,00:01:05.000,0.9,1.0,beep,start,,true
+P05,自定义提示音,00:02:10.000,00:02:12.000,0.6,0.8,cues/my_cue.wav,start,,true
+P06,片尾放松,00:14:50.000,00:14:56.000,1.0,2.0,high,end,"[{""id"":""P06-end"",""at"":""end"",""spec"":""beep""}]",true
+P07,暂不导出的一条,00:03:00.000,00:03:02.000,1.0,1.0,beep,start,,false

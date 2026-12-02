@@ -1,4 +1,0 @@
-# audiocutter 运行期产物（清单里的 output_dir 默认就叫 out）
-out/
-**/.cache/
-*.f32le
