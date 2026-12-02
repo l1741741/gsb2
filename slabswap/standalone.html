@@ -1,0 +1,2300 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>双层石板交换 · Slab Swap</title>
+    <style>
+:root {
+  color-scheme: dark;
+  --bg: #0a0e16;
+  --panel: #131a28;
+  --panel-2: #182234;
+  --line: #2b3a52;
+  --text: #e6edf6;
+  --muted: #93a4bb;
+  --gold: #facc15;
+  --violet: #8b5cf6;
+  --pink: #f472b6;
+  --cyan: #22d3ee;
+  --green: #22c55e;
+  --red: #ef4444;
+  --orange: #c2703d;
+  --radius: 12px;
+  font-family: ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+/* 作者样式里的 display:flex/grid 会盖过 UA 的 [hidden]，显式保证隐藏生效 */
+[hidden] { display: none !important; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 600px at 15% -10%, #1c2b46 0%, transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, #1a2f38 0%, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  width: min(1240px, calc(100vw - 28px));
+  margin: 0 auto;
+  padding: 22px 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.title-block h1 {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 30px);
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #fde68a, #f0abfc 55%, #7dd3fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle { margin: 6px 0 0; color: var(--muted); font-size: 14px; max-width: 640px; line-height: 1.6; }
+
+.level-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.level-tab {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform .12s ease, border-color .12s ease, color .12s ease, background .12s ease;
+}
+.level-tab:hover { color: var(--text); border-color: #46608a; transform: translateY(-1px); }
+.level-tab.is-active {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, .35);
+}
+
+.hud {
+  background: rgba(19, 26, 40, .72);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  backdrop-filter: blur(6px);
+}
+
+.hud-main { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.level-name { font-size: 17px; font-weight: 700; letter-spacing: 1px; }
+.turn-info { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.mode-badge {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #0b1020;
+  background: var(--pink);
+  border-radius: 999px;
+  padding: 3px 12px;
+  animation: pulse-badge 1.1s ease-in-out infinite;
+}
+@keyframes pulse-badge { 50% { opacity: .55; } }
+
+.hint { margin: 8px 0 0; font-size: 13.5px; line-height: 1.7; color: #b8c6da; }
+
+.message {
+  margin: 8px 0 0;
+  min-height: 1.5em;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--gold);
+}
+.message.is-error { color: #fca5a5; }
+.message.is-ok { color: #86efac; }
+
+.board-wrap {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #0d1422, #0b111d);
+  padding: 10px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .04);
+  overflow: hidden;
+}
+
+#board {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  touch-action: manipulation;
+}
+
+.victory-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(7, 11, 20, .72);
+  backdrop-filter: blur(3px);
+  border-radius: 16px;
+  z-index: 5;
+}
+.victory-card {
+  width: min(420px, calc(100% - 40px));
+  background: linear-gradient(160deg, #1d2942, #141c2e);
+  border: 1px solid #3b5278;
+  border-radius: 16px;
+  padding: 26px 26px 22px;
+  text-align: center;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .6);
+  animation: pop-in .28s cubic-bezier(.2, 1.4, .4, 1);
+}
+@keyframes pop-in { from { transform: scale(.86); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.victory-card h2 { margin: 0 0 8px; font-size: 26px; color: #fde68a; letter-spacing: 3px; }
+.victory-card p { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.victory-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform .1s ease, background .12s ease, border-color .12s ease, box-shadow .12s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button:hover { background: #22304a; border-color: #46608a; }
+button:active { transform: translateY(1px) scale(.99); }
+button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+button.primary {
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  border-color: rgba(196, 181, 253, .5);
+  box-shadow: 0 6px 16px rgba(124, 58, 237, .3);
+  font-weight: 700;
+}
+button.primary:hover { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+button.ghost { background: transparent; }
+button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 1px 6px;
+  margin-left: 4px;
+  color: #cbd8ea;
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.tool-sep { width: 1px; height: 24px; background: var(--line); margin: 0 4px; }
+
+.replay-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: rgba(244, 114, 182, .08);
+  border: 1px solid rgba(244, 114, 182, .35);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+}
+.replay-bar button { padding: 6px 12px; font-size: 13px; }
+.progress {
+  flex: 1 1 160px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .1);
+  overflow: hidden;
+  min-width: 120px;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f472b6, #a78bfa);
+  transition: width .18s linear;
+}
+.rp-text { font-size: 13px; color: #f9c7e4; font-variant-numeric: tabular-nums; min-width: 64px; }
+
+.touch-pad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 2px;
+}
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 54px);
+  grid-template-rows: repeat(2, 48px);
+  gap: 6px;
+}
+.dpad-btn { font-size: 16px; padding: 0; border-radius: 12px; }
+.dpad-up { grid-column: 2; grid-row: 1; }
+.dpad-left { grid-column: 1; grid-row: 2; }
+.dpad-down { grid-column: 2; grid-row: 2; }
+.dpad-right { grid-column: 3; grid-row: 2; }
+.swap-pad {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #fff;
+  background: radial-gradient(circle at 32% 30%, #a78bfa, #6d28d9 70%);
+  border: 1px solid rgba(221, 214, 254, .55);
+  box-shadow: 0 10px 24px rgba(109, 40, 217, .4);
+}
+.swap-pad:active { transform: scale(.94); }
+
+.help {
+  background: rgba(19, 26, 40, .55);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+.help h2 { margin: 0 0 10px; font-size: 15px; letter-spacing: 2px; color: #cdd9ec; }
+.help ul { margin: 0; padding-left: 20px; display: grid; gap: 7px; }
+.help li { font-size: 13.5px; line-height: 1.75; color: #aebcd2; }
+.help b { color: #e6edf6; }
+
+.legend { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; }
+.swatch {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+  margin-right: 6px;
+  border: 1px solid rgba(255, 255, 255, .18);
+}
+.swatch-wall-top { background: linear-gradient(135deg, #8b93a7, #5b6478); }
+.swatch-wall-bottom { background: linear-gradient(135deg, #5d7d8c, #3c5866); }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin: 0 4px; vertical-align: -1px; }
+.dot-station { background: var(--violet); box-shadow: 0 0 8px rgba(139, 92, 246, .8); }
+
+.footer { text-align: center; color: #5f718c; font-size: 12.5px; line-height: 1.8; }
+.footer code { background: rgba(255, 255, 255, .07); padding: 1px 6px; border-radius: 5px; color: #a9bcd6; }
+
+@media (max-width: 720px) {
+  .app { width: calc(100vw - 16px); padding-top: 14px; gap: 10px; }
+  .topbar { align-items: stretch; }
+  .level-tabs { width: 100%; }
+  .level-tab { flex: 1; padding: 8px 10px; font-size: 13px; }
+  .board-wrap { padding: 6px; }
+  .toolbar button { padding: 8px 12px; font-size: 13px; }
+  kbd { display: none; }
+  .dpad { grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(2, 44px); }
+  .swap-pad { width: 72px; height: 72px; }
+}
+
+@media (pointer: fine) and (min-width: 721px) {
+  .touch-pad { opacity: .92; }
+}
+
+</style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="title-block">
+          <h1>双层石板交换</h1>
+          <p class="subtitle">站在交换格上，把窗口里的角色与箱子换到另一层，拼出一条到出口的路。</p>
+        </div>
+        <nav class="level-tabs" aria-label="关卡选择">
+          <button class="level-tab is-active" data-level="0" type="button">第一关 · 双窗接力</button>
+          <button class="level-tab" data-level="1" type="button">第二关 · 隔层守重</button>
+        </nav>
+      </header>
+
+      <section class="hud" aria-live="polite">
+        <div class="hud-main">
+          <span id="level-name" class="level-name"></span>
+          <span id="turn-info" class="turn-info"></span>
+          <span id="mode-badge" class="mode-badge" hidden>回放中</span>
+        </div>
+        <p id="level-hint" class="hint"></p>
+        <p id="message" class="message" role="status"></p>
+      </section>
+
+      <main class="board-wrap">
+        <canvas id="board" aria-label="双层棋盘：左为表层，右为下层"></canvas>
+
+        <div id="victory" class="victory-overlay" hidden>
+          <div class="victory-card" role="dialog" aria-modal="true" aria-label="过关">
+            <h2 id="victory-title">过关！</h2>
+            <p id="victory-stats"></p>
+            <div class="victory-actions">
+              <button id="btn-victory-replay" type="button">查看本局回放</button>
+              <button id="btn-victory-next" class="primary" type="button">下一关</button>
+              <button id="btn-victory-retry" type="button">重玩本关</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <section id="replay-bar" class="replay-bar" hidden>
+        <button id="rp-play" type="button">暂停</button>
+        <button id="rp-step" type="button">单步</button>
+        <button id="rp-restart" type="button">从头</button>
+        <div class="progress" aria-hidden="true"><div id="rp-progress-fill" class="progress-fill"></div></div>
+        <span id="rp-progress-text" class="rp-text">0/0</span>
+        <button id="rp-exit" class="ghost" type="button">退出回放</button>
+      </section>
+
+      <section class="toolbar" aria-label="操作">
+        <button id="btn-undo" type="button" title="撤销上一回合（Z / Ctrl+Z）">↩ 撤销 <kbd>Z</kbd></button>
+        <button id="btn-swap" class="primary" type="button" title="站在交换格上交换窗口（空格）">⇄ 交换窗口 <kbd>Space</kbd></button>
+        <button id="btn-reset" type="button" title="重开本关（N）">↻ 重开 <kbd>N</kbd></button>
+        <span class="tool-sep"></span>
+        <button id="btn-replay" type="button" title="逐步回放当前行动序列（R）">▶ 回放本局 <kbd>R</kbd></button>
+        <button id="btn-export" type="button">导出回放</button>
+        <button id="btn-import" type="button">导入回放</button>
+        <input id="replay-file" type="file" accept=".json,application/json" hidden>
+      </section>
+
+      <section class="touch-pad" aria-label="方向控制">
+        <div class="dpad">
+          <button class="dpad-btn dpad-up" data-dir="up" type="button" aria-label="向上">▲</button>
+          <button class="dpad-btn dpad-left" data-dir="left" type="button" aria-label="向左">◀</button>
+          <button class="dpad-btn dpad-down" data-dir="down" type="button" aria-label="向下">▼</button>
+          <button class="dpad-btn dpad-right" data-dir="right" type="button" aria-label="向右">▶</button>
+        </div>
+        <button id="btn-swap-touch" class="swap-pad" type="button" aria-label="交换窗口">交换</button>
+      </section>
+
+      <section class="help">
+        <h2>规则与操作</h2>
+        <ul>
+          <li><b>移动</b>：方向键或 WASD（也可点屏幕方向键）；走向箱子即可同层推动，箱子被墙/门/其他箱子挡住时整步不动。</li>
+          <li><b>交换</b>：站在紫色 <span class="dot dot-station"></span> 交换格上按空格。关卡为每个交换格定义了粉色矩形窗口；交换时窗口内的角色与箱子整体翻到另一层，<b>坐标和相互位置不变</b>。</li>
+          <li><b>原子性</b>：交换后若有任何实体会撞进墙或落进关闭的门，整个交换取消，局面与回合都不变，并提示冲突位置。</li>
+          <li><b>机关与门</b>：青色圆环是压力机关，红/绿门由同字母机关控制；门的开合只看<b>同一层同一格</b>上是否有角色或箱子。第二关的机关在下层，压住它的箱子必须留在下层。</li>
+          <li><b>撤销与回放</b>：Z 撤销到任意上一回合（包括交换前），撤销后走新路线会自动截断旧分支；R 按固定节拍复演当前指令序列，导出/导入的 JSON 回放与引擎逐拍校验，不会走出另一局。</li>
+          <li>进度会自动保存在本浏览器（localStorage）；游戏纯本地运行，不请求任何网络资源，断网可玩。</li>
+        </ul>
+        <div class="legend">
+          <span><i class="swatch" style="background:#facc15"></i>角色</span>
+          <span><i class="swatch" style="background:#c2703d"></i>箱子</span>
+          <span><i class="swatch" style="background:#8b5cf6"></i>交换格</span>
+          <span><i class="swatch" style="background:#22d3ee"></i>压力机关</span>
+          <span><i class="swatch" style="background:#ef4444"></i>关闭的门</span>
+          <span><i class="swatch" style="background:#22c55e"></i>开启的门 / 出口</span>
+          <span><i class="swatch" style="background:#f472b6"></i>交换窗口</span>
+          <span><i class="swatch swatch-wall-top"></i>表层墙</span>
+          <span><i class="swatch swatch-wall-bottom"></i>下层墙</span>
+        </div>
+      </section>
+
+      <footer class="footer">
+        双层石板交换 · 原生 JavaScript + Canvas 2D · 零第三方依赖 · 规则测试 <code>npm test</code>（33 项）
+      </footer>
+    </div>
+
+    <script type="module">
+/* ===== src/levels.js ===== */
+// 两道原创关卡数据。
+//
+// 每关两张等大字符地图：layers[0] = 表层 TOP，layers[1] = 下层 BOTTOM。
+// 图例：
+//   #  墙（固定在所属层，交换不移动墙）     .  地板
+//   P  角色起点（所在地图层即初始层）       B  可推箱子（所在地图层即初始层）
+//   S  交换格（站上后按空格，交换其绑定窗口） X  出口
+//   a-e 压力机关（固定装置，锚定所属层）     A-E 门（与同字母机关配对，可跨层）
+//
+// windows 是共享坐标下的矩形窗口列表；解析器校验每个 S 恰好落在一个窗口内。
+// 两道关卡都由 src/solver.js 的 BFS 自动求解验证，并在 tests/levels.test.js 中
+// 用固定操作序列复演通关。
+
+const LEVELS = [
+  {
+    id: 'level-1-relay',
+    name: '第一关 · 双窗接力',
+    hint: '表层被一道纵墙切成左右两半，出口在右半区。站上左侧紫色交换格按空格，'
+      + '把自己换到下层；下层绕到右侧的交换格再换回来，就能接上出口的路。',
+    windows: [
+      { x: 1, y: 2, w: 4, h: 3 }, // 绑定表层 S(2,3)
+      { x: 5, y: 4, w: 4, h: 3 }, // 绑定下层 S(7,5)
+    ],
+    layers: [
+      // 表层：x=5 纵墙 y1..y6 把地图分成左右两室，S 在左室，X 在右室 (8,6)
+      [
+        '##########',
+        '#P...#...#',
+        '#....#...#',
+        '#.S..#...#',
+        '#....#...#',
+        '#....#...#',
+        '#....#..X#',
+        '##########',
+      ],
+      // 下层：基本通畅，点缀两组墙块；落点 (2,3) 与回程交换格 (7,5) 都是地板
+      [
+        '##########',
+        '#........#',
+        '#..##....#',
+        '#........#',
+        '#....##..#',
+        '#......S.#',
+        '#........#',
+        '##########',
+      ],
+    ],
+  },
+  {
+    id: 'level-2-weight',
+    name: '第二关 · 隔层守重',
+    hint: '表层唯一的通道被门 A 封住，门由下层的机关 a 控制。先从左侧交换格下到下层，'
+      + '把箱子推上机关 a 压住它；再到下层右下角的交换格回到表层，穿门抵达出口。'
+      + '注意：回程窗口盖不到机关上的箱子，箱子会永远留在下层替你看门。',
+    windows: [
+      { x: 1, y: 5, w: 3, h: 2 }, // 绑定表层 S(2,6)
+      { x: 3, y: 6, w: 3, h: 3 }, // 绑定下层 S(4,7)；不含机关 (5,4) 上的箱子
+    ],
+    layers: [
+      // 表层：x=6 纵墙 y1..y7，仅在 (6,4) 处是门 A；P 在左室 (1,1)，X 在右室 (10,6)
+      [
+        '############',
+        '#P....#....#',
+        '#.....#....#',
+        '#.....#....#',
+        '#.....A....#',
+        '#.....#....#',
+        '#.S...#...X#',
+        '#.....#....#',
+        '############',
+      ],
+      // 下层：箱子 B(2,2)，机关 a(5,4)，回程交换格 S(4,7)；右侧有装饰墙块
+      [
+        '############',
+        '#..........#',
+        '#.B........#',
+        '#......##..#',
+        '#....a.....#',
+        '#......##..#',
+        '#..........#',
+        '#...S......#',
+        '############',
+      ],
+    ],
+  },
+];
+
+const LEVEL_BY_ID = new Map(LEVELS.map((level) => [level.id, level]));
+
+/* ===== src/engine.js ===== */
+// 双层石板交换 —— 纯规则引擎（不依赖 DOM / Canvas，Node 测试与浏览器界面共用）。
+//
+// 世界模型（题面五条要求对应的规则约定）：
+// 1. 关卡由两张等大的字符地图描述上/下两层，并用 windows 声明允许交换的矩形窗口；
+//    每个交换格 S 必须恰好落在一个窗口内。交换时坐标 (x,y) 不变、窗口内实体的
+//    相对位置（局部形状）不变，只改变实体所属的层。
+// 2. 角色 player、箱子 box 每回合都带着明确的 layer（TOP=0 表层 / BOTTOM=1 下层）；
+//    墙 # 是固定在所属层的地形，永不随交换移动。交换是一次事务：先在候选状态上
+//    做完整校验，只要有任何实体换层后落进墙里或关闭的门里，就返回失败且不产生
+//    新状态——整个操作不会部分生效。
+// 3. 压力机关 a-e 与门 A-E 按字母配对，二者可以分属不同层。门的开合是纯派生量：
+//    对应机关被「同一层、同一格」上的角色或箱子压住才开；两层实际占用如何，
+//    门就如何，占用消失立即关闭。
+// 4. 会话层（session.js）在每个成功动作前保存完整快照并记录指令；撤销同时回退
+//    快照与指令日志，被放弃的分支会被截断，回放只从初始状态严格复演当前日志。
+//
+// 所有规则函数都是纯函数：plan* 只返回候选 next 状态或失败结果，绝不修改传入状态。
+
+const TOP = 0;
+const BOTTOM = 1;
+const LAYER_NAMES = Object.freeze({ [TOP]: '表层', [BOTTOM]: '下层' });
+
+const DIRS = Object.freeze({
+  up: Object.freeze({ x: 0, y: -1 }),
+  down: Object.freeze({ x: 0, y: 1 }),
+  left: Object.freeze({ x: -1, y: 0 }),
+  right: Object.freeze({ x: 1, y: 0 }),
+});
+
+const PLATE_IDS = ['a', 'b', 'c', 'd', 'e'];
+const DOOR_RE = /^[A-E]$/;
+
+class LevelFormatError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'LevelFormatError';
+  }
+}
+
+function isCompiledLevel(level) {
+  return level && typeof level === 'object' && Array.isArray(level.walls) && Array.isArray(level.windows);
+}
+
+function assertIntegerInRange(value, name, min, max) {
+  if (!Number.isInteger(value)) throw new LevelFormatError(`${name} 必须是整数`);
+  if (value < min || value > max) throw new LevelFormatError(`${name}=${value} 超出范围 [${min}, ${max}]`);
+}
+
+/**
+ * 把关卡定义（字符地图 + 窗口）解析成带索引的编译关卡，并做完整性校验。
+ * 接受已编译关卡（原样返回），方便会话/回放重复构造。
+ */
+function parseLevel(def) {
+  if (isCompiledLevel(def)) return def;
+  if (!def || typeof def !== 'object') throw new LevelFormatError('关卡定义必须是对象');
+  const rawLayers = def.layers;
+  if (!Array.isArray(rawLayers) || rawLayers.length !== 2) {
+    throw new LevelFormatError('关卡必须恰好包含两层地图 layers: [表层, 下层]');
+  }
+  if (!Array.isArray(rawLayers[0]) || rawLayers[0].length === 0) {
+    throw new LevelFormatError('表层地图不能为空');
+  }
+  const height = rawLayers[0].length;
+  const width = rawLayers[0][0].length;
+  if (width < 3) throw new LevelFormatError('地图宽度至少为 3');
+
+  for (const [layerIndex, rows] of rawLayers.entries()) {
+    if (!Array.isArray(rows) || rows.length !== height) {
+      throw new LevelFormatError(`第 ${layerIndex} 层地图行数与表层不一致`);
+    }
+    rows.forEach((row, y) => {
+      if (typeof row !== 'string' || row.length !== width) {
+        throw new LevelFormatError(`第 ${layerIndex} 层第 ${y} 行必须是长度 ${width} 的字符串`);
+      }
+    });
+  }
+
+  const windows = (def.windows ?? []).map((raw, id) => {
+    if (!raw || typeof raw !== 'object') throw new LevelFormatError(`窗口 ${id} 定义无效`);
+    for (const key of ['x', 'y', 'w', 'h']) {
+      if (!Number.isInteger(raw[key])) throw new LevelFormatError(`窗口 ${id} 的 ${key} 必须是整数`);
+    }
+    const w = { id, x: raw.x, y: raw.y, w: raw.w, h: raw.h };
+    if (w.w < 1 || w.h < 1) throw new LevelFormatError(`窗口 ${id} 的宽高必须为正`);
+    assertIntegerInRange(w.x, `窗口 ${id}.x`, 0, width - 1);
+    assertIntegerInRange(w.y, `窗口 ${id}.y`, 0, height - 1);
+    if (w.x + w.w > width || w.y + w.h > height) {
+      throw new LevelFormatError(`窗口 ${id} 超出地图边界`);
+    }
+    return w;
+  });
+  if (windows.length === 0) throw new LevelFormatError('每关至少定义一个交换窗口');
+
+  const walls = [new Uint8Array(width * height), new Uint8Array(width * height)];
+  const stations = [];
+  const plates = [];
+  const doors = [];
+  const exits = [];
+  const boxStarts = [];
+  let playerStart = null;
+  let boxSeq = 0;
+
+  for (let layer = TOP; layer <= BOTTOM; layer += 1) {
+    for (let y = 0; y < height; y += 1) {
+      const row = rawLayers[layer][y];
+      for (let x = 0; x < width; x += 1) {
+        const ch = row[x];
+        if (ch === '.' || ch === ' ') continue;
+        if (ch === '#') {
+          walls[layer][y * width + x] = 1;
+        } else if (ch === 'P') {
+          if (playerStart) throw new LevelFormatError('每关只能有一个角色起点 P');
+          playerStart = { x, y, layer };
+        } else if (ch === 'B') {
+          boxStarts.push({ id: `box-${boxSeq++}`, x, y, layer });
+        } else if (ch === 'S') {
+          stations.push({ id: `station-${stations.length}`, x, y, layer, windowId: -1 });
+        } else if (ch === 'X') {
+          exits.push({ x, y, layer });
+        } else if (PLATE_IDS.includes(ch)) {
+          plates.push({ id: ch, x, y, layer });
+        } else if (DOOR_RE.test(ch)) {
+          doors.push({ id: ch.toLowerCase(), x, y, layer });
+        } else {
+          throw new LevelFormatError(`未知地图字符 "${ch}"（第 ${layer} 层 ${x},${y}）`);
+        }
+      }
+    }
+  }
+
+  if (!playerStart) throw new LevelFormatError('关卡缺少角色起点 P');
+  if (exits.length === 0) throw new LevelFormatError('关卡缺少出口 X');
+  if (stations.length === 0) throw new LevelFormatError('关卡缺少交换格 S');
+
+  const insideWindow = (w, x, y) => x >= w.x && x < w.x + w.w && y >= w.y && y < w.y + w.h;
+  for (const station of stations) {
+    const hits = windows.filter((w) => insideWindow(w, station.x, station.y));
+    if (hits.length !== 1) {
+      throw new LevelFormatError(
+        `交换格 S(${station.x},${station.y},${LAYER_NAMES[station.layer]}) 必须恰好落在一个窗口内（当前命中 ${hits.length} 个）`,
+      );
+    }
+    station.windowId = hits[0].id;
+  }
+
+  const plateIds = new Set(plates.map((p) => p.id));
+  for (const door of doors) {
+    if (!plateIds.has(door.id)) {
+      throw new LevelFormatError(`门 ${door.id.toUpperCase()} 缺少配对的压力机关 ${door.id}`);
+    }
+  }
+  for (const plate of plates) {
+    if (!doors.some((d) => d.id === plate.id)) {
+      throw new LevelFormatError(`压力机关 ${plate.id} 缺少配对的门 ${plate.id.toUpperCase()}`);
+    }
+  }
+
+  return {
+    id: def.id ?? `level-${def.name ?? 'custom'}`,
+    name: def.name ?? '未命名关卡',
+    hint: def.hint ?? '',
+    width,
+    height,
+    windows,
+    walls,
+    stations,
+    plates,
+    doors,
+    exits,
+    playerStart,
+    boxStarts,
+  };
+}
+
+function createInitialState(levelDef) {
+  const level = parseLevel(levelDef);
+  return {
+    turn: 0,
+    player: { ...level.playerStart },
+    boxes: level.boxStarts.map((b) => ({ ...b })),
+  };
+}
+
+function cloneState(state) {
+  return structuredClone(state);
+}
+
+// --- 坐标 / 装置查询 ---------------------------------------------------------
+
+function inBounds(level, x, y) {
+  return x >= 0 && y >= 0 && x < level.width && y < level.height;
+}
+
+function wallAt(level, layer, x, y) {
+  if (!inBounds(level, x, y)) return true;
+  return level.walls[layer][y * level.width + x] === 1;
+}
+
+function stationAt(level, layer, x, y) {
+  return level.stations.find((s) => s.layer === layer && s.x === x && s.y === y) ?? null;
+}
+
+function doorAt(level, layer, x, y) {
+  return level.doors.find((d) => d.layer === layer && d.x === x && d.y === y) ?? null;
+}
+
+function plateAt(level, layer, x, y) {
+  return level.plates.find((p) => p.layer === layer && p.x === x && p.y === y) ?? null;
+}
+
+function exitAt(level, layer, x, y) {
+  return level.exits.some((e) => e.layer === layer && e.x === x && e.y === y);
+}
+
+function boxAtLayerCell(state, layer, x, y, exceptId = null) {
+  return state.boxes.find((b) => b.layer === layer && b.x === x && b.y === y && b.id !== exceptId) ?? null;
+}
+
+/**
+ * 机关是否被压住，以及被谁压住。判定严格要求同层同格：
+ * 坐标相同但在另一层的角色/箱子不算占用——这是跨层门状态的核心。
+ */
+function platePressed(level, state, plate) {
+  const p = state.player;
+  if (p.layer === plate.layer && p.x === plate.x && p.y === plate.y) {
+    return { pressed: true, by: 'player' };
+  }
+  const box = state.boxes.find(
+    (b) => b.layer === plate.layer && b.x === plate.x && b.y === plate.y,
+  );
+  if (box) return { pressed: true, by: box.id };
+  return { pressed: false, by: null };
+}
+
+function doorIsOpen(level, state, door) {
+  const plate = level.plates.find((p) => p.id === door.id);
+  if (!plate) return false;
+  return platePressed(level, state, plate).pressed;
+}
+
+/** 一次性推导全部机关/门状态，供界面渲染与测试断言。 */
+function deriveMechanisms(level, state) {
+  const plates = level.plates.map((plate) => ({
+    ...plate,
+    ...platePressed(level, state, plate),
+  }));
+  const doors = level.doors.map((door) => ({
+    ...door,
+    open: doorIsOpen(level, state, door),
+  }));
+  return { plates, doors };
+}
+
+function isWon(levelDef, state) {
+  const level = parseLevel(levelDef);
+  const p = state.player;
+  return exitAt(level, p.layer, p.x, p.y);
+}
+
+function stateFingerprint(state) {
+  // turn 也纳入指纹：回放逐步比对时可以发现回合数分歧。
+  return JSON.stringify({ turn: state.turn, player: state.player, boxes: state.boxes });
+}
+
+// --- 动作规划（纯函数） ------------------------------------------------------
+
+function failure(reason, extra = {}) {
+  return { ok: false, reason, ...extra };
+}
+
+/**
+ * 移动一回合：角色朝方向走一格；目标格有同层箱子时尝试推箱。
+ * 任何一环被挡住则整步失败（角色与箱子都不动），失败不消耗回合。
+ */
+function planMove(levelDef, state, dirName) {
+  const level = parseLevel(levelDef);
+  const dir = DIRS[dirName];
+  if (!dir) return failure('bad-direction', { dir: dirName });
+
+  const player = state.player;
+  const tx = player.x + dir.x;
+  const ty = player.y + dir.y;
+
+  if (wallAt(level, player.layer, tx, ty)) return failure('blocked-wall', { at: { x: tx, y: ty, layer: player.layer } });
+  const targetDoor = doorAt(level, player.layer, tx, ty);
+  if (targetDoor && !doorIsOpen(level, state, targetDoor)) {
+    return failure('blocked-door', { doorId: targetDoor.id, at: { x: tx, y: ty, layer: player.layer } });
+  }
+
+  const pushedBox = boxAtLayerCell(state, player.layer, tx, ty);
+  let boxes = state.boxes;
+  if (pushedBox) {
+    const bx = tx + dir.x;
+    const by = ty + dir.y;
+    if (wallAt(level, pushedBox.layer, bx, by)) {
+      return failure('box-blocked-wall', { boxId: pushedBox.id, at: { x: bx, y: by, layer: pushedBox.layer } });
+    }
+    const boxDoor = doorAt(level, pushedBox.layer, bx, by);
+    if (boxDoor && !doorIsOpen(level, state, boxDoor)) {
+      return failure('box-blocked-door', { doorId: boxDoor.id, at: { x: bx, y: by, layer: pushedBox.layer } });
+    }
+    if (boxAtLayerCell(state, pushedBox.layer, bx, by, pushedBox.id)) {
+      return failure('box-blocked-box', { boxId: pushedBox.id, at: { x: bx, y: by, layer: pushedBox.layer } });
+    }
+    boxes = state.boxes.map((b) => (b.id === pushedBox.id ? { ...b, x: bx, y: by } : b));
+  }
+
+  return {
+    ok: true,
+    action: { type: 'move', dir: dirName },
+    state: {
+      turn: state.turn + 1,
+      player: { ...player, x: tx, y: ty },
+      boxes,
+    },
+    pushedBoxId: pushedBox?.id ?? null,
+  };
+}
+
+function rectangleContains(win, x, y) {
+  return x >= win.x && x < win.x + win.w && y >= win.y && y < win.y + win.h;
+}
+
+/**
+ * 交换一回合：角色必须站在所属层的交换格上，该格绑定唯一窗口。
+ * 窗口坐标范围内的所有实体（角色与箱子）整体翻转层号、坐标不变；
+ * 随后对候选状态做原子校验：任一实体落点是墙或关闭的门 => 整步失败。
+ */
+function planSwap(levelDef, state) {
+  const level = parseLevel(levelDef);
+  const player = state.player;
+  const station = stationAt(level, player.layer, player.x, player.y);
+  if (!station) return failure('no-station');
+  const win = level.windows[station.windowId];
+  if (!win) return failure('bad-window', { windowId: station.windowId });
+
+  const flipEntity = (entity) => (
+    rectangleContains(win, entity.x, entity.y)
+      ? { ...entity, layer: entity.layer === TOP ? BOTTOM : TOP }
+      : { ...entity }
+  );
+
+  const nextPlayer = flipEntity(player);
+  const nextBoxes = state.boxes.map(flipEntity);
+  const nextState = { turn: state.turn + 1, player: nextPlayer, boxes: nextBoxes };
+
+  // 原子校验：把所有落点冲突收集起来（用于界面提示与测试断言），
+  // 只要存在一个冲突就拒绝整个事务。
+  const conflicts = [];
+  const candidates = [
+    { kind: 'player', id: 'player', entity: nextPlayer },
+    ...nextBoxes.map((b) => ({ kind: 'box', id: b.id, entity: b })),
+  ];
+  for (const { kind, id, entity } of candidates) {
+    if (wallAt(level, entity.layer, entity.x, entity.y)) {
+      conflicts.push({ kind, id, reason: 'wall', x: entity.x, y: entity.y, layer: entity.layer });
+      continue;
+    }
+    const door = doorAt(level, entity.layer, entity.x, entity.y);
+    if (door && !doorIsOpen(level, nextState, door)) {
+      conflicts.push({ kind, id, reason: 'door', doorId: door.id, x: entity.x, y: entity.y, layer: entity.layer });
+    }
+  }
+  if (conflicts.length > 0) {
+    return failure('swap-conflict', { conflicts, windowId: win.id });
+  }
+
+  const flippedIds = [];
+  if (rectangleContains(win, player.x, player.y)) flippedIds.push('player');
+  for (const b of state.boxes) {
+    if (rectangleContains(win, b.x, b.y)) flippedIds.push(b.id);
+  }
+
+  return {
+    ok: true,
+    action: { type: 'swap' },
+    state: nextState,
+    windowId: win.id,
+    flippedIds,
+  };
+}
+
+/** 统一动作入口。action 形如 {type:'move', dir:'up'} 或 {type:'swap'}。 */
+function planAction(levelDef, state, action) {
+  if (!action || typeof action !== 'object') return failure('bad-action');
+  if (action.type === 'move') return planMove(levelDef, state, action.dir);
+  if (action.type === 'swap') return planSwap(levelDef, state);
+  return failure('unknown-action', { actionType: action.type });
+}
+
+/** 把指令归一化为可序列化、可回放的规范形式。 */
+function normalizeCommand(action) {
+  if (!action || typeof action !== 'object') throw new Error('指令必须是对象');
+  if (action.type === 'move') {
+    if (!DIRS[action.dir]) throw new Error(`未知方向: ${String(action.dir)}`);
+    return { type: 'move', dir: action.dir };
+  }
+  if (action.type === 'swap') return { type: 'swap' };
+  throw new Error(`未知指令类型: ${String(action.type)}`);
+}
+
+/* ===== src/session.js ===== */
+// 会话层：持有当前状态、成功动作前的完整快照栈与已提交指令序列。
+// 撤销 = 恢复上一个成功指令之前的完整快照，并从指令日志末尾移除该指令；
+// 因此撤销后再走的新指令会替换被放弃的分支，回放日志永远对应当前这条时间线。
+// 非法指令不产生快照、不入日志、不推进回合。
+
+
+class GameSession {
+  /**
+   * @param {object} levelDef 关卡定义或已编译关卡
+   * @param {{ commands?: object[] }} [options] 可选：从指令日志恢复（用于回放/
+   *   本地存档/导入回放）；恢复过程同样建立快照栈，恢复后仍可逐步撤销。
+   */
+  constructor(levelDef, options = {}) {
+    this.level = parseLevel(levelDef);
+    this.state = createInitialState(this.level);
+    /** @type {{ state: object, command: object }[]} */
+    this.history = [];
+    /** @type {object[]} 规范指令序列，即回放脚本 */
+    this.commands = [];
+
+    if (Array.isArray(options.commands)) {
+      for (const command of options.commands) {
+        const outcome = this.apply(command);
+        if (!outcome.ok) {
+          throw new Error(
+            `恢复指令日志在第 ${this.commands.length} 条失败：${outcome.reason}`,
+          );
+        }
+      }
+    }
+  }
+
+  /** 执行一条指令；成功返回 { ok:true }，失败返回引擎的失败结果且会话不变。 */
+  apply(action) {
+    let command;
+    try {
+      command = normalizeCommand(action);
+    } catch (error) {
+      return { ok: false, reason: 'bad-command', message: error.message };
+    }
+    const result = planAction(this.level, this.state, command);
+    if (!result.ok) return result;
+
+    this.history.push({ state: cloneState(this.state), command });
+    this.commands.push(command);
+    this.state = result.state;
+    return { ok: true, result };
+  }
+
+  /** 撤销最近一次成功动作；没有可撤销内容时返回 false。 */
+  undo() {
+    const entry = this.history.pop();
+    if (!entry) return false;
+    this.state = entry.state;
+    this.commands.pop();
+    return true;
+  }
+
+  canUndo() {
+    return this.history.length > 0;
+  }
+
+  /** 回到本关初始局面并清空历史与日志。 */
+  reset() {
+    this.state = createInitialState(this.level);
+    this.history = [];
+    this.commands = [];
+  }
+
+  fingerprint() {
+    return stateFingerprint(this.state);
+  }
+}
+
+/* ===== src/replay.js ===== */
+// 确定性回放：回放文件只包含关卡 id 与规范指令序列，不含任何动画时间或
+// 渲染状态。用同一套引擎从初始局面严格复演，结果必须与当时一致；
+// 任何一步非法都记录分歧位置并停止——回放不会走出另一局。
+
+
+const REPLAY_FORMAT = 'slabswap-replay';
+const REPLAY_VERSION = 1;
+
+class ReplayFormatError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'ReplayFormatError';
+  }
+}
+
+/** 从会话导出可离线保存/分享的回放对象（纯 JSON 数据）。 */
+function exportReplay(session) {
+  return {
+    format: REPLAY_FORMAT,
+    version: REPLAY_VERSION,
+    levelId: session.level.id,
+    levelName: session.level.name,
+    commands: structuredClone(session.commands),
+    summary: {
+      turns: session.state.turn,
+      won: isWon(session.level, session.state),
+      fingerprint: session.fingerprint(),
+    },
+  };
+}
+
+/** 校验并解析回放 JSON（接受对象或 JSON 字符串）。 */
+function parseReplay(input) {
+  const data = typeof input === 'string' ? JSON.parse(input) : input;
+  if (!data || typeof data !== 'object') throw new ReplayFormatError('回放内容不是 JSON 对象');
+  if (data.format !== REPLAY_FORMAT) {
+    throw new ReplayFormatError(`回放格式标识不匹配：${String(data.format)}`);
+  }
+  if (data.version !== REPLAY_VERSION) {
+    throw new ReplayFormatError(`不支持的回放版本：${String(data.version)}`);
+  }
+  if (typeof data.levelId !== 'string' || data.levelId.length === 0) {
+    throw new ReplayFormatError('回放缺少 levelId');
+  }
+  if (!Array.isArray(data.commands)) throw new ReplayFormatError('回放缺少 commands 数组');
+  data.commands.forEach((command, index) => {
+    if (!command || typeof command !== 'object' || typeof command.type !== 'string') {
+      throw new ReplayFormatError(`第 ${index + 1} 条指令格式无效`);
+    }
+    if (command.type === 'move' && !['up', 'down', 'left', 'right'].includes(command.dir)) {
+      throw new ReplayFormatError(`第 ${index + 1} 条移动指令方向无效`);
+    }
+    if (command.type !== 'move' && command.type !== 'swap') {
+      throw new ReplayFormatError(`第 ${index + 1} 条指令类型未知：${command.type}`);
+    }
+  });
+  return data;
+}
+
+/**
+ * 在指定关卡上完整复演回放。
+ * 返回 { ok, replay, session, steps, divergenceAt?, fingerprintMatches? }。
+ */
+function runReplay(levelDef, replayInput) {
+  const replay = parseReplay(replayInput);
+  const level = parseLevel(levelDef);
+  if (replay.levelId !== level.id) {
+    throw new ReplayFormatError(`回放属于关卡 ${replay.levelId}，当前关卡是 ${level.id}`);
+  }
+
+  const session = new GameSession(level);
+  const steps = [];
+  for (let index = 0; index < replay.commands.length; index += 1) {
+    const command = replay.commands[index];
+    const outcome = session.apply(command);
+    steps.push({
+      index,
+      command,
+      ok: outcome.ok,
+      reason: outcome.ok ? null : outcome.reason,
+    });
+    if (!outcome.ok) {
+      return { ok: false, replay, session, steps, divergenceAt: index };
+    }
+  }
+
+  const fingerprint = session.fingerprint();
+  const expected = replay.summary?.fingerprint ?? null;
+  return {
+    ok: true,
+    replay,
+    session,
+    steps,
+    fingerprint,
+    fingerprintMatches: expected === null ? null : fingerprint === expected,
+  };
+}
+
+/** 回放文件的建议文件名。 */
+function replayFileName(replay, date = new Date()) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const stamp = `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}`
+    + `-${pad(date.getHours())}${pad(date.getMinutes())}`;
+  return `slabswap-${replay.levelId}-${stamp}.json`;
+}
+
+/* ===== src/ui/render.js ===== */
+// 棋盘 Canvas 渲染器：把引擎状态画成左右两块层板（左表层 / 右下层）。
+// 纯绘制模块：不直接持有游戏状态，所有数据由 drawScene(canvas, model) 传入；
+// 实体的平滑移动/换层过渡位置由 UI 控制器算好后放在 model.motion 中。
+
+const MARGIN = 18;
+const GAP = 42;
+const PAD = 10;
+const LABEL_H = 30;
+const MAX_LOGICAL_WIDTH = 1180;
+
+const LAYER_STYLE = [
+  {
+    // 表层：暖石灰
+    panelBg: '#1a2233',
+    panelBorder: '#3a4a68',
+    activeBorder: '#facc15',
+    floorA: '#3a445e',
+    floorB: '#333d56',
+    wallTop: '#9aa3b8',
+    wallFace: '#67718b',
+    wallDark: '#49536a',
+    title: '#fde047',
+    badge: '#facc15',
+  },
+  {
+    // 下层：冷青岩
+    panelBg: '#11232e',
+    panelBorder: '#2f5566',
+    activeBorder: '#7dd3fc',
+    floorA: '#284451',
+    floorB: '#223b47',
+    wallTop: '#7198a9',
+    wallFace: '#486a7b',
+    wallDark: '#33505f',
+    title: '#7dd3fc',
+    badge: '#7dd3fc',
+  },
+];
+
+function computeLayout(level) {
+  const tile = Math.floor(Math.min(
+    56,
+    (MAX_LOGICAL_WIDTH - MARGIN * 2 - GAP - PAD * 4) / (2 * level.width),
+  ));
+  const boardW = level.width * tile;
+  const boardH = level.height * tile;
+  const panelW = boardW + PAD * 2;
+  const panelH = LABEL_H + boardH + PAD;
+  const width = MARGIN * 2 + panelW * 2 + GAP;
+  const height = MARGIN * 2 + panelH;
+  const panels = [0, 1].map((layer) => {
+    const px = MARGIN + layer * (panelW + GAP);
+    const py = MARGIN;
+    return { layer, x: px, y: py, w: panelW, h: panelH, gx: px + PAD, gy: py + LABEL_H, boardW, boardH };
+  });
+  return { tile, width, height, panels };
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  const radius = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
+}
+
+function drawFloorCell(ctx, x, y, size, checker, style) {
+  ctx.fillStyle = checker ? style.floorA : style.floorB;
+  roundRect(ctx, x + 1, y + 1, size - 2, size - 2, Math.max(3, size * 0.12));
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(0,0,0,0.22)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  // 石板高光
+  ctx.fillStyle = 'rgba(255,255,255,0.035)';
+  roundRect(ctx, x + 3, y + 3, size - 6, (size - 6) * 0.38, 3);
+  ctx.fill();
+}
+
+function drawWallBlock(ctx, x, y, size, style) {
+  const inset = Math.max(1, size * 0.06);
+  const bx = x + inset;
+  const by = y + inset;
+  const bs = size - inset * 2;
+  const grad = ctx.createLinearGradient(bx, by, bx, by + bs);
+  grad.addColorStop(0, style.wallTop);
+  grad.addColorStop(0.45, style.wallFace);
+  grad.addColorStop(1, style.wallDark);
+  ctx.fillStyle = grad;
+  roundRect(ctx, bx, by, bs, bs, Math.max(3, size * 0.14));
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  // 顶面亮边与砖缝
+  ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(bx + bs * 0.18, by + bs * 0.2);
+  ctx.lineTo(bx + bs * 0.82, by + bs * 0.2);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(0,0,0,0.28)';
+  ctx.beginPath();
+  ctx.moveTo(bx + bs * 0.5, by + bs * 0.22);
+  ctx.lineTo(bx + bs * 0.5, by + bs * 0.5);
+  ctx.moveTo(bx + bs * 0.24, by + bs * 0.58);
+  ctx.lineTo(bx + bs * 0.76, by + bs * 0.58);
+  ctx.stroke();
+}
+
+function drawWindowRegion(ctx, level, panel, win, model, now) {
+  const t = model.layout.tile;
+  const x = panel.gx + win.x * t;
+  const y = panel.gy + win.y * t;
+  const w = win.w * t;
+  const h = win.h * t;
+  const isPulse = model.fx?.pulseWindowId === win.id && now - (model.fx?.swapAt ?? -9999) < 650;
+  const active = model.activeWindowId === win.id || isPulse;
+
+  ctx.save();
+  ctx.fillStyle = active ? 'rgba(244,114,182,0.12)' : 'rgba(244,114,182,0.05)';
+  roundRect(ctx, x + 1, y + 1, w - 2, h - 2, 6);
+  ctx.fill();
+
+  ctx.strokeStyle = active ? '#f9a8d4' : 'rgba(244,114,182,0.75)';
+  ctx.lineWidth = active ? 3 : 2;
+  ctx.setLineDash([8, 6]);
+  ctx.lineDashOffset = -now / 45;
+  ctx.shadowColor = 'rgba(244,114,182,0.9)';
+  ctx.shadowBlur = active ? 16 : 7;
+  roundRect(ctx, x + 2, y + 2, w - 4, h - 4, 6);
+  ctx.stroke();
+  ctx.restore();
+
+  if (isPulse) {
+    const age = (now - model.fx.swapAt) / 650;
+    ctx.save();
+    ctx.globalAlpha = 1 - age;
+    ctx.strokeStyle = '#f472b6';
+    ctx.lineWidth = 3;
+    const expand = age * 14;
+    roundRect(ctx, x - expand, y - expand, w + expand * 2, h + expand * 2, 10);
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function drawStation(ctx, cx, cy, size, now, highlighted) {
+  const r = size * 0.34;
+  const pulse = highlighted ? 1 + Math.sin(now / 220) * 0.08 : 1;
+  ctx.save();
+  ctx.shadowColor = 'rgba(139,92,246,0.95)';
+  ctx.shadowBlur = highlighted ? 22 : 12;
+  ctx.fillStyle = 'rgba(139,92,246,0.22)';
+  ctx.beginPath();
+  ctx.arc(cx, cy, r * pulse, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = highlighted ? '#c4b5fd' : '#8b5cf6';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  const grad = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.1, cx, cy, r * 0.72);
+  grad.addColorStop(0, '#a78bfa');
+  grad.addColorStop(1, '#6d28d9');
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r * 0.62 * pulse, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#f5f3ff';
+  ctx.font = `700 ${Math.round(size * 0.34)}px ui-sans-serif, system-ui, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('⇄', cx, cy + size * 0.01);
+  ctx.restore();
+}
+
+function drawPlate(ctx, cx, cy, size, pressed, now) {
+  const r = size * 0.3;
+  ctx.save();
+  if (pressed) {
+    ctx.shadowColor = 'rgba(34,211,238,0.95)';
+    ctx.shadowBlur = 16 + Math.sin(now / 200) * 4;
+    const grad = ctx.createRadialGradient(cx, cy, 1, cx, cy, r);
+    grad.addColorStop(0, 'rgba(165,243,252,0.95)');
+    grad.addColorStop(1, 'rgba(34,211,238,0.35)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+  } else {
+    ctx.fillStyle = 'rgba(34,211,238,0.08)';
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.strokeStyle = pressed ? '#a5f3fc' : '#22d3ee';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = pressed ? '#083344' : '#67e8f9';
+  ctx.beginPath();
+  ctx.arc(cx, cy, r * 0.28, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawDoor(ctx, x, y, size, open, now) {
+  const cx = x + size / 2;
+  const cy = y + size / 2;
+  const d = size * 0.82;
+  const dx = cx - d / 2;
+  const dy = cy - d / 2;
+  ctx.save();
+  if (open) {
+    ctx.shadowColor = 'rgba(34,197,94,0.8)';
+    ctx.shadowBlur = 12 + Math.sin(now / 260) * 3;
+    ctx.strokeStyle = '#4ade80';
+    ctx.lineWidth = 3;
+    roundRect(ctx, dx, dy, d, d, 7);
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    // 两扇门叶退到两侧
+    ctx.fillStyle = '#166534';
+    roundRect(ctx, dx - 1, dy + 3, d * 0.14, d - 6, 3);
+    ctx.fill();
+    roundRect(ctx, dx + d - d * 0.14 + 1, dy + 3, d * 0.14, d - 6, 3);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(187,247,208,0.9)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx - d * 0.16, cy);
+    ctx.lineTo(cx + d * 0.1, cy);
+    ctx.moveTo(cx + d * 0.1, cy);
+    ctx.lineTo(cx - d * 0.02, cy - d * 0.12);
+    ctx.moveTo(cx + d * 0.1, cy);
+    ctx.lineTo(cx - d * 0.02, cy + d * 0.12);
+    ctx.stroke();
+  } else {
+    const grad = ctx.createLinearGradient(dx, dy, dx, dy + d);
+    grad.addColorStop(0, '#dc2626');
+    grad.addColorStop(1, '#7f1d1d');
+    ctx.fillStyle = grad;
+    roundRect(ctx, dx, dy, d, d, 7);
+    ctx.fill();
+    ctx.strokeStyle = '#f87171';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(0,0,0,0.4)';
+    ctx.lineWidth = 2;
+    for (let i = 1; i <= 3; i += 1) {
+      const bx = dx + (d / 4) * i;
+      ctx.beginPath();
+      ctx.moveTo(bx, dy + 4);
+      ctx.lineTo(bx, dy + d - 4);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#fde68a';
+    ctx.beginPath();
+    ctx.arc(cx, cy + d * 0.06, d * 0.1, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawExit(ctx, cx, cy, size, now) {
+  const d = size * 0.78;
+  const x = cx - d / 2;
+  const y = cy - d / 2;
+  const pulse = 0.5 + Math.sin(now / 300) * 0.5;
+  ctx.save();
+  ctx.shadowColor = 'rgba(52,211,153,0.9)';
+  ctx.shadowBlur = 14 + pulse * 10;
+  const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, d * 0.6);
+  grad.addColorStop(0, `rgba(110,231,183,${0.5 + pulse * 0.25})`);
+  grad.addColorStop(1, 'rgba(22,163,74,0.12)');
+  ctx.fillStyle = grad;
+  roundRect(ctx, x, y, d, d, 10);
+  ctx.fill();
+  ctx.strokeStyle = '#34d399';
+  ctx.lineWidth = 3;
+  roundRect(ctx, x, y, d, d, 10);
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = '#d1fae5';
+  ctx.lineWidth = 3;
+  ctx.lineCap = 'round';
+  const s = d * 0.26;
+  ctx.beginPath();
+  ctx.moveTo(cx - s, cy + s * 0.5);
+  ctx.lineTo(cx, cy - s * 0.5);
+  ctx.lineTo(cx + s, cy + s * 0.5);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawBox(ctx, cx, cy, size, glow, now) {
+  const d = size * 0.72;
+  const x = cx - d / 2;
+  const y = cy - d / 2;
+  ctx.save();
+  ctx.fillStyle = 'rgba(0,0,0,0.35)';
+  ctx.beginPath();
+  ctx.ellipse(cx, y + d + 3, d * 0.42, d * 0.14, 0, 0, Math.PI * 2);
+  ctx.fill();
+  if (glow) {
+    ctx.shadowColor = 'rgba(34,211,238,0.9)';
+    ctx.shadowBlur = 14 + Math.sin(now / 200) * 4;
+  }
+  const grad = ctx.createLinearGradient(x, y, x, y + d);
+  grad.addColorStop(0, '#d98a4f');
+  grad.addColorStop(1, '#a85a28');
+  ctx.fillStyle = grad;
+  roundRect(ctx, x, y, d, d, 6);
+  ctx.fill();
+  ctx.strokeStyle = '#7c3f16';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = 'rgba(92,45,12,0.75)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(x + 4, y + 4);
+  ctx.lineTo(x + d - 4, y + d - 4);
+  ctx.moveTo(x + d - 4, y + 4);
+  ctx.lineTo(x + 4, y + d - 4);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,220,180,0.35)';
+  ctx.lineWidth = 1.5;
+  roundRect(ctx, x + 3, y + 3, d - 6, d - 6, 4);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawPlayer(ctx, cx, cy, size, facing, now, alpha) {
+  const r = size * 0.3;
+  const bob = Math.sin(now / 180) * size * 0.012;
+  cy += bob;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = 'rgba(0,0,0,0.4)';
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + r * 0.95, r * 0.85, r * 0.3, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.shadowColor = 'rgba(250,204,21,0.55)';
+  ctx.shadowBlur = 14;
+  const grad = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.4, r * 0.15, cx, cy, r * 1.1);
+  grad.addColorStop(0, '#fef08a');
+  grad.addColorStop(0.6, '#facc15');
+  grad.addColorStop(1, '#d97706');
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#a16207';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+
+  // 眼睛朝向
+  const dirVec = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[facing] ?? [0, 1];
+  const eyeOffsetX = r * 0.34;
+  const eyeY = cy - r * 0.12;
+  const pupilShift = r * 0.12;
+  for (const side of [-1, 1]) {
+    const ex = cx + side * eyeOffsetX;
+    ctx.fillStyle = '#fff';
+    ctx.beginPath();
+    ctx.arc(ex, eyeY, r * 0.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#1f2937';
+    ctx.beginPath();
+    ctx.arc(ex + dirVec[0] * pupilShift, eyeY + dirVec[1] * pupilShift, r * 0.1, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  // 小嘴
+  ctx.strokeStyle = '#92400e';
+  ctx.lineWidth = 1.8;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.arc(cx, cy + r * 0.28, r * 0.22, 0.15 * Math.PI, 0.85 * Math.PI);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function motionPosition(motion, key, logical, now) {
+  const visual = motion?.get?.(key);
+  if (!visual) return { x: logical.x, y: logical.y, layer: logical.layer, alpha: 1 };
+  return visual;
+}
+
+function drawScene(canvas, model) {
+  const { level, state, mechanisms, motion, fx } = model;
+  const now = fx?.now ?? 0;
+  const layout = computeLayout(level);
+  model.layout = layout;
+
+  const dpr = Math.min(2, globalThis.devicePixelRatio || 1);
+  const pixelW = Math.round(layout.width * dpr);
+  const pixelH = Math.round(layout.height * dpr);
+  if (canvas.width !== pixelW || canvas.height !== pixelH) {
+    canvas.width = pixelW;
+    canvas.height = pixelH;
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, layout.width, layout.height);
+
+  // 失败时的整板抖动
+  let shakeX = 0;
+  let shakeY = 0;
+  if (fx?.shakeUntil && now < fx.shakeUntil) {
+    const strength = (fx.shakeUntil - now) / 260;
+    shakeX = (Math.random() - 0.5) * 7 * strength;
+    shakeY = (Math.random() - 0.5) * 5 * strength;
+  }
+  ctx.save();
+  ctx.translate(shakeX, shakeY);
+
+  const styleOf = (layer) => LAYER_STYLE[layer];
+  const pressedPlateByPos = new Map(mechanisms.plates.map((p) => [`${p.layer}:${p.x}:${p.y}`, p]));
+
+  for (const panel of layout.panels) {
+    const style = styleOf(panel.layer);
+    const active = state.player.layer === panel.layer;
+
+    // 面板底
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.4)';
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetY = 6;
+    const panelGrad = ctx.createLinearGradient(panel.x, panel.y, panel.x, panel.y + panel.h);
+    panelGrad.addColorStop(0, style.panelBg);
+    panelGrad.addColorStop(1, '#0c1320');
+    ctx.fillStyle = panelGrad;
+    roundRect(ctx, panel.x, panel.y, panel.w, panel.h, 14);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.strokeStyle = active ? style.activeBorder : style.panelBorder;
+    ctx.lineWidth = active ? 2.5 : 1.5;
+    if (active) {
+      ctx.save();
+      ctx.shadowColor = style.activeBorder;
+      ctx.shadowBlur = 14;
+      roundRect(ctx, panel.x + 0.75, panel.y + 0.75, panel.w - 1.5, panel.h - 1.5, 13);
+      ctx.stroke();
+      ctx.restore();
+    } else {
+      roundRect(ctx, panel.x + 0.75, panel.y + 0.75, panel.w - 1.5, panel.h - 1.5, 13);
+      ctx.stroke();
+    }
+
+    // 面板标题
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = style.title;
+    ctx.font = '700 15px ui-sans-serif, system-ui, "PingFang SC", sans-serif';
+    ctx.fillText(panel.layer === 0 ? '表层 · TOP' : '下层 · BOTTOM', panel.gx, panel.y + LABEL_H / 2 + 2);
+    if (active) {
+      ctx.textAlign = 'right';
+      ctx.font = '600 12px ui-sans-serif, system-ui, "PingFang SC", sans-serif';
+      ctx.fillStyle = style.badge;
+      ctx.fillText('● 角色在此层', panel.x + panel.w - PAD, panel.y + LABEL_H / 2 + 2);
+    }
+
+    const t = layout.tile;
+    const cellPx = (x) => panel.gx + x * t;
+    const cellPy = (y) => panel.gy + y * t;
+
+    // 地板
+    for (let y = 0; y < level.height; y += 1) {
+      for (let x = 0; x < level.width; x += 1) {
+        drawFloorCell(ctx, cellPx(x), cellPy(y), t, (x + y) % 2 === 0, style);
+      }
+    }
+
+    // 窗口填充
+    for (const win of level.windows) drawWindowRegion(ctx, level, panel, win, model, now);
+
+    // 墙
+    for (let y = 0; y < level.height; y += 1) {
+      for (let x = 0; x < level.width; x += 1) {
+        if (level.walls[panel.layer][y * level.width + x] === 1) {
+          drawWallBlock(ctx, cellPx(x), cellPy(y), t, style);
+        }
+      }
+    }
+
+    // 出口
+    for (const exit of level.exits) {
+      if (exit.layer !== panel.layer) continue;
+      drawExit(ctx, cellPx(exit.x) + t / 2, cellPy(exit.y) + t / 2, t, now);
+    }
+
+    // 机关
+    for (const plate of mechanisms.plates) {
+      if (plate.layer !== panel.layer) continue;
+      drawPlate(ctx, cellPx(plate.x) + t / 2, cellPy(plate.y) + t / 2, t, plate.pressed, now);
+    }
+
+    // 门
+    for (const door of mechanisms.doors) {
+      if (door.layer !== panel.layer) continue;
+      drawDoor(ctx, cellPx(door.x), cellPy(door.y), t, door.open, now);
+    }
+
+    // 交换格（玩家正站在上面时高亮）
+    const playerOnStation = level.stations.some(
+      (s) => s.layer === state.player.layer && s.x === state.player.x && s.y === state.player.y,
+    );
+    for (const station of level.stations) {
+      if (station.layer !== panel.layer) continue;
+      const highlighted = playerOnStation && state.player.layer === panel.layer
+        && station.x === state.player.x && station.y === state.player.y;
+      drawStation(ctx, cellPx(station.x) + t / 2, cellPy(station.y) + t / 2, t, now, highlighted);
+    }
+
+    // 冲突落点标记
+    if (fx?.conflicts && now < (fx.conflictAt ?? -9999) + 900) {
+      const age = (now - fx.conflictAt) / 900;
+      for (const conflict of fx.conflicts) {
+        if (conflict.layer !== panel.layer) continue;
+        const cx = cellPx(conflict.x) + t / 2;
+        const cy = cellPy(conflict.y) + t / 2;
+        ctx.save();
+        ctx.globalAlpha = 1 - age * 0.6;
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 3;
+        ctx.shadowColor = '#ef4444';
+        ctx.shadowBlur = 14;
+        roundRect(ctx, cellPx(conflict.x) + 2, cellPy(conflict.y) + 2, t - 4, t - 4, 8);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // 箱子（带过渡位置）
+    for (const box of state.boxes) {
+      const pos = motionPosition(motion, box.id, box, now);
+      if (pos.layer !== panel.layer || pos.alpha <= 0.02) continue;
+      const plate = pressedPlateByPos.get(`${box.layer}:${box.x}:${box.y}`);
+      const onPlate = plate?.pressed && plate.by === box.id;
+      ctx.save();
+      ctx.globalAlpha = pos.alpha;
+      drawBox(ctx, cellPx(pos.x) + t / 2, cellPy(pos.y) + t / 2, t, onPlate, now);
+      ctx.restore();
+    }
+
+    // 角色
+    {
+      const pos = motionPosition(motion, 'player', state.player, now);
+      if (pos.layer === panel.layer && pos.alpha > 0.02) {
+        ctx.save();
+        ctx.globalAlpha = pos.alpha;
+        drawPlayer(ctx, cellPx(pos.x) + t / 2, cellPy(pos.y) + t / 2, t, fx?.facing ?? 'down', now, 1);
+        ctx.restore();
+      }
+    }
+
+    // 窗口描边最后再压一层，保证在墙体之上可见
+    ctx.save();
+    for (const win of level.windows) {
+      const x = panel.gx + win.x * t;
+      const y = panel.gy + win.y * t;
+      const w = win.w * t;
+      const h = win.h * t;
+      ctx.strokeStyle = 'rgba(244,114,182,0.9)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([8, 6]);
+      ctx.lineDashOffset = -now / 45;
+      roundRect(ctx, x + 2, y + 2, w - 4, h - 4, 6);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  ctx.restore();
+}
+
+/* ===== src/ui/main.js ===== */
+// 浏览器控制器：把纯引擎/会话/回放模块接到 Canvas 渲染与 DOM 控件上。
+// 所有规则判定都在 src/engine.js 中；本文件只负责输入、节拍、绘制与界面状态。
+
+
+const STORAGE_KEY = 'slabswap.save.v1';
+const REPLAY_STEP_MS = 320;
+
+const canvas = document.querySelector('#board');
+const levelNameEl = document.querySelector('#level-name');
+const turnInfoEl = document.querySelector('#turn-info');
+const modeBadgeEl = document.querySelector('#mode-badge');
+const hintEl = document.querySelector('#level-hint');
+const messageEl = document.querySelector('#message');
+const victoryEl = document.querySelector('#victory');
+const victoryStatsEl = document.querySelector('#victory-stats');
+const replayBarEl = document.querySelector('#replay-bar');
+const rpPlayBtn = document.querySelector('#rp-play');
+const rpStepBtn = document.querySelector('#rp-step');
+const rpRestartBtn = document.querySelector('#rp-restart');
+const rpExitBtn = document.querySelector('#rp-exit');
+const rpFillEl = document.querySelector('#rp-progress-fill');
+const rpTextEl = document.querySelector('#rp-progress-text');
+const fileInput = document.querySelector('#replay-file');
+
+const btnUndo = document.querySelector('#btn-undo');
+const btnSwap = document.querySelector('#btn-swap');
+const btnReset = document.querySelector('#btn-reset');
+const btnReplay = document.querySelector('#btn-replay');
+const btnExport = document.querySelector('#btn-export');
+const btnImport = document.querySelector('#btn-import');
+const btnSwapTouch = document.querySelector('#btn-swap-touch');
+
+const KEY_DIRS = {
+  ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
+  w: 'up', s: 'down', a: 'left', d: 'right',
+  W: 'up', S: 'down', A: 'left', D: 'right',
+};
+
+const REASON_TEXT = {
+  'blocked-wall': '前方是墙，走不过去。',
+  'blocked-door': '门还关着：要让同一层的重量机关被压住才能通过。',
+  'box-blocked-wall': '箱子前方是墙，推不动，这一步没有生效。',
+  'box-blocked-door': '箱子前方是关闭的门，推不动，这一步没有生效。',
+  'box-blocked-box': '箱子前方还有箱子，推不动，这一步没有生效。',
+  'no-station': '脚下这一层没有交换格：要站在紫色交换格上才能发起交换。',
+  'swap-conflict': '交换后会有实体撞墙或撞门，整个交换已取消，局面与回合均未改变。',
+  'bad-direction': '未知方向。',
+  'bad-action': '无效操作。',
+  'bad-command': '无效操作。',
+  'unknown-action': '无效操作。',
+};
+
+let levelIndex = 0;
+let session = new GameSession(LEVELS[0]);
+/** @type {'live'|'replay'} */
+let mode = 'live';
+let replay = null; // { data, replaySession, index, playing, timer, origin }
+let facing = 'down';
+let victoryTimer = null;
+
+// 实体的平滑视觉位置（key: 'player' 或箱子 id），仅用于渲染插值。
+const motion = new Map();
+const fx = {
+  now: 0,
+  facing: 'down',
+  shakeUntil: 0,
+  conflictAt: -9999,
+  conflicts: null,
+  swapAt: -9999,
+  pulseWindowId: null,
+};
+
+// --- 本地存档（只存指令序列；局面永远由引擎确定性复演恢复） -------------------
+
+function readSaves() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw)?.saves ?? {} : {};
+  } catch {
+    return {};
+  }
+}
+
+function persistCommands() {
+  try {
+    const saves = readSaves();
+    saves[session.level.id] = session.commands;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, saves }));
+  } catch {
+    // 隐私模式或存储被禁用时静默退化为本次会话内有效。
+  }
+}
+
+function clearSave(levelId) {
+  try {
+    const saves = readSaves();
+    delete saves[levelId];
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, saves }));
+  } catch {
+    /* ignore */
+  }
+}
+
+// --- 界面文案与 HUD ----------------------------------------------------------
+
+function setMessage(text, kind = '') {
+  messageEl.textContent = text;
+  messageEl.className = kind ? `message is-${kind}` : 'message';
+}
+
+function describeFailure(result) {
+  if (result.reason === 'swap-conflict' && Array.isArray(result.conflicts) && result.conflicts.length > 0) {
+    const c = result.conflicts[0];
+    const who = c.kind === 'player' ? '角色' : `箱子 ${c.id}`;
+    const obstacle = c.reason === 'door' ? `关闭的门 ${String(c.doorId ?? '').toUpperCase()}` : '墙';
+    const layerName = c.layer === 0 ? '表层' : '下层';
+    return `交换已取消：${who}换层后会在${layerName}坐标(${c.x + 1},${c.y + 1})撞上${obstacle}；`
+      + '按照原子规则，整次交换没有任何部分生效。';
+  }
+  return REASON_TEXT[result.reason] ?? `操作无效（${result.reason}）。`;
+}
+
+function updateLevelTabs() {
+  document.querySelectorAll('.level-tab').forEach((tab, index) => {
+    tab.classList.toggle('is-active', index === levelIndex);
+  });
+}
+
+function updateHud() {
+  levelNameEl.textContent = session.level.name;
+  modeBadgeEl.hidden = mode !== 'replay';
+  if (mode === 'replay' && replay) {
+    turnInfoEl.textContent = `回放回合 ${replay.replaySession.state.turn} · ${replay.index}/${replay.total}`;
+  } else {
+    turnInfoEl.textContent = `回合 ${session.state.turn} · 已记录 ${session.commands.length} 步`;
+  }
+  btnUndo.disabled = mode === 'replay' || !session.canUndo();
+  btnReplay.textContent = mode === 'replay' ? '■ 退出回放' : '▶ 回放本局';
+}
+
+function updateReplayProgress() {
+  if (!replay) return;
+  const ratio = replay.total > 0 ? replay.index / replay.total : 0;
+  rpFillEl.style.width = `${Math.round(ratio * 100)}%`;
+  rpTextEl.textContent = `${replay.index}/${replay.total}`;
+}
+
+function showVictory() {
+  clearTimeout(victoryTimer);
+  victoryStatsEl.textContent = `你用了 ${session.state.turn} 个回合、${session.commands.length} 条指令通关「${session.level.name}」。`
+    + '可以回放整条思路，或撤销回去尝试更短的路线。';
+  victoryEl.hidden = false;
+}
+
+function scheduleVictory() {
+  clearTimeout(victoryTimer);
+  victoryTimer = setTimeout(showVictory, 420);
+}
+
+function hideVictory() {
+  clearTimeout(victoryTimer);
+  victoryEl.hidden = true;
+}
+
+// --- 关卡装载 ---------------------------------------------------------------
+
+function loadLevel(index, options = {}) {
+  const { useSave = true } = options;
+  exitReplay(true);
+  levelIndex = index;
+  const def = LEVELS[index];
+
+  let restoredCommands = null;
+  if (useSave) {
+    const saved = readSaves()[def.id];
+    if (Array.isArray(saved) && saved.length > 0) restoredCommands = saved;
+  }
+  try {
+    session = new GameSession(def, restoredCommands ? { commands: restoredCommands } : {});
+  } catch {
+    session = new GameSession(def);
+    clearSave(def.id);
+  }
+
+  mode = 'live';
+  replay = null;
+  facing = 'down';
+  motion.clear();
+  fx.conflicts = null;
+  fx.swapAt = -9999;
+  hideVictory();
+  replayBarEl.hidden = true;
+  updateLevelTabs();
+  updateHud();
+  setMessage(def.hint ?? '', '');
+}
+
+function handleReset() {
+  exitReplay(true);
+  session.reset();
+  clearSave(session.level.id);
+  motion.clear();
+  fx.conflicts = null;
+  hideVictory();
+  updateHud();
+  setMessage('本关已重开，行动记录已清空。', 'ok');
+}
+
+// 装载任意关卡定义（主要给浏览器自动化/冒烟使用；正常游戏只走 LEVELS）。
+function loadCustom(def) {
+  exitReplay(true);
+  session = new GameSession(def);
+  levelIndex = -1;
+  mode = 'live';
+  replay = null;
+  facing = 'down';
+  motion.clear();
+  fx.conflicts = null;
+  hideVictory();
+  replayBarEl.hidden = true;
+  document.querySelectorAll('.level-tab').forEach((tab) => tab.classList.remove('is-active'));
+  updateHud();
+  setMessage(def.hint ?? '', '');
+}
+
+// --- 实时操作 ---------------------------------------------------------------
+
+function handleLabel(label) {
+  if (mode === 'replay') {
+    setMessage('回放正在播放：点「退出回放」回到当前局面后再操作。');
+    return;
+  }
+  if (isWon(session.level, session.state)) {
+    showVictory();
+    return;
+  }
+  const action = label === 'swap' ? { type: 'swap' } : { type: 'move', dir: label };
+  if (label !== 'swap') facing = label;
+
+  const outcome = session.apply(action);
+  if (!outcome.ok) {
+    fx.shakeUntil = performance.now() + 260;
+    if (outcome.reason === 'swap-conflict') {
+      fx.conflictAt = performance.now();
+      fx.conflicts = outcome.conflicts;
+    }
+    setMessage(describeFailure(outcome), 'error');
+    updateHud();
+    return;
+  }
+
+  fx.conflicts = null;
+  if (action.type === 'swap' && outcome.result) {
+    fx.swapAt = performance.now();
+    fx.pulseWindowId = outcome.result.windowId;
+  }
+  persistCommands();
+  updateHud();
+  setMessage('');
+  if (isWon(session.level, session.state)) scheduleVictory();
+}
+
+function handleUndo() {
+  if (mode === 'replay') {
+    setMessage('回放模式下不能撤销；请先退出回放。');
+    return;
+  }
+  if (!session.canUndo()) {
+    setMessage('已经回到开局，没有可撤销的回合。');
+    return;
+  }
+  session.undo();
+  persistCommands();
+  motion.clear();
+  fx.conflicts = null;
+  hideVictory();
+  updateHud();
+  setMessage(`已撤销到第 ${session.state.turn} 回合之前；日志剩 ${session.commands.length} 条指令，可以从这里换一条路线继续。`, 'ok');
+}
+
+// --- 回放播放器 -------------------------------------------------------------
+
+function startReplayController(data, origin) {
+  stopReplayTimer();
+  const def = LEVEL_BY_ID.get(data.levelId) ?? LEVELS[levelIndex];
+  const replaySession = new GameSession(def);
+  replay = {
+    data,
+    replaySession,
+    index: 0,
+    total: data.commands.length,
+    playing: true,
+    timer: null,
+    origin,
+  };
+  mode = 'replay';
+  motion.clear();
+  hideVictory();
+  replayBarEl.hidden = false;
+  rpPlayBtn.textContent = '暂停';
+  updateReplayProgress();
+  updateHud();
+  setMessage(origin === 'import'
+    ? `正在播放导入的回放《${data.levelName ?? data.levelId}》，共 ${data.commands.length} 步。`
+    : `回放本局 ${session.commands.length} 条指令：从开局用同一引擎复演，不依赖动画帧率。`);
+  replay.timer = setInterval(replayTick, REPLAY_STEP_MS);
+}
+
+function stopReplayTimer() {
+  if (replay?.timer) {
+    clearInterval(replay.timer);
+    replay.timer = null;
+  }
+}
+
+function replayTick() {
+  if (!replay || !replay.playing) return;
+  if (replay.index >= replay.total) {
+    finishReplay();
+    return;
+  }
+  const command = replay.data.commands[replay.index];
+  const outcome = replay.replaySession.apply(command);
+  replay.index += 1;
+  if (command.type === 'move') facing = command.dir;
+  if (!outcome.ok) {
+    replay.playing = false;
+    stopReplayTimer();
+    rpPlayBtn.textContent = '重播';
+    updateReplayProgress();
+    updateHud();
+    setMessage(`回放分歧：第 ${replay.index} 条指令无法执行（${describeFailure(outcome)}），回放已停止。`, 'error');
+    return;
+  }
+  if (command.type === 'swap' && outcome.result) {
+    fx.swapAt = performance.now();
+    fx.pulseWindowId = outcome.result.windowId;
+  }
+  updateReplayProgress();
+  updateHud();
+  if (replay.index >= replay.total) finishReplay();
+}
+
+function finishReplay() {
+  if (!replay) return;
+  replay.playing = false;
+  stopReplayTimer();
+  rpPlayBtn.textContent = '重播';
+  const fingerprint = replay.replaySession.fingerprint();
+  const expected = replay.data.summary?.fingerprint ?? null;
+  const matches = expected === null ? null : fingerprint === expected;
+  const won = isWon(replay.replaySession.level, replay.replaySession.state);
+  updateReplayProgress();
+  updateHud();
+  const tail = matches === true ? '，终局指纹与导出时完全一致'
+    : matches === false ? '，但终局指纹不一致（回放走出了另一局！）' : '';
+  setMessage(`回放完成：${replay.total} 步${won ? '并到达出口' : ''}${tail}。`, matches === false ? 'error' : 'ok');
+}
+
+function toggleReplayPlay() {
+  if (!replay) return;
+  if (replay.index >= replay.total) {
+    restartReplay();
+    return;
+  }
+  replay.playing = !replay.playing;
+  rpPlayBtn.textContent = replay.playing ? '暂停' : '播放';
+  if (replay.playing) {
+    stopReplayTimer();
+    replay.timer = setInterval(replayTick, REPLAY_STEP_MS);
+  } else {
+    stopReplayTimer();
+  }
+}
+
+function stepReplay() {
+  if (!replay) return;
+  replay.playing = false;
+  stopReplayTimer();
+  rpPlayBtn.textContent = '播放';
+  if (replay.index < replay.total) replayTick();
+}
+
+function restartReplay() {
+  if (!replay) return;
+  const { data, origin } = replay;
+  startReplayController(data, origin);
+}
+
+function exitReplay(silent = false) {
+  stopReplayTimer();
+  mode = 'live';
+  replay = null;
+  replayBarEl.hidden = true;
+  motion.clear();
+  updateHud();
+  if (!silent) setMessage('已退出回放，回到你的当前局面（撤销与继续都作用在这条时间线上）。');
+}
+
+function startLiveReplay() {
+  if (session.commands.length === 0) {
+    setMessage('还没有行动记录：先走几步，或通关后再回放。');
+    return;
+  }
+  const data = exportReplay(session);
+  startReplayController(data, 'live');
+}
+
+function toggleReplayButton() {
+  if (mode === 'replay') exitReplay();
+  else startLiveReplay();
+}
+
+// --- 导出 / 导入 ------------------------------------------------------------
+
+function exportDownload() {
+  const data = exportReplay(session);
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = replayFileName(data);
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  setMessage('已导出回放 JSON（只含关卡 id 与指令序列），可离线保存；用「导入回放」随时复演。', 'ok');
+}
+
+function importReplayFile(file) {
+  file.text()
+    .then((text) => {
+      const data = parseReplay(text);
+      const def = LEVEL_BY_ID.get(data.levelId);
+      if (!def) {
+        setMessage(`导入失败：回放属于未知关卡「${data.levelId}」。`, 'error');
+        return;
+      }
+      levelIndex = LEVELS.indexOf(def);
+      loadLevel(levelIndex, { useSave: false });
+      startReplayController(data, 'import');
+    })
+    .catch((error) => {
+      setMessage(`导入失败：${error.message}`, 'error');
+    });
+}
+
+// --- 渲染循环与运动插值 ------------------------------------------------------
+
+function updateMotion(state, dt) {
+  const targets = new Map();
+  targets.set('player', state.player);
+  for (const box of state.boxes) targets.set(box.id, box);
+
+  for (const [key, target] of targets) {
+    let visual = motion.get(key);
+    if (!visual) {
+      visual = { x: target.x, y: target.y, layer: target.layer, alpha: 1 };
+      motion.set(key, visual);
+      continue;
+    }
+    if (visual.layer === target.layer) {
+      const k = Math.min(1, dt * 16);
+      visual.x += (target.x - visual.x) * k;
+      visual.y += (target.y - visual.y) * k;
+      if (Math.abs(visual.x - target.x) < 0.01) visual.x = target.x;
+      if (Math.abs(visual.y - target.y) < 0.01) visual.y = target.y;
+      visual.alpha += (1 - visual.alpha) * Math.min(1, dt * 12);
+    } else {
+      // 换层：先在旧层淡出，再在新层淡入（纯视觉，不影响逻辑状态）。
+      visual.alpha -= dt * 5;
+      if (visual.alpha <= 0) {
+        visual.layer = target.layer;
+        visual.x = target.x;
+        visual.y = target.y;
+        visual.alpha = 0.001;
+      }
+    }
+  }
+}
+
+let lastFrame = performance.now();
+function frame(nowMs) {
+  const dt = Math.min(0.05, (nowMs - lastFrame) / 1000);
+  lastFrame = nowMs;
+  const viewSession = mode === 'replay' && replay ? replay.replaySession : session;
+  updateMotion(viewSession.state, dt);
+  fx.now = nowMs;
+  fx.facing = facing;
+  drawScene(canvas, {
+    level: viewSession.level,
+    state: viewSession.state,
+    mechanisms: deriveMechanisms(viewSession.level, viewSession.state),
+    motion,
+    fx,
+  });
+  requestAnimationFrame(frame);
+}
+
+// --- 事件绑定 ---------------------------------------------------------------
+
+window.addEventListener('keydown', (event) => {
+  if (event.target instanceof HTMLInputElement) return;
+  const dir = KEY_DIRS[event.key] ?? KEY_DIRS[event.key.toLowerCase()];
+  if (dir) {
+    event.preventDefault();
+    handleLabel(dir);
+    return;
+  }
+  if (event.key === ' ' || event.key === 'Spacebar') {
+    event.preventDefault();
+    handleLabel('swap');
+    return;
+  }
+  if (event.key === 'Enter') {
+    // 焦点在按钮上时交给按钮自身的 click，避免一次回车触发两次交换。
+    if (document.activeElement instanceof HTMLButtonElement) return;
+    event.preventDefault();
+    handleLabel('swap');
+    return;
+  }
+  if (event.key === 'z' || event.key === 'Z' || (event.ctrlKey && event.key.toLowerCase() === 'z')) {
+    event.preventDefault();
+    handleUndo();
+    return;
+  }
+  if (event.key === 'u' || event.key === 'U') {
+    handleUndo();
+    return;
+  }
+  if (event.key === 'r' || event.key === 'R') {
+    event.preventDefault();
+    toggleReplayButton();
+    return;
+  }
+  if (event.key === 'n' || event.key === 'N') {
+    handleReset();
+    return;
+  }
+  if (event.key === '1') loadLevel(0);
+  if (event.key === '2') loadLevel(1);
+  if (event.key === 'Escape') {
+    if (mode === 'replay') exitReplay();
+    else hideVictory();
+  }
+});
+
+btnUndo.addEventListener('click', handleUndo);
+btnSwap.addEventListener('click', () => handleLabel('swap'));
+btnSwapTouch.addEventListener('click', () => handleLabel('swap'));
+btnReset.addEventListener('click', handleReset);
+btnReplay.addEventListener('click', toggleReplayButton);
+btnExport.addEventListener('click', exportDownload);
+btnImport.addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', () => {
+  const file = fileInput.files?.[0];
+  if (file) importReplayFile(file);
+});
+
+rpPlayBtn.addEventListener('click', toggleReplayPlay);
+rpStepBtn.addEventListener('click', stepReplay);
+rpRestartBtn.addEventListener('click', restartReplay);
+rpExitBtn.addEventListener('click', () => exitReplay());
+
+document.querySelectorAll('.level-tab').forEach((tab) => {
+  tab.addEventListener('click', () => loadLevel(Number(tab.dataset.level)));
+});
+
+document.querySelectorAll('.dpad-btn').forEach((button) => {
+  button.addEventListener('click', () => handleLabel(button.dataset.dir));
+});
+
+document.querySelector('#btn-victory-replay').addEventListener('click', () => {
+  hideVictory();
+  startLiveReplay();
+});
+document.querySelector('#btn-victory-next').addEventListener('click', () => {
+  loadLevel(Math.min(LEVELS.length - 1, levelIndex + 1));
+});
+document.querySelector('#btn-victory-retry').addEventListener('click', handleReset);
+
+// 点击按钮后移焦，避免空格再次触发按钮自身的点击。
+document.addEventListener('click', (event) => {
+  const button = event.target.closest?.('button');
+  if (button) button.blur();
+});
+
+// 浏览器冒烟/自动化钩子（不参与游戏规则）。
+window.__SLABSWAP__ = {
+  LEVELS,
+  handleLabel,
+  handleUndo,
+  loadLevel,
+  loadCustom,
+  startLiveReplay,
+  exitReplay,
+  getReplay: () => (replay
+    ? { index: replay.index, total: replay.total, playing: replay.playing, origin: replay.origin }
+    : null),
+  getState: () => ({
+    mode,
+    levelId: session.level.id,
+    levelIndex,
+    turn: session.state.turn,
+    player: { ...session.state.player },
+    boxes: session.state.boxes.map((b) => ({ ...b })),
+    commands: session.commands.length,
+    won: isWon(session.level, session.state),
+    message: messageEl.textContent,
+  }),
+};
+
+loadLevel(0);
+requestAnimationFrame(frame);
+</script>
+  </body>
+</html>

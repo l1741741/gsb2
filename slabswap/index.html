@@ -1,64 +1,108 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>双层石板交换</title>
-  <style>
-    :root { color-scheme: dark; }
-    body {
-      margin: 0;
-      padding: 24px;
-      background: #0b0e17;
-      color: #e5e7eb;
-      font-family: system-ui, -apple-system, "PingFang SC", sans-serif;
-    }
-    h1 { font-size: 20px; margin: 0 0 8px; }
-    #level-name { font-weight: 600; }
-    #turn { color: #9ca3af; margin-left: 12px; }
-    #level-hint { color: #9ca3af; margin: 4px 0 12px; }
-    #message { min-height: 1.4em; color: #fbbf24; margin: 10px 0; }
-    canvas { background: #11151f; border-radius: 8px; display: block; }
-    .toolbar { margin: 12px 0; display: flex; gap: 8px; flex-wrap: wrap; }
-    button {
-      background: #1f2735; color: #e5e7eb; border: 1px solid #374151;
-      border-radius: 6px; padding: 6px 14px; font-size: 14px; cursor: pointer;
-    }
-    button:hover { background: #2a3446; }
-    .help { color: #6b7280; font-size: 13px; line-height: 1.8; }
-    .legend span { display: inline-block; margin-right: 14px; }
-    .swatch {
-      display: inline-block; width: 12px; height: 12px; border-radius: 3px;
-      margin-right: 4px; vertical-align: -1px;
-    }
-  </style>
-</head>
-<body>
-  <h1>双层石板交换</h1>
-  <div><span id="level-name"></span><span id="turn"></span></div>
-  <div id="level-hint"></div>
-  <canvas id="board"></canvas>
-  <div id="message"></div>
-  <div class="toolbar">
-    <button id="btn-undo">撤销 (Z)</button>
-    <button id="btn-replay">回放 (R)</button>
-    <button id="btn-reset">重开 (N)</button>
-    <button id="btn-level-1">第一关</button>
-    <button id="btn-level-2">第二关</button>
-  </div>
-  <div class="help">
-    方向键 / WASD 移动 · 空格 站在紫色交换格上交换所在窗口 · Z 撤销 · R 回放 · N 重开<br>
-    交换会把粉色窗口里的角色和箱子整体换到另一层（格子坐标与相互位置不变）；
-    若换完会撞墙或被关闭的门夹住，整个交换不生效。<br>
-    <span class="legend">
-      <span><span class="swatch" style="background:#facc15"></span>角色</span>
-      <span><span class="swatch" style="background:#c2703d"></span>箱子</span>
-      <span><span class="swatch" style="background:#8b5cf6"></span>交换格</span>
-      <span><span class="swatch" style="background:#22d3ee"></span>压力机关</span>
-      <span><span class="swatch" style="background:#ef4444"></span>关闭的门</span>
-      <span><span class="swatch" style="background:#34d399"></span>出口</span>
-    </span>
-  </div>
-  <script type="module" src="./src/main.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>双层石板交换 · Slab Swap</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="title-block">
+          <h1>双层石板交换</h1>
+          <p class="subtitle">站在交换格上，把窗口里的角色与箱子换到另一层，拼出一条到出口的路。</p>
+        </div>
+        <nav class="level-tabs" aria-label="关卡选择">
+          <button class="level-tab is-active" data-level="0" type="button">第一关 · 双窗接力</button>
+          <button class="level-tab" data-level="1" type="button">第二关 · 隔层守重</button>
+        </nav>
+      </header>
+
+      <section class="hud" aria-live="polite">
+        <div class="hud-main">
+          <span id="level-name" class="level-name"></span>
+          <span id="turn-info" class="turn-info"></span>
+          <span id="mode-badge" class="mode-badge" hidden>回放中</span>
+        </div>
+        <p id="level-hint" class="hint"></p>
+        <p id="message" class="message" role="status"></p>
+      </section>
+
+      <main class="board-wrap">
+        <canvas id="board" aria-label="双层棋盘：左为表层，右为下层"></canvas>
+
+        <div id="victory" class="victory-overlay" hidden>
+          <div class="victory-card" role="dialog" aria-modal="true" aria-label="过关">
+            <h2 id="victory-title">过关！</h2>
+            <p id="victory-stats"></p>
+            <div class="victory-actions">
+              <button id="btn-victory-replay" type="button">查看本局回放</button>
+              <button id="btn-victory-next" class="primary" type="button">下一关</button>
+              <button id="btn-victory-retry" type="button">重玩本关</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <section id="replay-bar" class="replay-bar" hidden>
+        <button id="rp-play" type="button">暂停</button>
+        <button id="rp-step" type="button">单步</button>
+        <button id="rp-restart" type="button">从头</button>
+        <div class="progress" aria-hidden="true"><div id="rp-progress-fill" class="progress-fill"></div></div>
+        <span id="rp-progress-text" class="rp-text">0/0</span>
+        <button id="rp-exit" class="ghost" type="button">退出回放</button>
+      </section>
+
+      <section class="toolbar" aria-label="操作">
+        <button id="btn-undo" type="button" title="撤销上一回合（Z / Ctrl+Z）">↩ 撤销 <kbd>Z</kbd></button>
+        <button id="btn-swap" class="primary" type="button" title="站在交换格上交换窗口（空格）">⇄ 交换窗口 <kbd>Space</kbd></button>
+        <button id="btn-reset" type="button" title="重开本关（N）">↻ 重开 <kbd>N</kbd></button>
+        <span class="tool-sep"></span>
+        <button id="btn-replay" type="button" title="逐步回放当前行动序列（R）">▶ 回放本局 <kbd>R</kbd></button>
+        <button id="btn-export" type="button">导出回放</button>
+        <button id="btn-import" type="button">导入回放</button>
+        <input id="replay-file" type="file" accept=".json,application/json" hidden>
+      </section>
+
+      <section class="touch-pad" aria-label="方向控制">
+        <div class="dpad">
+          <button class="dpad-btn dpad-up" data-dir="up" type="button" aria-label="向上">▲</button>
+          <button class="dpad-btn dpad-left" data-dir="left" type="button" aria-label="向左">◀</button>
+          <button class="dpad-btn dpad-down" data-dir="down" type="button" aria-label="向下">▼</button>
+          <button class="dpad-btn dpad-right" data-dir="right" type="button" aria-label="向右">▶</button>
+        </div>
+        <button id="btn-swap-touch" class="swap-pad" type="button" aria-label="交换窗口">交换</button>
+      </section>
+
+      <section class="help">
+        <h2>规则与操作</h2>
+        <ul>
+          <li><b>移动</b>：方向键或 WASD（也可点屏幕方向键）；走向箱子即可同层推动，箱子被墙/门/其他箱子挡住时整步不动。</li>
+          <li><b>交换</b>：站在紫色 <span class="dot dot-station"></span> 交换格上按空格。关卡为每个交换格定义了粉色矩形窗口；交换时窗口内的角色与箱子整体翻到另一层，<b>坐标和相互位置不变</b>。</li>
+          <li><b>原子性</b>：交换后若有任何实体会撞进墙或落进关闭的门，整个交换取消，局面与回合都不变，并提示冲突位置。</li>
+          <li><b>机关与门</b>：青色圆环是压力机关，红/绿门由同字母机关控制；门的开合只看<b>同一层同一格</b>上是否有角色或箱子。第二关的机关在下层，压住它的箱子必须留在下层。</li>
+          <li><b>撤销与回放</b>：Z 撤销到任意上一回合（包括交换前），撤销后走新路线会自动截断旧分支；R 按固定节拍复演当前指令序列，导出/导入的 JSON 回放与引擎逐拍校验，不会走出另一局。</li>
+          <li>进度会自动保存在本浏览器（localStorage）；游戏纯本地运行，不请求任何网络资源，断网可玩。</li>
+        </ul>
+        <div class="legend">
+          <span><i class="swatch" style="background:#facc15"></i>角色</span>
+          <span><i class="swatch" style="background:#c2703d"></i>箱子</span>
+          <span><i class="swatch" style="background:#8b5cf6"></i>交换格</span>
+          <span><i class="swatch" style="background:#22d3ee"></i>压力机关</span>
+          <span><i class="swatch" style="background:#ef4444"></i>关闭的门</span>
+          <span><i class="swatch" style="background:#22c55e"></i>开启的门 / 出口</span>
+          <span><i class="swatch" style="background:#f472b6"></i>交换窗口</span>
+          <span><i class="swatch swatch-wall-top"></i>表层墙</span>
+          <span><i class="swatch swatch-wall-bottom"></i>下层墙</span>
+        </div>
+      </section>
+
+      <footer class="footer">
+        双层石板交换 · 原生 JavaScript + Canvas 2D · 零第三方依赖 · 规则测试 <code>npm test</code>（33 项）
+      </footer>
+    </div>
+
+    <script type="module" src="./src/ui/main.js"></script>
+  </body>
 </html>

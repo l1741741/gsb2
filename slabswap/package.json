@@ -1,10 +1,19 @@
 {
-  "name": "gsb2-slab-swap",
+  "name": "slab-swap",
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "description": "双层石板交换：两层网格、窗口换层、推箱重量机关与确定性回放的离线浏览器小游戏",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "test": "node --test",
-    "demo": "python3 -m http.server 48911 --directory .."
+    "test": "node --test tests/engine.test.js tests/session-replay.test.js tests/levels.test.js",
+    "verify": "node scripts/verify-levels.mjs",
+    "start": "node server.mjs",
+    "serve": "node server.mjs",
+    "build:standalone": "node scripts/build-standalone.mjs",
+    "smoke:node": "node scripts/node-dom-smoke.mjs",
+    "smoke:browser": "node scripts/browser-smoke.mjs"
   }
 }

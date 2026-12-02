@@ -1,0 +1,20 @@
+{
+  "name": "gsb2-task-45217-slab-swap",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "任务 45217：双层石板交换小游戏（slabswap/）与 Canvas 场景基线（renderer/）",
+  "scripts": {
+    "test": "node --test slabswap/tests/engine.test.js slabswap/tests/session-replay.test.js slabswap/tests/levels.test.js renderer/tests/renderer.test.js",
+    "test:game": "npm --prefix slabswap test",
+    "start": "node slabswap/server.mjs",
+    "serve": "node slabswap/server.mjs",
+    "verify": "npm --prefix slabswap run verify",
+    "build:standalone": "npm --prefix slabswap run build:standalone",
+    "smoke:node": "npm --prefix slabswap run smoke:node",
+    "smoke:browser": "npm --prefix slabswap run smoke:browser"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
