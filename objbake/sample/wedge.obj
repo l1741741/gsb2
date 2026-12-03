@@ -1,0 +1,33 @@
+# 三角棱柱: 截面为直角三角形, 斜面朝 +X+Y
+mtllib sample.mtl
+o wedge
+v 0 0 0
+v 2 0 0
+v 0 1.5 0
+v 0 0 1
+v 2 0 1
+v 0 1.5 1
+vt 0 0
+vt 2 0
+vt 0 1.5
+vt 0 1
+vt 2 1
+vt 1.5 1
+vn 0 -1 0
+vn 0.6 0.8 0
+vn -1 0 0
+vn 0 0 -1
+vn 0 0 1
+usemtl paint
+g wedge_bottom
+f 1/1/1 2/2/1 5/5/1
+f 1/1/1 5/5/1 4/4/1
+g wedge_slope
+f 2/1/2 3/3/2 6/6/2
+f 2/1/2 6/6/2 5/5/2
+g wedge_back
+f 1/1/3 6/3/3 3/2/3
+f 1/1/3 4/4/3 6/3/3
+g wedge_ends
+f 1/1/4 3/2/4 2/3/4
+f 4/1/5 5/2/5 6/3/5

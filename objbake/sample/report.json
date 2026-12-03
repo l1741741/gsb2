@@ -1,0 +1,982 @@
+{
+  "instances": [
+    {
+      "name": "panel_left",
+      "source": "panel.obj",
+      "parent": null,
+      "determinant": 1.0,
+      "mirrored": false,
+      "triangles": 2,
+      "vertices_out": 4,
+      "uvs_out": 4,
+      "normals_out": 1,
+      "normals_provided_faces": 2,
+      "normals_generated_flat_faces": 0,
+      "materials": [
+        "panel__paint"
+      ],
+      "groups": [
+        "panel_left__panel_front"
+      ],
+      "bbox_source": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          2.0,
+          0.0
+        ]
+      ],
+      "bbox_baked": [
+        [
+          -1.6,
+          0.0,
+          0.0
+        ],
+        [
+          -0.6000000000000001,
+          2.0,
+          0.0
+        ]
+      ],
+      "triangle_detail": [
+        {
+          "triangle": 0,
+          "source_line": 15,
+          "winding_flipped": false,
+          "normal_source": "provided",
+          "geom_normal_source": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "geom_normal_baked": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "geom_normal_expected": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 1,
+          "source_line": 16,
+          "winding_flipped": false,
+          "normal_source": "provided",
+          "geom_normal_source": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "geom_normal_baked": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "geom_normal_expected": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "orientation_dot": 1.0
+        }
+      ],
+      "triangle_detail_truncated": 0
+    },
+    {
+      "name": "panel_right",
+      "source": "panel.obj",
+      "parent": null,
+      "determinant": -1.0,
+      "mirrored": true,
+      "triangles": 2,
+      "vertices_out": 4,
+      "uvs_out": 4,
+      "normals_out": 1,
+      "normals_provided_faces": 2,
+      "normals_generated_flat_faces": 0,
+      "materials": [
+        "panel__paint"
+      ],
+      "groups": [
+        "panel_right__panel_front"
+      ],
+      "bbox_source": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          2.0,
+          0.0
+        ]
+      ],
+      "bbox_baked": [
+        [
+          0.6000000000000001,
+          0.0,
+          0.0
+        ],
+        [
+          1.6,
+          2.0,
+          0.0
+        ]
+      ],
+      "triangle_detail": [
+        {
+          "triangle": 0,
+          "source_line": 15,
+          "winding_flipped": true,
+          "normal_source": "provided",
+          "geom_normal_source": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "geom_normal_baked": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "geom_normal_expected": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 1,
+          "source_line": 16,
+          "winding_flipped": true,
+          "normal_source": "provided",
+          "geom_normal_source": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "geom_normal_baked": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "geom_normal_expected": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "orientation_dot": 1.0
+        }
+      ],
+      "triangle_detail_truncated": 0
+    },
+    {
+      "name": "roof_base",
+      "source": "wedge.obj",
+      "parent": null,
+      "determinant": 1.0,
+      "mirrored": false,
+      "triangles": 8,
+      "vertices_out": 6,
+      "uvs_out": 6,
+      "normals_out": 5,
+      "normals_provided_faces": 8,
+      "normals_generated_flat_faces": 0,
+      "materials": [
+        "wedge__paint"
+      ],
+      "groups": [
+        "roof_base__wedge_bottom",
+        "roof_base__wedge_slope",
+        "roof_base__wedge_back",
+        "roof_base__wedge_ends"
+      ],
+      "bbox_source": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          2.0,
+          1.5,
+          1.0
+        ]
+      ],
+      "bbox_baked": [
+        [
+          0.0,
+          2.2,
+          -0.9999999999999999
+        ],
+        [
+          2.232050807568877,
+          3.7,
+          0.8660254037844387
+        ]
+      ],
+      "triangle_detail": [
+        {
+          "triangle": 0,
+          "source_line": 23,
+          "winding_flipped": false,
+          "normal_source": "provided",
+          "geom_normal_source": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "geom_normal_baked": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "geom_normal_expected": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 1,
+          "source_line": 24,
+          "winding_flipped": false,
+          "normal_source": "provided",
+          "geom_normal_source": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "geom_normal_baked": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "geom_normal_expected": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 2,
+          "source_line": 26,
+          "winding_flipped": false,
+          "normal_source": "provided",
+          "geom_normal_source": [
+            0.6,
+            0.8,
+            0.0
+          ],
+          "geom_normal_baked": [
+            0.519615,
+            0.8,
+            -0.3
+          ],
+          "geom_normal_expected": [
+            0.519615,
+            0.8,
+            -0.3
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 3,
+          "source_line": 27,
+          "winding_flipped": false,
+          "normal_source": "provided",
+          "geom_normal_source": [
+            0.6,
+            0.8,
+            -0.0
+          ],
+          "geom_normal_baked": [
+            0.519615,
+            0.8,
+            -0.3
+          ],
+          "geom_normal_expected": [
+            0.519615,
+            0.8,
+            -0.3
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 4,
+          "source_line": 29,
+          "winding_flipped": false,
+          "normal_source": "provided",
+          "geom_normal_source": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "geom_normal_baked": [
+            -0.866025,
+            0.0,
+            0.5
+          ],
+          "geom_normal_expected": [
+            -0.866025,
+            0.0,
+            0.5
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 5,
+          "source_line": 30,
+          "winding_flipped": false,
+          "normal_source": "provided",
+          "geom_normal_source": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "geom_normal_baked": [
+            -0.866025,
+            0.0,
+            0.5
+          ],
+          "geom_normal_expected": [
+            -0.866025,
+            0.0,
+            0.5
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 6,
+          "source_line": 32,
+          "winding_flipped": false,
+          "normal_source": "provided",
+          "geom_normal_source": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "geom_normal_baked": [
+            -0.5,
+            0.0,
+            -0.866025
+          ],
+          "geom_normal_expected": [
+            -0.5,
+            0.0,
+            -0.866025
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 7,
+          "source_line": 33,
+          "winding_flipped": false,
+          "normal_source": "provided",
+          "geom_normal_source": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "geom_normal_baked": [
+            0.5,
+            -0.0,
+            0.866025
+          ],
+          "geom_normal_expected": [
+            0.5,
+            0.0,
+            0.866025
+          ],
+          "orientation_dot": 1.0
+        }
+      ],
+      "triangle_detail_truncated": 0
+    },
+    {
+      "name": "roof_cap",
+      "source": "wedge.obj",
+      "parent": "roof_base",
+      "determinant": 0.63,
+      "mirrored": false,
+      "triangles": 8,
+      "vertices_out": 6,
+      "uvs_out": 6,
+      "normals_out": 5,
+      "normals_provided_faces": 8,
+      "normals_generated_flat_faces": 0,
+      "materials": [
+        "wedge__paint"
+      ],
+      "groups": [
+        "roof_cap__wedge_bottom",
+        "roof_cap__wedge_slope",
+        "roof_cap__wedge_back",
+        "roof_cap__wedge_ends"
+      ],
+      "bbox_source": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          2.0,
+          1.5,
+          1.0
+        ]
+      ],
+      "bbox_baked": [
+        [
+          0.24490114161698168,
+          3.8000000000000003,
+          -1.5787308542170908
+        ],
+        [
+          3.234442050980616,
+          4.4647452332832405,
+          0.7246316637470277
+        ]
+      ],
+      "triangle_detail": [
+        {
+          "triangle": 0,
+          "source_line": 23,
+          "winding_flipped": false,
+          "normal_source": "provided",
+          "geom_normal_source": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "geom_normal_baked": [
+            0.150384,
+            -0.984808,
+            -0.086824
+          ],
+          "geom_normal_expected": [
+            0.150384,
+            -0.984808,
+            -0.086824
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 1,
+          "source_line": 24,
+          "winding_flipped": false,
+          "normal_source": "provided",
+          "geom_normal_source": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "geom_normal_baked": [
+            0.150384,
+            -0.984808,
+            -0.086824
+          ],
+          "geom_normal_expected": [
+            0.150384,
+            -0.984808,
+            -0.086824
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 2,
+          "source_line": 26,
+          "winding_flipped": false,
+          "normal_source": "provided",
+          "geom_normal_source": [
+            0.6,
+            0.8,
+            0.0
+          ],
+          "geom_normal_baked": [
+            0.053681,
+            0.998077,
+            -0.030993
+          ],
+          "geom_normal_expected": [
+            0.053681,
+            0.998077,
+            -0.030993
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 3,
+          "source_line": 27,
+          "winding_flipped": false,
+          "normal_source": "provided",
+          "geom_normal_source": [
+            0.6,
+            0.8,
+            -0.0
+          ],
+          "geom_normal_baked": [
+            0.053681,
+            0.998077,
+            -0.030993
+          ],
+          "geom_normal_expected": [
+            0.053681,
+            0.998077,
+            -0.030993
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 4,
+          "source_line": 29,
+          "winding_flipped": false,
+          "normal_source": "provided",
+          "geom_normal_source": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "geom_normal_baked": [
+            -0.852869,
+            -0.173648,
+            0.492404
+          ],
+          "geom_normal_expected": [
+            -0.852869,
+            -0.173648,
+            0.492404
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 5,
+          "source_line": 30,
+          "winding_flipped": false,
+          "normal_source": "provided",
+          "geom_normal_source": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "geom_normal_baked": [
+            -0.852869,
+            -0.173648,
+            0.492404
+          ],
+          "geom_normal_expected": [
+            -0.852869,
+            -0.173648,
+            0.492404
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 6,
+          "source_line": 32,
+          "winding_flipped": false,
+          "normal_source": "provided",
+          "geom_normal_source": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "geom_normal_baked": [
+            -0.5,
+            -0.0,
+            -0.866025
+          ],
+          "geom_normal_expected": [
+            -0.5,
+            0.0,
+            -0.866025
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 7,
+          "source_line": 33,
+          "winding_flipped": false,
+          "normal_source": "provided",
+          "geom_normal_source": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "geom_normal_baked": [
+            0.5,
+            0.0,
+            0.866025
+          ],
+          "geom_normal_expected": [
+            0.5,
+            0.0,
+            0.866025
+          ],
+          "orientation_dot": 1.0
+        }
+      ],
+      "triangle_detail_truncated": 0
+    },
+    {
+      "name": "crate_1",
+      "source": "crate.obj",
+      "parent": null,
+      "determinant": 1.0,
+      "mirrored": false,
+      "triangles": 12,
+      "vertices_out": 8,
+      "uvs_out": 0,
+      "normals_out": 6,
+      "normals_provided_faces": 0,
+      "normals_generated_flat_faces": 12,
+      "materials": [
+        "crate_mat"
+      ],
+      "groups": [
+        "crate_1__crate_body"
+      ],
+      "bbox_source": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "bbox_baked": [
+        [
+          3.5,
+          0.0,
+          -1.2588190451025207
+        ],
+        [
+          4.724744871391589,
+          1.0,
+          -0.03407417371093169
+        ]
+      ],
+      "triangle_detail": [
+        {
+          "triangle": 0,
+          "source_line": 14,
+          "winding_flipped": false,
+          "normal_source": "generated_flat",
+          "geom_normal_source": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "geom_normal_baked": [
+            -0.258819,
+            0.0,
+            -0.965926
+          ],
+          "geom_normal_expected": [
+            -0.258819,
+            0.0,
+            -0.965926
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 1,
+          "source_line": 15,
+          "winding_flipped": false,
+          "normal_source": "generated_flat",
+          "geom_normal_source": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "geom_normal_baked": [
+            -0.258819,
+            0.0,
+            -0.965926
+          ],
+          "geom_normal_expected": [
+            -0.258819,
+            0.0,
+            -0.965926
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 2,
+          "source_line": 16,
+          "winding_flipped": false,
+          "normal_source": "generated_flat",
+          "geom_normal_source": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "geom_normal_baked": [
+            0.258819,
+            0.0,
+            0.965926
+          ],
+          "geom_normal_expected": [
+            0.258819,
+            0.0,
+            0.965926
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 3,
+          "source_line": 17,
+          "winding_flipped": false,
+          "normal_source": "generated_flat",
+          "geom_normal_source": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "geom_normal_baked": [
+            0.258819,
+            -0.0,
+            0.965926
+          ],
+          "geom_normal_expected": [
+            0.258819,
+            0.0,
+            0.965926
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 4,
+          "source_line": 18,
+          "winding_flipped": false,
+          "normal_source": "generated_flat",
+          "geom_normal_source": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "geom_normal_baked": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "geom_normal_expected": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 5,
+          "source_line": 19,
+          "winding_flipped": false,
+          "normal_source": "generated_flat",
+          "geom_normal_source": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "geom_normal_baked": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "geom_normal_expected": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 6,
+          "source_line": 20,
+          "winding_flipped": false,
+          "normal_source": "generated_flat",
+          "geom_normal_source": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "geom_normal_baked": [
+            0.965926,
+            0.0,
+            -0.258819
+          ],
+          "geom_normal_expected": [
+            0.965926,
+            0.0,
+            -0.258819
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 7,
+          "source_line": 21,
+          "winding_flipped": false,
+          "normal_source": "generated_flat",
+          "geom_normal_source": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "geom_normal_baked": [
+            0.965926,
+            0.0,
+            -0.258819
+          ],
+          "geom_normal_expected": [
+            0.965926,
+            0.0,
+            -0.258819
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 8,
+          "source_line": 22,
+          "winding_flipped": false,
+          "normal_source": "generated_flat",
+          "geom_normal_source": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "geom_normal_baked": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "geom_normal_expected": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 9,
+          "source_line": 23,
+          "winding_flipped": false,
+          "normal_source": "generated_flat",
+          "geom_normal_source": [
+            0.0,
+            1.0,
+            -0.0
+          ],
+          "geom_normal_baked": [
+            0.0,
+            1.0,
+            -0.0
+          ],
+          "geom_normal_expected": [
+            0.0,
+            1.0,
+            -0.0
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 10,
+          "source_line": 24,
+          "winding_flipped": false,
+          "normal_source": "generated_flat",
+          "geom_normal_source": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "geom_normal_baked": [
+            -0.965926,
+            0.0,
+            0.258819
+          ],
+          "geom_normal_expected": [
+            -0.965926,
+            0.0,
+            0.258819
+          ],
+          "orientation_dot": 1.0
+        },
+        {
+          "triangle": 11,
+          "source_line": 25,
+          "winding_flipped": false,
+          "normal_source": "generated_flat",
+          "geom_normal_source": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "geom_normal_baked": [
+            -0.965926,
+            0.0,
+            0.258819
+          ],
+          "geom_normal_expected": [
+            -0.965926,
+            0.0,
+            0.258819
+          ],
+          "orientation_dot": 1.0
+        }
+      ],
+      "triangle_detail_truncated": 0
+    }
+  ],
+  "material_conflicts": [
+    {
+      "name": "paint",
+      "sources": [
+        "panel.obj",
+        "wedge.obj"
+      ],
+      "renamed": {
+        "panel.obj": "panel__paint",
+        "wedge.obj": "wedge__paint"
+      }
+    }
+  ],
+  "sources": {
+    "panel.obj": {
+      "mtllib": [
+        "sample.mtl"
+      ]
+    },
+    "wedge.obj": {
+      "mtllib": [
+        "sample.mtl"
+      ]
+    },
+    "crate.obj": {
+      "mtllib": [
+        "sample.mtl"
+      ]
+    }
+  },
+  "totals": {
+    "instances": 5,
+    "triangles": 32,
+    "vertices": 28,
+    "uvs": 20,
+    "normals": 18
+  },
+  "output": "/Users/lichao/works/gsb2/tasks/47463/repo/objbake/sample/baked.obj"
+}
