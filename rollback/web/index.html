@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>输入回滚校验器 · 双人训练原型</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f9fafb; color: #111827; }
+    header { padding: 12px 20px; background: #111827; color: #f9fafb; }
+    header h1 { margin: 0; font-size: 17px; }
+    header p { margin: 4px 0 0; font-size: 12px; color: #9ca3af; }
+    .layout { display: grid; grid-template-columns: minmax(560px, 1fr) 360px; gap: 16px; padding: 16px 20px; }
+    .panel { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px; }
+    canvas { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; width: 100%; }
+    .controls { display: flex; align-items: center; gap: 10px; margin: 10px 0; flex-wrap: wrap; }
+    button { padding: 6px 12px; border: 1px solid #9ca3af; border-radius: 6px; background: #fff; cursor: pointer; }
+    button:hover { background: #f3f4f6; }
+    input[type="range"] { flex: 1; min-width: 200px; }
+    table { border-collapse: collapse; width: 100%; font-size: 12px; margin: 6px 0 12px; }
+    td, th { border: 1px solid #e5e7eb; padding: 4px 6px; text-align: left; }
+    .pred { color: #dc2626; }
+    .correct { color: #16a34a; }
+    .muted { color: #6b7280; font-size: 12px; }
+    .rollback-dots { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px; }
+    .dot { width: 22px; height: 22px; border-radius: 4px; font-size: 11px; display: grid; place-items: center; border: 1px solid #d1d5db; background: #f9fafb; cursor: pointer; }
+    .dot.rb { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
+    .dot.current { outline: 2px solid #2563eb; }
+    .legend { font-size: 12px; color: #4b5563; display: flex; gap: 14px; margin-top: 8px; flex-wrap: wrap; }
+    .legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+    .legend .p0::before { background: #3b82f6; }
+    .legend .p1::before { background: #f59e0b; }
+    .legend .ghost::before { background: rgba(239,68,68,.55); }
+    .legend .inv::before { background: transparent; border: 2px dashed rgba(34,197,94,.8); }
+    select, input[type="file"] { font-size: 12px; }
+    code { background: #f3f4f6; padding: 1px 4px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>输入回滚校验器 · 双人训练原型（固定步长 1/60s）</h1>
+    <p>红圈=被否决的预测位置，虚线绿环=闪避无敌；步号上的红块表示回滚定位点。</p>
+  </header>
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <div class="controls">
+          <label>加载 trace：
+            <select id="traceSelect"></select>
+          </label>
+          <label>或上传 JSON：<input type="file" id="traceFile" accept="application/json" /></label>
+        </div>
+        <div class="controls">
+          <button id="prev">◀ 上一步</button>
+          <input type="range" id="scrub" min="1" step="1" value="1" />
+          <button id="next">下一步 ▶</button>
+          <button id="play">▶ 播放</button>
+          <span id="stepLabel" class="muted"></span>
+        </div>
+        <canvas id="stage" width="900" height="420"></canvas>
+        <div class="legend">
+          <span class="p0">P0</span><span class="p1">P1</span>
+          <span class="ghost">预测残影</span><span class="inv">闪避无敌</span>
+        </div>
+        <div class="rollback-dots" id="dots"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">预测 vs 修正</h3>
+      <div id="comparison"></div>
+      <h3>拒收清单</h3>
+      <div id="rejected" class="muted"></div>
+      <h3>最终一致性</h3>
+      <div id="summary" class="muted"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { mountVisualizer, renderComparison } from './dist/visualizer.js';
+
+    const select = document.getElementById('traceSelect');
+    const fileInput = document.getElementById('traceFile');
+    const canvas = document.getElementById('stage');
+    const scrub = document.getElementById('scrub');
+    const stepLabel = document.getElementById('stepLabel');
+    const comparison = document.getElementById('comparison');
+    const rejectedEl = document.getElementById('rejected');
+    const summaryEl = document.getElementById('summary');
+    const dotsEl = document.getElementById('dots');
+
+    let handle = null;
+    let trace = null;
+    let playTimer = null;
+
+    async function loadTrace(data) {
+      trace = data.trace ?? data;
+      scrub.max = String(trace.totalSteps);
+      scrub.value = '1';
+      handle = mountVisualizer(canvas, trace, (step) => {
+        scrub.value = String(step);
+        stepLabel.textContent = `第 ${step} / ${trace.totalSteps} 步`;
+        renderComparison(comparison, trace, step);
+        [...dotsEl.children].forEach((d, i) => d.classList.toggle('current', i + 1 === step));
+      });
+      buildDots();
+      buildSidebar();
+      handle.setStep(1);
+    }
+
+    function buildDots() {
+      dotsEl.innerHTML = '';
+      const rbSteps = new Set(trace.rollbacks.map((r) => r.correctedStep));
+      for (let s = 1; s <= trace.totalSteps; s++) {
+        const d = document.createElement('button');
+        d.className = 'dot' + (rbSteps.has(s) ? ' rb' : '');
+        d.textContent = String(s);
+        d.title = rbSteps.has(s) ? `第 ${s} 步发生回滚` : `第 ${s} 步`;
+        d.addEventListener('click', () => handle.setStep(s));
+        dotsEl.appendChild(d);
+      }
+    }
+
+    function buildSidebar() {
+      rejectedEl.innerHTML = trace.rejected.length === 0
+        ? '（无拒收）'
+        : '<table>' + trace.rejected.map((r) =>
+            `<tr><td><b>${r.reason}</b></td><td>P${r.event.player} 目标步${r.event.targetStep}：${r.event.input.action}/${r.event.input.dir}</td></tr>`).join('') + '</table>';
+      summaryEl.innerHTML = `
+        最终 hash：<code>${trace.finalHash}</code><br>
+        回滚次数：${trace.rollbacks.length}　拒收：${trace.rejected.length} 条<br>
+        碰撞结算：${trace.finalState.collisionCount}　闪避触发：${trace.finalState.dodgeCount}`;
+    }
+
+    select.addEventListener('change', async () => {
+      if (select.value) loadTrace(await (await fetch(select.value)).json());
+    });
+    fileInput.addEventListener('change', async () => {
+      const f = fileInput.files?.[0];
+      if (f !== undefined) loadTrace(await f.text().then(JSON.parse));
+    });
+    document.getElementById('prev').addEventListener('click', () => handle.setStep(handle.getStep() - 1));
+    document.getElementById('next').addEventListener('click', () => handle.setStep(handle.getStep() + 1));
+    scrub.addEventListener('input', () => handle.setStep(Number(scrub.value)));
+    document.getElementById('play').addEventListener('click', (e) => {
+      if (playTimer !== null) { clearInterval(playTimer); playTimer = null; e.target.textContent = '▶ 播放'; return; }
+      e.target.textContent = '⏸ 暂停';
+      playTimer = setInterval(() => {
+        const next = handle.getStep() >= trace.totalSteps ? 1 : handle.getStep() + 1;
+        handle.setStep(next);
+      }, 350);
+    });
+
+    // 自动发现 dist/traces 下的记录。
+    const candidates = [
+      './dist/traces/late-dodge.trace.json',
+      './dist/traces/duplicate.trace.json',
+      './dist/traces/conflict.trace.json',
+      './dist/traces/too-late.trace.json',
+    ];
+    for (const url of candidates) {
+      try {
+        const resp = await fetch(url);
+        if (!resp.ok) continue;
+        const opt = document.createElement('option');
+        opt.value = url;
+        opt.textContent = url.split('/').pop();
+        select.appendChild(opt);
+      } catch { /* 该记录不存在则跳过 */ }
+    }
+    if (select.options.length > 0) {
+      select.dispatchEvent(new Event('change'));
+    } else {
+      comparison.textContent = '没有预置 trace，请先运行 npm run build 或上传 CLI 导出的 JSON。';
+    }
+  </script>
+</body>
+</html>

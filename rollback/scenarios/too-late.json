@@ -1,0 +1,35 @@
+{
+  "name": "beyond-rollback-window",
+  "totalSteps": 12,
+  "rollbackWindow": 4,
+  "events": [
+    {
+      "targetStep": 2,
+      "arriveStep": 2,
+      "player": 0,
+      "input": { "action": "move", "dir": "right" },
+      "label": "P0 向右"
+    },
+    {
+      "targetStep": 2,
+      "arriveStep": 11,
+      "player": 1,
+      "input": { "action": "dodge", "dir": "up" },
+      "label": "迟到 9 步，超出 4 步保存窗口，必须拒绝且不得改期到当前步"
+    },
+    {
+      "targetStep": 99,
+      "arriveStep": 99,
+      "player": 0,
+      "input": { "action": "move", "dir": "down" },
+      "label": "目标步超出模拟总步数"
+    },
+    {
+      "targetStep": 5,
+      "arriveStep": 7,
+      "player": 1,
+      "input": { "action": "charge", "dir": "none" },
+      "label": "窗口内的迟到输入，应正常触发回滚"
+    }
+  ]
+}

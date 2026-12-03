@@ -1,0 +1,907 @@
+{
+  "trace": {
+    "scenario": "late-dodge-changes-collision",
+    "totalSteps": 12,
+    "rollbackWindow": 8,
+    "frames": [
+      {
+        "step": 1,
+        "attempt": 1,
+        "inputs": [
+          {
+            "action": "move",
+            "dir": "right"
+          },
+          {
+            "action": "move",
+            "dir": "left"
+          }
+        ],
+        "predicted": [
+          false,
+          false
+        ],
+        "stateAfter": {
+          "step": 1,
+          "collisionCount": 0,
+          "dodgeCount": 0,
+          "players": [
+            {
+              "id": 0,
+              "x": 24,
+              "y": 30,
+              "stamina": 100,
+              "charge": 0,
+              "dodgeRemaining": 0,
+              "facing": "right"
+            },
+            {
+              "id": 1,
+              "x": 76,
+              "y": 30,
+              "stamina": 100,
+              "charge": 0,
+              "dodgeRemaining": 0,
+              "facing": "left"
+            }
+          ]
+        },
+        "hashAfter": "d628ab0c",
+        "events": [],
+        "rollbackId": null,
+        "superseded": false
+      },
+      {
+        "step": 2,
+        "attempt": 1,
+        "inputs": [
+          {
+            "action": "move",
+            "dir": "right"
+          },
+          {
+            "action": "move",
+            "dir": "left"
+          }
+        ],
+        "predicted": [
+          false,
+          false
+        ],
+        "stateAfter": {
+          "step": 2,
+          "collisionCount": 0,
+          "dodgeCount": 0,
+          "players": [
+            {
+              "id": 0,
+              "x": 28,
+              "y": 30,
+              "stamina": 100,
+              "charge": 0,
+              "dodgeRemaining": 0,
+              "facing": "right"
+            },
+            {
+              "id": 1,
+              "x": 72,
+              "y": 30,
+              "stamina": 100,
+              "charge": 0,
+              "dodgeRemaining": 0,
+              "facing": "left"
+            }
+          ]
+        },
+        "hashAfter": "a2f96ac5",
+        "events": [],
+        "rollbackId": null,
+        "superseded": false
+      },
+      {
+        "step": 3,
+        "attempt": 1,
+        "inputs": [
+          {
+            "action": "move",
+            "dir": "right"
+          },
+          {
+            "action": "move",
+            "dir": "left"
+          }
+        ],
+        "predicted": [
+          false,
+          false
+        ],
+        "stateAfter": {
+          "step": 3,
+          "collisionCount": 0,
+          "dodgeCount": 0,
+          "players": [
+            {
+              "id": 0,
+              "x": 32,
+              "y": 30,
+              "stamina": 100,
+              "charge": 0,
+              "dodgeRemaining": 0,
+              "facing": "right"
+            },
+            {
+              "id": 1,
+              "x": 68,
+              "y": 30,
+              "stamina": 100,
+              "charge": 0,
+              "dodgeRemaining": 0,
+              "facing": "left"
+            }
+          ]
+        },
+        "hashAfter": "30a5229a",
+        "events": [],
+        "rollbackId": null,
+        "superseded": false
+      },
+      {
+        "step": 4,
+        "attempt": 1,
+        "inputs": [
+          {
+            "action": "move",
+            "dir": "right"
+          },
+          {
+            "action": "move",
+            "dir": "left"
+          }
+        ],
+        "predicted": [
+          false,
+          false
+        ],
+        "stateAfter": {
+          "step": 4,
+          "collisionCount": 0,
+          "dodgeCount": 0,
+          "players": [
+            {
+              "id": 0,
+              "x": 36,
+              "y": 30,
+              "stamina": 100,
+              "charge": 0,
+              "dodgeRemaining": 0,
+              "facing": "right"
+            },
+            {
+              "id": 1,
+              "x": 64,
+              "y": 30,
+              "stamina": 100,
+              "charge": 0,
+              "dodgeRemaining": 0,
+              "facing": "left"
+            }
+          ]
+        },
+        "hashAfter": "87cd4293",
+        "events": [],
+        "rollbackId": null,
+        "superseded": false
+      },
+      {
+        "step": 5,
+        "attempt": 1,
+        "inputs": [
+          {
+            "action": "move",
+            "dir": "right"
+          },
+          {
+            "action": "move",
+            "dir": "left"
+          }
+        ],
+        "predicted": [
+          false,
+          false
+        ],
+        "stateAfter": {
+          "step": 5,
+          "collisionCount": 0,
+          "dodgeCount": 0,
+          "players": [
+            {
+              "id": 0,
+              "x": 40,
+              "y": 30,
+              "stamina": 100,
+              "charge": 0,
+              "dodgeRemaining": 0,
+              "facing": "right"
+            },
+            {
+              "id": 1,
+              "x": 60,
+              "y": 30,
+              "stamina": 100,
+              "charge": 0,
+              "dodgeRemaining": 0,
+              "facing": "left"
+            }
+          ]
+        },
+        "hashAfter": "724f9591",
+        "events": [],
+        "rollbackId": null,
+        "superseded": false
+      },
+      {
+        "step": 6,
+        "attempt": 1,
+        "inputs": [
+          {
+            "action": "move",
+            "dir": "right"
+          },
+          {
+            "action": "none",
+            "dir": "none"
+          }
+        ],
+        "predicted": [
+          false,
+          true
+        ],
+        "stateAfter": {
+          "step": 6,
+          "collisionCount": 0,
+          "dodgeCount": 0,
+          "players": [
+            {
+              "id": 0,
+              "x": 44,
+              "y": 30,
+              "stamina": 100,
+              "charge": 0,
+              "dodgeRemaining": 0,
+              "facing": "right"
+            },
+            {
+              "id": 1,
+              "x": 60,
+              "y": 30,
+              "stamina": 100,
+              "charge": 2,
+              "dodgeRemaining": 0,
+              "facing": "left"
+            }
+          ]
+        },
+        "hashAfter": "e7b017c2",
+        "events": [],
+        "rollbackId": null,
+        "superseded": false
+      },
+      {
+        "step": 7,
+        "attempt": 1,
+        "inputs": [
+          {
+            "action": "move",
+            "dir": "right"
+          },
+          {
+            "action": "none",
+            "dir": "none"
+          }
+        ],
+        "predicted": [
+          false,
+          true
+        ],
+        "stateAfter": {
+          "step": 7,
+          "collisionCount": 0,
+          "dodgeCount": 0,
+          "players": [
+            {
+              "id": 0,
+              "x": 48,
+              "y": 30,
+              "stamina": 100,
+              "charge": 0,
+              "dodgeRemaining": 0,
+              "facing": "right"
+            },
+            {
+              "id": 1,
+              "x": 60,
+              "y": 30,
+              "stamina": 100,
+              "charge": 4,
+              "dodgeRemaining": 0,
+              "facing": "left"
+            }
+          ]
+        },
+        "hashAfter": "543b7c73",
+        "events": [],
+        "rollbackId": null,
+        "superseded": false
+      },
+      {
+        "step": 8,
+        "attempt": 1,
+        "inputs": [
+          {
+            "action": "move",
+            "dir": "right"
+          },
+          {
+            "action": "none",
+            "dir": "none"
+          }
+        ],
+        "predicted": [
+          false,
+          true
+        ],
+        "stateAfter": {
+          "step": 8,
+          "collisionCount": 0,
+          "dodgeCount": 0,
+          "players": [
+            {
+              "id": 0,
+              "x": 52,
+              "y": 30,
+              "stamina": 100,
+              "charge": 0,
+              "dodgeRemaining": 0,
+              "facing": "right"
+            },
+            {
+              "id": 1,
+              "x": 60,
+              "y": 30,
+              "stamina": 100,
+              "charge": 6,
+              "dodgeRemaining": 0,
+              "facing": "left"
+            }
+          ]
+        },
+        "hashAfter": "bc8d9463",
+        "events": [],
+        "rollbackId": null,
+        "superseded": false
+      },
+      {
+        "step": 9,
+        "attempt": 1,
+        "inputs": [
+          {
+            "action": "move",
+            "dir": "right"
+          },
+          {
+            "action": "none",
+            "dir": "none"
+          }
+        ],
+        "predicted": [
+          false,
+          true
+        ],
+        "stateAfter": {
+          "step": 9,
+          "collisionCount": 1,
+          "dodgeCount": 0,
+          "players": [
+            {
+              "id": 0,
+              "x": 50,
+              "y": 30,
+              "stamina": 80,
+              "charge": 0,
+              "dodgeRemaining": 0,
+              "facing": "right"
+            },
+            {
+              "id": 1,
+              "x": 66,
+              "y": 30,
+              "stamina": 80,
+              "charge": 0,
+              "dodgeRemaining": 0,
+              "facing": "left"
+            }
+          ]
+        },
+        "hashAfter": "a80b9f8f",
+        "events": [
+          {
+            "kind": "collision",
+            "step": 9,
+            "invulnerable": [],
+            "hit": [
+              0,
+              1
+            ]
+          }
+        ],
+        "rollbackId": null,
+        "superseded": true
+      },
+      {
+        "step": 10,
+        "attempt": 1,
+        "inputs": [
+          {
+            "action": "move",
+            "dir": "right"
+          },
+          {
+            "action": "none",
+            "dir": "none"
+          }
+        ],
+        "predicted": [
+          false,
+          true
+        ],
+        "stateAfter": {
+          "step": 10,
+          "collisionCount": 1,
+          "dodgeCount": 0,
+          "players": [
+            {
+              "id": 0,
+              "x": 54,
+              "y": 30,
+              "stamina": 83,
+              "charge": 0,
+              "dodgeRemaining": 0,
+              "facing": "right"
+            },
+            {
+              "id": 1,
+              "x": 66,
+              "y": 30,
+              "stamina": 83,
+              "charge": 2,
+              "dodgeRemaining": 0,
+              "facing": "left"
+            }
+          ]
+        },
+        "hashAfter": "81005b1d",
+        "events": [],
+        "rollbackId": null,
+        "superseded": true
+      },
+      {
+        "step": 9,
+        "attempt": 2,
+        "inputs": [
+          {
+            "action": "move",
+            "dir": "right"
+          },
+          {
+            "action": "dodge",
+            "dir": "up"
+          }
+        ],
+        "predicted": [
+          false,
+          false
+        ],
+        "stateAfter": {
+          "step": 9,
+          "collisionCount": 0,
+          "dodgeCount": 1,
+          "players": [
+            {
+              "id": 0,
+              "x": 56,
+              "y": 30,
+              "stamina": 100,
+              "charge": 0,
+              "dodgeRemaining": 0,
+              "facing": "right"
+            },
+            {
+              "id": 1,
+              "x": 60,
+              "y": 21,
+              "stamina": 78,
+              "charge": 6,
+              "dodgeRemaining": 5,
+              "facing": "up"
+            }
+          ]
+        },
+        "hashAfter": "71a55b5a",
+        "events": [
+          {
+            "kind": "dodgeStart",
+            "step": 9,
+            "player": 1,
+            "dir": "up"
+          }
+        ],
+        "rollbackId": 1,
+        "superseded": false
+      },
+      {
+        "step": 10,
+        "attempt": 2,
+        "inputs": [
+          {
+            "action": "move",
+            "dir": "right"
+          },
+          {
+            "action": "none",
+            "dir": "none"
+          }
+        ],
+        "predicted": [
+          false,
+          true
+        ],
+        "stateAfter": {
+          "step": 10,
+          "collisionCount": 0,
+          "dodgeCount": 1,
+          "players": [
+            {
+              "id": 0,
+              "x": 60,
+              "y": 30,
+              "stamina": 100,
+              "charge": 0,
+              "dodgeRemaining": 0,
+              "facing": "right"
+            },
+            {
+              "id": 1,
+              "x": 60,
+              "y": 12,
+              "stamina": 81,
+              "charge": 6,
+              "dodgeRemaining": 4,
+              "facing": "up"
+            }
+          ]
+        },
+        "hashAfter": "357c5124",
+        "events": [],
+        "rollbackId": 1,
+        "superseded": false
+      },
+      {
+        "step": 11,
+        "attempt": 1,
+        "inputs": [
+          {
+            "action": "move",
+            "dir": "right"
+          },
+          {
+            "action": "none",
+            "dir": "none"
+          }
+        ],
+        "predicted": [
+          false,
+          true
+        ],
+        "stateAfter": {
+          "step": 11,
+          "collisionCount": 0,
+          "dodgeCount": 1,
+          "players": [
+            {
+              "id": 0,
+              "x": 64,
+              "y": 30,
+              "stamina": 100,
+              "charge": 0,
+              "dodgeRemaining": 0,
+              "facing": "right"
+            },
+            {
+              "id": 1,
+              "x": 60,
+              "y": 3,
+              "stamina": 84,
+              "charge": 6,
+              "dodgeRemaining": 3,
+              "facing": "up"
+            }
+          ]
+        },
+        "hashAfter": "35b773d7",
+        "events": [],
+        "rollbackId": null,
+        "superseded": false
+      },
+      {
+        "step": 12,
+        "attempt": 1,
+        "inputs": [
+          {
+            "action": "none",
+            "dir": "none"
+          },
+          {
+            "action": "none",
+            "dir": "none"
+          }
+        ],
+        "predicted": [
+          true,
+          true
+        ],
+        "stateAfter": {
+          "step": 12,
+          "collisionCount": 0,
+          "dodgeCount": 1,
+          "players": [
+            {
+              "id": 0,
+              "x": 64,
+              "y": 30,
+              "stamina": 100,
+              "charge": 2,
+              "dodgeRemaining": 0,
+              "facing": "right"
+            },
+            {
+              "id": 1,
+              "x": 60,
+              "y": 3,
+              "stamina": 87,
+              "charge": 6,
+              "dodgeRemaining": 2,
+              "facing": "up"
+            }
+          ]
+        },
+        "hashAfter": "2a4cae56",
+        "events": [],
+        "rollbackId": null,
+        "superseded": false
+      }
+    ],
+    "rollbacks": [
+      {
+        "id": 1,
+        "detectedAtStep": 10,
+        "correctedStep": 9,
+        "player": 1,
+        "label": "迟到的闪避：第9步触发，第11步才送达，把预测的碰撞改成闪避",
+        "predictedInput": {
+          "action": "none",
+          "dir": "none"
+        },
+        "actualInput": {
+          "action": "dodge",
+          "dir": "up"
+        },
+        "framesReRun": 2,
+        "predictedStateAfter": {
+          "step": 9,
+          "collisionCount": 1,
+          "dodgeCount": 0,
+          "players": [
+            {
+              "id": 0,
+              "x": 50,
+              "y": 30,
+              "stamina": 80,
+              "charge": 0,
+              "dodgeRemaining": 0,
+              "facing": "right"
+            },
+            {
+              "id": 1,
+              "x": 66,
+              "y": 30,
+              "stamina": 80,
+              "charge": 0,
+              "dodgeRemaining": 0,
+              "facing": "left"
+            }
+          ]
+        },
+        "predictedHash": "a80b9f8f",
+        "correctedStateAfter": {
+          "step": 9,
+          "collisionCount": 0,
+          "dodgeCount": 1,
+          "players": [
+            {
+              "id": 0,
+              "x": 56,
+              "y": 30,
+              "stamina": 100,
+              "charge": 0,
+              "dodgeRemaining": 0,
+              "facing": "right"
+            },
+            {
+              "id": 1,
+              "x": 60,
+              "y": 21,
+              "stamina": 78,
+              "charge": 6,
+              "dodgeRemaining": 5,
+              "facing": "up"
+            }
+          ]
+        },
+        "correctedHash": "71a55b5a"
+      }
+    ],
+    "rejected": [
+      {
+        "reason": "duplicate",
+        "event": {
+          "targetStep": 9,
+          "arriveStep": 12,
+          "player": 1,
+          "input": {
+            "action": "dodge",
+            "dir": "up"
+          },
+          "label": "同一闪避输入的重复投递，必须幂等"
+        },
+        "existing": {
+          "action": "dodge",
+          "dir": "up"
+        },
+        "atStep": 11
+      }
+    ],
+    "authoritativeHashes": [
+      {
+        "step": 1,
+        "hash": "d628ab0c"
+      },
+      {
+        "step": 2,
+        "hash": "a2f96ac5"
+      },
+      {
+        "step": 3,
+        "hash": "30a5229a"
+      },
+      {
+        "step": 4,
+        "hash": "87cd4293"
+      },
+      {
+        "step": 5,
+        "hash": "724f9591"
+      },
+      {
+        "step": 6,
+        "hash": "e7b017c2"
+      },
+      {
+        "step": 7,
+        "hash": "543b7c73"
+      },
+      {
+        "step": 8,
+        "hash": "bc8d9463"
+      },
+      {
+        "step": 9,
+        "hash": "71a55b5a"
+      },
+      {
+        "step": 10,
+        "hash": "357c5124"
+      },
+      {
+        "step": 11,
+        "hash": "35b773d7"
+      },
+      {
+        "step": 12,
+        "hash": "2a4cae56"
+      }
+    ],
+    "finalState": {
+      "step": 12,
+      "collisionCount": 0,
+      "dodgeCount": 1,
+      "players": [
+        {
+          "id": 0,
+          "x": 64,
+          "y": 30,
+          "stamina": 100,
+          "charge": 2,
+          "dodgeRemaining": 0,
+          "facing": "right"
+        },
+        {
+          "id": 1,
+          "x": 60,
+          "y": 3,
+          "stamina": 87,
+          "charge": 6,
+          "dodgeRemaining": 2,
+          "facing": "up"
+        }
+      ]
+    },
+    "finalHash": "2a4cae56",
+    "log": [
+      "step 0: 接收 P0 目标步 1 的输入 move/right (P0 向右逼近)",
+      "step 0: 接收 P1 目标步 1 的输入 move/left (P1 向左接敌)",
+      "step 1: 接收 P0 目标步 2 的输入 move/right (P0 向右逼近)",
+      "step 1: 接收 P1 目标步 2 的输入 move/left (P1 向左接敌)",
+      "step 2: 接收 P0 目标步 3 的输入 move/right (P0 向右逼近)",
+      "step 2: 接收 P1 目标步 3 的输入 move/left (P1 向左接敌)",
+      "step 3: 接收 P0 目标步 4 的输入 move/right (P0 向右逼近)",
+      "step 3: 接收 P1 目标步 4 的输入 move/left (P1 向左接敌)",
+      "step 4: 接收 P0 目标步 5 的输入 move/right (P0 向右逼近)",
+      "step 4: 接收 P1 目标步 5 的输入 move/left (P1 向左接敌后停在 x=60)",
+      "step 5: 接收 P0 目标步 6 的输入 move/right (P0 向右逼近)",
+      "step 6: 接收 P0 目标步 7 的输入 move/right (P0 向右逼近)",
+      "step 7: 接收 P0 目标步 8 的输入 move/right (P0 向右逼近)",
+      "step 8: 接收 P0 目标步 9 的输入 move/right (P0 向右逼近（预测中此步发生碰撞）)",
+      "step 9: 接收 P0 目标步 10 的输入 move/right (P0 向右逼近)",
+      "step 10: 接收 P1 目标步 9 的输入 dodge/up (迟到的闪避：第9步触发，第11步才送达，把预测的碰撞改成闪避)",
+      "step 10: 回滚 #1 到步 9 —— P1 预测 none/none 与真实输入 dodge/up 不符，重跑步 9..10",
+      "step 10: 接收 P0 目标步 11 的输入 move/right (P0 向右逼近)",
+      "step 11: 拒绝 P1 目标步 9 的输入 [duplicate] —— 与已登记输入完全相同（dodge/up），幂等忽略"
+    ]
+  },
+  "report": {
+    "equal": true,
+    "finalEqual": true,
+    "diffs": [],
+    "offlineFinalHash": "2a4cae56",
+    "rollbackFinalHash": "2a4cae56",
+    "rollbackCount": 1
+  },
+  "order": {
+    "hashes": [
+      "2a4cae56",
+      "2a4cae56",
+      "2a4cae56"
+    ],
+    "equal": true,
+    "perVariant": [
+      {
+        "variant": 0,
+        "finalHash": "2a4cae56",
+        "rollbackCount": 1,
+        "rejectedCount": 1
+      },
+      {
+        "variant": 1,
+        "finalHash": "2a4cae56",
+        "rollbackCount": 1,
+        "rejectedCount": 1
+      },
+      {
+        "variant": 2,
+        "finalHash": "2a4cae56",
+        "rollbackCount": 1,
+        "rejectedCount": 1
+      }
+    ]
+  }
+}

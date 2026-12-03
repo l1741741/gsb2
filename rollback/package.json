@@ -1,0 +1,16 @@
+{
+  "name": "gsb2-rollback-validator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "双人训练原型的固定步长输入回滚校验器（零依赖，TypeScript 原生运行）",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/core.test.ts tests/rollback.test.ts",
+    "demo": "node scripts/serve.mjs",
+    "run": "node src/cli.ts run"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

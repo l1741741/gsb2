@@ -1,0 +1,28 @@
+{
+  "name": "conflicting-input",
+  "totalSteps": 12,
+  "rollbackWindow": 8,
+  "events": [
+    {
+      "targetStep": 4,
+      "arriveStep": 4,
+      "player": 0,
+      "input": { "action": "dodge", "dir": "left" },
+      "label": "先到：P0 第4步闪避"
+    },
+    {
+      "targetStep": 4,
+      "arriveStep": 7,
+      "player": 0,
+      "input": { "action": "charge", "dir": "none" },
+      "label": "矛盾：同一玩家同一步又说要蓄力，必须被拒绝"
+    },
+    {
+      "targetStep": 4,
+      "arriveStep": 4,
+      "player": 1,
+      "input": { "action": "move", "dir": "left" },
+      "label": "P1 移动"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "late-dodge-changes-collision",
+  "totalSteps": 12,
+  "rollbackWindow": 8,
+  "events": [
+    { "targetStep": 1, "arriveStep": 1, "player": 0, "input": { "action": "move", "dir": "right" }, "label": "P0 向右逼近" },
+    { "targetStep": 2, "arriveStep": 2, "player": 0, "input": { "action": "move", "dir": "right" }, "label": "P0 向右逼近" },
+    { "targetStep": 3, "arriveStep": 3, "player": 0, "input": { "action": "move", "dir": "right" }, "label": "P0 向右逼近" },
+    { "targetStep": 4, "arriveStep": 4, "player": 0, "input": { "action": "move", "dir": "right" }, "label": "P0 向右逼近" },
+    { "targetStep": 5, "arriveStep": 5, "player": 0, "input": { "action": "move", "dir": "right" }, "label": "P0 向右逼近" },
+    { "targetStep": 6, "arriveStep": 6, "player": 0, "input": { "action": "move", "dir": "right" }, "label": "P0 向右逼近" },
+    { "targetStep": 7, "arriveStep": 7, "player": 0, "input": { "action": "move", "dir": "right" }, "label": "P0 向右逼近" },
+    { "targetStep": 8, "arriveStep": 8, "player": 0, "input": { "action": "move", "dir": "right" }, "label": "P0 向右逼近" },
+    { "targetStep": 9, "arriveStep": 9, "player": 0, "input": { "action": "move", "dir": "right" }, "label": "P0 向右逼近（预测中此步发生碰撞）" },
+    { "targetStep": 10, "arriveStep": 10, "player": 0, "input": { "action": "move", "dir": "right" }, "label": "P0 向右逼近" },
+    { "targetStep": 11, "arriveStep": 11, "player": 0, "input": { "action": "move", "dir": "right" }, "label": "P0 向右逼近" },
+
+    { "targetStep": 1, "arriveStep": 1, "player": 1, "input": { "action": "move", "dir": "left" }, "label": "P1 向左接敌" },
+    { "targetStep": 2, "arriveStep": 2, "player": 1, "input": { "action": "move", "dir": "left" }, "label": "P1 向左接敌" },
+    { "targetStep": 3, "arriveStep": 3, "player": 1, "input": { "action": "move", "dir": "left" }, "label": "P1 向左接敌" },
+    { "targetStep": 4, "arriveStep": 4, "player": 1, "input": { "action": "move", "dir": "left" }, "label": "P1 向左接敌" },
+    { "targetStep": 5, "arriveStep": 5, "player": 1, "input": { "action": "move", "dir": "left" }, "label": "P1 向左接敌后停在 x=60" },
+
+    { "targetStep": 9, "arriveStep": 11, "player": 1, "input": { "action": "dodge", "dir": "up" }, "label": "迟到的闪避：第9步触发，第11步才送达，把预测的碰撞改成闪避" },
+    { "targetStep": 9, "arriveStep": 12, "player": 1, "input": { "action": "dodge", "dir": "up" }, "label": "同一闪避输入的重复投递，必须幂等" }
+  ]
+}

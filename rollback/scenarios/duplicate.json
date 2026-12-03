@@ -1,0 +1,35 @@
+{
+  "name": "duplicate-delivery",
+  "totalSteps": 10,
+  "rollbackWindow": 8,
+  "events": [
+    {
+      "targetStep": 2,
+      "arriveStep": 2,
+      "player": 0,
+      "input": { "action": "dodge", "dir": "right" },
+      "label": "首次闪避，准时"
+    },
+    {
+      "targetStep": 2,
+      "arriveStep": 4,
+      "player": 0,
+      "input": { "action": "dodge", "dir": "right" },
+      "label": "完全相同的重复投递，必须幂等"
+    },
+    {
+      "targetStep": 2,
+      "arriveStep": 5,
+      "player": 0,
+      "input": { "action": "dodge", "dir": "right" },
+      "label": "第三次重复投递"
+    },
+    {
+      "targetStep": 3,
+      "arriveStep": 3,
+      "player": 1,
+      "input": { "action": "move", "dir": "left" },
+      "label": "P1 移动"
+    }
+  ]
+}
