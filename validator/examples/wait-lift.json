@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "wait-lift-gate",
+  "name": "升降台与伸缩挡板：等够一个节拍",
+  "description": "入口在左下地面，垂直升降台（三角波，8s 一轮）把角色送到上层通道；通道上的伸缩挡板按 8s 周期启停，默认相位下 [0,5)s 伸出、[5,8)s 收回。默认相位时，角色必须在升降台上随动上升约 3–4 秒，到达上层后赶在挡板收回窗口穿过。只把 barriers[gate].schedule.phase 从 0 改成 4（半个周期），挡板的可通行窗口会挪到 [1,4)s 与 [9,12)s：第一个窗口到来时升降台还没把角色送到可跳上上层的高度，第二个窗口要到 t=9s 才开，而时限 10s 内跑不到出口。",
+  "tick": { "dt": 0.05 },
+  "timeLimit": 10,
+  "bounds": { "width": 1200, "height": 720 },
+  "character": {
+    "width": 26,
+    "height": 34,
+    "moveSpeed": 170,
+    "jumpVelocity": 420,
+    "gravity": 1600,
+    "maxFallSpeed": 480
+  },
+  "entrance": { "x": 320, "y": 660 },
+  "exit": { "x": 1020, "y": 432, "w": 70, "h": 38 },
+  "platforms": [
+    { "id": "ground", "label": "入口地面", "x": 0, "y": 660, "w": 430, "h": 60 },
+    {
+      "id": "lift",
+      "label": "垂直升降台",
+      "x": 430,
+      "y": 660,
+      "w": 110,
+      "h": 24,
+      "motion": { "axis": "y", "range": [470, 660], "period": 8, "phase": 4, "mode": "pingpong" }
+    },
+    { "id": "ledge", "label": "上层通道", "x": 560, "y": 470, "w": 560, "h": 24 }
+  ],
+  "barriers": [
+    {
+      "id": "gate",
+      "label": "伸缩挡板",
+      "x": 760,
+      "y": 250,
+      "w": 26,
+      "h": 220,
+      "schedule": {
+        "period": 8,
+        "phase": 0,
+        "activeWindows": [{ "start": 0, "end": 5 }]
+      }
+    }
+  ],
+  "search": { "maxNodes": 600000, "cellPx": 4 }
+}

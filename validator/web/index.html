@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>横版关卡时序校验器 · Time-Space Validator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">⏱</span>
+        <div>
+          <h1>横版关卡时序校验器</h1>
+          <p>TypeScript 固定步长物理 · 时间扩展时空搜索 · 同输入可重放路线</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <label class="field-label">关卡
+          <select id="levelSelect" aria-label="选择关卡"></select>
+        </label>
+        <button id="loadFileBtn" class="btn" type="button">打开本地 JSON</button>
+        <input type="file" id="fileInput" accept=".json,application/json" hidden />
+        <button id="resetBtn" class="btn ghost" type="button">重置参数</button>
+      </div>
+    </header>
+
+    <div id="staleBanner" class="banner stale" hidden>
+      参数已修改：当前画面与报告仍对应旧指纹 <span id="staleFp"></span>，新结果校验中…
+    </div>
+    <div id="errorBanner" class="banner error" hidden></div>
+
+    <main class="layout">
+      <section class="stage-card">
+        <div class="canvas-toolbar">
+          <div class="toggles">
+            <label><input type="checkbox" id="tgPath" checked /> 路线轨迹</label>
+            <label><input type="checkbox" id="tgBlocked" checked /> 被挡路段</label>
+            <label><input type="checkbox" id="tgReachable" /> 可达足迹</label>
+            <label><input type="checkbox" id="tgGrid" checked /> 坐标网格</label>
+          </div>
+          <div id="statusPill" class="status-pill" data-state="idle">初始化中…</div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="stage" aria-label="关卡画布"></canvas>
+        </div>
+        <div class="playbar">
+          <button id="btnFirst" class="btn icon" type="button" title="回到第 0 帧">⏮</button>
+          <button id="btnStepBack" class="btn icon" type="button" title="上一帧">◀</button>
+          <button id="btnPlay" class="btn primary" type="button">▶ 播放</button>
+          <button id="btnStepFwd" class="btn icon" type="button" title="下一帧">▶|</button>
+          <input type="range" id="tickRange" min="0" max="0" value="0" step="1" aria-label="回放步" />
+          <span id="tickLabel" class="tick-label">tick 0 / 0</span>
+          <label class="speed">倍速
+            <select id="speedSelect">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+            </select>
+          </label>
+        </div>
+        <div id="actionStrip" class="action-strip" aria-label="动作序列"></div>
+        <div class="legend">
+          <span><i class="swatch" style="background:#334155;border:1px solid #64748b"></i>固定台面</span>
+          <span><i class="swatch" style="background:#1d4ed8;border:1px solid #93c5fd"></i>周期移动台面</span>
+          <span><i class="swatch" style="background:rgba(220,38,38,.62);border:1px solid #f87171"></i>启用挡板</span>
+          <span><i class="swatch" style="background:rgba(34,197,94,.10);border:1px dashed #4ade80"></i>收回挡板</span>
+          <span><i class="swatch" style="background:#fde68a;border:1px solid #92400e"></i>角色当前帧</span>
+          <span><i class="swatch" style="background:#fbbf24"></i>出口</span>
+          <span><i class="swatch" style="background:#fb923c"></i>实际被挡路段</span>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="card verdict-card">
+          <div class="verdict-row">
+            <span id="verdictBadge" class="badge unknown">—</span>
+            <span id="fpText" class="fp" title="输入指纹"></span>
+          </div>
+          <p id="summaryText" class="summary">加载关卡后开始校验…</p>
+          <div id="statsGrid" class="stats-grid"></div>
+          <ul id="warningList" class="warnings"></ul>
+        </section>
+
+        <section class="card">
+          <h2>时序参数 <span class="card-hint">拖动后自动重新校验</span></h2>
+          <div id="paramsPanel" class="params"></div>
+          <h3>搜索设置</h3>
+          <div class="search-row">
+            <label class="field-label">maxNodes
+              <select id="maxNodesSelect">
+                <option value="50000">50 000（快，可能受限）</option>
+                <option value="200000">200 000</option>
+                <option value="600000" selected>600 000（示例默认）</option>
+                <option value="1500000">1 500 000（更彻底）</option>
+              </select>
+            </label>
+            <label class="field-label">搜索栅格
+              <select id="cellSelect">
+                <option value="0">0 px（精确键）</option>
+                <option value="2">2 px</option>
+                <option value="4" selected>4 px（示例默认）</option>
+              </select>
+            </label>
+          </div>
+          <p class="hint">物理与回放始终是 1/1000 px 定点、固定步长；栅格只用于搜索备忘录去重。报告与回放共用报告内的同一份输入快照，指纹变化即表示结果过期。</p>
+        </section>
+
+        <section class="card">
+          <h2>路线与台面等待段</h2>
+          <div id="routeInfo" class="route-info">暂无路线</div>
+          <ul id="waitList" class="wait-list"></ul>
+        </section>
+
+        <section class="card">
+          <h2>诊断：实际被挡路段 / 最后可达时空位置</h2>
+          <div id="diagBlocked"></div>
+          <div id="diagReachable"></div>
+        </section>
+
+        <section class="card">
+          <h2>相位对比（只改挡板相位）</h2>
+          <div id="compareRows" class="compare-rows"></div>
+          <button id="compareBtn" class="btn block" type="button">生成 A/B 对比说明</button>
+          <pre id="compareOut" class="compare-out" hidden></pre>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      校验器核心为 TypeScript（<code>src/</code>），CLI：<code>npm run validate:wait</code> 与 <code>npm run experiment</code>；
+      本页面需通过 <code>npm run serve</code>（http://localhost:4746/web/）访问，Worker 与 ES 模块不支持 file:// 直接打开。
+    </footer>
+    <script type="module" src="../dist/src/web/main.js"></script>
+  </body>
+</html>

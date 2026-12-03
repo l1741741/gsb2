@@ -1,0 +1,19 @@
+{
+  "name": "gsb2-level-validator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TypeScript 本地关卡校验器：时序台面/挡板的时空可达性搜索与可重放路线",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.json && node --test dist/test/*.test.js",
+    "validate:wait": "npm run build && node dist/src/cli.js validate examples/wait-lift.json",
+    "experiment": "npm run build && node dist/src/cli.js compare examples/wait-lift.json --a 'barriers[gate].schedule.phase=0' --b 'barriers[gate].schedule.phase=4'",
+    "serve": "npm run build && python3 -m http.server 4746 --directory .",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.2"
+  }
+}
