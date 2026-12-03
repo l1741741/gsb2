@@ -42,3 +42,8 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- animframe 工具运行期产物 ----
+samples/verify_out/
+*_frames/
+.animframe-staging-*

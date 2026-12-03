@@ -1,0 +1,607 @@
+{
+  "tool": "samples/make_samples.py",
+  "assets": [
+    {
+      "name": "sample_restore",
+      "file": "sample_restore.gif",
+      "format": "gif",
+      "width": 200,
+      "height": 140,
+      "frame_count": 5,
+      "timing_ms_exact": [
+        "100",
+        "100",
+        "100",
+        "100",
+        "100"
+      ],
+      "total_ms_exact": "500",
+      "features": [
+        "local_rect",
+        "dispose_previous",
+        "dispose_background_clear",
+        "transparent_pixels"
+      ],
+      "probes": [
+        {
+          "frame": 1,
+          "x": 64,
+          "y": 44,
+          "rgba": [
+            255,
+            196,
+            0,
+            255
+          ],
+          "exact": true,
+          "what": "f1 徽章黄色"
+        },
+        {
+          "frame": 1,
+          "x": 100,
+          "y": 58,
+          "rgba": [
+            120,
+            70,
+            0,
+            255
+          ],
+          "exact": true,
+          "what": "f1 徽章标签"
+        },
+        {
+          "frame": 2,
+          "x": 100,
+          "y": 68,
+          "rgba": [
+            220,
+            40,
+            40,
+            255
+          ],
+          "exact": true,
+          "what": "f2 红点（f1 已还原）"
+        },
+        {
+          "frame": 3,
+          "x": 100,
+          "y": 68,
+          "rgba": [
+            60,
+            180,
+            90,
+            255
+          ],
+          "exact": true,
+          "what": "f3 绿色补丁显示中"
+        },
+        {
+          "frame": 4,
+          "x": 102,
+          "y": 74,
+          "rgba": [
+            40,
+            90,
+            220,
+            255
+          ],
+          "exact": true,
+          "what": "f4 蓝方块"
+        },
+        {
+          "frame": 4,
+          "x": 90,
+          "y": 58,
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "what": "f3 背景恢复后清空洞内、f4 未覆盖处必须全透明"
+        },
+        {
+          "frame": 4,
+          "x": 93,
+          "y": 65,
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "what": "f4 局部帧内透明像素不填画布（仍在清空洞中）"
+        },
+        {
+          "frame": 4,
+          "x": 150,
+          "y": 70,
+          "rgba": [
+            110,
+            165,
+            225,
+            255
+          ],
+          "exact": true,
+          "what": "清空洞外的 f0 面板完好"
+        },
+        {
+          "frame": 4,
+          "x": 20,
+          "y": 120,
+          "rgba": [
+            64,
+            120,
+            190,
+            255
+          ],
+          "exact": true,
+          "what": "画板底色完好"
+        },
+        {
+          "frame": 4,
+          "x": 100,
+          "y": 85,
+          "rgba": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "exact": true,
+          "what": "清除矩形之外的白色 logo 保留"
+        }
+      ]
+    },
+    {
+      "name": "sample_restore",
+      "file": "sample_restore.apng",
+      "format": "apng",
+      "width": 200,
+      "height": 140,
+      "frame_count": 5,
+      "timing_ms_exact": [
+        "100",
+        "100",
+        "100",
+        "100",
+        "100"
+      ],
+      "total_ms_exact": "500",
+      "features": [
+        "local_rect",
+        "dispose_previous",
+        "dispose_background_clear",
+        "alpha"
+      ],
+      "probes": [
+        {
+          "frame": 1,
+          "x": 64,
+          "y": 44,
+          "rgba": [
+            255,
+            196,
+            0,
+            255
+          ],
+          "exact": true,
+          "what": "f1 徽章黄色"
+        },
+        {
+          "frame": 2,
+          "x": 100,
+          "y": 68,
+          "rgba": [
+            220,
+            40,
+            40,
+            255
+          ],
+          "exact": true,
+          "what": "f2 红点"
+        },
+        {
+          "frame": 3,
+          "x": 100,
+          "y": 68,
+          "rgba": [
+            60,
+            180,
+            90,
+            255
+          ],
+          "exact": true,
+          "what": "f3 绿色补丁"
+        },
+        {
+          "frame": 4,
+          "x": 102,
+          "y": 74,
+          "rgba": [
+            40,
+            90,
+            220,
+            255
+          ],
+          "exact": true,
+          "what": "f4 蓝方块"
+        },
+        {
+          "frame": 4,
+          "x": 90,
+          "y": 58,
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "what": "dispose=BACKGROUND 清成透明"
+        },
+        {
+          "frame": 4,
+          "x": 93,
+          "y": 65,
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact": true,
+          "what": "局部帧透明像素不填充"
+        },
+        {
+          "frame": 4,
+          "x": 150,
+          "y": 70,
+          "rgba": [
+            110,
+            165,
+            225,
+            255
+          ],
+          "exact": true,
+          "what": "洞外底景完好"
+        },
+        {
+          "frame": 4,
+          "x": 100,
+          "y": 85,
+          "rgba": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "exact": true,
+          "what": "清除范围外 logo 保留"
+        }
+      ]
+    },
+    {
+      "name": "sample_alpha",
+      "file": "sample_alpha.gif",
+      "format": "gif",
+      "width": 160,
+      "height": 120,
+      "frame_count": 5,
+      "timing_ms_exact": [
+        "100",
+        "250",
+        "40",
+        "100",
+        "120"
+      ],
+      "total_ms_exact": "610",
+      "note": "f3 原始 delay_cs=0，按固定规则记为 100ms；半透明在 GIF 版为不透明等价色",
+      "features": [
+        "unequal_durations",
+        "zero_delay",
+        "local_overlay",
+        "binary_transparency"
+      ],
+      "probes": [
+        {
+          "frame": 0,
+          "x": 150,
+          "y": 110,
+          "rgba": [
+            235,
+            238,
+            245,
+            255
+          ],
+          "exact": true,
+          "what": "f0 底"
+        },
+        {
+          "frame": 0,
+          "x": 25,
+          "y": 20,
+          "rgba": [
+            220,
+            60,
+            60,
+            255
+          ],
+          "exact": true,
+          "what": "f0 红块"
+        },
+        {
+          "frame": 1,
+          "x": 120,
+          "y": 60,
+          "rgba": [
+            0,
+            170,
+            90,
+            255
+          ],
+          "exact": true,
+          "what": "f1 绿色覆盖（GIF 不透明等价）"
+        },
+        {
+          "frame": 2,
+          "x": 100,
+          "y": 100,
+          "rgba": [
+            255,
+            140,
+            0,
+            255
+          ],
+          "exact": true,
+          "what": "f2 橙色块"
+        },
+        {
+          "frame": 3,
+          "x": 20,
+          "y": 20,
+          "rgba": [
+            150,
+            0,
+            200,
+            255
+          ],
+          "exact": true,
+          "what": "f3 紫块替换掉 f0 红块"
+        },
+        {
+          "frame": 4,
+          "x": 130,
+          "y": 85,
+          "rgba": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "exact": true,
+          "what": "f4 白色高光"
+        }
+      ]
+    },
+    {
+      "name": "sample_alpha",
+      "file": "sample_alpha.apng",
+      "format": "apng",
+      "width": 160,
+      "height": 120,
+      "frame_count": 5,
+      "timing_ms_exact": [
+        "100",
+        "250",
+        "100/3",
+        "100",
+        "120"
+      ],
+      "total_ms_exact": "1810/3",
+      "note": "f2 delay=1/30s=100/3ms；f3 delay_num=0 触发零延时规则=100ms；f3 blend=SOURCE",
+      "features": [
+        "semi_transparent_over",
+        "source_replace_alpha",
+        "fractional_delay",
+        "zero_delay",
+        "unequal_durations"
+      ],
+      "probes": [
+        {
+          "frame": 0,
+          "x": 150,
+          "y": 110,
+          "rgba": [
+            235,
+            238,
+            245,
+            255
+          ],
+          "exact": true,
+          "what": "f0 底"
+        },
+        {
+          "frame": 0,
+          "x": 50,
+          "y": 60,
+          "rgba": [
+            40,
+            90,
+            200,
+            255
+          ],
+          "exact": true,
+          "what": "f0 蓝圆"
+        },
+        {
+          "frame": 1,
+          "x": 120,
+          "y": 60,
+          "blend_over": {
+            "src": [
+              0,
+              180,
+              80,
+              128
+            ],
+            "dst": [
+              235,
+              238,
+              245,
+              255
+            ]
+          },
+          "tol": 2,
+          "what": "f1 半透明绿 over 底"
+        },
+        {
+          "frame": 1,
+          "x": 50,
+          "y": 60,
+          "blend_over": {
+            "src": [
+              0,
+              180,
+              80,
+              128
+            ],
+            "dst": [
+              40,
+              90,
+              200,
+              255
+            ]
+          },
+          "tol": 2,
+          "what": "f1 半透明绿 over 蓝圆"
+        },
+        {
+          "frame": 2,
+          "x": 100,
+          "y": 100,
+          "blend_over": {
+            "src": [
+              255,
+              140,
+              0,
+              96
+            ],
+            "dst": [
+              235,
+              238,
+              245,
+              255
+            ]
+          },
+          "tol": 2,
+          "what": "f2 半透明橙 over 底"
+        },
+        {
+          "frame": 3,
+          "x": 20,
+          "y": 20,
+          "rgba": [
+            150,
+            0,
+            200,
+            128
+          ],
+          "exact": true,
+          "what": "f3 SOURCE 替换：半透明 alpha 原样保留，红块被覆盖"
+        },
+        {
+          "frame": 3,
+          "x": 35,
+          "y": 35,
+          "rgba": [
+            150,
+            0,
+            200,
+            128
+          ],
+          "exact": true,
+          "what": "f3 SOURCE 区域内像素"
+        },
+        {
+          "frame": 4,
+          "x": 130,
+          "y": 85,
+          "blend_over": {
+            "src": [
+              255,
+              255,
+              255,
+              64
+            ],
+            "dst": [
+              235,
+              238,
+              245,
+              255
+            ]
+          },
+          "tol": 2,
+          "what": "f4 半透明白 over 底（该点不在 f1/f2 范围内）"
+        },
+        {
+          "frame": 4,
+          "x": 70,
+          "y": 100,
+          "blend_over": {
+            "src": [
+              255,
+              140,
+              0,
+              96
+            ],
+            "dst": [
+              235,
+              238,
+              245,
+              255
+            ]
+          },
+          "tol": 2,
+          "what": "f4 输出中 f2 橙块仍留驻（LEAVE）"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "cross_loop": {
+      "asset": "sample_restore.gif",
+      "plays": 2,
+      "png_count": 10,
+      "round2_first_file": "0006.png",
+      "round1_first_file": "0001.png",
+      "boundary_ms_exact": "500"
+    },
+    "tail_partial": {
+      "asset": "sample_alpha.apng",
+      "start_ms": "570",
+      "end_ms": null,
+      "expect_png_count": 1,
+      "expect_source_frame_number": 5,
+      "expect_kept_ms_exact": "100/3",
+      "expect_same_as_default_file": "0005.png"
+    },
+    "boundary_aligned": {
+      "asset": "sample_alpha.apng",
+      "start_ms": "1450/3",
+      "expect_png_count": 1,
+      "expect_kept_ms_exact": "120"
+    },
+    "end_midframe": {
+      "asset": "sample_alpha.apng",
+      "end_ms": "300",
+      "expect_png_count": 2,
+      "expect_durations_exact": [
+        "100",
+        "200"
+      ]
+    }
+  }
+}
