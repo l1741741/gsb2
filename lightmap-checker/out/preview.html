@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光照图排布检查预览 · sample-input.json</title>
+<style>
+:root {
+  --bg: #0b0e14;
+  --panel: #121722;
+  --panel-2: #171d2b;
+  --border: #242d3f;
+  --border-strong: #33405c;
+  --text: #d8e0ee;
+  --text-dim: #93a0b8;
+  --text-faint: #6b7891;
+  --accent: #5eb1ff;
+  --accent-soft: rgba(94, 177, 255, 0.14);
+  --ok: #3fb950;
+  --ok-soft: rgba(63, 185, 80, 0.14);
+  --fail: #f85149;
+  --fail-soft: rgba(248, 81, 73, 0.14);
+  --warn: #d29922;
+  --warn-soft: rgba(210, 153, 34, 0.16);
+  --gold: #ffd33d;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#lm-app { height: 100vh; }
+
+.lm-app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-height: 640px;
+}
+
+.lm-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, #141a27, #10151f);
+  border-bottom: 1px solid var(--border);
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+}
+
+.lm-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.lm-title .lm-sub {
+  color: var(--text-faint);
+  font-weight: 400;
+  font-size: 12px;
+  margin-left: 8px;
+  font-family: var(--mono);
+}
+
+.lm-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+.lm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text-dim);
+  font-size: 12px;
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: border-color 0.12s, color 0.12s;
+}
+.lm-chip:hover { border-color: var(--border-strong); color: var(--text); }
+.lm-chip b { color: var(--text); font-family: var(--mono); font-weight: 600; }
+.lm-chip.is-ok { border-color: rgba(63, 185, 80, 0.4); }
+.lm-chip.is-ok b { color: var(--ok); }
+.lm-chip.is-bad { border-color: rgba(248, 81, 73, 0.45); background: var(--fail-soft); }
+.lm-chip.is-bad b { color: var(--fail); }
+.lm-chip.is-warn { border-color: rgba(210, 153, 34, 0.45); background: var(--warn-soft); }
+.lm-chip.is-warn b { color: var(--warn); }
+
+.lm-body {
+  flex: 1 1 auto;
+  display: flex;
+  min-height: 0;
+}
+
+.lm-stage {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-right: 1px solid var(--border);
+}
+
+.lm-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+}
+
+.lm-sheet-tabs { display: flex; gap: 4px; }
+.lm-tab {
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 12px;
+  font-family: var(--sans);
+}
+.lm-tab:hover { color: var(--text); border-color: var(--border-strong); }
+.lm-tab.is-active {
+  background: var(--accent-soft);
+  border-color: rgba(94, 177, 255, 0.55);
+  color: var(--accent);
+  font-weight: 600;
+}
+.lm-tab .lm-tab-count { font-family: var(--mono); opacity: 0.8; margin-left: 4px; }
+
+.lm-tool-sep { width: 1px; height: 20px; background: var(--border); margin: 0 2px; }
+
+.lm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 13px;
+  font-family: var(--sans);
+  user-select: none;
+}
+.lm-btn:hover { border-color: var(--border-strong); background: #1d2536; }
+.lm-btn:active { transform: translateY(1px); }
+.lm-btn.is-active { background: var(--accent-soft); border-color: rgba(94, 177, 255, 0.55); color: var(--accent); }
+
+.lm-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 12px;
+  user-select: none;
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+.lm-check:hover { color: var(--text); background: var(--panel-2); }
+.lm-check input { accent-color: var(--accent); margin: 0; cursor: pointer; }
+
+.lm-zoom-readout {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-faint);
+  min-width: 52px;
+  text-align: right;
+  margin-left: auto;
+}
+
+.lm-canvas-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #141b2c 0%, var(--bg) 60%);
+  overflow: hidden;
+}
+.lm-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+.lm-canvas.is-dragging { cursor: grabbing; }
+.lm-canvas.is-hover { cursor: pointer; }
+
+.lm-canvas-hint {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(10, 14, 22, 0.72);
+  border: 1px solid var(--border);
+  color: var(--text-faint);
+  font-size: 11px;
+  pointer-events: none;
+}
+
+.lm-legend {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 60%;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(10, 14, 22, 0.72);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 11px;
+  pointer-events: none;
+}
+.lm-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.lm-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; border: 1px solid rgba(255,255,255,.25); }
+
+.lm-side {
+  flex: 0 0 400px;
+  width: 400px;
+  max-width: 42vw;
+  overflow-y: auto;
+  background: var(--panel);
+}
+.lm-side::-webkit-scrollbar { width: 10px; }
+.lm-side::-webkit-scrollbar-thumb { background: #2a3448; border-radius: 6px; border: 2px solid var(--panel); }
+
+.lm-section { border-bottom: 1px solid var(--border); padding: 12px 14px 14px; }
+.lm-section h2 {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lm-section h2 .lm-count {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.lm-section h2 .lm-count.is-bad { color: var(--fail); border-color: rgba(248,81,73,.4); background: var(--fail-soft); }
+.lm-section h2 .lm-count.is-ok { color: var(--ok); border-color: rgba(63,185,80,.4); background: var(--ok-soft); }
+
+.lm-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.lm-table th {
+  text-align: left;
+  color: var(--text-faint);
+  font-weight: 600;
+  font-size: 11px;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.lm-table td { padding: 6px; border-bottom: 1px solid rgba(36, 45, 63, 0.6); vertical-align: top; }
+.lm-dens-row { cursor: pointer; transition: background 0.1s; }
+.lm-dens-row:hover { background: var(--accent-soft); }
+.lm-dens-row.is-selected { background: rgba(255, 211, 61, 0.10); }
+.lm-dens-row.is-fail td:first-child { box-shadow: inset 3px 0 0 var(--fail); }
+.lm-dens-id { font-family: var(--mono); font-size: 11.5px; color: var(--text); word-break: break-all; }
+.lm-dens-mod { color: var(--text-faint); font-size: 11px; word-break: break-all; }
+.lm-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+.lm-badge.pass { color: var(--ok); background: var(--ok-soft); border: 1px solid rgba(63,185,80,.35); }
+.lm-badge.fail { color: var(--fail); background: var(--fail-soft); border: 1px solid rgba(248,81,73,.4); }
+.lm-badge.cap { color: var(--warn); background: var(--warn-soft); border: 1px solid rgba(210,153,34,.4); }
+.lm-badge.err { color: var(--fail); background: var(--fail-soft); border: 1px solid rgba(248,81,73,.4); }
+.lm-badge.warn { color: var(--warn); background: var(--warn-soft); border: 1px solid rgba(210,153,34,.4); }
+.lm-badge.info { color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(94,177,255,.35); }
+
+.lm-empty { color: var(--text-faint); font-size: 12px; padding: 6px 2px; }
+
+.lm-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-2);
+  padding: 9px 11px;
+  margin-bottom: 8px;
+}
+.lm-card.is-bad { border-color: rgba(248, 81, 73, 0.35); }
+.lm-card.is-warn { border-color: rgba(210, 153, 34, 0.35); }
+.lm-card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+.lm-card-title { font-family: var(--mono); font-size: 12px; color: var(--text); word-break: break-all; }
+.lm-card-body { color: var(--text-dim); font-size: 12px; }
+.lm-card-body .lm-reason { color: var(--text); }
+.lm-card-advice { margin-top: 5px; color: var(--text-faint); font-size: 11.5px; }
+
+.lm-detail-head { display: flex; align-items: flex-start; gap: 8px; }
+.lm-detail-title { font-size: 14px; font-weight: 700; }
+.lm-detail-id { font-family: var(--mono); font-size: 11.5px; color: var(--accent); }
+.lm-detail-close {
+  margin-left: auto;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  border-radius: 6px;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  font-size: 14px;
+  flex: 0 0 auto;
+}
+.lm-detail-close:hover { color: var(--text); border-color: var(--border-strong); }
+.lm-meta-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 12px;
+  margin: 10px 0;
+  font-size: 12px;
+}
+.lm-meta-grid dt { color: var(--text-faint); }
+.lm-meta-grid dd { margin: 0; font-family: var(--mono); color: var(--text); word-break: break-all; }
+
+.lm-uv-table { width: 100%; border-collapse: collapse; font-size: 11px; font-family: var(--mono); }
+.lm-uv-table th {
+  text-align: left;
+  color: var(--text-faint);
+  font-weight: 600;
+  padding: 4px 5px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+}
+.lm-uv-table td { padding: 3px 5px; border-bottom: 1px solid rgba(36,45,63,.5); white-space: nowrap; }
+.lm-uv-table tr:hover td { background: var(--accent-soft); }
+.lm-uv-wrap { max-height: 320px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
+.lm-uv-new { color: #7ee787; }
+.lm-uv-old { color: var(--text-dim); }
+
+.lm-fatal {
+  margin: 40px auto;
+  max-width: 560px;
+  padding: 20px;
+  border: 1px solid rgba(248,81,73,.4);
+  border-radius: 10px;
+  background: var(--fail-soft);
+  color: var(--text);
+  white-space: pre-wrap;
+}
+
+@media (max-width: 980px) {
+  .lm-body { flex-direction: column; overflow-y: auto; }
+  .lm-stage { min-height: 62vh; border-right: none; border-bottom: 1px solid var(--border); }
+  .lm-side { flex: none; width: 100%; max-width: none; overflow: visible; }
+}
+
+</style>
+</head>
+<body>
+<div id="lm-app"></div>
+<script>
+window.__PACK_RESULT__ = {"format":"lightmap-check-result/v1","tool":"lightmap-checker","generatedAt":"2026-12-03T15:48:19.279Z","inputName":"sample-input.json","convention":{"uvOrigin":"bottom-left","u":"atlasPixel.x / atlasWidth","v":"1 - atlasPixel.y / atlasHeight","atlasPixelOrigin":"top-left (y 向下，Canvas 惯例)","originalUvPreserved":true},"config":{"texelsPerMeter":64,"atlasWidth":1024,"atlasHeight":1024,"maxSheets":2,"paddingTexels":4,"integerAlign":true,"allowRotation":true,"densityTolerance":0.05},"summary":{"moduleCount":9,"validModuleCount":7,"instanceCount":17,"placedCount":13,"unplacedCount":2,"blockedCount":2,"sheetUsedCount":2,"maxSheets":2,"errorIssueCount":4,"warningIssueCount":0,"densityFailCount":1},"sheets":[{"sheetNumber":1,"width":1024,"height":1024,"summary":{"sheetNumber":1,"islandCount":10,"usedWidth":1011,"usedHeight":780,"contentArea":503428,"areaUsage":0.4801},"islands":[{"instanceId":"inst-hall-01","moduleId":"hall-span-large","moduleName":"大厅宽幅斜边墙段 8.0×4.0m","label":"大厅墙段 01","sheetNumber":1,"packRotationDeg":0,"contentRect":{"x":4,"y":4,"width":512,"height":256},"contour":[[4,4],[516,4],[464.8,260],[4,260]],"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[4,4],"lightmapUv":[0.003906,0.996094]},{"vertexId":"v1","originalUv":[8,0],"atlasPixel":[516,4],"lightmapUv":[0.503906,0.996094]},{"vertexId":"v2","originalUv":[7.2,4],"atlasPixel":[464.8,260],"lightmapUv":[0.453906,0.746094]},{"vertexId":"v3","originalUv":[0,4],"atlasPixel":[4,260],"lightmapUv":[0.003906,0.746094]}],"density":{"measuredTpm":64,"deviationPct":0,"status":"pass"}},{"instanceId":"inst-hall-02","moduleId":"hall-span-large","moduleName":"大厅宽幅斜边墙段 8.0×4.0m","label":"大厅墙段 02","sheetNumber":1,"packRotationDeg":0,"contentRect":{"x":4,"y":264,"width":512,"height":256},"contour":[[4,264],[516,264],[464.8,520],[4,520]],"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[4,264],"lightmapUv":[0.003906,0.742188]},{"vertexId":"v1","originalUv":[8,0],"atlasPixel":[516,264],"lightmapUv":[0.503906,0.742188]},{"vertexId":"v2","originalUv":[7.2,4],"atlasPixel":[464.8,520],"lightmapUv":[0.453906,0.492188]},{"vertexId":"v3","originalUv":[0,4],"atlasPixel":[4,520],"lightmapUv":[0.003906,0.492188]}],"density":{"measuredTpm":64,"deviationPct":0,"status":"pass"}},{"instanceId":"inst-hall-03","moduleId":"hall-span-large","moduleName":"大厅宽幅斜边墙段 8.0×4.0m","label":"大厅墙段 03","sheetNumber":1,"packRotationDeg":0,"contentRect":{"x":4,"y":524,"width":512,"height":256},"contour":[[4,524],[516,524],[464.8,780],[4,780]],"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[4,524],"lightmapUv":[0.003906,0.488281]},{"vertexId":"v1","originalUv":[8,0],"atlasPixel":[516,524],"lightmapUv":[0.503906,0.488281]},{"vertexId":"v2","originalUv":[7.2,4],"atlasPixel":[464.8,780],"lightmapUv":[0.453906,0.238281]},{"vertexId":"v3","originalUv":[0,4],"atlasPixel":[4,780],"lightmapUv":[0.003906,0.238281]}],"density":{"measuredTpm":64,"deviationPct":0,"status":"pass"}},{"instanceId":"inst-gate-entry","moduleId":"bevel-gate-tall","moduleName":"高大门套斜边板 2.0×6.0m（排样时 90° 旋转样例）","label":"正门·高大门套斜边板（排样旋转 90°）","sheetNumber":1,"packRotationDeg":90,"contentRect":{"x":520,"y":4,"width":384,"height":128},"contour":[[904,4],[904,132],[571.2,132],[520,87.2],[520,4]],"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[904,4],"lightmapUv":[0.882813,0.996094]},{"vertexId":"v1","originalUv":[0.5,0],"atlasPixel":[904,132],"lightmapUv":[0.882813,0.871094]},{"vertexId":"v2","originalUv":[0.5,2.6],"atlasPixel":[571.2,132],"lightmapUv":[0.557813,0.871094]},{"vertexId":"v3","originalUv":[0.325,3],"atlasPixel":[520,87.2],"lightmapUv":[0.507813,0.914844]},{"vertexId":"v4","originalUv":[0,3],"atlasPixel":[520,4],"lightmapUv":[0.507813,0.996094]}],"density":{"measuredTpm":64,"deviationPct":0,"status":"pass"}},{"instanceId":"inst-twin-north","moduleId":"bevel-wall-wide","moduleName":"宽斜边墙段 3.0×1.5m（右上斜切）","label":"北墙·宽斜边墙段 B（同源实例 2，不同摆放位置）","sheetNumber":1,"packRotationDeg":90,"contentRect":{"x":908,"y":4,"width":96,"height":192},"contour":[[1004,4],[1004,196],[908,167.2],[908,4]],"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[1004,4],"lightmapUv":[0.980469,0.996094]},{"vertexId":"v1","originalUv":[2.4,0],"atlasPixel":[1004,196],"lightmapUv":[0.980469,0.808594]},{"vertexId":"v2","originalUv":[2.04,1.2],"atlasPixel":[908,167.2],"lightmapUv":[0.886719,0.836719]},{"vertexId":"v3","originalUv":[0,1.2],"atlasPixel":[908,4],"lightmapUv":[0.886719,0.996094]}],"density":{"measuredTpm":64,"deviationPct":0,"status":"pass"}},{"instanceId":"inst-twin-south","moduleId":"bevel-wall-wide","moduleName":"宽斜边墙段 3.0×1.5m（右上斜切）","label":"南墙·宽斜边墙段 A（同源实例 1）","sheetNumber":1,"packRotationDeg":0,"contentRect":{"x":520,"y":264,"width":192,"height":96},"contour":[[520,264],[712,264],[683.2,360],[520,360]],"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[520,264],"lightmapUv":[0.507813,0.742188]},{"vertexId":"v1","originalUv":[2.4,0],"atlasPixel":[712,264],"lightmapUv":[0.695313,0.742188]},{"vertexId":"v2","originalUv":[2.04,1.2],"atlasPixel":[683.2,360],"lightmapUv":[0.667188,0.648438]},{"vertexId":"v3","originalUv":[0,1.2],"atlasPixel":[520,360],"lightmapUv":[0.507813,0.648438]}],"density":{"measuredTpm":64,"deviationPct":0,"status":"pass"}},{"instanceId":"inst-pier-entry","moduleId":"bevel-tall-pier","moduleName":"高斜边壁柱 0.8×2.4m（顶部斜切）","label":"入口·高斜边壁柱","sheetNumber":1,"packRotationDeg":90,"contentRect":{"x":716,"y":264,"width":154,"height":51},"contour":[[869.5,264],[869.5,315],[738.813,315],[716.5,288.225],[716.5,264]],"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[869.5,264],"lightmapUv":[0.849121,0.742188]},{"vertexId":"v1","originalUv":[0.8,0],"atlasPixel":[869.5,315],"lightmapUv":[0.849121,0.692383]},{"vertexId":"v2","originalUv":[0.8,2.05],"atlasPixel":[738.813,315],"lightmapUv":[0.721497,0.692383]},{"vertexId":"v3","originalUv":[0.38,2.4],"atlasPixel":[716.5,288.225],"lightmapUv":[0.699707,0.71853]},{"vertexId":"v4","originalUv":[0,2.4],"atlasPixel":[716.5,264],"lightmapUv":[0.699707,0.742188]}],"density":{"measuredTpm":63.75,"deviationPct":-0.39,"status":"pass"}},{"instanceId":"inst-corner-ne","moduleId":"bevel-corner-oct","moduleName":"八角斜边转角块 1.6×1.6m（四角斜切）","label":"东北角·八角斜边转角块","sheetNumber":1,"packRotationDeg":0,"contentRect":{"x":874,"y":264,"width":102,"height":102},"contour":[[891.85,264],[958.15,264],[976,281.85],[976,348.15],[958.15,366],[891.85,366],[874,348.15],[874,281.85]],"vertices":[{"vertexId":"v0","originalUv":[0.28,0],"atlasPixel":[891.85,264],"lightmapUv":[0.870947,0.742188]},{"vertexId":"v1","originalUv":[1.32,0],"atlasPixel":[958.15,264],"lightmapUv":[0.935693,0.742188]},{"vertexId":"v2","originalUv":[1.6,0.28],"atlasPixel":[976,281.85],"lightmapUv":[0.953125,0.724756]},{"vertexId":"v3","originalUv":[1.6,1.32],"atlasPixel":[976,348.15],"lightmapUv":[0.953125,0.66001]},{"vertexId":"v4","originalUv":[1.32,1.6],"atlasPixel":[958.15,366],"lightmapUv":[0.935693,0.642578]},{"vertexId":"v5","originalUv":[0.28,1.6],"atlasPixel":[891.85,366],"lightmapUv":[0.870947,0.642578]},{"vertexId":"v6","originalUv":[0,1.32],"atlasPixel":[874,348.15],"lightmapUv":[0.853516,0.66001]},{"vertexId":"v7","originalUv":[0,0.28],"atlasPixel":[874,281.85],"lightmapUv":[0.853516,0.724756]}],"density":{"measuredTpm":63.75,"deviationPct":-0.39,"status":"pass"}},{"instanceId":"inst-narrow-west","moduleId":"bevel-wall-narrow","moduleName":"窄斜边墙段 1.2×1.2m","label":"西墙·窄斜边块","sheetNumber":1,"packRotationDeg":0,"contentRect":{"x":520,"y":524,"width":77,"height":77},"contour":[[520,524],[597,524],[574.542,601],[520,601]],"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[520,524],"lightmapUv":[0.507813,0.488281]},{"vertexId":"v1","originalUv":[1.2,0],"atlasPixel":[597,524],"lightmapUv":[0.583008,0.488281]},{"vertexId":"v2","originalUv":[0.85,1.2],"atlasPixel":[574.542,601],"lightmapUv":[0.561076,0.413086]},{"vertexId":"v3","originalUv":[0,1.2],"atlasPixel":[520,601],"lightmapUv":[0.507813,0.413086]}],"density":{"measuredTpm":64.17,"deviationPct":0.26,"status":"pass"}},{"instanceId":"inst-trim-detail","moduleId":"trim-bevel-micro","moduleName":"微型斜边压条 0.05×0.05m（整数对齐密度漂移样例）","label":"细部·微型斜边压条（密度超差样例）","sheetNumber":1,"packRotationDeg":0,"contentRect":{"x":1008,"y":4,"width":3,"height":3},"contour":[[1008,4],[1011,4],[1010.52,7],[1008,7]],"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[1008,4],"lightmapUv":[0.984375,0.996094]},{"vertexId":"v1","originalUv":[1,0],"atlasPixel":[1011,4],"lightmapUv":[0.987305,0.996094]},{"vertexId":"v2","originalUv":[0.84,1],"atlasPixel":[1010.52,7],"lightmapUv":[0.986836,0.993164]},{"vertexId":"v3","originalUv":[0,1],"atlasPixel":[1008,7],"lightmapUv":[0.984375,0.993164]}],"density":{"measuredTpm":60,"deviationPct":-6.25,"status":"fail"}}]},{"sheetNumber":2,"width":1024,"height":1024,"summary":{"sheetNumber":2,"islandCount":3,"usedWidth":516,"usedHeight":780,"contentArea":393216,"areaUsage":0.375},"islands":[{"instanceId":"inst-hall-04","moduleId":"hall-span-large","moduleName":"大厅宽幅斜边墙段 8.0×4.0m","label":"大厅墙段 04","sheetNumber":2,"packRotationDeg":0,"contentRect":{"x":4,"y":4,"width":512,"height":256},"contour":[[4,4],[516,4],[464.8,260],[4,260]],"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[4,4],"lightmapUv":[0.003906,0.996094]},{"vertexId":"v1","originalUv":[8,0],"atlasPixel":[516,4],"lightmapUv":[0.503906,0.996094]},{"vertexId":"v2","originalUv":[7.2,4],"atlasPixel":[464.8,260],"lightmapUv":[0.453906,0.746094]},{"vertexId":"v3","originalUv":[0,4],"atlasPixel":[4,260],"lightmapUv":[0.003906,0.746094]}],"density":{"measuredTpm":64,"deviationPct":0,"status":"pass"}},{"instanceId":"inst-hall-05","moduleId":"hall-span-large","moduleName":"大厅宽幅斜边墙段 8.0×4.0m","label":"大厅墙段 05","sheetNumber":2,"packRotationDeg":0,"contentRect":{"x":4,"y":264,"width":512,"height":256},"contour":[[4,264],[516,264],[464.8,520],[4,520]],"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[4,264],"lightmapUv":[0.003906,0.742188]},{"vertexId":"v1","originalUv":[8,0],"atlasPixel":[516,264],"lightmapUv":[0.503906,0.742188]},{"vertexId":"v2","originalUv":[7.2,4],"atlasPixel":[464.8,520],"lightmapUv":[0.453906,0.492188]},{"vertexId":"v3","originalUv":[0,4],"atlasPixel":[4,520],"lightmapUv":[0.003906,0.492188]}],"density":{"measuredTpm":64,"deviationPct":0,"status":"pass"}},{"instanceId":"inst-hall-06","moduleId":"hall-span-large","moduleName":"大厅宽幅斜边墙段 8.0×4.0m","label":"大厅墙段 06","sheetNumber":2,"packRotationDeg":0,"contentRect":{"x":4,"y":524,"width":512,"height":256},"contour":[[4,524],[516,524],[464.8,780],[4,780]],"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[4,524],"lightmapUv":[0.003906,0.488281]},{"vertexId":"v1","originalUv":[8,0],"atlasPixel":[516,524],"lightmapUv":[0.503906,0.488281]},{"vertexId":"v2","originalUv":[7.2,4],"atlasPixel":[464.8,780],"lightmapUv":[0.453906,0.238281]},{"vertexId":"v3","originalUv":[0,4],"atlasPixel":[4,780],"lightmapUv":[0.003906,0.238281]}],"density":{"measuredTpm":64,"deviationPct":0,"status":"pass"}}]}],"instances":[{"instanceId":"inst-twin-south","moduleId":"bevel-wall-wide","moduleName":"宽斜边墙段 3.0×1.5m（右上斜切）","label":"南墙·宽斜边墙段 A（同源实例 1）","status":"placed","sheetIndex":0,"sheetNumber":1,"packRotationDeg":0,"contentRect":{"x":520,"y":264,"width":192,"height":96},"world":{"position":[0,0,0],"rotationDeg":0},"density":{"instanceId":"inst-twin-south","moduleId":"bevel-wall-wide","label":"南墙·宽斜边墙段 A（同源实例 1）","targetTpm":64,"tolerance":0.05,"measuredTpm":64,"measuredAxis":{"x":64,"y":64},"deviation":0,"deviationPct":0,"worstDeviationPct":0,"status":"pass","cause":null,"suggestion":null},"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[520,264],"lightmapUv":[0.507813,0.742188]},{"vertexId":"v1","originalUv":[2.4,0],"atlasPixel":[712,264],"lightmapUv":[0.695313,0.742188]},{"vertexId":"v2","originalUv":[2.04,1.2],"atlasPixel":[683.2,360],"lightmapUv":[0.667188,0.648438]},{"vertexId":"v3","originalUv":[0,1.2],"atlasPixel":[520,360],"lightmapUv":[0.507813,0.648438]}]},{"instanceId":"inst-twin-north","moduleId":"bevel-wall-wide","moduleName":"宽斜边墙段 3.0×1.5m（右上斜切）","label":"北墙·宽斜边墙段 B（同源实例 2，不同摆放位置）","status":"placed","sheetIndex":0,"sheetNumber":1,"packRotationDeg":90,"contentRect":{"x":908,"y":4,"width":96,"height":192},"world":{"position":[0,0,-8.4],"rotationDeg":180},"density":{"instanceId":"inst-twin-north","moduleId":"bevel-wall-wide","label":"北墙·宽斜边墙段 B（同源实例 2，不同摆放位置）","targetTpm":64,"tolerance":0.05,"measuredTpm":64,"measuredAxis":{"x":64,"y":64},"deviation":0,"deviationPct":0,"worstDeviationPct":0,"status":"pass","cause":null,"suggestion":null},"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[1004,4],"lightmapUv":[0.980469,0.996094]},{"vertexId":"v1","originalUv":[2.4,0],"atlasPixel":[1004,196],"lightmapUv":[0.980469,0.808594]},{"vertexId":"v2","originalUv":[2.04,1.2],"atlasPixel":[908,167.2],"lightmapUv":[0.886719,0.836719]},{"vertexId":"v3","originalUv":[0,1.2],"atlasPixel":[908,4],"lightmapUv":[0.886719,0.996094]}]},{"instanceId":"inst-narrow-west","moduleId":"bevel-wall-narrow","moduleName":"窄斜边墙段 1.2×1.2m","label":"西墙·窄斜边块","status":"placed","sheetIndex":0,"sheetNumber":1,"packRotationDeg":0,"contentRect":{"x":520,"y":524,"width":77,"height":77},"world":{"position":[-3.2,0,2.1],"rotationDeg":90},"density":{"instanceId":"inst-narrow-west","moduleId":"bevel-wall-narrow","label":"西墙·窄斜边块","targetTpm":64,"tolerance":0.05,"measuredTpm":64.17,"measuredAxis":{"x":64.17,"y":64.17},"deviation":0.0026,"deviationPct":0.26,"worstDeviationPct":0.26,"status":"pass","cause":null,"suggestion":null},"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[520,524],"lightmapUv":[0.507813,0.488281]},{"vertexId":"v1","originalUv":[1.2,0],"atlasPixel":[597,524],"lightmapUv":[0.583008,0.488281]},{"vertexId":"v2","originalUv":[0.85,1.2],"atlasPixel":[574.542,601],"lightmapUv":[0.561076,0.413086]},{"vertexId":"v3","originalUv":[0,1.2],"atlasPixel":[520,601],"lightmapUv":[0.507813,0.413086]}]},{"instanceId":"inst-corner-ne","moduleId":"bevel-corner-oct","moduleName":"八角斜边转角块 1.6×1.6m（四角斜切）","label":"东北角·八角斜边转角块","status":"placed","sheetIndex":0,"sheetNumber":1,"packRotationDeg":0,"contentRect":{"x":874,"y":264,"width":102,"height":102},"world":{"position":[4.1,0,-2.6],"rotationDeg":0},"density":{"instanceId":"inst-corner-ne","moduleId":"bevel-corner-oct","label":"东北角·八角斜边转角块","targetTpm":64,"tolerance":0.05,"measuredTpm":63.75,"measuredAxis":{"x":63.75,"y":63.75},"deviation":-0.0039,"deviationPct":-0.39,"worstDeviationPct":0.39,"status":"pass","cause":null,"suggestion":null},"vertices":[{"vertexId":"v0","originalUv":[0.28,0],"atlasPixel":[891.85,264],"lightmapUv":[0.870947,0.742188]},{"vertexId":"v1","originalUv":[1.32,0],"atlasPixel":[958.15,264],"lightmapUv":[0.935693,0.742188]},{"vertexId":"v2","originalUv":[1.6,0.28],"atlasPixel":[976,281.85],"lightmapUv":[0.953125,0.724756]},{"vertexId":"v3","originalUv":[1.6,1.32],"atlasPixel":[976,348.15],"lightmapUv":[0.953125,0.66001]},{"vertexId":"v4","originalUv":[1.32,1.6],"atlasPixel":[958.15,366],"lightmapUv":[0.935693,0.642578]},{"vertexId":"v5","originalUv":[0.28,1.6],"atlasPixel":[891.85,366],"lightmapUv":[0.870947,0.642578]},{"vertexId":"v6","originalUv":[0,1.32],"atlasPixel":[874,348.15],"lightmapUv":[0.853516,0.66001]},{"vertexId":"v7","originalUv":[0,0.28],"atlasPixel":[874,281.85],"lightmapUv":[0.853516,0.724756]}]},{"instanceId":"inst-pier-entry","moduleId":"bevel-tall-pier","moduleName":"高斜边壁柱 0.8×2.4m（顶部斜切）","label":"入口·高斜边壁柱","status":"placed","sheetIndex":0,"sheetNumber":1,"packRotationDeg":90,"contentRect":{"x":716,"y":264,"width":154,"height":51},"world":{"position":[1.2,0,5],"rotationDeg":0},"density":{"instanceId":"inst-pier-entry","moduleId":"bevel-tall-pier","label":"入口·高斜边壁柱","targetTpm":64,"tolerance":0.05,"measuredTpm":63.75,"measuredAxis":{"x":63.75,"y":63.75},"deviation":-0.0039,"deviationPct":-0.39,"worstDeviationPct":0.39,"status":"pass","cause":null,"suggestion":null},"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[869.5,264],"lightmapUv":[0.849121,0.742188]},{"vertexId":"v1","originalUv":[0.8,0],"atlasPixel":[869.5,315],"lightmapUv":[0.849121,0.692383]},{"vertexId":"v2","originalUv":[0.8,2.05],"atlasPixel":[738.813,315],"lightmapUv":[0.721497,0.692383]},{"vertexId":"v3","originalUv":[0.38,2.4],"atlasPixel":[716.5,288.225],"lightmapUv":[0.699707,0.71853]},{"vertexId":"v4","originalUv":[0,2.4],"atlasPixel":[716.5,264],"lightmapUv":[0.699707,0.742188]}]},{"instanceId":"inst-gate-entry","moduleId":"bevel-gate-tall","moduleName":"高大门套斜边板 2.0×6.0m（排样时 90° 旋转样例）","label":"正门·高大门套斜边板（排样旋转 90°）","status":"placed","sheetIndex":0,"sheetNumber":1,"packRotationDeg":90,"contentRect":{"x":520,"y":4,"width":384,"height":128},"world":{"position":[6,0,6],"rotationDeg":0},"density":{"instanceId":"inst-gate-entry","moduleId":"bevel-gate-tall","label":"正门·高大门套斜边板（排样旋转 90°）","targetTpm":64,"tolerance":0.05,"measuredTpm":64,"measuredAxis":{"x":64,"y":64},"deviation":0,"deviationPct":0,"worstDeviationPct":0,"status":"pass","cause":null,"suggestion":null},"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[904,4],"lightmapUv":[0.882813,0.996094]},{"vertexId":"v1","originalUv":[0.5,0],"atlasPixel":[904,132],"lightmapUv":[0.882813,0.871094]},{"vertexId":"v2","originalUv":[0.5,2.6],"atlasPixel":[571.2,132],"lightmapUv":[0.557813,0.871094]},{"vertexId":"v3","originalUv":[0.325,3],"atlasPixel":[520,87.2],"lightmapUv":[0.507813,0.914844]},{"vertexId":"v4","originalUv":[0,3],"atlasPixel":[520,4],"lightmapUv":[0.507813,0.996094]}]},{"instanceId":"inst-trim-detail","moduleId":"trim-bevel-micro","moduleName":"微型斜边压条 0.05×0.05m（整数对齐密度漂移样例）","label":"细部·微型斜边压条（密度超差样例）","status":"placed","sheetIndex":0,"sheetNumber":1,"packRotationDeg":0,"contentRect":{"x":1008,"y":4,"width":3,"height":3},"world":{"position":[-1.1,2.4,0.6],"rotationDeg":0},"density":{"instanceId":"inst-trim-detail","moduleId":"trim-bevel-micro","label":"细部·微型斜边压条（密度超差样例）","targetTpm":64,"tolerance":0.05,"measuredTpm":60,"measuredAxis":{"x":60,"y":60},"deviation":-0.0625,"deviationPct":-6.25,"worstDeviationPct":6.25,"status":"fail","cause":"整数纹素对齐后内容盒取整，实测约 60.0 纹素/米，相对目标 64 漂移 -6.3%，超过 ±5% 容差","suggestion":"提高该小块的每米纹素数（让尺寸对应的纹素数更大、取整误差占比更小），或对该模块关闭整数对齐；也可按美术规范放宽 densityTolerance"},"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[1008,4],"lightmapUv":[0.984375,0.996094]},{"vertexId":"v1","originalUv":[1,0],"atlasPixel":[1011,4],"lightmapUv":[0.987305,0.996094]},{"vertexId":"v2","originalUv":[0.84,1],"atlasPixel":[1010.52,7],"lightmapUv":[0.986836,0.993164]},{"vertexId":"v3","originalUv":[0,1],"atlasPixel":[1008,7],"lightmapUv":[0.984375,0.993164]}]},{"instanceId":"inst-hall-01","moduleId":"hall-span-large","moduleName":"大厅宽幅斜边墙段 8.0×4.0m","label":"大厅墙段 01","status":"placed","sheetIndex":0,"sheetNumber":1,"packRotationDeg":0,"contentRect":{"x":4,"y":4,"width":512,"height":256},"world":{"position":[0,0,10],"rotationDeg":0},"density":{"instanceId":"inst-hall-01","moduleId":"hall-span-large","label":"大厅墙段 01","targetTpm":64,"tolerance":0.05,"measuredTpm":64,"measuredAxis":{"x":64,"y":64},"deviation":0,"deviationPct":0,"worstDeviationPct":0,"status":"pass","cause":null,"suggestion":null},"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[4,4],"lightmapUv":[0.003906,0.996094]},{"vertexId":"v1","originalUv":[8,0],"atlasPixel":[516,4],"lightmapUv":[0.503906,0.996094]},{"vertexId":"v2","originalUv":[7.2,4],"atlasPixel":[464.8,260],"lightmapUv":[0.453906,0.746094]},{"vertexId":"v3","originalUv":[0,4],"atlasPixel":[4,260],"lightmapUv":[0.003906,0.746094]}]},{"instanceId":"inst-hall-02","moduleId":"hall-span-large","moduleName":"大厅宽幅斜边墙段 8.0×4.0m","label":"大厅墙段 02","status":"placed","sheetIndex":0,"sheetNumber":1,"packRotationDeg":0,"contentRect":{"x":4,"y":264,"width":512,"height":256},"world":{"position":[8,0,10],"rotationDeg":0},"density":{"instanceId":"inst-hall-02","moduleId":"hall-span-large","label":"大厅墙段 02","targetTpm":64,"tolerance":0.05,"measuredTpm":64,"measuredAxis":{"x":64,"y":64},"deviation":0,"deviationPct":0,"worstDeviationPct":0,"status":"pass","cause":null,"suggestion":null},"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[4,264],"lightmapUv":[0.003906,0.742188]},{"vertexId":"v1","originalUv":[8,0],"atlasPixel":[516,264],"lightmapUv":[0.503906,0.742188]},{"vertexId":"v2","originalUv":[7.2,4],"atlasPixel":[464.8,520],"lightmapUv":[0.453906,0.492188]},{"vertexId":"v3","originalUv":[0,4],"atlasPixel":[4,520],"lightmapUv":[0.003906,0.492188]}]},{"instanceId":"inst-hall-03","moduleId":"hall-span-large","moduleName":"大厅宽幅斜边墙段 8.0×4.0m","label":"大厅墙段 03","status":"placed","sheetIndex":0,"sheetNumber":1,"packRotationDeg":0,"contentRect":{"x":4,"y":524,"width":512,"height":256},"world":{"position":[16,0,10],"rotationDeg":0},"density":{"instanceId":"inst-hall-03","moduleId":"hall-span-large","label":"大厅墙段 03","targetTpm":64,"tolerance":0.05,"measuredTpm":64,"measuredAxis":{"x":64,"y":64},"deviation":0,"deviationPct":0,"worstDeviationPct":0,"status":"pass","cause":null,"suggestion":null},"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[4,524],"lightmapUv":[0.003906,0.488281]},{"vertexId":"v1","originalUv":[8,0],"atlasPixel":[516,524],"lightmapUv":[0.503906,0.488281]},{"vertexId":"v2","originalUv":[7.2,4],"atlasPixel":[464.8,780],"lightmapUv":[0.453906,0.238281]},{"vertexId":"v3","originalUv":[0,4],"atlasPixel":[4,780],"lightmapUv":[0.003906,0.238281]}]},{"instanceId":"inst-hall-04","moduleId":"hall-span-large","moduleName":"大厅宽幅斜边墙段 8.0×4.0m","label":"大厅墙段 04","status":"placed","sheetIndex":1,"sheetNumber":2,"packRotationDeg":0,"contentRect":{"x":4,"y":4,"width":512,"height":256},"world":{"position":[0,0,14],"rotationDeg":0},"density":{"instanceId":"inst-hall-04","moduleId":"hall-span-large","label":"大厅墙段 04","targetTpm":64,"tolerance":0.05,"measuredTpm":64,"measuredAxis":{"x":64,"y":64},"deviation":0,"deviationPct":0,"worstDeviationPct":0,"status":"pass","cause":null,"suggestion":null},"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[4,4],"lightmapUv":[0.003906,0.996094]},{"vertexId":"v1","originalUv":[8,0],"atlasPixel":[516,4],"lightmapUv":[0.503906,0.996094]},{"vertexId":"v2","originalUv":[7.2,4],"atlasPixel":[464.8,260],"lightmapUv":[0.453906,0.746094]},{"vertexId":"v3","originalUv":[0,4],"atlasPixel":[4,260],"lightmapUv":[0.003906,0.746094]}]},{"instanceId":"inst-hall-05","moduleId":"hall-span-large","moduleName":"大厅宽幅斜边墙段 8.0×4.0m","label":"大厅墙段 05","status":"placed","sheetIndex":1,"sheetNumber":2,"packRotationDeg":0,"contentRect":{"x":4,"y":264,"width":512,"height":256},"world":{"position":[8,0,14],"rotationDeg":0},"density":{"instanceId":"inst-hall-05","moduleId":"hall-span-large","label":"大厅墙段 05","targetTpm":64,"tolerance":0.05,"measuredTpm":64,"measuredAxis":{"x":64,"y":64},"deviation":0,"deviationPct":0,"worstDeviationPct":0,"status":"pass","cause":null,"suggestion":null},"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[4,264],"lightmapUv":[0.003906,0.742188]},{"vertexId":"v1","originalUv":[8,0],"atlasPixel":[516,264],"lightmapUv":[0.503906,0.742188]},{"vertexId":"v2","originalUv":[7.2,4],"atlasPixel":[464.8,520],"lightmapUv":[0.453906,0.492188]},{"vertexId":"v3","originalUv":[0,4],"atlasPixel":[4,520],"lightmapUv":[0.003906,0.492188]}]},{"instanceId":"inst-hall-06","moduleId":"hall-span-large","moduleName":"大厅宽幅斜边墙段 8.0×4.0m","label":"大厅墙段 06","status":"placed","sheetIndex":1,"sheetNumber":2,"packRotationDeg":0,"contentRect":{"x":4,"y":524,"width":512,"height":256},"world":{"position":[16,0,14],"rotationDeg":0},"density":{"instanceId":"inst-hall-06","moduleId":"hall-span-large","label":"大厅墙段 06","targetTpm":64,"tolerance":0.05,"measuredTpm":64,"measuredAxis":{"x":64,"y":64},"deviation":0,"deviationPct":0,"worstDeviationPct":0,"status":"pass","cause":null,"suggestion":null},"vertices":[{"vertexId":"v0","originalUv":[0,0],"atlasPixel":[4,524],"lightmapUv":[0.003906,0.488281]},{"vertexId":"v1","originalUv":[8,0],"atlasPixel":[516,524],"lightmapUv":[0.503906,0.488281]},{"vertexId":"v2","originalUv":[7.2,4],"atlasPixel":[464.8,780],"lightmapUv":[0.453906,0.238281]},{"vertexId":"v3","originalUv":[0,4],"atlasPixel":[4,780],"lightmapUv":[0.003906,0.238281]}]},{"instanceId":"inst-hall-07","moduleId":"hall-span-large","moduleName":"大厅宽幅斜边墙段 8.0×4.0m","label":"大厅墙段 07（容量超限）","status":"unplaced","unplacedReason":"sheet-capacity","unplacedDetail":"已用满 2 张 1024×1024 图幅（间隔 4 纹素），该实例在排样器中找不到位置；未做任何缩放或压缩","world":{"position":[0,0,18],"rotationDeg":0},"density":{"instanceId":"inst-hall-07","moduleId":"hall-span-large","label":"大厅墙段 07（容量超限）","targetTpm":64,"tolerance":0.05,"measuredTpm":64,"measuredAxis":{"x":64,"y":64},"deviation":0,"deviationPct":0,"worstDeviationPct":0,"status":"pass","cause":null,"suggestion":null},"vertices":[{"vertexId":"v0","originalUv":[0,0],"lightmapUv":null,"atlasPixel":null},{"vertexId":"v1","originalUv":[8,0],"lightmapUv":null,"atlasPixel":null},{"vertexId":"v2","originalUv":[7.2,4],"lightmapUv":null,"atlasPixel":null},{"vertexId":"v3","originalUv":[0,4],"lightmapUv":null,"atlasPixel":null}]},{"instanceId":"inst-hall-08","moduleId":"hall-span-large","moduleName":"大厅宽幅斜边墙段 8.0×4.0m","label":"大厅墙段 08（容量超限）","status":"unplaced","unplacedReason":"sheet-capacity","unplacedDetail":"已用满 2 张 1024×1024 图幅（间隔 4 纹素），该实例在排样器中找不到位置；未做任何缩放或压缩","world":{"position":[8,0,18],"rotationDeg":0},"density":{"instanceId":"inst-hall-08","moduleId":"hall-span-large","label":"大厅墙段 08（容量超限）","targetTpm":64,"tolerance":0.05,"measuredTpm":64,"measuredAxis":{"x":64,"y":64},"deviation":0,"deviationPct":0,"worstDeviationPct":0,"status":"pass","cause":null,"suggestion":null},"vertices":[{"vertexId":"v0","originalUv":[0,0],"lightmapUv":null,"atlasPixel":null},{"vertexId":"v1","originalUv":[8,0],"lightmapUv":null,"atlasPixel":null},{"vertexId":"v2","originalUv":[7.2,4],"lightmapUv":null,"atlasPixel":null},{"vertexId":"v3","originalUv":[0,4],"lightmapUv":null,"atlasPixel":null}]}],"unplaced":[{"instanceId":"inst-hall-07","moduleId":"hall-span-large","label":"大厅墙段 07（容量超限）","reason":"sheet-capacity","detail":"已用满 2 张 1024×1024 图幅（间隔 4 纹素），该实例在排样器中找不到位置；未做任何缩放或压缩"},{"instanceId":"inst-hall-08","moduleId":"hall-span-large","label":"大厅墙段 08（容量超限）","reason":"sheet-capacity","detail":"已用满 2 张 1024×1024 图幅（间隔 4 纹素），该实例在排样器中找不到位置；未做任何缩放或压缩"}],"blocked":[{"instanceId":"inst-bad-area","moduleId":"bad-zero-area","label":"错误样例实例·零面积","issues":[{"level":"error","code":"module-invalid","target":"inst-bad-area","message":"实例所属模块「bad-zero-area」存在输入错误，不能排样","moduleId":"bad-zero-area","reason":"模块级校验未通过（见输入问题列表中该模块的条目）"}]},{"instanceId":"inst-bad-corr","moduleId":"bad-correspondence","label":"错误样例实例·对应关系不全","issues":[{"level":"error","code":"module-invalid","target":"inst-bad-corr","message":"实例所属模块「bad-correspondence」存在输入错误，不能排样","moduleId":"bad-correspondence","reason":"模块级校验未通过（见输入问题列表中该模块的条目）"}]}],"invalidModules":[{"id":"bad-zero-area","name":"错误样例·零面积退化轮廓","issues":[{"level":"error","code":"zero-area","target":"bad-zero-area","message":"轮廓面积为 0：所有节点共线或重复，该图块没有可烘焙的表面","reason":"零面积多边形无法分配纹素，也无法生成有意义的光照 UV","suggestion":"检查切平面轮廓数据，去除重复/共线点或补回斜边宽度"}]},{"id":"bad-correspondence","name":"错误样例·顶点对应关系不全","issues":[{"level":"error","code":"unresolved-vertex","target":"bad-correspondence","message":"outline[3] 引用的顶点「v3」不在 vertices 表中（对应关系不全）","nodeIndex":3,"vertexRef":"v3","reason":"轮廓节点必须能对应到一个带原始 UV 的网格顶点","suggestion":"在 vertices 中补全该顶点及其原始 UV，或修正 outline 的 vertex 引用"}]}],"issues":[{"level":"error","code":"zero-area","target":"bad-zero-area","message":"轮廓面积为 0：所有节点共线或重复，该图块没有可烘焙的表面","reason":"零面积多边形无法分配纹素，也无法生成有意义的光照 UV","suggestion":"检查切平面轮廓数据，去除重复/共线点或补回斜边宽度"},{"level":"error","code":"unresolved-vertex","target":"bad-correspondence","message":"outline[3] 引用的顶点「v3」不在 vertices 表中（对应关系不全）","nodeIndex":3,"vertexRef":"v3","reason":"轮廓节点必须能对应到一个带原始 UV 的网格顶点","suggestion":"在 vertices 中补全该顶点及其原始 UV，或修正 outline 的 vertex 引用"},{"level":"error","code":"module-invalid","target":"inst-bad-area","message":"实例所属模块「bad-zero-area」存在输入错误，不能排样","moduleId":"bad-zero-area","reason":"模块级校验未通过（见输入问题列表中该模块的条目）"},{"level":"error","code":"module-invalid","target":"inst-bad-corr","message":"实例所属模块「bad-correspondence」存在输入错误，不能排样","moduleId":"bad-correspondence","reason":"模块级校验未通过（见输入问题列表中该模块的条目）"}],"density":[{"instanceId":"inst-twin-south","moduleId":"bevel-wall-wide","label":"南墙·宽斜边墙段 A（同源实例 1）","targetTpm":64,"tolerance":0.05,"measuredTpm":64,"measuredAxis":{"x":64,"y":64},"deviation":0,"deviationPct":0,"worstDeviationPct":0,"status":"pass","cause":null,"suggestion":null},{"instanceId":"inst-twin-north","moduleId":"bevel-wall-wide","label":"北墙·宽斜边墙段 B（同源实例 2，不同摆放位置）","targetTpm":64,"tolerance":0.05,"measuredTpm":64,"measuredAxis":{"x":64,"y":64},"deviation":0,"deviationPct":0,"worstDeviationPct":0,"status":"pass","cause":null,"suggestion":null},{"instanceId":"inst-narrow-west","moduleId":"bevel-wall-narrow","label":"西墙·窄斜边块","targetTpm":64,"tolerance":0.05,"measuredTpm":64.17,"measuredAxis":{"x":64.17,"y":64.17},"deviation":0.0026,"deviationPct":0.26,"worstDeviationPct":0.26,"status":"pass","cause":null,"suggestion":null},{"instanceId":"inst-corner-ne","moduleId":"bevel-corner-oct","label":"东北角·八角斜边转角块","targetTpm":64,"tolerance":0.05,"measuredTpm":63.75,"measuredAxis":{"x":63.75,"y":63.75},"deviation":-0.0039,"deviationPct":-0.39,"worstDeviationPct":0.39,"status":"pass","cause":null,"suggestion":null},{"instanceId":"inst-pier-entry","moduleId":"bevel-tall-pier","label":"入口·高斜边壁柱","targetTpm":64,"tolerance":0.05,"measuredTpm":63.75,"measuredAxis":{"x":63.75,"y":63.75},"deviation":-0.0039,"deviationPct":-0.39,"worstDeviationPct":0.39,"status":"pass","cause":null,"suggestion":null},{"instanceId":"inst-gate-entry","moduleId":"bevel-gate-tall","label":"正门·高大门套斜边板（排样旋转 90°）","targetTpm":64,"tolerance":0.05,"measuredTpm":64,"measuredAxis":{"x":64,"y":64},"deviation":0,"deviationPct":0,"worstDeviationPct":0,"status":"pass","cause":null,"suggestion":null},{"instanceId":"inst-trim-detail","moduleId":"trim-bevel-micro","label":"细部·微型斜边压条（密度超差样例）","targetTpm":64,"tolerance":0.05,"measuredTpm":60,"measuredAxis":{"x":60,"y":60},"deviation":-0.0625,"deviationPct":-6.25,"worstDeviationPct":6.25,"status":"fail","cause":"整数纹素对齐后内容盒取整，实测约 60.0 纹素/米，相对目标 64 漂移 -6.3%，超过 ±5% 容差","suggestion":"提高该小块的每米纹素数（让尺寸对应的纹素数更大、取整误差占比更小），或对该模块关闭整数对齐；也可按美术规范放宽 densityTolerance"},{"instanceId":"inst-hall-01","moduleId":"hall-span-large","label":"大厅墙段 01","targetTpm":64,"tolerance":0.05,"measuredTpm":64,"measuredAxis":{"x":64,"y":64},"deviation":0,"deviationPct":0,"worstDeviationPct":0,"status":"pass","cause":null,"suggestion":null},{"instanceId":"inst-hall-02","moduleId":"hall-span-large","label":"大厅墙段 02","targetTpm":64,"tolerance":0.05,"measuredTpm":64,"measuredAxis":{"x":64,"y":64},"deviation":0,"deviationPct":0,"worstDeviationPct":0,"status":"pass","cause":null,"suggestion":null},{"instanceId":"inst-hall-03","moduleId":"hall-span-large","label":"大厅墙段 03","targetTpm":64,"tolerance":0.05,"measuredTpm":64,"measuredAxis":{"x":64,"y":64},"deviation":0,"deviationPct":0,"worstDeviationPct":0,"status":"pass","cause":null,"suggestion":null},{"instanceId":"inst-hall-04","moduleId":"hall-span-large","label":"大厅墙段 04","targetTpm":64,"tolerance":0.05,"measuredTpm":64,"measuredAxis":{"x":64,"y":64},"deviation":0,"deviationPct":0,"worstDeviationPct":0,"status":"pass","cause":null,"suggestion":null},{"instanceId":"inst-hall-05","moduleId":"hall-span-large","label":"大厅墙段 05","targetTpm":64,"tolerance":0.05,"measuredTpm":64,"measuredAxis":{"x":64,"y":64},"deviation":0,"deviationPct":0,"worstDeviationPct":0,"status":"pass","cause":null,"suggestion":null},{"instanceId":"inst-hall-06","moduleId":"hall-span-large","label":"大厅墙段 06","targetTpm":64,"tolerance":0.05,"measuredTpm":64,"measuredAxis":{"x":64,"y":64},"deviation":0,"deviationPct":0,"worstDeviationPct":0,"status":"pass","cause":null,"suggestion":null},{"instanceId":"inst-hall-07","moduleId":"hall-span-large","label":"大厅墙段 07（容量超限）","targetTpm":64,"tolerance":0.05,"measuredTpm":64,"measuredAxis":{"x":64,"y":64},"deviation":0,"deviationPct":0,"worstDeviationPct":0,"status":"pass","cause":null,"suggestion":null},{"instanceId":"inst-hall-08","moduleId":"hall-span-large","label":"大厅墙段 08（容量超限）","targetTpm":64,"tolerance":0.05,"measuredTpm":64,"measuredAxis":{"x":64,"y":64},"deviation":0,"deviationPct":0,"worstDeviationPct":0,"status":"pass","cause":null,"suggestion":null}]};
+</script>
+<script type="module">
+// 光照图排布预览器（自包含，无第三方依赖）。
+// 纯函数（相机/命中/配色/drawScene）可被 Node 测试直接导入；
+// mountViewer 负责 DOM 与交互。生成的 preview.html 会把本文件内联进单个 script。
+
+const MIN_SCALE = 0.08;
+const MAX_SCALE = 24;
+
+const PALETTE = [
+  '#5eb1ff', '#7ee787', '#d2a8ff', '#ffa657', '#79c0ff',
+  '#ff7b72', '#56d4dd', '#e3b341', '#bc8cff', '#6eeb83',
+  '#f0883e', '#39c5cf',
+];
+
+function stableHash01(text) {
+  let h = 2166136261;
+  const s = String(text);
+  for (let i = 0; i < s.length; i += 1) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return ((h >>> 0) % 100000) / 100000;
+}
+
+function moduleColor(moduleId) {
+  return PALETTE[Math.floor(stableHash01(moduleId) * PALETTE.length) % PALETTE.length];
+}
+
+function hexToRgba(hex, alpha) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex);
+  if (!m) return `rgba(94,177,255,${alpha})`;
+  const n = parseInt(m[1], 16);
+  const r = (n >> 16) & 255;
+  const g = (n >> 8) & 255;
+  const b = n & 255;
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+function clamp(v, lo, hi) {
+  return Math.min(hi, Math.max(lo, v));
+}
+
+function createCamera() {
+  return { scale: 1, tx: 0, ty: 0 };
+}
+
+/** 把整张图幅适配到视口（留 8% 边距）。 */
+function fitCamera(cam, width, height, atlasW, atlasH, margin = 0.92) {
+  if (width <= 0 || height <= 0 || atlasW <= 0 || atlasH <= 0) return cam;
+  cam.scale = Math.min(width / atlasW, height / atlasH) * margin;
+  cam.tx = (width - atlasW * cam.scale) / 2;
+  cam.ty = (height - atlasH * cam.scale) / 2;
+  return cam;
+}
+
+/** 以屏幕点 (mx,my) 为锚点缩放，保持锚点下的图集坐标不动。 */
+function zoomAt(cam, mx, my, factor) {
+  const ax = (mx - cam.tx) / cam.scale;
+  const ay = (my - cam.ty) / cam.scale;
+  cam.scale = clamp(cam.scale * factor, MIN_SCALE, MAX_SCALE);
+  cam.tx = mx - ax * cam.scale;
+  cam.ty = my - ay * cam.scale;
+  return cam;
+}
+
+/** 让某个内容盒居中并放到合适放大倍数（小块也能放大到看见像素格）。 */
+function focusRect(cam, width, height, rect, { maxScale = 14, pad = 110 } = {}) {
+  const scale = clamp(Math.min((width - pad) / rect.width, (height - pad) / rect.height), 0.25, maxScale);
+  cam.scale = scale;
+  cam.tx = width / 2 - (rect.x + rect.width / 2) * scale;
+  cam.ty = height / 2 - (rect.y + rect.height / 2) * scale;
+  return cam;
+}
+
+function screenToAtlas(cam, sx, sy) {
+  return [(sx - cam.tx) / cam.scale, (sy - cam.ty) / cam.scale];
+}
+
+function atlasToScreen(cam, ax, ay) {
+  return [ax * cam.scale + cam.tx, ay * cam.scale + cam.ty];
+}
+
+/** 点击命中：先命中实际斜边多边形，再退化为内容盒。 */
+function hitTestIsland(atlasX, atlasY, islands) {
+  for (let i = islands.length - 1; i >= 0; i -= 1) {
+    const island = islands[i];
+    if (pointInPolygon(atlasX, atlasY, island.contour)) return island;
+  }
+  for (let i = islands.length - 1; i >= 0; i -= 1) {
+    const r = islands[i].contentRect;
+    if (atlasX >= r.x && atlasX <= r.x + r.width && atlasY >= r.y && atlasY <= r.y + r.height) {
+      return islands[i];
+    }
+  }
+  return null;
+}
+
+function pointInPolygon(px, py, polygon) {
+  if (!Array.isArray(polygon) || polygon.length < 3) return false;
+  let inside = false;
+  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i, i += 1) {
+    const [xi, yi] = polygon[i];
+    const [xj, yj] = polygon[j];
+    const dy = yj - yi === 0 ? Number.EPSILON : yj - yi;
+    const intersect = yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / dy + xi;
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+function drawGrid(ctx, sheet, cam, width, height, showGrid) {
+  const X = (ax) => ax * cam.scale + cam.tx;
+  const Y = (ay) => ay * cam.scale + cam.ty;
+  const AW = sheet.width;
+  const AH = sheet.height;
+
+  // 主网格：每 64 纹素
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = 'rgba(94,177,255,0.20)';
+  ctx.beginPath();
+  for (let x = 0; x <= AW; x += 64) {
+    const sx = Math.round(X(x)) + 0.5;
+    ctx.moveTo(sx, Y(0));
+    ctx.lineTo(sx, Y(AH));
+  }
+  for (let y = 0; y <= AH; y += 64) {
+    const sy = Math.round(Y(y)) + 0.5;
+    ctx.moveTo(X(0), sy);
+    ctx.lineTo(X(AW), sy);
+  }
+  ctx.stroke();
+
+  if (!showGrid) return;
+
+  // 次级网格：每 8 纹素，且屏幕间距足够时
+  if (8 * cam.scale >= 10) {
+    ctx.strokeStyle = 'rgba(160,190,235,0.10)';
+    ctx.beginPath();
+    for (let x = 0; x <= AW; x += 8) {
+      if (x % 64 === 0) continue;
+      const sx = Math.round(X(x)) + 0.5;
+      ctx.moveTo(sx, Y(0));
+      ctx.lineTo(sx, Y(AH));
+    }
+    for (let y = 0; y <= AH; y += 8) {
+      if (y % 64 === 0) continue;
+      const sy = Math.round(Y(y)) + 0.5;
+      ctx.moveTo(X(0), sy);
+      ctx.lineTo(X(AW), sy);
+    }
+    ctx.stroke();
+  }
+
+  // 逐纹素像素格：放大到每个纹素至少约 5 屏幕像素
+  if (cam.scale >= 5) {
+    const ax0 = Math.max(0, Math.floor((0 - cam.tx) / cam.scale));
+    const ax1 = Math.min(AW, Math.ceil((width - cam.tx) / cam.scale));
+    const ay0 = Math.max(0, Math.floor((0 - cam.ty) / cam.scale));
+    const ay1 = Math.min(AH, Math.ceil((height - cam.ty) / cam.scale));
+    ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+    ctx.beginPath();
+    for (let x = ax0; x <= ax1; x += 1) {
+      const sx = Math.round(X(x)) + 0.5;
+      ctx.moveTo(sx, Y(ay0));
+      ctx.lineTo(sx, Y(ay1));
+    }
+    for (let y = ay0; y <= ay1; y += 1) {
+      const sy = Math.round(Y(y)) + 0.5;
+      ctx.moveTo(X(ax0), sy);
+      ctx.lineTo(X(ax1), sy);
+    }
+    ctx.stroke();
+  }
+
+  // 主网格坐标标签
+  if (64 * cam.scale >= 46) {
+    ctx.font = '10px ui-monospace, Menlo, monospace';
+    ctx.fillStyle = 'rgba(190,205,230,0.6)';
+    ctx.textBaseline = 'top';
+    for (let x = 0; x <= AW; x += 64) {
+      ctx.fillText(String(x), X(x) + 3, Y(0) + 2);
+    }
+    ctx.textBaseline = 'alphabetic';
+  }
+}
+
+function traceContour(ctx, island, X, Y) {
+  const pts = island.contour;
+  if (!pts.length) return;
+  ctx.beginPath();
+  ctx.moveTo(X(pts[0][0]), Y(pts[0][1]));
+  for (let i = 1; i < pts.length; i += 1) ctx.lineTo(X(pts[i][0]), Y(pts[i][1]));
+  ctx.closePath();
+}
+
+function drawIsland(ctx, island, state, X, Y) {
+  const { cam, selectedId, hoverId, opts } = state;
+  const color = moduleColor(island.moduleId);
+  const selected = island.instanceId === selectedId;
+  const hovered = island.instanceId === hoverId;
+  const fail = island.density?.status === 'fail';
+  const rect = island.contentRect;
+  const P = state.result.config.paddingTexels;
+
+  // 间隔带（内容盒外扩 P 的约定净距区；相邻岛的间隔带恰好相接）
+  if (opts.padding) {
+    const bx = X(rect.x - P);
+    const by = Y(rect.y - P);
+    const bw = (rect.width + 2 * P) * cam.scale;
+    const bh = (rect.height + 2 * P) * cam.scale;
+    ctx.fillStyle = 'rgba(210,153,34,0.07)';
+    ctx.fillRect(bx, by, bw, bh);
+    ctx.save();
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = 'rgba(210,153,34,0.38)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(bx + 0.5, by + 0.5, bw - 1, bh - 1);
+    ctx.restore();
+  }
+
+  // 整数内容盒虚线
+  ctx.save();
+  ctx.setLineDash([6, 4]);
+  ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(X(rect.x) + 0.5, Y(rect.y) + 0.5, rect.width * cam.scale - 1, rect.height * cam.scale - 1);
+  ctx.restore();
+
+  if (opts.contour && island.contour.length >= 3) {
+    traceContour(ctx, island, X, Y);
+    ctx.fillStyle = hexToRgba(color, selected ? 0.42 : hovered ? 0.34 : 0.22);
+    ctx.fill();
+
+    if (selected) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(255,211,61,0.8)';
+      ctx.shadowBlur = 14;
+      ctx.strokeStyle = '#ffd33d';
+      ctx.lineWidth = 3;
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+      ctx.restore();
+    } else {
+      ctx.strokeStyle = fail ? '#ff6b63' : hexToRgba(color, 0.95);
+      ctx.lineWidth = fail ? 2.2 : 1.7;
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+    }
+  }
+
+  // 顶点与对应 id（放大或选中时显示，直观核对旋转后的顶点对应）
+  const showVertices = opts.contour && (cam.scale >= 2.4 || selected);
+  if (showVertices) {
+    const radius = clamp(cam.scale * 0.32, 2.2, 4.5);
+    ctx.font = '10px ui-monospace, Menlo, monospace';
+    ctx.textBaseline = 'bottom';
+    for (const v of island.vertices) {
+      const sx = X(v.atlasPixel[0]);
+      const sy = Y(v.atlasPixel[1]);
+      ctx.beginPath();
+      ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+      ctx.fillStyle = selected ? '#ffd33d' : '#ffffff';
+      ctx.fill();
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(0,0,0,0.65)';
+      ctx.stroke();
+      if (cam.scale >= 5 || selected) {
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(5,8,14,0.85)';
+        ctx.strokeText(v.vertexId, sx + 6, sy - 4);
+        ctx.fillStyle = selected ? '#ffe9a3' : 'rgba(235,242,255,0.92)';
+        ctx.fillText(v.vertexId, sx + 6, sy - 4);
+      }
+    }
+    ctx.textBaseline = 'alphabetic';
+  }
+
+  // 实例标签芯片
+  if (opts.contour && cam.scale >= 0.45) {
+    const label = island.instanceId;
+    ctx.font = '10px ui-monospace, Menlo, monospace';
+    const textW = ctx.measureText ? ctx.measureText(label).width : label.length * 6;
+    const chipH = 17;
+    const chipW = textW + 22;
+    let cx = X(rect.x) + 5;
+    let cy = Y(rect.y) + 5;
+    if (cy + chipH > Y(rect.y + rect.height)) cy = Y(rect.y + rect.height) - chipH - 4;
+    ctx.fillStyle = 'rgba(8,11,18,0.82)';
+    ctx.strokeStyle = selected ? 'rgba(255,211,61,0.8)' : 'rgba(255,255,255,0.14)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(cx, cy, chipW, chipH, 5) : ctx.rect(cx, cy, chipW, chipH);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx + 9, cy + chipH / 2, 3.2, 0, Math.PI * 2);
+    ctx.fillStyle = fail ? '#f85149' : color;
+    ctx.fill();
+    ctx.fillStyle = fail ? '#ffb4b0' : '#dbe4f2';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, cx + 16, cy + chipH / 2 + 0.5);
+    ctx.textBaseline = 'alphabetic';
+  }
+}
+
+/** 纯绘制入口：给任意 Canvas 2D context（测试可用记录式假上下文）。 */
+function drawScene(ctx, state) {
+  const { result, sheetIndex, cam, width, height } = state;
+  ctx.fillStyle = '#0b0e14';
+  ctx.fillRect(0, 0, width, height);
+
+  const sheet = result.sheets?.[sheetIndex];
+  if (!sheet) {
+    ctx.fillStyle = '#93a0b8';
+    ctx.font = '14px var(--sans), sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('没有可显示的图幅（可能所有实例都未通过输入校验）', width / 2, height / 2);
+    ctx.textAlign = 'left';
+    return;
+  }
+
+  const X = (ax) => ax * cam.scale + cam.tx;
+  const Y = (ay) => ay * cam.scale + cam.ty;
+
+  // 图集底板
+  ctx.fillStyle = '#10141d';
+  ctx.fillRect(X(0), Y(0), sheet.width * cam.scale, sheet.height * cam.scale);
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(X(0), Y(0), sheet.width * cam.scale, sheet.height * cam.scale);
+  ctx.clip();
+
+  drawGrid(ctx, sheet, cam, width, height, state.opts?.grid !== false);
+
+  const islands = [...sheet.islands].sort((a, b) => {
+    const sa = a.instanceId === state.selectedId ? 1 : 0;
+    const sb = b.instanceId === state.selectedId ? 1 : 0;
+    return sa - sb;
+  });
+  for (const island of islands) drawIsland(ctx, island, state, X, Y);
+
+  ctx.restore();
+
+  // 图幅外框
+  ctx.strokeStyle = '#3a465c';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(X(0) + 1, Y(0) + 1, sheet.width * cam.scale - 2, sheet.height * cam.scale - 2);
+}
+
+function el(html) {
+  const wrapper = document.createElement('div');
+  wrapper.innerHTML = html.trim();
+  return wrapper.firstElementChild;
+}
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+}
+
+/** 挂载完整预览应用到 root 元素。 */
+function mountViewer(root, result) {
+  if (!root) throw new Error('mountViewer: root element required');
+  const state = {
+    result,
+    sheetIndex: 0,
+    cam: createCamera(),
+    opts: { contour: true, padding: true, grid: true },
+    selectedId: null,
+    hoverId: null,
+    width: 900,
+    height: 600,
+    fitted: false,
+  };
+
+  root.innerHTML = `
+  <div class="lm-app">
+    <header class="lm-header">
+      <div class="lm-title">光照图排布检查预览<span class="lm-sub">${escapeHtml(result.inputName)} · ${result.config.atlasWidth}×${result.config.atlasHeight} · ${result.config.texelsPerMeter} t/m</span></div>
+      <div class="lm-chips" id="lm-chips"></div>
+    </header>
+    <div class="lm-body">
+      <section class="lm-stage">
+        <div class="lm-toolbar">
+          <div class="lm-sheet-tabs" id="lm-sheet-tabs"></div>
+          <span class="lm-tool-sep"></span>
+          <button class="lm-btn" id="lm-zoom-out" title="缩小 (-)">−</button>
+          <button class="lm-btn" id="lm-zoom-in" title="放大 (+)">+</button>
+          <button class="lm-btn" id="lm-fit" title="适配窗口 (0)">适配</button>
+          <span class="lm-tool-sep"></span>
+          <label class="lm-check"><input type="checkbox" id="lm-opt-contour" checked>轮廓/顶点</label>
+          <label class="lm-check"><input type="checkbox" id="lm-opt-padding" checked>间隔带</label>
+          <label class="lm-check"><input type="checkbox" id="lm-opt-grid" checked>像素格</label>
+          <span class="lm-zoom-readout" id="lm-zoom-readout">100%</span>
+        </div>
+        <div class="lm-canvas-wrap" id="lm-canvas-wrap">
+          <canvas class="lm-canvas" id="lm-canvas" tabindex="0" aria-label="光照图预览画布"></canvas>
+          <div class="lm-canvas-hint">滚轮缩放 · 拖拽平移 · 点击/双击图块定位 · 键盘 +/−/0</div>
+          <div class="lm-legend">
+            <span><i style="background:#5eb1ff"></i>模块轮廓</span>
+            <span><i style="background:#ffd33d"></i>选中</span>
+            <span><i style="background:#f85149"></i>密度超差</span>
+            <span><i style="background:rgba(210,153,34,.7)"></i>间隔带</span>
+            <span><i style="background:rgba(255,255,255,.6)"></i>内容盒虚线</span>
+          </div>
+        </div>
+      </section>
+      <aside class="lm-side" id="lm-side">
+        <section class="lm-section" id="lm-sec-detail">
+          <h2>选中实例 <span class="lm-count" id="lm-detail-count"></span></h2>
+          <div id="lm-detail"><div class="lm-empty">点击画布中的图块，或点击下方密度表行，查看图幅编号与逐顶点新 UV（原始 UV 原值保留）。</div></div>
+        </section>
+        <section class="lm-section" id="lm-sec-density">
+          <h2>密度检查 <span class="lm-count" id="lm-density-count"></span></h2>
+          <div id="lm-density"></div>
+        </section>
+        <section class="lm-section" id="lm-sec-unplaced">
+          <h2>未排下图块 <span class="lm-count" id="lm-unplaced-count"></span></h2>
+          <div id="lm-unplaced"></div>
+        </section>
+        <section class="lm-section" id="lm-sec-issues">
+          <h2>输入校验问题 <span class="lm-count" id="lm-issues-count"></span></h2>
+          <div id="lm-issues"></div>
+        </section>
+      </aside>
+    </div>
+  </div>`;
+
+  const canvas = root.querySelector('#lm-canvas');
+  const wrap = root.querySelector('#lm-canvas-wrap');
+  const ctx = canvas.getContext('2d');
+  const zoomReadout = root.querySelector('#lm-zoom-readout');
+
+  // ---------- 头部 chips ----------
+  const s = result.summary;
+  const chips = [
+    { text: `图幅 ${s.sheetUsedCount}/${s.maxSheets}`, cls: s.sheetUsedCount >= s.maxSheets ? 'is-warn' : 'is-ok', target: null },
+    { text: `已排下 ${s.placedCount}`, cls: 'is-ok', target: null },
+    { text: `未排下 ${s.unplacedCount}`, cls: s.unplacedCount ? 'is-bad' : '', target: 'lm-sec-unplaced' },
+    { text: `密度超差 ${s.densityFailCount}`, cls: s.densityFailCount ? 'is-bad' : 'is-ok', target: 'lm-sec-density' },
+    { text: `输入错误 ${s.errorIssueCount}`, cls: s.errorIssueCount ? 'is-bad' : 'is-ok', target: 'lm-sec-issues' },
+    { text: `警告 ${s.warningIssueCount}`, cls: s.warningIssueCount ? 'is-warn' : '', target: 'lm-sec-issues' },
+  ];
+  root.querySelector('#lm-chips').innerHTML = chips.map((c) =>
+    `<button class="lm-chip ${c.cls}" data-scroll="${c.target ?? ''}">${c.text}</button>`).join('');
+  root.querySelector('#lm-chips').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-scroll]');
+    if (!btn || !btn.dataset.scroll) return;
+    root.querySelector(`#${btn.dataset.scroll}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // ---------- 图幅标签 ----------
+  const tabsEl = root.querySelector('#lm-sheet-tabs');
+  function syncTabs() {
+    tabsEl.innerHTML = result.sheets.map((sheet, i) =>
+      `<button class="lm-tab ${i === state.sheetIndex ? 'is-active' : ''}" data-sheet="${i}">图幅 #${sheet.sheetNumber}` +
+      `<span class="lm-tab-count">${sheet.summary.islandCount}</span></button>`).join('');
+  }
+  tabsEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-sheet]');
+    if (!btn) return;
+    state.sheetIndex = Number(btn.dataset.sheet);
+    state.selectedId = null;
+    syncTabs();
+    fitCurrent();
+    renderDetail();
+    updateDensitySelection();
+    render();
+  });
+  syncTabs();
+
+  // ---------- 渲染 ----------
+  function resizeCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    const w = wrap.clientWidth;
+    const h = wrap.clientHeight;
+    if (w === 0 || h === 0) return;
+    state.width = w;
+    state.height = h;
+    const bw = Math.round(w * dpr);
+    const bh = Math.round(h * dpr);
+    if (canvas.width !== bw || canvas.height !== bh) {
+      canvas.width = bw;
+      canvas.height = bh;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function render() {
+    resizeCanvas();
+    const sheet = result.sheets[state.sheetIndex];
+    drawScene(ctx, state);
+    zoomReadout.textContent = `${Math.round(state.cam.scale * 100)}%`;
+    if (!state.fitted && sheet) {
+      fitCamera(state.cam, state.width, state.height, sheet.width, sheet.height);
+      state.fitted = true;
+      drawScene(ctx, state);
+      zoomReadout.textContent = `${Math.round(state.cam.scale * 100)}%`;
+    }
+  }
+
+  function fitCurrent() {
+    const sheet = result.sheets[state.sheetIndex];
+    if (!sheet) return;
+    resizeCanvas();
+    fitCamera(state.cam, state.width, state.height, sheet.width, sheet.height);
+    render();
+  }
+
+  const ro = new ResizeObserver(() => render());
+  ro.observe(wrap);
+
+  // ---------- 工具按钮 / 开关 ----------
+  root.querySelector('#lm-zoom-in').addEventListener('click', () => {
+    zoomAt(state.cam, state.width / 2, state.height / 2, 1.25); render();
+  });
+  root.querySelector('#lm-zoom-out').addEventListener('click', () => {
+    zoomAt(state.cam, state.width / 2, state.height / 2, 0.8); render();
+  });
+  root.querySelector('#lm-fit').addEventListener('click', fitCurrent);
+  for (const [key, id] of [['contour', 'lm-opt-contour'], ['padding', 'lm-opt-padding'], ['grid', 'lm-opt-grid']]) {
+    root.querySelector(`#${id}`).addEventListener('change', (e) => {
+      state.opts[key] = e.target.checked;
+      render();
+    });
+  }
+
+  // ---------- 画布交互 ----------
+  function eventPos(e) {
+    const r = canvas.getBoundingClientRect();
+    return [e.clientX - r.left, e.clientY - r.top];
+  }
+
+  let drag = null;
+  canvas.addEventListener('pointerdown', (e) => {
+    canvas.focus({ preventScroll: true });
+    canvas.setPointerCapture(e.pointerId);
+    drag = { x: e.clientX, y: e.clientY, tx: state.cam.tx, ty: state.cam.ty, moved: false };
+    canvas.classList.add('is-dragging');
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    const [mx, my] = eventPos(e);
+    if (drag) {
+      const dx = e.clientX - drag.x;
+      const dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+      state.cam.tx = drag.tx + dx;
+      state.cam.ty = drag.ty + dy;
+      render();
+      return;
+    }
+    const sheet = result.sheets[state.sheetIndex];
+    if (!sheet) return;
+    const [ax, ay] = screenToAtlas(state.cam, mx, my);
+    const hit = hitTestIsland(ax, ay, sheet.islands);
+    const id = hit?.instanceId ?? null;
+    if (id !== state.hoverId) {
+      state.hoverId = id;
+      canvas.classList.toggle('is-hover', !!id);
+      render();
+    }
+  });
+  function endDrag(e) {
+    if (!drag) return;
+    const wasClick = !drag.moved;
+    drag = null;
+    canvas.classList.remove('is-dragging');
+    if (wasClick) {
+      const [mx, my] = eventPos(e);
+      selectAt(mx, my);
+    }
+  }
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', () => { drag = null; canvas.classList.remove('is-dragging'); });
+  canvas.addEventListener('pointerleave', () => {
+    if (state.hoverId) { state.hoverId = null; canvas.classList.remove('is-hover'); render(); }
+  });
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const [mx, my] = eventPos(e);
+    const factor = Math.exp(-e.deltaY * 0.0014);
+    zoomAt(state.cam, mx, my, factor);
+    render();
+  }, { passive: false });
+  canvas.addEventListener('dblclick', (e) => {
+    const [mx, my] = eventPos(e);
+    const [ax, ay] = screenToAtlas(state.cam, mx, my);
+    const sheet = result.sheets[state.sheetIndex];
+    const hit = sheet && hitTestIsland(ax, ay, sheet.islands);
+    if (hit) focusInstance(hit.instanceId);
+  });
+  canvas.addEventListener('keydown', (e) => {
+    const step = 48;
+    if (e.key === '+' || e.key === '=') { zoomAt(state.cam, state.width / 2, state.height / 2, 1.25); render(); e.preventDefault(); }
+    else if (e.key === '-') { zoomAt(state.cam, state.width / 2, state.height / 2, 0.8); render(); e.preventDefault(); }
+    else if (e.key === '0') { fitCurrent(); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { state.cam.tx += step; render(); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { state.cam.tx -= step; render(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { state.cam.ty += step; render(); e.preventDefault(); }
+    else if (e.key === 'ArrowDown') { state.cam.ty -= step; render(); e.preventDefault(); }
+    else if (e.key === 'Escape') { selectInstance(null); }
+  });
+
+  function selectAt(mx, my) {
+    const sheet = result.sheets[state.sheetIndex];
+    if (!sheet) return;
+    const [ax, ay] = screenToAtlas(state.cam, mx, my);
+    const hit = hitTestIsland(ax, ay, sheet.islands);
+    selectInstance(hit ? hit.instanceId : null);
+  }
+
+  function selectInstance(id) {
+    state.selectedId = id;
+    render();
+    renderDetail();
+    updateDensitySelection();
+  }
+
+  function focusInstance(id) {
+    const rec = result.instances.find((r) => r.instanceId === id && r.status === 'placed');
+    if (!rec) return;
+    state.sheetIndex = rec.sheetNumber - 1;
+    state.selectedId = id;
+    syncTabs();
+    resizeCanvas();
+    const island = result.sheets[state.sheetIndex].islands.find((i) => i.instanceId === id);
+    if (island) focusRect(state.cam, state.width, state.height, island.contentRect);
+    render();
+    renderDetail();
+    updateDensitySelection();
+  }
+
+  // ---------- 侧栏：密度表 ----------
+  const densityEl = root.querySelector('#lm-density');
+  root.querySelector('#lm-density-count').textContent =
+    `${result.density.filter((d) => d.status === 'pass').length} 合格 / ${result.density.filter((d) => d.status === 'fail').length} 超差`;
+  root.querySelector('#lm-density-count').classList.toggle('is-bad', result.summary.densityFailCount > 0);
+  densityEl.innerHTML = result.density.length ? `
+    <table class="lm-table">
+      <thead><tr><th>实例 / 模块</th><th style="text-align:right">实测密度 / 偏差</th></tr></thead>
+      <tbody>
+        ${result.density.map((d) => `
+          <tr class="lm-dens-row ${d.status === 'fail' ? 'is-fail' : ''}" data-id="${escapeHtml(d.instanceId)}"
+              title="${escapeHtml(d.cause ?? `目标 ${d.targetTpm} t/m，实测 ${d.measuredTpm} t/m`)}"
+              tabindex="0" role="button" aria-label="定位 ${escapeHtml(d.instanceId)}">
+            <td>
+              <div class="lm-dens-id">${escapeHtml(d.instanceId)}</div>
+              <div class="lm-dens-mod">${escapeHtml(d.moduleId)} · ${escapeHtml(d.label ?? '')}</div>
+            </td>
+            <td style="text-align:right;white-space:nowrap">
+              <span class="lm-badge ${d.status}">${d.measuredTpm} t/m</span>
+              <div style="font-family:var(--mono);font-size:11px;color:${d.status === 'fail' ? 'var(--fail)' : 'var(--text-faint)'}">
+                ${d.deviationPct > 0 ? '+' : ''}${d.deviationPct}%
+              </div>
+            </td>
+          </tr>`).join('')}
+      </tbody>
+    </table>` : '<div class="lm-empty">没有可核算密度的有效实例。</div>';
+  densityEl.addEventListener('click', (e) => {
+    const row = e.target.closest('.lm-dens-row');
+    if (row) focusInstance(row.dataset.id);
+  });
+  densityEl.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const row = e.target.closest('.lm-dens-row');
+    if (row) { e.preventDefault(); focusInstance(row.dataset.id); }
+  });
+  function updateDensitySelection() {
+    densityEl.querySelectorAll('.lm-dens-row').forEach((row) => {
+      row.classList.toggle('is-selected', row.dataset.id === state.selectedId);
+    });
+  }
+
+  // ---------- 侧栏：未排下 ----------
+  const unplacedEl = root.querySelector('#lm-unplaced');
+  const unplacedCount = root.querySelector('#lm-unplaced-count');
+  unplacedCount.textContent = String(result.unplaced.length);
+  unplacedCount.classList.toggle('is-bad', result.unplaced.length > 0);
+  unplacedEl.innerHTML = result.unplaced.length
+    ? result.unplaced.map((u) => `
+      <div class="lm-card is-bad">
+        <div class="lm-card-head">
+          <span class="lm-card-title">${escapeHtml(u.instanceId)}</span>
+          <span class="lm-badge cap">${u.reason === 'sheet-capacity' ? '超出张数容量' : '图块超出图幅'}</span>
+        </div>
+        <div class="lm-card-body">模块 <span class="lm-reason">${escapeHtml(u.moduleId)}</span>${u.label ? ` · ${escapeHtml(u.label)}` : ''}<br>${escapeHtml(u.detail)}</div>
+        <div class="lm-card-advice">建议：${u.reason === 'sheet-capacity'
+          ? '提高 maxSheets / 图幅尺寸，或降低 texelsPerMeter、拆分批次后重新运行检查。'
+          : '增大图幅或降低该模块的每米纹素数。'}</div>
+      </div>`).join('')
+    : '<div class="lm-empty">所有有效实例均在图幅容量内排下。</div>';
+
+  // ---------- 侧栏：输入问题 ----------
+  const issuesEl = root.querySelector('#lm-issues');
+  root.querySelector('#lm-issues-count').textContent = String(result.issues.length);
+  root.querySelector('#lm-issues-count').classList.toggle('is-bad', result.summary.errorIssueCount > 0);
+  issuesEl.innerHTML = result.issues.length
+    ? result.issues.map((i) => `
+      <div class="lm-card ${i.level === 'error' ? 'is-bad' : 'is-warn'}">
+        <div class="lm-card-head">
+          <span class="lm-badge ${i.level === 'error' ? 'err' : 'warn'}">${i.level === 'error' ? '错误' : '警告'}</span>
+          <span class="lm-badge info">${escapeHtml(i.code)}</span>
+          <span class="lm-card-title">${escapeHtml(i.target)}</span>
+        </div>
+        <div class="lm-card-body">${escapeHtml(i.message)}</div>
+        ${i.reason ? `<div class="lm-card-body" style="margin-top:3px">原因：${escapeHtml(i.reason)}</div>` : ''}
+        ${i.suggestion ? `<div class="lm-card-advice">建议：${escapeHtml(i.suggestion)}</div>` : ''}
+      </div>`).join('')
+    : '<div class="lm-empty">输入校验未发现问题。</div>';
+
+  // ---------- 侧栏：选中详情 + 顶点 UV ----------
+  const detailEl = root.querySelector('#lm-detail');
+  const detailCount = root.querySelector('#lm-detail-count');
+  function renderDetail() {
+    const rec = result.instances.find((r) => r.instanceId === state.selectedId);
+    if (!rec || rec.status !== 'placed') {
+      detailCount.textContent = '';
+      detailEl.innerHTML = '<div class="lm-empty">点击画布中的图块，或点击下方密度表行，查看图幅编号与逐顶点新 UV（原始 UV 原值保留）。</div>';
+      return;
+    }
+    detailCount.textContent = `图幅 #${rec.sheetNumber}`;
+    const d = rec.density;
+    detailEl.innerHTML = `
+      <div class="lm-detail-head">
+        <div>
+          <div class="lm-detail-title">${escapeHtml(rec.label ?? rec.instanceId)}</div>
+          <div class="lm-detail-id">${escapeHtml(rec.instanceId)} · 模块 ${escapeHtml(rec.moduleId)}</div>
+        </div>
+        <button class="lm-detail-close" id="lm-detail-close" title="取消选中 (Esc)">×</button>
+      </div>
+      <dl class="lm-meta-grid">
+        <dt>图幅编号</dt><dd>#${rec.sheetNumber} / 上限 ${result.config.maxSheets}</dd>
+        <dt>排样旋转</dt><dd>${rec.packRotationDeg}°（顶点随同一刚体变换对应）</dd>
+        <dt>内容盒</dt><dd>x=${rec.contentRect.x}, y=${rec.contentRect.y}, ${rec.contentRect.width}×${rec.contentRect.height} px</dd>
+        <dt>密度</dt><dd><span class="lm-badge ${d.status}">${d.measuredTpm} t/m</span> ${d.deviationPct > 0 ? '+' : ''}${d.deviationPct}%（目标 ${d.targetTpm}）</dd>
+        ${rec.world ? `<dt>摆放位置</dt><dd>[${rec.world.position.map((n) => Number(n).toFixed(2)).join(', ')}]${rec.world.rotationDeg ? ` · 朝向 ${rec.world.rotationDeg}°` : ''}</dd>` : ''}
+      </dl>
+      <div class="lm-uv-wrap">
+        <table class="lm-uv-table">
+          <thead><tr><th>顶点</th><th>原始 UV（保留）</th><th>新光照 UV</th></tr></thead>
+          <tbody>
+            ${rec.vertices.map((v) => `
+              <tr>
+                <td>${escapeHtml(v.vertexId)}</td>
+                <td class="lm-uv-old">${v.originalUv ? `${v.originalUv[0]}, ${v.originalUv[1]}` : '缺失'}</td>
+                <td class="lm-uv-new">${v.lightmapUv ? `${v.lightmapUv[0]}, ${v.lightmapUv[1]}` : '—'}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
+    root.querySelector('#lm-detail-close')?.addEventListener('click', () => selectInstance(null));
+  }
+
+  // 首次绘制（fit 一次）
+  render();
+  renderDetail();
+  updateDensitySelection();
+
+  // 支持 location.hash 初始定位，例如 preview.html#focus=inst-gate-entry
+  // （方便在评审/截图时直接跳到某个图块；file:// 下同样可用）
+  try {
+    const params = new URLSearchParams(location.hash.replace(/^#/, ''));
+    const focusId = params.get('focus');
+    if (focusId) focusInstance(focusId);
+  } catch {
+    /* hash 非法时忽略，停留在适配总览 */
+  }
+}
+
+// 浏览器自动启动：优先使用内嵌数据（生成的 preview.html），否则从 out/pack-result.json 拉取（npm run serve）。
+function boot() {
+  const root = document.getElementById('lm-app');
+  if (!root) return;
+  const embedded = window.__PACK_RESULT__;
+  if (embedded) {
+    mountViewer(root, embedded);
+    return;
+  }
+  fetch('../out/pack-result.json')
+    .then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    })
+    .then((result) => mountViewer(root, result))
+    .catch((err) => {
+      root.innerHTML = `<div class="lm-fatal">预览数据加载失败：${escapeHtml(err.message)}\n\n请先运行：node src/cli.js\n或直接打开生成的 out/preview.html（数据已内嵌，无需服务器）。</div>`;
+    });
+}
+
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+}
+
+</script>
+</body>
+</html>

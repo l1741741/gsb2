@@ -1,0 +1,244 @@
+{
+  "format": "lightmap-check-input/v1",
+  "description": "关卡美术离线光照图排布检查示例：斜边切面条图块族 + 同一模块的两件同源实例 + 微型压条密度超差样例 + 大厅大墙段批次（超过 2 张图幅容量）+ 零面积/对应关系不全的错误输入样例。轮廓坐标单位为米；vertices[].uv 是角色/材质继续使用的原始 UV，会原样保留。",
+  "config": {
+    "texelsPerMeter": 64,
+    "atlasWidth": 1024,
+    "atlasHeight": 1024,
+    "maxSheets": 2,
+    "paddingTexels": 4,
+    "integerAlign": true,
+    "allowRotation": true,
+    "densityTolerance": 0.05
+  },
+  "modules": [
+    {
+      "id": "bevel-wall-wide",
+      "name": "宽斜边墙段 3.0×1.5m（右上斜切）",
+      "sizeMeters": { "width": 3.0, "height": 1.5 },
+      "outline": [
+        { "vertex": "v0", "p": [0.0, 0.0] },
+        { "vertex": "v1", "p": [3.0, 0.0] },
+        { "vertex": "v2", "p": [2.55, 1.5] },
+        { "vertex": "v3", "p": [0.0, 1.5] }
+      ],
+      "vertices": [
+        { "id": "v0", "uv": [0.0, 0.0] },
+        { "id": "v1", "uv": [2.4, 0.0] },
+        { "id": "v2", "uv": [2.04, 1.2] },
+        { "id": "v3", "uv": [0.0, 1.2] }
+      ]
+    },
+    {
+      "id": "bevel-wall-narrow",
+      "name": "窄斜边墙段 1.2×1.2m",
+      "sizeMeters": { "width": 1.2, "height": 1.2 },
+      "outline": [
+        { "vertex": "v0", "p": [0.0, 0.0] },
+        { "vertex": "v1", "p": [1.2, 0.0] },
+        { "vertex": "v2", "p": [0.85, 1.2] },
+        { "vertex": "v3", "p": [0.0, 1.2] }
+      ],
+      "vertices": [
+        { "id": "v0", "uv": [0.0, 0.0] },
+        { "id": "v1", "uv": [1.2, 0.0] },
+        { "id": "v2", "uv": [0.85, 1.2] },
+        { "id": "v3", "uv": [0.0, 1.2] }
+      ]
+    },
+    {
+      "id": "bevel-corner-oct",
+      "name": "八角斜边转角块 1.6×1.6m（四角斜切）",
+      "sizeMeters": { "width": 1.6, "height": 1.6 },
+      "outline": [
+        { "vertex": "v0", "p": [0.28, 0.0] },
+        { "vertex": "v1", "p": [1.32, 0.0] },
+        { "vertex": "v2", "p": [1.6, 0.28] },
+        { "vertex": "v3", "p": [1.6, 1.32] },
+        { "vertex": "v4", "p": [1.32, 1.6] },
+        { "vertex": "v5", "p": [0.28, 1.6] },
+        { "vertex": "v6", "p": [0.0, 1.32] },
+        { "vertex": "v7", "p": [0.0, 0.28] }
+      ],
+      "vertices": [
+        { "id": "v0", "uv": [0.28, 0.0] },
+        { "id": "v1", "uv": [1.32, 0.0] },
+        { "id": "v2", "uv": [1.6, 0.28] },
+        { "id": "v3", "uv": [1.6, 1.32] },
+        { "id": "v4", "uv": [1.32, 1.6] },
+        { "id": "v5", "uv": [0.28, 1.6] },
+        { "id": "v6", "uv": [0.0, 1.32] },
+        { "id": "v7", "uv": [0.0, 0.28] }
+      ]
+    },
+    {
+      "id": "bevel-tall-pier",
+      "name": "高斜边壁柱 0.8×2.4m（顶部斜切）",
+      "sizeMeters": { "width": 0.8, "height": 2.4 },
+      "outline": [
+        { "vertex": "v0", "p": [0.0, 0.0] },
+        { "vertex": "v1", "p": [0.8, 0.0] },
+        { "vertex": "v2", "p": [0.8, 2.05] },
+        { "vertex": "v3", "p": [0.38, 2.4] },
+        { "vertex": "v4", "p": [0.0, 2.4] }
+      ],
+      "vertices": [
+        { "id": "v0", "uv": [0.0, 0.0] },
+        { "id": "v1", "uv": [0.8, 0.0] },
+        { "id": "v2", "uv": [0.8, 2.05] },
+        { "id": "v3", "uv": [0.38, 2.4] },
+        { "id": "v4", "uv": [0.0, 2.4] }
+      ]
+    },
+    {
+      "id": "bevel-gate-tall",
+      "name": "高大门套斜边板 2.0×6.0m（排样时 90° 旋转样例）",
+      "sizeMeters": { "width": 2.0, "height": 6.0 },
+      "outline": [
+        { "vertex": "v0", "p": [0.0, 0.0] },
+        { "vertex": "v1", "p": [2.0, 0.0] },
+        { "vertex": "v2", "p": [2.0, 5.2] },
+        { "vertex": "v3", "p": [1.3, 6.0] },
+        { "vertex": "v4", "p": [0.0, 6.0] }
+      ],
+      "vertices": [
+        { "id": "v0", "uv": [0.0, 0.0] },
+        { "id": "v1", "uv": [0.5, 0.0] },
+        { "id": "v2", "uv": [0.5, 2.6] },
+        { "id": "v3", "uv": [0.325, 3.0] },
+        { "id": "v4", "uv": [0.0, 3.0] }
+      ]
+    },
+    {
+      "id": "trim-bevel-micro",
+      "name": "微型斜边压条 0.05×0.05m（整数对齐密度漂移样例）",
+      "sizeMeters": { "width": 0.05, "height": 0.05 },
+      "outline": [
+        { "vertex": "v0", "p": [0.0, 0.0] },
+        { "vertex": "v1", "p": [0.05, 0.0] },
+        { "vertex": "v2", "p": [0.042, 0.05] },
+        { "vertex": "v3", "p": [0.0, 0.05] }
+      ],
+      "vertices": [
+        { "id": "v0", "uv": [0.0, 0.0] },
+        { "id": "v1", "uv": [1.0, 0.0] },
+        { "id": "v2", "uv": [0.84, 1.0] },
+        { "id": "v3", "uv": [0.0, 1.0] }
+      ]
+    },
+    {
+      "id": "hall-span-large",
+      "name": "大厅宽幅斜边墙段 8.0×4.0m",
+      "sizeMeters": { "width": 8.0, "height": 4.0 },
+      "outline": [
+        { "vertex": "v0", "p": [0.0, 0.0] },
+        { "vertex": "v1", "p": [8.0, 0.0] },
+        { "vertex": "v2", "p": [7.2, 4.0] },
+        { "vertex": "v3", "p": [0.0, 4.0] }
+      ],
+      "vertices": [
+        { "id": "v0", "uv": [0.0, 0.0] },
+        { "id": "v1", "uv": [8.0, 0.0] },
+        { "id": "v2", "uv": [7.2, 4.0] },
+        { "id": "v3", "uv": [0.0, 4.0] }
+      ]
+    },
+    {
+      "id": "bad-zero-area",
+      "name": "错误样例·零面积退化轮廓",
+      "sizeMeters": { "width": 2.0, "height": 0.5 },
+      "outline": [
+        { "vertex": "v0", "p": [0.0, 0.0] },
+        { "vertex": "v1", "p": [1.0, 0.0] },
+        { "vertex": "v2", "p": [2.0, 0.0] },
+        { "vertex": "v3", "p": [1.0, 0.0] }
+      ],
+      "vertices": [
+        { "id": "v0", "uv": [0.0, 0.0] },
+        { "id": "v1", "uv": [1.0, 0.0] },
+        { "id": "v2", "uv": [2.0, 0.0] },
+        { "id": "v3", "uv": [1.0, 0.0] }
+      ]
+    },
+    {
+      "id": "bad-correspondence",
+      "name": "错误样例·顶点对应关系不全",
+      "sizeMeters": { "width": 1.0, "height": 1.0 },
+      "outline": [
+        { "vertex": "v0", "p": [0.0, 0.0] },
+        { "vertex": "v1", "p": [1.0, 0.0] },
+        { "vertex": "v2", "p": [0.8, 1.0] },
+        { "vertex": "v3", "p": [0.0, 1.0] }
+      ],
+      "vertices": [
+        { "id": "v0", "uv": [0.0, 0.0] },
+        { "id": "v1", "uv": [1.0, 0.0] },
+        { "id": "v2", "uv": [0.8, 1.0] }
+      ]
+    }
+  ],
+  "instances": [
+    {
+      "id": "inst-twin-south",
+      "moduleId": "bevel-wall-wide",
+      "label": "南墙·宽斜边墙段 A（同源实例 1）",
+      "world": { "position": [0.0, 0.0, 0.0], "rotationDeg": 0 }
+    },
+    {
+      "id": "inst-twin-north",
+      "moduleId": "bevel-wall-wide",
+      "label": "北墙·宽斜边墙段 B（同源实例 2，不同摆放位置）",
+      "world": { "position": [0.0, 0.0, -8.4], "rotationDeg": 180 }
+    },
+    {
+      "id": "inst-narrow-west",
+      "moduleId": "bevel-wall-narrow",
+      "label": "西墙·窄斜边块",
+      "world": { "position": [-3.2, 0.0, 2.1], "rotationDeg": 90 }
+    },
+    {
+      "id": "inst-corner-ne",
+      "moduleId": "bevel-corner-oct",
+      "label": "东北角·八角斜边转角块",
+      "world": { "position": [4.1, 0.0, -2.6], "rotationDeg": 0 }
+    },
+    {
+      "id": "inst-pier-entry",
+      "moduleId": "bevel-tall-pier",
+      "label": "入口·高斜边壁柱",
+      "world": { "position": [1.2, 0.0, 5.0], "rotationDeg": 0 }
+    },
+    {
+      "id": "inst-gate-entry",
+      "moduleId": "bevel-gate-tall",
+      "label": "正门·高大门套斜边板（排样旋转 90°）",
+      "world": { "position": [6.0, 0.0, 6.0], "rotationDeg": 0 }
+    },
+    {
+      "id": "inst-trim-detail",
+      "moduleId": "trim-bevel-micro",
+      "label": "细部·微型斜边压条（密度超差样例）",
+      "world": { "position": [-1.1, 2.4, 0.6], "rotationDeg": 0 }
+    },
+    { "id": "inst-hall-01", "moduleId": "hall-span-large", "label": "大厅墙段 01", "world": { "position": [0.0, 0.0, 10.0], "rotationDeg": 0 } },
+    { "id": "inst-hall-02", "moduleId": "hall-span-large", "label": "大厅墙段 02", "world": { "position": [8.0, 0.0, 10.0], "rotationDeg": 0 } },
+    { "id": "inst-hall-03", "moduleId": "hall-span-large", "label": "大厅墙段 03", "world": { "position": [16.0, 0.0, 10.0], "rotationDeg": 0 } },
+    { "id": "inst-hall-04", "moduleId": "hall-span-large", "label": "大厅墙段 04", "world": { "position": [0.0, 0.0, 14.0], "rotationDeg": 0 } },
+    { "id": "inst-hall-05", "moduleId": "hall-span-large", "label": "大厅墙段 05", "world": { "position": [8.0, 0.0, 14.0], "rotationDeg": 0 } },
+    { "id": "inst-hall-06", "moduleId": "hall-span-large", "label": "大厅墙段 06", "world": { "position": [16.0, 0.0, 14.0], "rotationDeg": 0 } },
+    { "id": "inst-hall-07", "moduleId": "hall-span-large", "label": "大厅墙段 07（容量超限）", "world": { "position": [0.0, 0.0, 18.0], "rotationDeg": 0 } },
+    { "id": "inst-hall-08", "moduleId": "hall-span-large", "label": "大厅墙段 08（容量超限）", "world": { "position": [8.0, 0.0, 18.0], "rotationDeg": 0 } },
+    {
+      "id": "inst-bad-area",
+      "moduleId": "bad-zero-area",
+      "label": "错误样例实例·零面积",
+      "world": { "position": [0.0, 0.0, 30.0], "rotationDeg": 0 }
+    },
+    {
+      "id": "inst-bad-corr",
+      "moduleId": "bad-correspondence",
+      "label": "错误样例实例·对应关系不全",
+      "world": { "position": [1.0, 0.0, 30.0], "rotationDeg": 0 }
+    }
+  ]
+}

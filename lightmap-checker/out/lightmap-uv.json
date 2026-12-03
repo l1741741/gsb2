@@ -1,0 +1,1489 @@
+{
+  "format": "lightmap-uv-export/v1",
+  "generatedAt": "2026-12-03T15:48:19.279Z",
+  "inputName": "sample-input.json",
+  "convention": {
+    "uvOrigin": "bottom-left",
+    "u": "atlasPixel.x / atlasWidth",
+    "v": "1 - atlasPixel.y / atlasHeight",
+    "atlasPixelOrigin": "top-left (y 向下，Canvas 惯例)",
+    "originalUvPreserved": true
+  },
+  "config": {
+    "texelsPerMeter": 64,
+    "atlasWidth": 1024,
+    "atlasHeight": 1024,
+    "maxSheets": 2,
+    "paddingTexels": 4,
+    "integerAlign": true,
+    "allowRotation": true,
+    "densityTolerance": 0.05
+  },
+  "atlases": [
+    {
+      "sheetNumber": 1,
+      "width": 1024,
+      "height": 1024,
+      "islandCount": 10,
+      "areaUsage": 0.4801
+    },
+    {
+      "sheetNumber": 2,
+      "width": 1024,
+      "height": 1024,
+      "islandCount": 3,
+      "areaUsage": 0.375
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "inst-twin-south",
+      "moduleId": "bevel-wall-wide",
+      "moduleName": "宽斜边墙段 3.0×1.5m（右上斜切）",
+      "label": "南墙·宽斜边墙段 A（同源实例 1）",
+      "status": "placed",
+      "sheetNumber": 1,
+      "packRotationDeg": 0,
+      "contentRect": {
+        "x": 520,
+        "y": 264,
+        "width": 192,
+        "height": 96
+      },
+      "world": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotationDeg": 0
+      },
+      "density": {
+        "targetTpm": 64,
+        "measuredTpm": 64,
+        "deviationPct": 0,
+        "status": "pass"
+      },
+      "vertices": [
+        {
+          "vertexId": "v0",
+          "originalUv": [
+            0,
+            0
+          ],
+          "lightmapUv": [
+            0.507813,
+            0.742188
+          ],
+          "atlasPixel": [
+            520,
+            264
+          ]
+        },
+        {
+          "vertexId": "v1",
+          "originalUv": [
+            2.4,
+            0
+          ],
+          "lightmapUv": [
+            0.695313,
+            0.742188
+          ],
+          "atlasPixel": [
+            712,
+            264
+          ]
+        },
+        {
+          "vertexId": "v2",
+          "originalUv": [
+            2.04,
+            1.2
+          ],
+          "lightmapUv": [
+            0.667188,
+            0.648438
+          ],
+          "atlasPixel": [
+            683.2,
+            360
+          ]
+        },
+        {
+          "vertexId": "v3",
+          "originalUv": [
+            0,
+            1.2
+          ],
+          "lightmapUv": [
+            0.507813,
+            0.648438
+          ],
+          "atlasPixel": [
+            520,
+            360
+          ]
+        }
+      ]
+    },
+    {
+      "instanceId": "inst-twin-north",
+      "moduleId": "bevel-wall-wide",
+      "moduleName": "宽斜边墙段 3.0×1.5m（右上斜切）",
+      "label": "北墙·宽斜边墙段 B（同源实例 2，不同摆放位置）",
+      "status": "placed",
+      "sheetNumber": 1,
+      "packRotationDeg": 90,
+      "contentRect": {
+        "x": 908,
+        "y": 4,
+        "width": 96,
+        "height": 192
+      },
+      "world": {
+        "position": [
+          0,
+          0,
+          -8.4
+        ],
+        "rotationDeg": 180
+      },
+      "density": {
+        "targetTpm": 64,
+        "measuredTpm": 64,
+        "deviationPct": 0,
+        "status": "pass"
+      },
+      "vertices": [
+        {
+          "vertexId": "v0",
+          "originalUv": [
+            0,
+            0
+          ],
+          "lightmapUv": [
+            0.980469,
+            0.996094
+          ],
+          "atlasPixel": [
+            1004,
+            4
+          ]
+        },
+        {
+          "vertexId": "v1",
+          "originalUv": [
+            2.4,
+            0
+          ],
+          "lightmapUv": [
+            0.980469,
+            0.808594
+          ],
+          "atlasPixel": [
+            1004,
+            196
+          ]
+        },
+        {
+          "vertexId": "v2",
+          "originalUv": [
+            2.04,
+            1.2
+          ],
+          "lightmapUv": [
+            0.886719,
+            0.836719
+          ],
+          "atlasPixel": [
+            908,
+            167.2
+          ]
+        },
+        {
+          "vertexId": "v3",
+          "originalUv": [
+            0,
+            1.2
+          ],
+          "lightmapUv": [
+            0.886719,
+            0.996094
+          ],
+          "atlasPixel": [
+            908,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "instanceId": "inst-narrow-west",
+      "moduleId": "bevel-wall-narrow",
+      "moduleName": "窄斜边墙段 1.2×1.2m",
+      "label": "西墙·窄斜边块",
+      "status": "placed",
+      "sheetNumber": 1,
+      "packRotationDeg": 0,
+      "contentRect": {
+        "x": 520,
+        "y": 524,
+        "width": 77,
+        "height": 77
+      },
+      "world": {
+        "position": [
+          -3.2,
+          0,
+          2.1
+        ],
+        "rotationDeg": 90
+      },
+      "density": {
+        "targetTpm": 64,
+        "measuredTpm": 64.17,
+        "deviationPct": 0.26,
+        "status": "pass"
+      },
+      "vertices": [
+        {
+          "vertexId": "v0",
+          "originalUv": [
+            0,
+            0
+          ],
+          "lightmapUv": [
+            0.507813,
+            0.488281
+          ],
+          "atlasPixel": [
+            520,
+            524
+          ]
+        },
+        {
+          "vertexId": "v1",
+          "originalUv": [
+            1.2,
+            0
+          ],
+          "lightmapUv": [
+            0.583008,
+            0.488281
+          ],
+          "atlasPixel": [
+            597,
+            524
+          ]
+        },
+        {
+          "vertexId": "v2",
+          "originalUv": [
+            0.85,
+            1.2
+          ],
+          "lightmapUv": [
+            0.561076,
+            0.413086
+          ],
+          "atlasPixel": [
+            574.542,
+            601
+          ]
+        },
+        {
+          "vertexId": "v3",
+          "originalUv": [
+            0,
+            1.2
+          ],
+          "lightmapUv": [
+            0.507813,
+            0.413086
+          ],
+          "atlasPixel": [
+            520,
+            601
+          ]
+        }
+      ]
+    },
+    {
+      "instanceId": "inst-corner-ne",
+      "moduleId": "bevel-corner-oct",
+      "moduleName": "八角斜边转角块 1.6×1.6m（四角斜切）",
+      "label": "东北角·八角斜边转角块",
+      "status": "placed",
+      "sheetNumber": 1,
+      "packRotationDeg": 0,
+      "contentRect": {
+        "x": 874,
+        "y": 264,
+        "width": 102,
+        "height": 102
+      },
+      "world": {
+        "position": [
+          4.1,
+          0,
+          -2.6
+        ],
+        "rotationDeg": 0
+      },
+      "density": {
+        "targetTpm": 64,
+        "measuredTpm": 63.75,
+        "deviationPct": -0.39,
+        "status": "pass"
+      },
+      "vertices": [
+        {
+          "vertexId": "v0",
+          "originalUv": [
+            0.28,
+            0
+          ],
+          "lightmapUv": [
+            0.870947,
+            0.742188
+          ],
+          "atlasPixel": [
+            891.85,
+            264
+          ]
+        },
+        {
+          "vertexId": "v1",
+          "originalUv": [
+            1.32,
+            0
+          ],
+          "lightmapUv": [
+            0.935693,
+            0.742188
+          ],
+          "atlasPixel": [
+            958.15,
+            264
+          ]
+        },
+        {
+          "vertexId": "v2",
+          "originalUv": [
+            1.6,
+            0.28
+          ],
+          "lightmapUv": [
+            0.953125,
+            0.724756
+          ],
+          "atlasPixel": [
+            976,
+            281.85
+          ]
+        },
+        {
+          "vertexId": "v3",
+          "originalUv": [
+            1.6,
+            1.32
+          ],
+          "lightmapUv": [
+            0.953125,
+            0.66001
+          ],
+          "atlasPixel": [
+            976,
+            348.15
+          ]
+        },
+        {
+          "vertexId": "v4",
+          "originalUv": [
+            1.32,
+            1.6
+          ],
+          "lightmapUv": [
+            0.935693,
+            0.642578
+          ],
+          "atlasPixel": [
+            958.15,
+            366
+          ]
+        },
+        {
+          "vertexId": "v5",
+          "originalUv": [
+            0.28,
+            1.6
+          ],
+          "lightmapUv": [
+            0.870947,
+            0.642578
+          ],
+          "atlasPixel": [
+            891.85,
+            366
+          ]
+        },
+        {
+          "vertexId": "v6",
+          "originalUv": [
+            0,
+            1.32
+          ],
+          "lightmapUv": [
+            0.853516,
+            0.66001
+          ],
+          "atlasPixel": [
+            874,
+            348.15
+          ]
+        },
+        {
+          "vertexId": "v7",
+          "originalUv": [
+            0,
+            0.28
+          ],
+          "lightmapUv": [
+            0.853516,
+            0.724756
+          ],
+          "atlasPixel": [
+            874,
+            281.85
+          ]
+        }
+      ]
+    },
+    {
+      "instanceId": "inst-pier-entry",
+      "moduleId": "bevel-tall-pier",
+      "moduleName": "高斜边壁柱 0.8×2.4m（顶部斜切）",
+      "label": "入口·高斜边壁柱",
+      "status": "placed",
+      "sheetNumber": 1,
+      "packRotationDeg": 90,
+      "contentRect": {
+        "x": 716,
+        "y": 264,
+        "width": 154,
+        "height": 51
+      },
+      "world": {
+        "position": [
+          1.2,
+          0,
+          5
+        ],
+        "rotationDeg": 0
+      },
+      "density": {
+        "targetTpm": 64,
+        "measuredTpm": 63.75,
+        "deviationPct": -0.39,
+        "status": "pass"
+      },
+      "vertices": [
+        {
+          "vertexId": "v0",
+          "originalUv": [
+            0,
+            0
+          ],
+          "lightmapUv": [
+            0.849121,
+            0.742188
+          ],
+          "atlasPixel": [
+            869.5,
+            264
+          ]
+        },
+        {
+          "vertexId": "v1",
+          "originalUv": [
+            0.8,
+            0
+          ],
+          "lightmapUv": [
+            0.849121,
+            0.692383
+          ],
+          "atlasPixel": [
+            869.5,
+            315
+          ]
+        },
+        {
+          "vertexId": "v2",
+          "originalUv": [
+            0.8,
+            2.05
+          ],
+          "lightmapUv": [
+            0.721497,
+            0.692383
+          ],
+          "atlasPixel": [
+            738.813,
+            315
+          ]
+        },
+        {
+          "vertexId": "v3",
+          "originalUv": [
+            0.38,
+            2.4
+          ],
+          "lightmapUv": [
+            0.699707,
+            0.71853
+          ],
+          "atlasPixel": [
+            716.5,
+            288.225
+          ]
+        },
+        {
+          "vertexId": "v4",
+          "originalUv": [
+            0,
+            2.4
+          ],
+          "lightmapUv": [
+            0.699707,
+            0.742188
+          ],
+          "atlasPixel": [
+            716.5,
+            264
+          ]
+        }
+      ]
+    },
+    {
+      "instanceId": "inst-gate-entry",
+      "moduleId": "bevel-gate-tall",
+      "moduleName": "高大门套斜边板 2.0×6.0m（排样时 90° 旋转样例）",
+      "label": "正门·高大门套斜边板（排样旋转 90°）",
+      "status": "placed",
+      "sheetNumber": 1,
+      "packRotationDeg": 90,
+      "contentRect": {
+        "x": 520,
+        "y": 4,
+        "width": 384,
+        "height": 128
+      },
+      "world": {
+        "position": [
+          6,
+          0,
+          6
+        ],
+        "rotationDeg": 0
+      },
+      "density": {
+        "targetTpm": 64,
+        "measuredTpm": 64,
+        "deviationPct": 0,
+        "status": "pass"
+      },
+      "vertices": [
+        {
+          "vertexId": "v0",
+          "originalUv": [
+            0,
+            0
+          ],
+          "lightmapUv": [
+            0.882813,
+            0.996094
+          ],
+          "atlasPixel": [
+            904,
+            4
+          ]
+        },
+        {
+          "vertexId": "v1",
+          "originalUv": [
+            0.5,
+            0
+          ],
+          "lightmapUv": [
+            0.882813,
+            0.871094
+          ],
+          "atlasPixel": [
+            904,
+            132
+          ]
+        },
+        {
+          "vertexId": "v2",
+          "originalUv": [
+            0.5,
+            2.6
+          ],
+          "lightmapUv": [
+            0.557813,
+            0.871094
+          ],
+          "atlasPixel": [
+            571.2,
+            132
+          ]
+        },
+        {
+          "vertexId": "v3",
+          "originalUv": [
+            0.325,
+            3
+          ],
+          "lightmapUv": [
+            0.507813,
+            0.914844
+          ],
+          "atlasPixel": [
+            520,
+            87.2
+          ]
+        },
+        {
+          "vertexId": "v4",
+          "originalUv": [
+            0,
+            3
+          ],
+          "lightmapUv": [
+            0.507813,
+            0.996094
+          ],
+          "atlasPixel": [
+            520,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "instanceId": "inst-trim-detail",
+      "moduleId": "trim-bevel-micro",
+      "moduleName": "微型斜边压条 0.05×0.05m（整数对齐密度漂移样例）",
+      "label": "细部·微型斜边压条（密度超差样例）",
+      "status": "placed",
+      "sheetNumber": 1,
+      "packRotationDeg": 0,
+      "contentRect": {
+        "x": 1008,
+        "y": 4,
+        "width": 3,
+        "height": 3
+      },
+      "world": {
+        "position": [
+          -1.1,
+          2.4,
+          0.6
+        ],
+        "rotationDeg": 0
+      },
+      "density": {
+        "targetTpm": 64,
+        "measuredTpm": 60,
+        "deviationPct": -6.25,
+        "status": "fail"
+      },
+      "vertices": [
+        {
+          "vertexId": "v0",
+          "originalUv": [
+            0,
+            0
+          ],
+          "lightmapUv": [
+            0.984375,
+            0.996094
+          ],
+          "atlasPixel": [
+            1008,
+            4
+          ]
+        },
+        {
+          "vertexId": "v1",
+          "originalUv": [
+            1,
+            0
+          ],
+          "lightmapUv": [
+            0.987305,
+            0.996094
+          ],
+          "atlasPixel": [
+            1011,
+            4
+          ]
+        },
+        {
+          "vertexId": "v2",
+          "originalUv": [
+            0.84,
+            1
+          ],
+          "lightmapUv": [
+            0.986836,
+            0.993164
+          ],
+          "atlasPixel": [
+            1010.52,
+            7
+          ]
+        },
+        {
+          "vertexId": "v3",
+          "originalUv": [
+            0,
+            1
+          ],
+          "lightmapUv": [
+            0.984375,
+            0.993164
+          ],
+          "atlasPixel": [
+            1008,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "instanceId": "inst-hall-01",
+      "moduleId": "hall-span-large",
+      "moduleName": "大厅宽幅斜边墙段 8.0×4.0m",
+      "label": "大厅墙段 01",
+      "status": "placed",
+      "sheetNumber": 1,
+      "packRotationDeg": 0,
+      "contentRect": {
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 256
+      },
+      "world": {
+        "position": [
+          0,
+          0,
+          10
+        ],
+        "rotationDeg": 0
+      },
+      "density": {
+        "targetTpm": 64,
+        "measuredTpm": 64,
+        "deviationPct": 0,
+        "status": "pass"
+      },
+      "vertices": [
+        {
+          "vertexId": "v0",
+          "originalUv": [
+            0,
+            0
+          ],
+          "lightmapUv": [
+            0.003906,
+            0.996094
+          ],
+          "atlasPixel": [
+            4,
+            4
+          ]
+        },
+        {
+          "vertexId": "v1",
+          "originalUv": [
+            8,
+            0
+          ],
+          "lightmapUv": [
+            0.503906,
+            0.996094
+          ],
+          "atlasPixel": [
+            516,
+            4
+          ]
+        },
+        {
+          "vertexId": "v2",
+          "originalUv": [
+            7.2,
+            4
+          ],
+          "lightmapUv": [
+            0.453906,
+            0.746094
+          ],
+          "atlasPixel": [
+            464.8,
+            260
+          ]
+        },
+        {
+          "vertexId": "v3",
+          "originalUv": [
+            0,
+            4
+          ],
+          "lightmapUv": [
+            0.003906,
+            0.746094
+          ],
+          "atlasPixel": [
+            4,
+            260
+          ]
+        }
+      ]
+    },
+    {
+      "instanceId": "inst-hall-02",
+      "moduleId": "hall-span-large",
+      "moduleName": "大厅宽幅斜边墙段 8.0×4.0m",
+      "label": "大厅墙段 02",
+      "status": "placed",
+      "sheetNumber": 1,
+      "packRotationDeg": 0,
+      "contentRect": {
+        "x": 4,
+        "y": 264,
+        "width": 512,
+        "height": 256
+      },
+      "world": {
+        "position": [
+          8,
+          0,
+          10
+        ],
+        "rotationDeg": 0
+      },
+      "density": {
+        "targetTpm": 64,
+        "measuredTpm": 64,
+        "deviationPct": 0,
+        "status": "pass"
+      },
+      "vertices": [
+        {
+          "vertexId": "v0",
+          "originalUv": [
+            0,
+            0
+          ],
+          "lightmapUv": [
+            0.003906,
+            0.742188
+          ],
+          "atlasPixel": [
+            4,
+            264
+          ]
+        },
+        {
+          "vertexId": "v1",
+          "originalUv": [
+            8,
+            0
+          ],
+          "lightmapUv": [
+            0.503906,
+            0.742188
+          ],
+          "atlasPixel": [
+            516,
+            264
+          ]
+        },
+        {
+          "vertexId": "v2",
+          "originalUv": [
+            7.2,
+            4
+          ],
+          "lightmapUv": [
+            0.453906,
+            0.492188
+          ],
+          "atlasPixel": [
+            464.8,
+            520
+          ]
+        },
+        {
+          "vertexId": "v3",
+          "originalUv": [
+            0,
+            4
+          ],
+          "lightmapUv": [
+            0.003906,
+            0.492188
+          ],
+          "atlasPixel": [
+            4,
+            520
+          ]
+        }
+      ]
+    },
+    {
+      "instanceId": "inst-hall-03",
+      "moduleId": "hall-span-large",
+      "moduleName": "大厅宽幅斜边墙段 8.0×4.0m",
+      "label": "大厅墙段 03",
+      "status": "placed",
+      "sheetNumber": 1,
+      "packRotationDeg": 0,
+      "contentRect": {
+        "x": 4,
+        "y": 524,
+        "width": 512,
+        "height": 256
+      },
+      "world": {
+        "position": [
+          16,
+          0,
+          10
+        ],
+        "rotationDeg": 0
+      },
+      "density": {
+        "targetTpm": 64,
+        "measuredTpm": 64,
+        "deviationPct": 0,
+        "status": "pass"
+      },
+      "vertices": [
+        {
+          "vertexId": "v0",
+          "originalUv": [
+            0,
+            0
+          ],
+          "lightmapUv": [
+            0.003906,
+            0.488281
+          ],
+          "atlasPixel": [
+            4,
+            524
+          ]
+        },
+        {
+          "vertexId": "v1",
+          "originalUv": [
+            8,
+            0
+          ],
+          "lightmapUv": [
+            0.503906,
+            0.488281
+          ],
+          "atlasPixel": [
+            516,
+            524
+          ]
+        },
+        {
+          "vertexId": "v2",
+          "originalUv": [
+            7.2,
+            4
+          ],
+          "lightmapUv": [
+            0.453906,
+            0.238281
+          ],
+          "atlasPixel": [
+            464.8,
+            780
+          ]
+        },
+        {
+          "vertexId": "v3",
+          "originalUv": [
+            0,
+            4
+          ],
+          "lightmapUv": [
+            0.003906,
+            0.238281
+          ],
+          "atlasPixel": [
+            4,
+            780
+          ]
+        }
+      ]
+    },
+    {
+      "instanceId": "inst-hall-04",
+      "moduleId": "hall-span-large",
+      "moduleName": "大厅宽幅斜边墙段 8.0×4.0m",
+      "label": "大厅墙段 04",
+      "status": "placed",
+      "sheetNumber": 2,
+      "packRotationDeg": 0,
+      "contentRect": {
+        "x": 4,
+        "y": 4,
+        "width": 512,
+        "height": 256
+      },
+      "world": {
+        "position": [
+          0,
+          0,
+          14
+        ],
+        "rotationDeg": 0
+      },
+      "density": {
+        "targetTpm": 64,
+        "measuredTpm": 64,
+        "deviationPct": 0,
+        "status": "pass"
+      },
+      "vertices": [
+        {
+          "vertexId": "v0",
+          "originalUv": [
+            0,
+            0
+          ],
+          "lightmapUv": [
+            0.003906,
+            0.996094
+          ],
+          "atlasPixel": [
+            4,
+            4
+          ]
+        },
+        {
+          "vertexId": "v1",
+          "originalUv": [
+            8,
+            0
+          ],
+          "lightmapUv": [
+            0.503906,
+            0.996094
+          ],
+          "atlasPixel": [
+            516,
+            4
+          ]
+        },
+        {
+          "vertexId": "v2",
+          "originalUv": [
+            7.2,
+            4
+          ],
+          "lightmapUv": [
+            0.453906,
+            0.746094
+          ],
+          "atlasPixel": [
+            464.8,
+            260
+          ]
+        },
+        {
+          "vertexId": "v3",
+          "originalUv": [
+            0,
+            4
+          ],
+          "lightmapUv": [
+            0.003906,
+            0.746094
+          ],
+          "atlasPixel": [
+            4,
+            260
+          ]
+        }
+      ]
+    },
+    {
+      "instanceId": "inst-hall-05",
+      "moduleId": "hall-span-large",
+      "moduleName": "大厅宽幅斜边墙段 8.0×4.0m",
+      "label": "大厅墙段 05",
+      "status": "placed",
+      "sheetNumber": 2,
+      "packRotationDeg": 0,
+      "contentRect": {
+        "x": 4,
+        "y": 264,
+        "width": 512,
+        "height": 256
+      },
+      "world": {
+        "position": [
+          8,
+          0,
+          14
+        ],
+        "rotationDeg": 0
+      },
+      "density": {
+        "targetTpm": 64,
+        "measuredTpm": 64,
+        "deviationPct": 0,
+        "status": "pass"
+      },
+      "vertices": [
+        {
+          "vertexId": "v0",
+          "originalUv": [
+            0,
+            0
+          ],
+          "lightmapUv": [
+            0.003906,
+            0.742188
+          ],
+          "atlasPixel": [
+            4,
+            264
+          ]
+        },
+        {
+          "vertexId": "v1",
+          "originalUv": [
+            8,
+            0
+          ],
+          "lightmapUv": [
+            0.503906,
+            0.742188
+          ],
+          "atlasPixel": [
+            516,
+            264
+          ]
+        },
+        {
+          "vertexId": "v2",
+          "originalUv": [
+            7.2,
+            4
+          ],
+          "lightmapUv": [
+            0.453906,
+            0.492188
+          ],
+          "atlasPixel": [
+            464.8,
+            520
+          ]
+        },
+        {
+          "vertexId": "v3",
+          "originalUv": [
+            0,
+            4
+          ],
+          "lightmapUv": [
+            0.003906,
+            0.492188
+          ],
+          "atlasPixel": [
+            4,
+            520
+          ]
+        }
+      ]
+    },
+    {
+      "instanceId": "inst-hall-06",
+      "moduleId": "hall-span-large",
+      "moduleName": "大厅宽幅斜边墙段 8.0×4.0m",
+      "label": "大厅墙段 06",
+      "status": "placed",
+      "sheetNumber": 2,
+      "packRotationDeg": 0,
+      "contentRect": {
+        "x": 4,
+        "y": 524,
+        "width": 512,
+        "height": 256
+      },
+      "world": {
+        "position": [
+          16,
+          0,
+          14
+        ],
+        "rotationDeg": 0
+      },
+      "density": {
+        "targetTpm": 64,
+        "measuredTpm": 64,
+        "deviationPct": 0,
+        "status": "pass"
+      },
+      "vertices": [
+        {
+          "vertexId": "v0",
+          "originalUv": [
+            0,
+            0
+          ],
+          "lightmapUv": [
+            0.003906,
+            0.488281
+          ],
+          "atlasPixel": [
+            4,
+            524
+          ]
+        },
+        {
+          "vertexId": "v1",
+          "originalUv": [
+            8,
+            0
+          ],
+          "lightmapUv": [
+            0.503906,
+            0.488281
+          ],
+          "atlasPixel": [
+            516,
+            524
+          ]
+        },
+        {
+          "vertexId": "v2",
+          "originalUv": [
+            7.2,
+            4
+          ],
+          "lightmapUv": [
+            0.453906,
+            0.238281
+          ],
+          "atlasPixel": [
+            464.8,
+            780
+          ]
+        },
+        {
+          "vertexId": "v3",
+          "originalUv": [
+            0,
+            4
+          ],
+          "lightmapUv": [
+            0.003906,
+            0.238281
+          ],
+          "atlasPixel": [
+            4,
+            780
+          ]
+        }
+      ]
+    },
+    {
+      "instanceId": "inst-hall-07",
+      "moduleId": "hall-span-large",
+      "moduleName": "大厅宽幅斜边墙段 8.0×4.0m",
+      "label": "大厅墙段 07（容量超限）",
+      "status": "unplaced",
+      "sheetNumber": null,
+      "packRotationDeg": null,
+      "contentRect": null,
+      "world": {
+        "position": [
+          0,
+          0,
+          18
+        ],
+        "rotationDeg": 0
+      },
+      "density": {
+        "targetTpm": 64,
+        "measuredTpm": 64,
+        "deviationPct": 0,
+        "status": "pass"
+      },
+      "vertices": [
+        {
+          "vertexId": "v0",
+          "originalUv": [
+            0,
+            0
+          ],
+          "lightmapUv": null,
+          "atlasPixel": null
+        },
+        {
+          "vertexId": "v1",
+          "originalUv": [
+            8,
+            0
+          ],
+          "lightmapUv": null,
+          "atlasPixel": null
+        },
+        {
+          "vertexId": "v2",
+          "originalUv": [
+            7.2,
+            4
+          ],
+          "lightmapUv": null,
+          "atlasPixel": null
+        },
+        {
+          "vertexId": "v3",
+          "originalUv": [
+            0,
+            4
+          ],
+          "lightmapUv": null,
+          "atlasPixel": null
+        }
+      ]
+    },
+    {
+      "instanceId": "inst-hall-08",
+      "moduleId": "hall-span-large",
+      "moduleName": "大厅宽幅斜边墙段 8.0×4.0m",
+      "label": "大厅墙段 08（容量超限）",
+      "status": "unplaced",
+      "sheetNumber": null,
+      "packRotationDeg": null,
+      "contentRect": null,
+      "world": {
+        "position": [
+          8,
+          0,
+          18
+        ],
+        "rotationDeg": 0
+      },
+      "density": {
+        "targetTpm": 64,
+        "measuredTpm": 64,
+        "deviationPct": 0,
+        "status": "pass"
+      },
+      "vertices": [
+        {
+          "vertexId": "v0",
+          "originalUv": [
+            0,
+            0
+          ],
+          "lightmapUv": null,
+          "atlasPixel": null
+        },
+        {
+          "vertexId": "v1",
+          "originalUv": [
+            8,
+            0
+          ],
+          "lightmapUv": null,
+          "atlasPixel": null
+        },
+        {
+          "vertexId": "v2",
+          "originalUv": [
+            7.2,
+            4
+          ],
+          "lightmapUv": null,
+          "atlasPixel": null
+        },
+        {
+          "vertexId": "v3",
+          "originalUv": [
+            0,
+            4
+          ],
+          "lightmapUv": null,
+          "atlasPixel": null
+        }
+      ]
+    }
+  ],
+  "unplaced": [
+    {
+      "instanceId": "inst-hall-07",
+      "moduleId": "hall-span-large",
+      "label": "大厅墙段 07（容量超限）",
+      "reason": "sheet-capacity",
+      "detail": "已用满 2 张 1024×1024 图幅（间隔 4 纹素），该实例在排样器中找不到位置；未做任何缩放或压缩"
+    },
+    {
+      "instanceId": "inst-hall-08",
+      "moduleId": "hall-span-large",
+      "label": "大厅墙段 08（容量超限）",
+      "reason": "sheet-capacity",
+      "detail": "已用满 2 张 1024×1024 图幅（间隔 4 纹素），该实例在排样器中找不到位置；未做任何缩放或压缩"
+    }
+  ],
+  "inputIssues": [
+    {
+      "level": "error",
+      "code": "zero-area",
+      "target": "bad-zero-area",
+      "message": "轮廓面积为 0：所有节点共线或重复，该图块没有可烘焙的表面",
+      "reason": "零面积多边形无法分配纹素，也无法生成有意义的光照 UV",
+      "suggestion": "检查切平面轮廓数据，去除重复/共线点或补回斜边宽度"
+    },
+    {
+      "level": "error",
+      "code": "unresolved-vertex",
+      "target": "bad-correspondence",
+      "message": "outline[3] 引用的顶点「v3」不在 vertices 表中（对应关系不全）",
+      "nodeIndex": 3,
+      "vertexRef": "v3",
+      "reason": "轮廓节点必须能对应到一个带原始 UV 的网格顶点",
+      "suggestion": "在 vertices 中补全该顶点及其原始 UV，或修正 outline 的 vertex 引用"
+    },
+    {
+      "level": "error",
+      "code": "module-invalid",
+      "target": "inst-bad-area",
+      "message": "实例所属模块「bad-zero-area」存在输入错误，不能排样",
+      "moduleId": "bad-zero-area",
+      "reason": "模块级校验未通过（见输入问题列表中该模块的条目）"
+    },
+    {
+      "level": "error",
+      "code": "module-invalid",
+      "target": "inst-bad-corr",
+      "message": "实例所属模块「bad-correspondence」存在输入错误，不能排样",
+      "moduleId": "bad-correspondence",
+      "reason": "模块级校验未通过（见输入问题列表中该模块的条目）"
+    }
+  ]
+}

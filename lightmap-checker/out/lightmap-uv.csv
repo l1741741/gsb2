@@ -1,0 +1,67 @@
+﻿instanceId,moduleId,label,instanceStatus,sheetNumber,packRotationDeg,vertexId,originalUvU,originalUvV,lightmapU,lightmapV,atlasX,atlasY,densityTargetTpm,densityMeasuredTpm,densityDeviationPct,densityStatus
+inst-twin-south,bevel-wall-wide,南墙·宽斜边墙段 A（同源实例 1）,placed,1,0,v0,0,0,0.507813,0.742188,520,264,64,64,0,pass
+inst-twin-south,bevel-wall-wide,南墙·宽斜边墙段 A（同源实例 1）,placed,1,0,v1,2.4,0,0.695313,0.742188,712,264,64,64,0,pass
+inst-twin-south,bevel-wall-wide,南墙·宽斜边墙段 A（同源实例 1）,placed,1,0,v2,2.04,1.2,0.667188,0.648438,683.2,360,64,64,0,pass
+inst-twin-south,bevel-wall-wide,南墙·宽斜边墙段 A（同源实例 1）,placed,1,0,v3,0,1.2,0.507813,0.648438,520,360,64,64,0,pass
+inst-twin-north,bevel-wall-wide,北墙·宽斜边墙段 B（同源实例 2，不同摆放位置）,placed,1,90,v0,0,0,0.980469,0.996094,1004,4,64,64,0,pass
+inst-twin-north,bevel-wall-wide,北墙·宽斜边墙段 B（同源实例 2，不同摆放位置）,placed,1,90,v1,2.4,0,0.980469,0.808594,1004,196,64,64,0,pass
+inst-twin-north,bevel-wall-wide,北墙·宽斜边墙段 B（同源实例 2，不同摆放位置）,placed,1,90,v2,2.04,1.2,0.886719,0.836719,908,167.2,64,64,0,pass
+inst-twin-north,bevel-wall-wide,北墙·宽斜边墙段 B（同源实例 2，不同摆放位置）,placed,1,90,v3,0,1.2,0.886719,0.996094,908,4,64,64,0,pass
+inst-narrow-west,bevel-wall-narrow,西墙·窄斜边块,placed,1,0,v0,0,0,0.507813,0.488281,520,524,64,64.17,0.26,pass
+inst-narrow-west,bevel-wall-narrow,西墙·窄斜边块,placed,1,0,v1,1.2,0,0.583008,0.488281,597,524,64,64.17,0.26,pass
+inst-narrow-west,bevel-wall-narrow,西墙·窄斜边块,placed,1,0,v2,0.85,1.2,0.561076,0.413086,574.542,601,64,64.17,0.26,pass
+inst-narrow-west,bevel-wall-narrow,西墙·窄斜边块,placed,1,0,v3,0,1.2,0.507813,0.413086,520,601,64,64.17,0.26,pass
+inst-corner-ne,bevel-corner-oct,东北角·八角斜边转角块,placed,1,0,v0,0.28,0,0.870947,0.742188,891.85,264,64,63.75,-0.39,pass
+inst-corner-ne,bevel-corner-oct,东北角·八角斜边转角块,placed,1,0,v1,1.32,0,0.935693,0.742188,958.15,264,64,63.75,-0.39,pass
+inst-corner-ne,bevel-corner-oct,东北角·八角斜边转角块,placed,1,0,v2,1.6,0.28,0.953125,0.724756,976,281.85,64,63.75,-0.39,pass
+inst-corner-ne,bevel-corner-oct,东北角·八角斜边转角块,placed,1,0,v3,1.6,1.32,0.953125,0.66001,976,348.15,64,63.75,-0.39,pass
+inst-corner-ne,bevel-corner-oct,东北角·八角斜边转角块,placed,1,0,v4,1.32,1.6,0.935693,0.642578,958.15,366,64,63.75,-0.39,pass
+inst-corner-ne,bevel-corner-oct,东北角·八角斜边转角块,placed,1,0,v5,0.28,1.6,0.870947,0.642578,891.85,366,64,63.75,-0.39,pass
+inst-corner-ne,bevel-corner-oct,东北角·八角斜边转角块,placed,1,0,v6,0,1.32,0.853516,0.66001,874,348.15,64,63.75,-0.39,pass
+inst-corner-ne,bevel-corner-oct,东北角·八角斜边转角块,placed,1,0,v7,0,0.28,0.853516,0.724756,874,281.85,64,63.75,-0.39,pass
+inst-pier-entry,bevel-tall-pier,入口·高斜边壁柱,placed,1,90,v0,0,0,0.849121,0.742188,869.5,264,64,63.75,-0.39,pass
+inst-pier-entry,bevel-tall-pier,入口·高斜边壁柱,placed,1,90,v1,0.8,0,0.849121,0.692383,869.5,315,64,63.75,-0.39,pass
+inst-pier-entry,bevel-tall-pier,入口·高斜边壁柱,placed,1,90,v2,0.8,2.05,0.721497,0.692383,738.813,315,64,63.75,-0.39,pass
+inst-pier-entry,bevel-tall-pier,入口·高斜边壁柱,placed,1,90,v3,0.38,2.4,0.699707,0.71853,716.5,288.225,64,63.75,-0.39,pass
+inst-pier-entry,bevel-tall-pier,入口·高斜边壁柱,placed,1,90,v4,0,2.4,0.699707,0.742188,716.5,264,64,63.75,-0.39,pass
+inst-gate-entry,bevel-gate-tall,正门·高大门套斜边板（排样旋转 90°）,placed,1,90,v0,0,0,0.882813,0.996094,904,4,64,64,0,pass
+inst-gate-entry,bevel-gate-tall,正门·高大门套斜边板（排样旋转 90°）,placed,1,90,v1,0.5,0,0.882813,0.871094,904,132,64,64,0,pass
+inst-gate-entry,bevel-gate-tall,正门·高大门套斜边板（排样旋转 90°）,placed,1,90,v2,0.5,2.6,0.557813,0.871094,571.2,132,64,64,0,pass
+inst-gate-entry,bevel-gate-tall,正门·高大门套斜边板（排样旋转 90°）,placed,1,90,v3,0.325,3,0.507813,0.914844,520,87.2,64,64,0,pass
+inst-gate-entry,bevel-gate-tall,正门·高大门套斜边板（排样旋转 90°）,placed,1,90,v4,0,3,0.507813,0.996094,520,4,64,64,0,pass
+inst-trim-detail,trim-bevel-micro,细部·微型斜边压条（密度超差样例）,placed,1,0,v0,0,0,0.984375,0.996094,1008,4,64,60,-6.25,fail
+inst-trim-detail,trim-bevel-micro,细部·微型斜边压条（密度超差样例）,placed,1,0,v1,1,0,0.987305,0.996094,1011,4,64,60,-6.25,fail
+inst-trim-detail,trim-bevel-micro,细部·微型斜边压条（密度超差样例）,placed,1,0,v2,0.84,1,0.986836,0.993164,1010.52,7,64,60,-6.25,fail
+inst-trim-detail,trim-bevel-micro,细部·微型斜边压条（密度超差样例）,placed,1,0,v3,0,1,0.984375,0.993164,1008,7,64,60,-6.25,fail
+inst-hall-01,hall-span-large,大厅墙段 01,placed,1,0,v0,0,0,0.003906,0.996094,4,4,64,64,0,pass
+inst-hall-01,hall-span-large,大厅墙段 01,placed,1,0,v1,8,0,0.503906,0.996094,516,4,64,64,0,pass
+inst-hall-01,hall-span-large,大厅墙段 01,placed,1,0,v2,7.2,4,0.453906,0.746094,464.8,260,64,64,0,pass
+inst-hall-01,hall-span-large,大厅墙段 01,placed,1,0,v3,0,4,0.003906,0.746094,4,260,64,64,0,pass
+inst-hall-02,hall-span-large,大厅墙段 02,placed,1,0,v0,0,0,0.003906,0.742188,4,264,64,64,0,pass
+inst-hall-02,hall-span-large,大厅墙段 02,placed,1,0,v1,8,0,0.503906,0.742188,516,264,64,64,0,pass
+inst-hall-02,hall-span-large,大厅墙段 02,placed,1,0,v2,7.2,4,0.453906,0.492188,464.8,520,64,64,0,pass
+inst-hall-02,hall-span-large,大厅墙段 02,placed,1,0,v3,0,4,0.003906,0.492188,4,520,64,64,0,pass
+inst-hall-03,hall-span-large,大厅墙段 03,placed,1,0,v0,0,0,0.003906,0.488281,4,524,64,64,0,pass
+inst-hall-03,hall-span-large,大厅墙段 03,placed,1,0,v1,8,0,0.503906,0.488281,516,524,64,64,0,pass
+inst-hall-03,hall-span-large,大厅墙段 03,placed,1,0,v2,7.2,4,0.453906,0.238281,464.8,780,64,64,0,pass
+inst-hall-03,hall-span-large,大厅墙段 03,placed,1,0,v3,0,4,0.003906,0.238281,4,780,64,64,0,pass
+inst-hall-04,hall-span-large,大厅墙段 04,placed,2,0,v0,0,0,0.003906,0.996094,4,4,64,64,0,pass
+inst-hall-04,hall-span-large,大厅墙段 04,placed,2,0,v1,8,0,0.503906,0.996094,516,4,64,64,0,pass
+inst-hall-04,hall-span-large,大厅墙段 04,placed,2,0,v2,7.2,4,0.453906,0.746094,464.8,260,64,64,0,pass
+inst-hall-04,hall-span-large,大厅墙段 04,placed,2,0,v3,0,4,0.003906,0.746094,4,260,64,64,0,pass
+inst-hall-05,hall-span-large,大厅墙段 05,placed,2,0,v0,0,0,0.003906,0.742188,4,264,64,64,0,pass
+inst-hall-05,hall-span-large,大厅墙段 05,placed,2,0,v1,8,0,0.503906,0.742188,516,264,64,64,0,pass
+inst-hall-05,hall-span-large,大厅墙段 05,placed,2,0,v2,7.2,4,0.453906,0.492188,464.8,520,64,64,0,pass
+inst-hall-05,hall-span-large,大厅墙段 05,placed,2,0,v3,0,4,0.003906,0.492188,4,520,64,64,0,pass
+inst-hall-06,hall-span-large,大厅墙段 06,placed,2,0,v0,0,0,0.003906,0.488281,4,524,64,64,0,pass
+inst-hall-06,hall-span-large,大厅墙段 06,placed,2,0,v1,8,0,0.503906,0.488281,516,524,64,64,0,pass
+inst-hall-06,hall-span-large,大厅墙段 06,placed,2,0,v2,7.2,4,0.453906,0.238281,464.8,780,64,64,0,pass
+inst-hall-06,hall-span-large,大厅墙段 06,placed,2,0,v3,0,4,0.003906,0.238281,4,780,64,64,0,pass
+inst-hall-07,hall-span-large,大厅墙段 07（容量超限）,unplaced,,,v0,0,0,,,,,64,64,0,pass
+inst-hall-07,hall-span-large,大厅墙段 07（容量超限）,unplaced,,,v1,8,0,,,,,64,64,0,pass
+inst-hall-07,hall-span-large,大厅墙段 07（容量超限）,unplaced,,,v2,7.2,4,,,,,64,64,0,pass
+inst-hall-07,hall-span-large,大厅墙段 07（容量超限）,unplaced,,,v3,0,4,,,,,64,64,0,pass
+inst-hall-08,hall-span-large,大厅墙段 08（容量超限）,unplaced,,,v0,0,0,,,,,64,64,0,pass
+inst-hall-08,hall-span-large,大厅墙段 08（容量超限）,unplaced,,,v1,8,0,,,,,64,64,0,pass
+inst-hall-08,hall-span-large,大厅墙段 08（容量超限）,unplaced,,,v2,7.2,4,,,,,64,64,0,pass
+inst-hall-08,hall-span-large,大厅墙段 08（容量超限）,unplaced,,,v3,0,4,,,,,64,64,0,pass
