@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>粒子预览工作台 · Canvas 2D 确定性时间轴</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div class="brand-text">
+          <h1>粒子预览工作台</h1>
+          <p>Canvas 2D · 种子可复现 · 时间轴纯函数求值 · 世界 / 局部空间对比</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <label class="preset-pick">示例场景
+          <select id="presetSelect" class="select">
+            <option value="sharp">急转路径 · 世界喷洒 + 局部烟尾</option>
+            <option value="spray">直线 · 世界喷洒</option>
+            <option value="smoke">缓转 · 局部烟尾</option>
+            <option value="blank">空白自定义</option>
+          </select>
+        </label>
+        <button id="importBtn" class="btn" type="button">导入配置 JSON</button>
+        <button id="exportConfigBtn" class="btn" type="button">导出配置 JSON</button>
+        <input type="file" id="configFile" accept="application/json,.json" hidden>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="stage-col" aria-label="预览与时间轴">
+        <div class="canvas-card">
+          <canvas id="stage" width="1280" height="720" aria-label="粒子预览画布"></canvas>
+          <div class="canvas-badge" id="hudBadge" aria-live="polite"></div>
+          <div class="canvas-error" id="errorBanner" role="alert" hidden></div>
+        </div>
+
+        <div class="card transport">
+          <div class="transport-row">
+            <button id="playBtn" class="btn primary" type="button" title="播放 / 暂停（空格）">⏸ 暂停</button>
+            <button id="restartBtn" class="btn icon-btn" type="button" title="回到时间起点">⏮</button>
+            <button id="stepBackBtn" class="btn" type="button" title="后退 0.05 秒">−0.05s</button>
+            <input type="range" id="timeSlider" min="0" max="6" step="0.001" value="0" aria-label="时间轴拖动">
+            <button id="stepFwdBtn" class="btn" type="button" title="前进 0.05 秒">+0.05s</button>
+            <input type="number" id="timeInput" class="number-input time-input" min="0" step="0.01" value="0" aria-label="当前时间秒">
+            <span class="unit">s</span>
+            <select id="speedSelect" class="select mini" aria-label="播放速度（不影响粒子状态）">
+              <option value="0.25">0.25×</option>
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+            </select>
+            <label class="chk"><input type="checkbox" id="loopChk" checked> 循环</label>
+            <label class="chk"><input type="checkbox" id="hudChk" checked> 画布 HUD</label>
+            <label class="chk"><input type="checkbox" id="editPathChk"> 编辑路径</label>
+          </div>
+          <div class="marks" id="timeMarks" aria-label="关键时间跳转"></div>
+        </div>
+
+        <div class="card export-card">
+          <div class="export-row">
+            <span class="export-title">导出指定时刻</span>
+            <label class="inline-field">时刻
+              <input type="number" id="exportTime" class="number-input time-input" min="0" step="0.01" value="1.9">
+              <span class="unit">s</span>
+            </label>
+            <button id="exportPngBtn" class="btn primary" type="button">⬇ 导出 PNG 静态预览</button>
+            <button id="exportCsvBtn" class="btn" type="button">⬇ 导出 CSV 粒子状态表</button>
+            <span id="exportInfo" class="export-info"></span>
+          </div>
+          <p class="convention">
+            口径：粒子区间为半开 <code>[出生, 寿命结束)</code> —— t=出生 时出现（age=0），t=寿命结束 时不出现；
+            PNG 与 CSV 由同一个 <code>collectStates(t)</code> 结果生成，数量与状态完全一致。
+          </p>
+        </div>
+
+        <details class="card table-card" open>
+          <summary>当前时刻粒子状态表（页面仅预览前 60 行，完整数据请导出 CSV）<span id="tableCount" class="muted"></span></summary>
+          <div class="table-scroll">
+            <table id="stateTable">
+              <thead>
+                <tr>
+                  <th>粒子 ID</th>
+                  <th>发射器</th>
+                  <th>空间</th>
+                  <th>年龄(s)</th>
+                  <th>x</th>
+                  <th>y</th>
+                  <th>半径</th>
+                  <th>颜色</th>
+                  <th>alpha</th>
+                </tr>
+              </thead>
+              <tbody id="stateTableBody"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <aside class="side-col" aria-label="配置面板">
+        <section class="card panel-section">
+          <h2>场景</h2>
+          <div class="form-grid">
+            <label class="field">随机种子
+              <input type="number" id="sceneSeed" class="number-input" step="1">
+            </label>
+            <label class="field">时间总长 (s)
+              <input type="number" id="sceneDuration" class="number-input" min="0.1" max="120" step="0.1">
+            </label>
+            <label class="chk"><input type="checkbox" id="sceneGrid"> 背景网格</label>
+            <button id="randomSeedBtn" class="btn" type="button">🎲 换一个种子</button>
+            <button id="resetPresetBtn" class="btn" type="button">↺ 恢复急转示例</button>
+          </div>
+          <p class="hint">种子决定寿命、初速度、角度抖动、大小倍率与随机淘汰。修改种子 / 路径 / 寿命后整个粒子台账重新编译，旧配置的粒子不会混入。</p>
+        </section>
+
+        <section class="card panel-section">
+          <h2>发射器路径 <span class="muted small">勾选“编辑路径”后可在画布拖拽编号关键点；也可直接改数值</span></h2>
+          <div id="pathEditor" class="path-editor"></div>
+          <button id="addPathBtn" class="btn block" type="button">＋ 添加路径</button>
+        </section>
+
+        <section class="card panel-section">
+          <h2>发射器 <span class="muted small">可添加多组，共用或独立路径</span></h2>
+          <div id="emitterList" class="emitter-list"></div>
+          <button id="addEmitterBtn" class="btn block" type="button">＋ 添加发射器</button>
+        </section>
+
+        <section class="card panel-section notes-card">
+          <h2>确定性规则</h2>
+          <ul class="notes">
+            <li>同一 <code>t</code> 的画面是配置 + 时间的纯函数：与播放速度、暂停次数、帧率和刷新快慢无关；来回拖动到同一时刻，数量 / 位置 / 年龄 / 指纹完全相同。</li>
+            <li><b>世界坐标</b>：粒子出生后留在世界坐标，初速度含发射瞬间的路径速度时，急转前后的粒子会留下不同方向的轨迹。</li>
+            <li><b>局部跟随</b>：粒子在发射器坐标系内运动，每帧套用发射器当前的平移与转动，急转时整团粒子跟着甩动。</li>
+            <li><b>上限规则</b>：<code>丢弃新粒子</code>（默认）/ <code>替换最老</code> / <code>种子随机淘汰</code>，规则固定且可复现。</li>
+            <li>配置自动保存在本机浏览器；可用“导出配置 JSON”分享给其他美术或纳入版本管理。</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      本地静态工具 · 无第三方依赖 · 核心模拟见 <code>renderer/src/particle/</code>，测试 <code>npm test</code>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
