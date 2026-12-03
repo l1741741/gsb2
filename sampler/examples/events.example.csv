@@ -1,0 +1,7 @@
+time,type,id,pitch,velocity
+0,note_on,n1,60,50
+4410,note_off,n1,60,
+6615,note_on,n2,60,100
+11025,note_on,n3,60,100
+13230,note_off,n2,60,
+17640,note_off,n3,60,

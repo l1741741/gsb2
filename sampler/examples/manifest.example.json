@@ -1,0 +1,13 @@
+{
+  "sample_rate": 22050,
+  "max_pitch_shift_semitones": 2,
+  "release_fade_ms": 6,
+  "end_fade_ms": 4,
+  "peak_limit": 0.99,
+  "on_peak_overflow": "scale",
+  "samples": [
+    {"path": "samples/c60_soft.wav", "purpose": "press", "pitch": 60, "vel_min": 1, "vel_max": 63},
+    {"path": "samples/c60_hard.wav", "purpose": "press", "pitch": 60, "vel_min": 64, "vel_max": 127},
+    {"path": "samples/up60.wav", "purpose": "release", "pitch": 60, "vel_min": 1, "vel_max": 127}
+  ]
+}

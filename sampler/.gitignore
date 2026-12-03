@@ -1,0 +1,5 @@
+# Generated fixtures and render output
+build/
+__pycache__/
+*.pyc
+.DS_Store

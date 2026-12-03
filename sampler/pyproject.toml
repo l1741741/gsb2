@@ -1,0 +1,8 @@
+[project]
+name = "offline-keyboard-sampler"
+version = "1.0.0"
+description = "Dependency-free offline renderer that turns key press/release events into layered-sample WAV output"
+requires-python = ">=3.10"
+
+[tool.sampler]
+test-command = "python3 -I run_tests.py"
