@@ -42,3 +42,7 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- wavcue 演示/测试运行产物 ----
+wavcue_tool/demo_work/
+.wavcue-*.tmp
