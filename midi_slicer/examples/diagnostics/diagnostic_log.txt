@@ -1,0 +1,25 @@
+=== python3 -m midi_slicer.cli info diagnostics/bad_smpte.mid ===
+错误 [MIDI-TIMING]: midi_slicer/examples/diagnostics/bad_smpte.mid: 使用 SMPTE 时间码刻度 (24 fps, 80 ticks/帧), 本工具只支持节拍刻度 (PPQ); 请先用 DAW/转换工具改为 PPQ 刻度后再切片
+exit_code=2
+
+=== python3 -m midi_slicer.cli info diagnostics/bad_format2.mid ===
+错误 [MIDI-TIMING]: midi_slicer/examples/diagnostics/bad_format2.mid: 不支持的 MIDI 文件格式 2 (本工具仅支持格式 0/1)
+exit_code=2
+
+=== python3 -m midi_slicer.cli info diagnostics/bad_truncated.mid ===
+错误 [MIDI-PARSE]: midi_slicer/examples/diagnostics/bad_truncated.mid 音轨 0 (MTrk#0) 偏移 3: 第二数据字节缺失, 事件不完整
+exit_code=2
+
+=== cut diagnostics/unmatched_release.mid --segment demo_unmatched:0:960 ===
+已读取源文件 (只读, 未修改): midi_slicer/examples/diagnostics/unmatched_release.mid
+  [warning] unmatched-release: 声道 MIDI 1 C4 出现松键但没有 未配对的按下事件 (FIFO 队列已空); 该结束事件被忽略, 请核对源文件事件完整性 @ midi_slicer/examples/diagnostics/unmatched_release.mid t0#1 tick=0
+
+片段 demo_unmatched  [0, 960) 长度 960 tick = 2.000 拍
+  实际时长: 1.000 秒; 声道: [1]; 事件 6 (源 3 / 边界补 3); 配对 1 对
+  MIDI  : midi_slicer/examples/diagnostics/unmatched_out/demo_unmatched.mid
+  核对单: midi_slicer/examples/diagnostics/unmatched_out/demo_unmatched.checklist.md
+  自检失败: 输出所有 Note On 均有配对结束 (FIFO) — 1 个松键未匹配: [{'order': 4, 'channel': 1, 'pitch': 60, 'note': 'C4', 'output_tick': 0, 'reason': 'source-event'}]
+  [warning] unmatched-release: 声道 MIDI 1 C4 出现松键但没有 未配对的按下事件 (FIFO 队列已空); 该结束事件被忽略, 请核对源文件事件完整性 @ midi_slicer/examples/diagnostics/unmatched_release.mid t0#1 tick=0
+
+汇总报告: midi_slicer/examples/diagnostics/unmatched_out/report.json
+exit_code=0

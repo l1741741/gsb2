@@ -1,0 +1,280 @@
+{
+  "tool": "midi_slicer",
+  "version": "1.0.0",
+  "source": {
+    "path": "/Users/lichao/works/gsb2/tasks/47469/repo/midi_slicer/examples/diagnostics/unmatched_release.mid",
+    "sha256": "f070edfb446421eddf4c42bbe3b37697d3f3ad762c4d8d9522bb22c884d052cf",
+    "format": 1,
+    "ppq": 480,
+    "track_count": 1,
+    "tracks": [
+      {
+        "index": 0,
+        "name": "unmatched-demo",
+        "event_count": 5
+      }
+    ],
+    "warnings": []
+  },
+  "pairing_rule": "fifo",
+  "ordering_rule": "按 (输出刻度 tick, 输出音轨序号, 轨内顺序) 排序; 边界合成轨为第 0 轨, 同刻度时边界事件先于源事件; 跨源音轨同刻度按 MTrk 在源文件中的先后, 轨内按事件顺序。",
+  "diagnostics": [
+    {
+      "level": "warning",
+      "code": "unmatched-release",
+      "message": "声道 MIDI 1 C4 出现松键但没有 未配对的按下事件 (FIFO 队列已空); 该结束事件被忽略, 请核对源文件事件完整性",
+      "where": "midi_slicer/examples/diagnostics/unmatched_release.mid t0#1 tick=0"
+    }
+  ],
+  "segments": [
+    {
+      "name": "demo_unmatched",
+      "filename_stem": "demo_unmatched",
+      "purpose": "",
+      "start_tick": 0,
+      "end_tick": 960,
+      "length_ticks": 960,
+      "ppq": 480,
+      "beats": 2.0,
+      "channels_included": [
+        1
+      ],
+      "duration_seconds": 1.0,
+      "tempo_segments": [
+        {
+          "from_tick": 0,
+          "to_tick": 960,
+          "source_tick": 0,
+          "bpm": 120.0,
+          "us_per_quarter": 500000
+        }
+      ],
+      "pairing_rule": "fifo",
+      "ordering_rule": "按 (输出刻度 tick, 输出音轨序号, 轨内顺序) 排序; 边界合成轨为第 0 轨, 同刻度时边界事件先于源事件; 跨源音轨同刻度按 MTrk 在源文件中的先后, 轨内按事件顺序。",
+      "diagnostics": [
+        {
+          "level": "warning",
+          "code": "unmatched-release",
+          "message": "声道 MIDI 1 C4 出现松键但没有 未配对的按下事件 (FIFO 队列已空); 该结束事件被忽略, 请核对源文件事件完整性",
+          "where": "midi_slicer/examples/diagnostics/unmatched_release.mid t0#1 tick=0"
+        }
+      ],
+      "head_snapshot": {
+        "channels": [
+          {
+            "channel": 1,
+            "program": null,
+            "program_name": null,
+            "cc": {},
+            "pedal_down_at_start": false,
+            "audible_notes": []
+          }
+        ]
+      },
+      "tail_closures": [],
+      "end_boundary_source_events": [],
+      "output_tracks": [
+        {
+          "output_index": 0,
+          "kind": "boundary",
+          "label": "boundary",
+          "source_track_index": null,
+          "event_count": 2
+        },
+        {
+          "output_index": 1,
+          "kind": "source",
+          "label": "src-track0:unmatched-demo",
+          "source_track_index": 0,
+          "event_count": 4
+        }
+      ],
+      "events": [
+        {
+          "kind": "meta",
+          "etype": "meta",
+          "provenance": "boundary",
+          "reason": "track-name",
+          "description": "边界合成轨名 boundary:demo_unmatched",
+          "output_tick": 0,
+          "delta_in_track": 0,
+          "output_track_index": 0,
+          "output_track": "boundary",
+          "track_seq": 0,
+          "beat_position": 0.0,
+          "order": 1
+        },
+        {
+          "kind": "meta",
+          "etype": "meta",
+          "provenance": "boundary",
+          "reason": "head-tempo-default",
+          "description": "开头恢复速度=120.0 BPM (500000 us/四分, 源自 tick<=0 的最后速度事件)",
+          "output_tick": 0,
+          "delta_in_track": 0,
+          "output_track_index": 0,
+          "output_track": "boundary",
+          "track_seq": 1,
+          "beat_position": 0.0,
+          "order": 2
+        },
+        {
+          "kind": "meta",
+          "etype": "meta",
+          "provenance": "boundary",
+          "reason": "track-name",
+          "description": "【边界补事件】输出音轨名=unmatched-demo (源自源 MTrk#0 名称)",
+          "output_tick": 0,
+          "delta_in_track": 0,
+          "output_track_index": 1,
+          "output_track": "src-track0:unmatched-demo",
+          "track_seq": 0,
+          "beat_position": 0.0,
+          "order": 3
+        },
+        {
+          "kind": "note-off",
+          "etype": "channel",
+          "provenance": "source",
+          "reason": "source-event",
+          "channel": 1,
+          "pitch": 60,
+          "note": "C4",
+          "velocity": 64,
+          "cc": null,
+          "value": null,
+          "program": null,
+          "description": "Note Off 声道1 C4 (pitch=60) 松键力度=64",
+          "source": {
+            "track": 0,
+            "track_name": "unmatched-demo",
+            "seq": 1,
+            "tick": 0,
+            "event_id": "t0#1"
+          },
+          "output_tick": 0,
+          "delta_in_track": 0,
+          "output_track_index": 1,
+          "output_track": "src-track0:unmatched-demo",
+          "track_seq": 1,
+          "beat_position": 0.0,
+          "order": 4
+        },
+        {
+          "kind": "note-on",
+          "etype": "channel",
+          "provenance": "source",
+          "reason": "source-event",
+          "channel": 1,
+          "pitch": 72,
+          "note": "C5",
+          "velocity": 80,
+          "cc": null,
+          "value": null,
+          "program": null,
+          "description": "Note On  声道1 C5 (pitch=72) 力度=80",
+          "source": {
+            "track": 0,
+            "track_name": "unmatched-demo",
+            "seq": 2,
+            "tick": 0,
+            "event_id": "t0#2"
+          },
+          "output_tick": 0,
+          "delta_in_track": 0,
+          "output_track_index": 1,
+          "output_track": "src-track0:unmatched-demo",
+          "track_seq": 2,
+          "beat_position": 0.0,
+          "order": 5
+        },
+        {
+          "kind": "note-off",
+          "etype": "channel",
+          "provenance": "source",
+          "reason": "source-event",
+          "channel": 1,
+          "pitch": 72,
+          "note": "C5",
+          "velocity": 64,
+          "cc": null,
+          "value": null,
+          "program": null,
+          "description": "Note Off 声道1 C5 (pitch=72) 松键力度=64",
+          "source": {
+            "track": 0,
+            "track_name": "unmatched-demo",
+            "seq": 3,
+            "tick": 480,
+            "event_id": "t0#3"
+          },
+          "output_tick": 480,
+          "delta_in_track": 480,
+          "output_track_index": 1,
+          "output_track": "src-track0:unmatched-demo",
+          "track_seq": 3,
+          "beat_position": 1.0,
+          "order": 6
+        }
+      ],
+      "pairings": [
+        {
+          "channel": 1,
+          "pitch": 72,
+          "note": "C5",
+          "on_order": 5,
+          "on_tick": 0,
+          "on_velocity": 80,
+          "on_provenance": "source",
+          "on_reason": "source-event",
+          "off_order": 6,
+          "off_tick": 480,
+          "off_velocity": 64,
+          "off_provenance": "source",
+          "off_reason": "source-event",
+          "span_ticks": 480
+        }
+      ],
+      "unmatched_output_releases": [
+        {
+          "order": 4,
+          "channel": 1,
+          "pitch": 60,
+          "note": "C4",
+          "output_tick": 0,
+          "reason": "source-event"
+        }
+      ],
+      "self_checks": [
+        {
+          "name": "输出所有 Note On 均有配对结束 (FIFO)",
+          "ok": false,
+          "detail": "1 个松键未匹配: [{'order': 4, 'channel': 1, 'pitch': 60, 'note': 'C4', 'output_tick': 0, 'reason': 'source-event'}]"
+        },
+        {
+          "name": "片段片尾所有声道踏板均已抬起 (CC64<64)",
+          "ok": true,
+          "detail": "全部抬起"
+        },
+        {
+          "name": "事件刻度均在 [0, 片段长度] 内",
+          "ok": true,
+          "detail": "最大事件刻度 480 <= 960"
+        },
+        {
+          "name": "边界补事件已标注 provenance=boundary",
+          "ok": true,
+          "detail": "边界补事件 3 条; 源事件 3 条"
+        }
+      ],
+      "counts": {
+        "total_rows": 6,
+        "source_events": 3,
+        "boundary_events": 3,
+        "note_pairs": 1
+      },
+      "output_midi": "demo_unmatched.mid",
+      "output_checklist": "demo_unmatched.checklist.md"
+    }
+  ]
+}

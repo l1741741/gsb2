@@ -1,0 +1,74 @@
+{
+  "description": "midi_slicer 演示切片计划; channels 使用 MIDI 1-based 声道号; null=全部",
+  "ppq": 480,
+  "source": "fixture_practice.mid",
+  "scenario_ticks": {
+    "pedal_down_cross": 240,
+    "c4_on": 0,
+    "c4_off_key": 360,
+    "pedal_up_cross": 1440,
+    "d4_on": 120,
+    "d4_off": 2160,
+    "g4_on1": 720,
+    "g4_on2": 960,
+    "g4_off1": 1200,
+    "g4_off2": 1560,
+    "f4_on": 1680,
+    "f4_off_end": 2400,
+    "tempo1": 1920,
+    "tempo1_bpm": 80,
+    "e4_on": 1920,
+    "e4_off": 2160,
+    "tempo2": 2880,
+    "tempo2_bpm": 100,
+    "a3_on1": 2520,
+    "a3_on2": 2700,
+    "a3_off1": 2880,
+    "a3_off2": 3060,
+    "b4_on": 3120,
+    "b4_off_end": 3360,
+    "chord": 3600,
+    "chord_off_end": 3840,
+    "tempo3": 3840,
+    "tempo3_bpm": 120,
+    "file_end": 3840
+  },
+  "segments": [
+    {
+      "name": "01_cross_start_pedal",
+      "start": 480,
+      "end": 2400,
+      "channels": null,
+      "purpose": "跨起点踏板保持的 C4 + 跨起点长音 D4 + tick1920 变速点 + 恰在片尾 2400 的 F4 松键",
+      "expect_duration_seconds": 2.25
+    },
+    {
+      "name": "02_repress_tempo_end",
+      "start": 1680,
+      "end": 3360,
+      "channels": null,
+      "purpose": "A3 同音重复按下(FIFO) + 2880 变速点 + 恰在片尾 3360 的 B4 松键 + 贝斯同区间事件",
+      "expect_duration_seconds": 2.35
+    },
+    {
+      "name": "03_piano_ch1_only",
+      "start": 0,
+      "end": 3840,
+      "channels": [
+        1
+      ],
+      "purpose": "只保留 MIDI 声道 1 (钢琴), 排除 MIDI 声道 2 (贝斯); 片尾和弦与踏板恰好落在 3840",
+      "expect_duration_seconds": 4.7
+    },
+    {
+      "name": "04_bass_ch2_only",
+      "start": 0,
+      "end": 3840,
+      "channels": [
+        2
+      ],
+      "purpose": "只保留 MIDI 声道 2 (贝斯), 验证声道过滤与各声道独立边界补事件",
+      "expect_duration_seconds": 4.7
+    }
+  ]
+}
