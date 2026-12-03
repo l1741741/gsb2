@@ -1,0 +1,499 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": null,
+  "source": {
+    "srt": "samples/demo.srt",
+    "config": "samples/zones.config.json"
+  },
+  "coordinateSystem": {
+    "origin": "top-left",
+    "units": "pixels",
+    "rectCoverage": "half-open [x, x+width) x [y, y+height)",
+    "timeCoverage": "half-open [start, end) in integer milliseconds",
+    "endpointHandoff": "adjacent intervals never share a frame at touching endpoints"
+  },
+  "aspects": {
+    "landscape": {
+      "canvas": {
+        "width": 1920,
+        "height": 1080
+      },
+      "safe": {
+        "x": 96,
+        "y": 80,
+        "width": 1728,
+        "height": 920
+      },
+      "font": {
+        "family": "sans-serif",
+        "weight": 700,
+        "fontPx": 48,
+        "lineHeight": 1.3
+      },
+      "metrics": {
+        "boxPaddingX": 28,
+        "boxPaddingY": 14,
+        "lineGap": 6,
+        "cueGap": 20
+      },
+      "zones": [
+        {
+          "id": "ls-sign",
+          "label": "手语窗",
+          "start": 5000,
+          "end": 11000,
+          "rect": {
+            "x": 1490,
+            "y": 640,
+            "width": 380,
+            "height": 400
+          }
+        },
+        {
+          "id": "ls-label",
+          "label": "展品标签",
+          "start": 18000,
+          "end": null,
+          "rect": {
+            "x": 560,
+            "y": 952,
+            "width": 800,
+            "height": 84
+          }
+        }
+      ],
+      "entries": [
+        {
+          "cueIndex": 1,
+          "start": 1000,
+          "end": 4000,
+          "startTc": "00:00:01,000",
+          "endTc": "00:00:04,000",
+          "stable": true,
+          "overflow": false,
+          "box": {
+            "width": 488,
+            "height": 158
+          },
+          "displayLines": [
+            "本集带您走近",
+            "近代航运与港口生活"
+          ],
+          "placements": [
+            {
+              "start": 1000,
+              "end": 4000,
+              "startTc": "00:00:01,000",
+              "endTc": "00:00:04,000",
+              "rect": {
+                "x": 716,
+                "y": 842,
+                "width": 488,
+                "height": 158
+              }
+            }
+          ]
+        },
+        {
+          "cueIndex": 2,
+          "start": 4500,
+          "end": 10500,
+          "startTc": "00:00:04,500",
+          "endTc": "00:00:10,500",
+          "stable": true,
+          "overflow": false,
+          "box": {
+            "width": 1064,
+            "height": 90
+          },
+          "displayLines": [
+            "手语解说同步进行中，字幕会避开右下角手语窗"
+          ],
+          "placements": [
+            {
+              "start": 4500,
+              "end": 10500,
+              "startTc": "00:00:04,500",
+              "endTc": "00:00:10,500",
+              "rect": {
+                "x": 428,
+                "y": 80,
+                "width": 1064,
+                "height": 90
+              }
+            }
+          ]
+        },
+        {
+          "cueIndex": 3,
+          "start": 11000,
+          "end": 17000,
+          "startTc": "00:00:11,000",
+          "endTc": "00:00:17,000",
+          "stable": true,
+          "overflow": false,
+          "box": {
+            "width": 1630,
+            "height": 158
+          },
+          "displayLines": [
+            "The lighthouse keepers recorded every tide and storm in the ship ",
+            "log."
+          ],
+          "placements": [
+            {
+              "start": 11000,
+              "end": 17000,
+              "startTc": "00:00:11,000",
+              "endTc": "00:00:17,000",
+              "rect": {
+                "x": 145,
+                "y": 842,
+                "width": 1630,
+                "height": 158
+              }
+            }
+          ]
+        },
+        {
+          "cueIndex": 4,
+          "start": 18000,
+          "end": 22000,
+          "startTc": "00:00:18,000",
+          "endTc": "00:00:22,000",
+          "stable": true,
+          "overflow": false,
+          "box": {
+            "width": 872,
+            "height": 90
+          },
+          "displayLines": [
+            "这是当时船员使用的铜制罗盘与信号灯"
+          ],
+          "placements": [
+            {
+              "start": 18000,
+              "end": 22000,
+              "startTc": "00:00:18,000",
+              "endTc": "00:00:22,000",
+              "rect": {
+                "x": 524,
+                "y": 80,
+                "width": 872,
+                "height": 90
+              }
+            }
+          ]
+        },
+        {
+          "cueIndex": 5,
+          "start": 19500,
+          "end": 22000,
+          "startTc": "00:00:19,500",
+          "endTc": "00:00:22,000",
+          "stable": true,
+          "overflow": false,
+          "box": {
+            "width": 1064,
+            "height": 90
+          },
+          "displayLines": [
+            "展品标签位于画面下方，字幕不得压住标签文字"
+          ],
+          "placements": [
+            {
+              "start": 19500,
+              "end": 22000,
+              "startTc": "00:00:19,500",
+              "endTc": "00:00:22,000",
+              "rect": {
+                "x": 96,
+                "y": 495,
+                "width": 1064,
+                "height": 90
+              }
+            }
+          ]
+        },
+        {
+          "cueIndex": 6,
+          "start": 23000,
+          "end": 26000,
+          "startTc": "00:00:23,000",
+          "endTc": "00:00:26,000",
+          "stable": true,
+          "overflow": false,
+          "box": {
+            "width": 248,
+            "height": 90
+          },
+          "displayLines": [
+            "感谢观看"
+          ],
+          "placements": [
+            {
+              "start": 23000,
+              "end": 26000,
+              "startTc": "00:00:23,000",
+              "endTc": "00:00:26,000",
+              "rect": {
+                "x": 836,
+                "y": 80,
+                "width": 248,
+                "height": 90
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "portrait": {
+      "canvas": {
+        "width": 1080,
+        "height": 1920
+      },
+      "safe": {
+        "x": 60,
+        "y": 120,
+        "width": 960,
+        "height": 1680
+      },
+      "font": {
+        "family": "sans-serif",
+        "weight": 700,
+        "fontPx": 44,
+        "lineHeight": 1.3
+      },
+      "metrics": {
+        "boxPaddingX": 24,
+        "boxPaddingY": 12,
+        "lineGap": 6,
+        "cueGap": 20
+      },
+      "zones": [
+        {
+          "id": "pt-sign",
+          "label": "手语窗",
+          "start": 5000,
+          "end": 11000,
+          "rect": {
+            "x": 680,
+            "y": 1330,
+            "width": 360,
+            "height": 460
+          }
+        },
+        {
+          "id": "pt-label",
+          "label": "展品标签",
+          "start": 18000,
+          "end": null,
+          "rect": {
+            "x": 60,
+            "y": 1680,
+            "width": 960,
+            "height": 180
+          }
+        },
+        {
+          "id": "pt-title",
+          "label": "片名条",
+          "start": 18000,
+          "end": 23000,
+          "rect": {
+            "x": 60,
+            "y": 120,
+            "width": 960,
+            "height": 240
+          }
+        }
+      ],
+      "entries": [
+        {
+          "cueIndex": 1,
+          "start": 1000,
+          "end": 4000,
+          "startTc": "00:00:01,000",
+          "endTc": "00:00:04,000",
+          "stable": true,
+          "overflow": false,
+          "box": {
+            "width": 444,
+            "height": 144
+          },
+          "displayLines": [
+            "本集带您走近",
+            "近代航运与港口生活"
+          ],
+          "placements": [
+            {
+              "start": 1000,
+              "end": 4000,
+              "startTc": "00:00:01,000",
+              "endTc": "00:00:04,000",
+              "rect": {
+                "x": 318,
+                "y": 1656,
+                "width": 444,
+                "height": 144
+              }
+            }
+          ]
+        },
+        {
+          "cueIndex": 2,
+          "start": 4500,
+          "end": 10500,
+          "startTc": "00:00:04,500",
+          "endTc": "00:00:10,500",
+          "stable": true,
+          "overflow": false,
+          "box": {
+            "width": 928,
+            "height": 144
+          },
+          "displayLines": [
+            "手语解说同步进行中，字幕会避开右下角手语",
+            "窗"
+          ],
+          "placements": [
+            {
+              "start": 4500,
+              "end": 10500,
+              "startTc": "00:00:04,500",
+              "endTc": "00:00:10,500",
+              "rect": {
+                "x": 76,
+                "y": 120,
+                "width": 928,
+                "height": 144
+              }
+            }
+          ]
+        },
+        {
+          "cueIndex": 3,
+          "start": 11000,
+          "end": 17000,
+          "startTc": "00:00:11,000",
+          "endTc": "00:00:17,000",
+          "stable": true,
+          "overflow": false,
+          "box": {
+            "width": 909,
+            "height": 144
+          },
+          "displayLines": [
+            "The lighthouse keepers recorded every ",
+            "tide and storm in the ship log."
+          ],
+          "placements": [
+            {
+              "start": 11000,
+              "end": 17000,
+              "startTc": "00:00:11,000",
+              "endTc": "00:00:17,000",
+              "rect": {
+                "x": 86,
+                "y": 1656,
+                "width": 909,
+                "height": 144
+              }
+            }
+          ]
+        },
+        {
+          "cueIndex": 4,
+          "start": 18000,
+          "end": 22000,
+          "startTc": "00:00:18,000",
+          "endTc": "00:00:22,000",
+          "stable": true,
+          "overflow": false,
+          "box": {
+            "width": 796,
+            "height": 81
+          },
+          "displayLines": [
+            "这是当时船员使用的铜制罗盘与信号灯"
+          ],
+          "placements": [
+            {
+              "start": 18000,
+              "end": 22000,
+              "startTc": "00:00:18,000",
+              "endTc": "00:00:22,000",
+              "rect": {
+                "x": 60,
+                "y": 920,
+                "width": 796,
+                "height": 81
+              }
+            }
+          ]
+        },
+        {
+          "cueIndex": 5,
+          "start": 19500,
+          "end": 22000,
+          "startTc": "00:00:19,500",
+          "endTc": "00:00:22,000",
+          "stable": true,
+          "overflow": false,
+          "box": {
+            "width": 928,
+            "height": 144
+          },
+          "displayLines": [
+            "展品标签位于画面下方，字幕不得压住标签文",
+            "字"
+          ],
+          "placements": [
+            {
+              "start": 19500,
+              "end": 22000,
+              "startTc": "00:00:19,500",
+              "endTc": "00:00:22,000",
+              "rect": {
+                "x": 76,
+                "y": 1186,
+                "width": 928,
+                "height": 144
+              }
+            }
+          ]
+        },
+        {
+          "cueIndex": 6,
+          "start": 23000,
+          "end": 26000,
+          "startTc": "00:00:23,000",
+          "endTc": "00:00:26,000",
+          "stable": true,
+          "overflow": false,
+          "box": {
+            "width": 224,
+            "height": 81
+          },
+          "displayLines": [
+            "感谢观看"
+          ],
+          "placements": [
+            {
+              "start": 23000,
+              "end": 26000,
+              "startTc": "00:00:23,000",
+              "endTc": "00:00:26,000",
+              "rect": {
+                "x": 428,
+                "y": 120,
+                "width": 224,
+                "height": 81
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "gsb2-subtitle-layout",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地字幕禁放区排版预览与位置单生成（零依赖）",
+  "scripts": {
+    "test": "node --test",
+    "demo": "python3 -m http.server 4174",
+    "build:sample": "node cli.js --srt samples/demo.srt --config samples/zones.config.json --out samples/demo-sheet.json"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "_comment": "紧凑冲突示例：安全区小、片名条与底部标签同时存在，用于演示同屏两条字幕放不下时的冲突上报。主示例为 zones.config.json。",
+  "duration": "00:00:08,000",
+  "aspects": {
+    "portrait": {
+      "width": 360,
+      "height": 640,
+      "safe": { "x": 16, "y": 40, "width": 328, "height": 560 },
+      "font": { "family": "sans-serif", "weight": 700, "fontPx": 22, "lineHeight": 1.3 },
+      "boxPaddingX": 12,
+      "boxPaddingY": 8,
+      "lineGap": 4,
+      "cueGap": 12,
+      "zones": [
+        {
+          "id": "tight-title",
+          "label": "片名条",
+          "start": "00:00:00,000",
+          "end": null,
+          "rect": { "x": 16, "y": 40, "width": 328, "height": 270 }
+        },
+        {
+          "id": "tight-label",
+          "label": "展品标签",
+          "start": "00:00:00,000",
+          "end": null,
+          "rect": { "x": 16, "y": 430, "width": 328, "height": 170 }
+        }
+      ]
+    }
+  }
+}

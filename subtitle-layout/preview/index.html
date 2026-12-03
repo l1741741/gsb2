@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>字幕排版预览 — 禁放区 / 安全区 / 位置单回读</title>
+    <style>
+      :root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; }
+      body { margin: 0; background: #0b1220; color: #e7eef4; }
+      main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 40px; }
+      h1 { font-size: 18px; margin: 0 0 4px; }
+      p.sub { margin: 0 0 16px; color: #9fb3c5; font-size: 13px; }
+      .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+      label { font-size: 13px; color: #b9c9d6; }
+      select, input[type="range"], button, input[type="time"] {
+        accent-color: #7dd3fc;
+      }
+      select, button {
+        background: #16233a; color: #e7eef4; border: 1px solid #33455c;
+        border-radius: 8px; padding: 6px 10px; font-size: 13px;
+      }
+      button { cursor: pointer; }
+      button:hover { border-color: #7dd3fc; }
+      input[type="range"] { width: min(420px, 50vw); }
+      .time-readout { font-variant-numeric: tabular-nums; font-size: 13px; color: #dbe7f0; }
+      .stage {
+        display: grid; place-items: center;
+        background: #0f1a2b; border: 1px solid #26374d; border-radius: 12px; padding: 14px;
+      }
+      canvas { max-width: 100%; height: auto; background: #101923; border-radius: 8px; }
+      .legend { display: flex; gap: 18px; flex-wrap: wrap; margin: 10px 2px; font-size: 12px; color: #b9c9d6; }
+      .legend span::before {
+        content: ''; display: inline-block; width: 12px; height: 12px;
+        border-radius: 3px; margin-right: 6px; vertical-align: -1px;
+      }
+      .legend .safe::before { background: rgba(126, 200, 255, 0.35); }
+      .legend .zone::before { background: rgba(247, 105, 97, 0.5); }
+      .legend .box::before { background: #16233a; border: 1px solid #7dd3fc; }
+      .events { margin-top: 16px; font-size: 13px; }
+      .events table { width: 100%; border-collapse: collapse; }
+      .events th, .events td {
+        text-align: left; padding: 6px 8px; border-bottom: 1px solid #22334a;
+        font-variant-numeric: tabular-nums;
+      }
+      .events th { color: #8fa6ba; font-weight: 600; }
+      .tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; }
+      .tag.stable { background: #14532d; color: #bbf7d0; }
+      .tag.moved { background: #78350f; color: #fde68a; }
+      .tag.conflict { background: #7f1d1d; color: #fecaca; }
+      .hint { margin-top: 10px; font-size: 12px; color: #7d93a8; }
+      code { background: #16233a; padding: 1px 5px; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>字幕本地排版预览</h1>
+      <p class="sub">
+        数据源可切换：<strong>引擎实时排版</strong> 与 <strong>位置单回读重画</strong>。
+        两者在任一时间点的矩形应完全一致；坐标口径为左上角原点、半开矩形与半开时间区间。
+      </p>
+
+      <div class="toolbar">
+        <label>数据集
+          <select id="dataset">
+            <option value="main">主示例（手语窗 / 同屏 / 长英文）</option>
+            <option value="tight">紧凑冲突示例（空间不足）</option>
+          </select>
+        </label>
+        <label>画幅
+          <select id="aspect">
+            <option value="landscape">横屏 1920×1080</option>
+            <option value="portrait">竖屏 1080×1920</option>
+          </select>
+        </label>
+        <label>数据源
+          <select id="source">
+            <option value="engine">引擎实时排版</option>
+            <option value="sheet">位置单回读重画</option>
+          </select>
+        </label>
+        <button id="play" type="button">播放</button>
+        <button id="step-back" type="button">−1 帧</button>
+        <button id="step-forward" type="button">+1 帧</button>
+        <label>时间
+          <input id="scrub" type="range" min="0" max="27000" step="40" value="0">
+        </label>
+        <span class="time-readout" id="readout">00:00:00,000</span>
+      </div>
+
+      <div class="stage"><canvas id="stage" width="1920" height="1080" aria-label="字幕排版预览画布"></canvas></div>
+      <div class="legend">
+        <span class="safe">安全区（字幕只允许落在其中）</span>
+        <span class="zone">当前生效禁放区（手语窗 / 标签 / 片名）</span>
+        <span class="box">字幕外框与分行</span>
+      </div>
+      <p class="hint">
+        快捷键：空格播放/暂停，方向键 ←/→ 逐帧（25fps，每帧 40ms）。
+        半开区间在端点交接处不共享帧，可把时间精确拖到 <code>00:00:05,000</code> 等边界核对。
+      </p>
+
+      <div class="events">
+        <table>
+          <thead>
+            <tr><th>序号</th><th>有效区间</th><th>状态</th><th>分行结果</th><th>时间段 → 矩形</th></tr>
+          </thead>
+          <tbody id="events"></tbody>
+        </table>
+      </div>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
