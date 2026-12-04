@@ -1,0 +1,21 @@
+{
+  "tolerance": 2.0,
+  "min_duration": "00:00:00.500",
+  "analysis_width": 96,
+  "contact_frame_width": 320,
+
+  "region": [0.05, 0.05, 0.95, 0.95],
+
+  "ignore": [
+    {"start": "00:00:00", "end": "00:00:02", "reason": "片头台标（示例，按需修改或删除）"}
+  ],
+
+  "file_ignore": [
+    {
+      "match": "示例_*.mp4",
+      "ignore": [
+        {"start": "00:00:10", "end": "00:00:12", "reason": "已知定格字幕"}
+      ]
+    }
+  ]
+}
