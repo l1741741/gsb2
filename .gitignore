@@ -42,3 +42,8 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- wavcut 运行期产物 ----
+output/
+wavcut_output/
+*.tmp

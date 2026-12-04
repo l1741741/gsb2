@@ -1,0 +1,7 @@
+name,source,start,end,margin_before,margin_after,note
+开场_16m_贴边,field_16mono_8k.wav,0,0.25s,0.05s,0.05s,核心 0~2000 采样；前余量 400 帧超出文件起点被裁切
+中段_16m_重叠,field_16mono_8k.wav,1500,3000,100,200,与上一段同源且范围重叠；裸整数按采样数
+尾段_16m_越界,field_16mono_8k.wav,3000smp,4000smp,200,500,结束即文件尾；后余量越界按实际可用范围
+立体声_16s_双侧贴边,field_16stereo_8k.wav,100,2500,0.02s,0.1s,立体声保持左右声道顺序；两侧余量都越界
+24bit单声道_秒填写,field_24mono_16k.wav,0.05,0.12s,0.01s,,裸小数 0.05 按秒=800 采样；后余量留空为 0
+24bit立体声_大余量,field_24stereo_16k.wav,1200smp,2000smp,10000,10000,余量远大于文件；实际截取整段
