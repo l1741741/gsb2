@@ -19,6 +19,10 @@ data.json
 *.sqlite
 *.sqlite3
 tmp/
+# 双曝光融合工具的可再生演示产物（run_demo.py 生成）
+testdata/
+output/
+fusion_output/
 
 # ---- 依赖与构建产物 ----
 node_modules/

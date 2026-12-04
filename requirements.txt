@@ -1,0 +1,6 @@
+# 依赖仅两个：numpy 与 Pillow。
+# 建议在虚拟环境中安装：
+#   python3 -m venv .venv
+#   .venv/bin/python -m pip install numpy pillow
+numpy>=1.24
+pillow>=10.0
