@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双机投影融合 · 离线预览与出图工具</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0d131b;
+    --bg-2: #121a25;
+    --card: #16202d;
+    --card-2: #1b2736;
+    --line: #2a3a4d;
+    --line-soft: #223040;
+    --text: #e7eef6;
+    --muted: #93a6ba;
+    --faint: #6b7f94;
+    --a: #4da3ff;
+    --b: #ff9d3c;
+    --ok: #3ddc97;
+    --warn: #ffc857;
+    --bad: #ff5d6c;
+    --cyan: #57e6ff;
+    --yellow: #ffe45e;
+    --radius: 12px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(1200px 700px at 70% -10%, #16263a 0%, var(--bg) 55%) fixed;
+    color: var(--text);
+    font: 14px/1.55 ui-sans-serif, -apple-system, "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", system-ui, sans-serif;
+    min-height: 100vh;
+  }
+  header.app-header {
+    display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+    padding: 16px 22px 10px; max-width: 1720px; margin: 0 auto;
+  }
+  header.app-header h1 { font-size: 19px; margin: 0; font-weight: 700; letter-spacing: .2px; }
+  header.app-header .sub { color: var(--muted); font-size: 13px; }
+  .status-pill {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 8px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 14px; font-size: 12.5px; color: var(--muted); max-width: 60%;
+  }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none;
+    box-shadow: 0 0 8px rgba(61,220,151,.8); }
+  .status-pill.busy .status-dot { background: var(--warn); box-shadow: 0 0 8px rgba(255,200,87,.8); }
+  .status-pill.bad .status-dot { background: var(--bad); box-shadow: 0 0 8px rgba(255,93,108,.8); }
+
+  .layout {
+    display: grid; grid-template-columns: minmax(0, 1fr) 408px; gap: 14px;
+    padding: 6px 22px 26px; max-width: 1720px; margin: 0 auto; align-items: start;
+  }
+  @media (max-width: 1180px) { .layout { grid-template-columns: minmax(0,1fr); } }
+
+  .card {
+    background: linear-gradient(180deg, var(--card) 0%, var(--bg-2) 100%);
+    border: 1px solid var(--line-soft); border-radius: var(--radius);
+    padding: 14px 16px; margin-bottom: 14px;
+  }
+  .card h2 {
+    font-size: 13.5px; margin: 0 0 10px; font-weight: 700; color: #dce8f4;
+    display: flex; align-items: center; gap: 8px; letter-spacing: .3px;
+  }
+  .card h2 .tag { font-weight: 500; font-size: 11.5px; color: var(--faint); }
+  .card h3 { font-size: 12.5px; margin: 12px 0 6px; color: var(--muted); font-weight: 600; }
+
+  /* ---------- stage ---------- */
+  .stage-card { padding: 12px 12px 14px; }
+  .toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 4px 10px; }
+  .seg { display: inline-flex; background: #0e1620; border: 1px solid var(--line); border-radius: 9px; padding: 3px; gap: 2px; }
+  .seg button {
+    appearance: none; border: 0; background: transparent; color: var(--muted);
+    font: inherit; font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 7px;
+    cursor: pointer; transition: background .12s, color .12s;
+  }
+  .seg button:hover { color: var(--text); }
+  .seg button.active { background: #24405c; color: #eaf4ff; box-shadow: inset 0 0 0 1px #35608c; }
+  .seg button.active[data-mode="A"] { background: #1d3a5c; box-shadow: inset 0 0 0 1px var(--a); }
+  .seg button.active[data-mode="B"] { background: #4a2f16; box-shadow: inset 0 0 0 1px var(--b); }
+  .tool-group { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .chk { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--muted);
+    cursor: pointer; user-select: none; padding: 4px 8px; border-radius: 7px; }
+  .chk:hover { background: #1c2938; color: var(--text); }
+  .chk input { accent-color: var(--cyan); width: 14px; height: 14px; }
+  .btn {
+    appearance: none; border: 1px solid var(--line); background: var(--card-2); color: var(--text);
+    font: inherit; font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 8px;
+    cursor: pointer; transition: border-color .12s, background .12s, transform .05s;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: #46617e; background: #223145; }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: linear-gradient(180deg, #2f7fd6, #2367b4); border-color: #3d8fe6; color: #fff; }
+  .btn.primary:hover { background: linear-gradient(180deg, #3a8de6, #2a74c4); }
+  .btn.accent-b { background: linear-gradient(180deg, #e08a35, #c96f1f); border-color: #f0a04e; color: #1d1206; }
+  .btn.ghost { background: transparent; }
+  .btn.small { padding: 4px 9px; font-size: 12px; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .zoom-btn { width: 30px; padding: 6px 0; text-align: center; font-size: 15px; line-height: 1; }
+
+  .stage-wrap {
+    position: relative; border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+    background: #1b222c; height: clamp(440px, 60vh, 760px);
+  }
+  #wallCanvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .canvas-hint {
+    position: absolute; left: 12px; bottom: 10px; pointer-events: none;
+    background: rgba(10,16,24,.72); border: 1px solid var(--line-soft); color: var(--muted);
+    font-size: 12px; padding: 5px 10px; border-radius: 999px; backdrop-filter: blur(4px);
+  }
+  .valid-banner {
+    position: absolute; left: 12px; right: 12px; top: 12px; display: none;
+    background: rgba(64,16,22,.92); border: 1px solid rgba(255,93,108,.65); color: #ffd7db;
+    border-radius: 9px; padding: 9px 13px; font-size: 13px; line-height: 1.5;
+    box-shadow: 0 8px 28px rgba(0,0,0,.45);
+  }
+  .valid-banner.show { display: block; }
+  .valid-banner b { color: #ff8a95; }
+
+  /* ---------- profile ---------- */
+  .profile-card { margin-top: 12px; }
+  .profile-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+  .profile-head .title { font-weight: 700; font-size: 13px; }
+  .scan-control { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); flex: 1; min-width: 260px; }
+  .scan-control input[type=range] { flex: 1; accent-color: var(--yellow); min-width: 120px; }
+  #scanYVal { font-family: var(--mono); color: var(--yellow); min-width: 92px; text-align: right; }
+  .legend { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--muted); }
+  .legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+  .legend i.lg-dual { background: #5ef2a0; }
+  .legend i.lg-ref { background: rgba(255,255,255,.7); border-top: 1px dashed #fff; height: 0; }
+  .zone-legend { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+  .zone-legend span { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--faint); }
+  .zone-legend i { width: 10px; height: 10px; border-radius: 2px; }
+  #profileCanvas { width: 100%; height: 132px; display: block; border-radius: 8px; background: #0e1620; border: 1px solid var(--line-soft); }
+  #profileStats { font-size: 12px; color: var(--muted); margin-top: 6px; font-family: var(--mono); }
+
+  /* ---------- thumbs + verify ---------- */
+  .bottom-row { display: grid; grid-template-columns: 1fr 1fr minmax(280px, 1.2fr); gap: 12px; margin-top: 12px; }
+  @media (max-width: 1180px) { .bottom-row { grid-template-columns: 1fr 1fr; } .verify-box { grid-column: 1 / -1; } }
+  figure.thumb-card {
+    margin: 0; background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius);
+    padding: 10px; display: flex; flex-direction: column; gap: 6px;
+  }
+  figure.thumb-card figcaption { font-size: 12px; color: var(--muted); }
+  figure.thumb-card figcaption b { font-family: var(--mono); }
+  .thumb-canvas-wrap { border-radius: 8px; overflow: hidden; border: 1px solid var(--line-soft); background: #0e1620;
+    display: flex; align-items: center; justify-content: center; min-height: 90px; }
+  .thumb-canvas-wrap canvas { display: block; width: 100%; height: auto; }
+  .thumb-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+  .thumb-dot.a { background: var(--a); } .thumb-dot.b { background: var(--b); }
+
+  .verify-box { background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 12px 14px; }
+  .verify-box h3 { margin: 0 0 8px; font-size: 13px; color: #dce8f4; }
+  .verify-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .verify-result { margin-top: 10px; font-size: 12.5px; }
+  .vrow { display: flex; gap: 8px; align-items: flex-start; padding: 5px 0; border-bottom: 1px dashed var(--line-soft); }
+  .vrow:last-child { border-bottom: 0; }
+  .vchip { flex: none; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-top: 1px; }
+  .vchip.pass { background: rgba(61,220,151,.14); color: var(--ok); border: 1px solid rgba(61,220,151,.4); }
+  .vchip.fail { background: rgba(255,93,108,.14); color: var(--bad); border: 1px solid rgba(255,93,108,.4); }
+  .vchip.info { background: rgba(87,230,255,.12); color: var(--cyan); border: 1px solid rgba(87,230,255,.35); }
+  #diffCanvas { width: 100%; height: auto; margin-top: 8px; border-radius: 6px; border: 1px solid var(--line-soft); background: #000; }
+  .file-link { position: relative; overflow: hidden; display: inline-flex; }
+  .file-link input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
+
+  /* ---------- side panel forms ---------- */
+  .field-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .field { display: flex; flex-direction: column; gap: 3px; }
+  .field label { font-size: 11px; color: var(--faint); }
+  .field input, .num-input {
+    width: 100%; background: #0e1620; border: 1px solid var(--line); border-radius: 7px;
+    color: var(--text); font: 12.5px var(--mono); padding: 6px 8px; outline: none;
+  }
+  .field input:focus, .num-input:focus { border-color: #4d8fd1; box-shadow: 0 0 0 2px rgba(77,163,255,.18); }
+  .field input.invalid, .num-input.invalid { border-color: var(--bad); box-shadow: 0 0 0 2px rgba(255,93,108,.18); }
+  .rect-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .mural-info { font-size: 12px; color: var(--muted); margin: 8px 0 0; word-break: break-all; }
+  .mural-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .mural-actions .btn { text-align: center; }
+
+  .proj-card { border-left: 3px solid var(--a); }
+  .proj-card.card-b { border-left-color: var(--b); }
+  .proj-card.invalid { border-color: rgba(255,93,108,.55); }
+  .proj-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .proj-head .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .proj-head .dot.a { background: var(--a); box-shadow: 0 0 8px rgba(77,163,255,.7); }
+  .proj-head .dot.b { background: var(--b); box-shadow: 0 0 8px rgba(255,157,60,.7); }
+  .proj-head .pname { font-weight: 700; font-size: 13.5px; }
+  .proj-head .pid-tag { font-family: var(--mono); font-size: 11px; color: var(--faint); margin-left: auto; }
+  .res-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; margin-bottom: 10px; }
+  .corner-row { display: grid; grid-template-columns: 64px 1fr 1fr; gap: 6px; align-items: center; margin-bottom: 5px; }
+  .corner-row .clabel { font-size: 11.5px; color: var(--muted); font-family: var(--mono); }
+  .corner-row .clabel small { display: block; color: var(--faint); font-family: inherit; font-size: 10px; }
+  .corner-row input { padding: 5px 7px; font-size: 12px; }
+  .proj-errors { margin: 8px 0 0; padding: 0; list-style: none; }
+  .proj-errors li { font-size: 12px; color: #ff9aa4; padding: 3px 0 3px 18px; position: relative; }
+  .proj-errors li::before { content: "⚠"; position: absolute; left: 0; color: var(--bad); }
+  .proj-ok { font-size: 12px; color: var(--ok); margin-top: 8px; }
+
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat { background: #0e1620; border: 1px solid var(--line-soft); border-radius: 8px; padding: 8px 10px; }
+  .stat .k { font-size: 11px; color: var(--faint); }
+  .stat .v { font-size: 15px; font-weight: 700; font-family: var(--mono); margin-top: 2px; }
+  .stat .v.good { color: var(--ok); } .stat .v.warn { color: var(--warn); } .stat .v.bad { color: var(--bad); }
+  .warn-line { font-size: 12px; color: var(--warn); margin-top: 8px; }
+  .note { font-size: 12px; color: var(--muted); }
+  .note code { font-family: var(--mono); background: #0e1620; border: 1px solid var(--line-soft); border-radius: 4px; padding: 1px 5px; font-size: 11.5px; color: #cfe3f5; }
+  .help ol { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 12.5px; }
+  .help li { margin-bottom: 5px; }
+  .help .formula { font-family: var(--mono); font-size: 11.5px; color: #bfe9ff; background: #0e1620; border: 1px solid var(--line-soft);
+    border-radius: 8px; padding: 8px 10px; margin: 8px 0; white-space: pre-wrap; }
+  footer.foot { text-align: center; color: var(--faint); font-size: 12px; padding: 4px 20px 26px; }
+  .toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px);
+    background: #101a26; border: 1px solid #3d5a78; color: var(--text); padding: 10px 18px;
+    border-radius: 10px; font-size: 13px; box-shadow: 0 12px 40px rgba(0,0,0,.5);
+    opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 50; max-width: 80vw;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <h1>双机投影融合工作台</h1>
+  <span class="sub">平面墙 · 毫米坐标 · 拖角标定 · 重叠带亮度交接 · 离线出图</span>
+  <span class="status-pill" id="statusPill"><span class="status-dot"></span><span id="statusText">就绪：内置棋盘+灰条样例已载入</span></span>
+</header>
+
+<main class="layout">
+  <!-- ================= 左：舞台 ================= -->
+  <section>
+    <div class="card stage-card">
+      <div class="toolbar">
+        <div class="seg" id="modeSeg" role="tablist" aria-label="墙面预览模式">
+          <button type="button" data-mode="composite" class="active">双机合成</button>
+          <button type="button" data-mode="A">单机 A</button>
+          <button type="button" data-mode="B">单机 B</button>
+        </div>
+        <div class="tool-group">
+          <label class="chk"><input type="checkbox" id="tgGrid" checked>毫米网格</label>
+          <label class="chk"><input type="checkbox" id="tgOverlap" checked>重叠带</label>
+          <label class="chk"><input type="checkbox" id="tgScan" checked>剖面线</label>
+          <label class="chk"><input type="checkbox" id="tgMarks" checked>未覆盖标记</label>
+        </div>
+        <div class="tool-group" style="margin-left:auto">
+          <button class="btn small" id="fitBtn" type="button">适应视图</button>
+          <button class="btn small zoom-btn" id="zoomOutBtn" type="button" title="缩小">−</button>
+          <button class="btn small zoom-btn" id="zoomInBtn" type="button" title="放大">+</button>
+        </div>
+      </div>
+
+      <div class="stage-wrap" id="stageWrap">
+        <canvas id="wallCanvas" aria-label="墙面预览：可拖动投影机四角"></canvas>
+        <div class="valid-banner" id="validBanner" role="alert"></div>
+        <div class="canvas-hint">拖动彩色角点修改标定 · 滚轮缩放 · 空白处拖动平移 · 拖动黄色剖面线</div>
+      </div>
+
+      <div class="card profile-card" style="margin-bottom:0">
+        <div class="profile-head">
+          <span class="title">亮度剖面</span>
+          <label class="scan-control">
+            剖面 Y
+            <input type="range" id="scanY" min="0" max="2400" step="1" value="1200" aria-label="剖面线 Y 坐标（毫米）">
+            <output id="scanYVal">1200 mm</output>
+          </label>
+          <span class="legend"><i class="lg-dual"></i>双机合成</span>
+          <span class="legend"><i class="lg-ref"></i>原壁画</span>
+          <span class="zone-legend">
+            <span><i style="background:rgba(77,163,255,.5)"></i>A 单机</span>
+            <span><i style="background:rgba(87,230,255,.5)"></i>重叠</span>
+            <span><i style="background:rgba(255,157,60,.5)"></i>B 单机</span>
+            <span><i style="background:rgba(255,93,108,.5)"></i>未覆盖</span>
+          </span>
+        </div>
+        <canvas id="profileCanvas" aria-label="沿剖面线的亮度曲线"></canvas>
+        <div id="profileStats">剖面统计：计算中…</div>
+      </div>
+    </div>
+
+    <div class="bottom-row">
+      <figure class="thumb-card">
+        <div class="thumb-canvas-wrap"><canvas id="thumbA" aria-label="投影机 A 导出 PNG 预览"></canvas></div>
+        <figcaption><span class="thumb-dot a"></span><b id="thumbACap">A · 1920×1080</b> · 导出 PNG（RGBA，Alpha=交接权重）
+          <label class="chk" style="display:inline-flex;margin-left:6px"><input type="checkbox" id="thumbAlpha">显示 α 权重灰度</label>
+        </figcaption>
+      </figure>
+      <figure class="thumb-card">
+        <div class="thumb-canvas-wrap"><canvas id="thumbB" aria-label="投影机 B 导出 PNG 预览"></canvas></div>
+        <figcaption><span class="thumb-dot b"></span><b id="thumbBCap">B · 1280×720</b> · 导出 PNG（RGBA，Alpha=交接权重）
+          <label class="chk" style="display:inline-flex;margin-left:6px"><input type="checkbox" id="thumbAlpha2">显示 α 权重灰度</label>
+        </figcaption>
+      </figure>
+
+      <div class="verify-box">
+        <h3>导出图回读一致性复验（要求 5）</h3>
+        <div class="verify-actions">
+          <button class="btn primary small" id="rereadLastBtn" type="button">回读最近一次导出</button>
+          <span class="file-link btn small">选择导出的两张 PNG
+            <input type="file" id="rereadFiles" accept="image/png,image/*" multiple>
+          </span>
+        </div>
+        <div class="verify-result" id="verifyResult">
+          <div class="vrow"><span class="vchip info">说明</span><span>导出两张 PNG 后点“回读最近一次导出”，工具会把 PNG 按同一标定重新 warp 合成，与内存链路逐项比对。</span></div>
+        </div>
+        <canvas id="diffCanvas" width="320" height="160" hidden></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 右：参数面板 ================= -->
+  <aside>
+    <section class="card">
+      <h2>① 壁画与墙面坐标 <span class="tag">单位 mm</span></h2>
+      <div class="btn-row" style="margin-top:0">
+        <span class="file-link btn primary">载入壁画 PNG
+          <input type="file" id="muralFile" accept="image/png,image/*">
+        </span>
+        <button class="btn" id="downloadSampleBtn" type="button">下载样例 PNG</button>
+        <button class="btn ghost" id="resetSampleBtn" type="button">重置为内置样例</button>
+      </div>
+      <p class="mural-info" id="muralInfo">内置样例：棋盘（左）+ 十级灰条（右）+ 红色对齐探针 · 2400×1200 px</p>
+
+      <h3>壁画在墙面上的矩形范围（图像四角 ↔ 此矩形）</h3>
+      <div class="rect-grid">
+        <div class="field"><label>原点 X</label><input type="number" id="rectX" step="1" value="0"></div>
+        <div class="field"><label>原点 Y</label><input type="number" id="rectY" step="1" value="0"></div>
+        <div class="field"><label>宽 W</label><input type="number" id="rectW" step="1" value="4800" min="1"></div>
+        <div class="field"><label>高 H</label><input type="number" id="rectH" step="1" value="2400" min="1"></div>
+      </div>
+      <label class="chk" style="margin-top:8px"><input type="checkbox" id="lockAspect" checked>锁定宽高比（按 PNG 像素比例，避免拉伸）</label>
+
+      <h3>内置测试图（离线生成，无需素材）</h3>
+      <div class="mural-actions">
+        <button class="btn small" id="sampleBtn" type="button">棋盘 + 灰条样例</button>
+        <button class="btn small" id="rampBtn" type="button">24 级灰梯图</button>
+        <button class="btn small" id="flatBtn" type="button">纯灰 128 图</button>
+        <button class="btn small" id="flatWhiteBtn" type="button">纯白图</button>
+      </div>
+    </section>
+
+    <section class="card proj-card" id="cardA">
+      <div class="proj-head">
+        <span class="dot a"></span><span class="pname">投影机 A</span>
+        <span class="pid-tag">ID: A</span>
+      </div>
+      <div class="res-row">
+        <div class="field"><label>输出宽 px</label><input type="number" id="A-w" min="16" max="8192" step="1" value="1920"></div>
+        <div class="field"><label>输出高 px</label><input type="number" id="A-h" min="16" max="8192" step="1" value="1080"></div>
+        <button class="btn small ghost" id="A-reset" type="button" title="恢复样例 A 参数">样例</button>
+      </div>
+      <div id="cornersA"></div>
+      <ul class="proj-errors" id="errA"></ul>
+      <div class="proj-ok" id="okA"></div>
+    </section>
+
+    <section class="card proj-card card-b" id="cardB">
+      <div class="proj-head">
+        <span class="dot b"></span><span class="pname">投影机 B</span>
+        <span class="pid-tag">ID: B</span>
+      </div>
+      <div class="res-row">
+        <div class="field"><label>输出宽 px</label><input type="number" id="B-w" min="16" max="8192" step="1" value="1280"></div>
+        <div class="field"><label>输出高 px</label><input type="number" id="B-h" min="16" max="8192" step="1" value="720"></div>
+        <button class="btn small ghost" id="B-reset" type="button" title="恢复样例 B 参数">样例</button>
+      </div>
+      <div id="cornersB"></div>
+      <ul class="proj-errors" id="errB"></ul>
+      <div class="proj-ok" id="okB"></div>
+    </section>
+
+    <section class="card">
+      <h2>校验与覆盖统计</h2>
+      <div id="validationSummary"></div>
+      <div class="stat-grid" id="statsBox" style="margin-top:10px"></div>
+    </section>
+
+    <section class="card">
+      <h2>导出与标定文件</h2>
+      <p class="note">导出的两张 PNG 为<b style="color:var(--text)">各自输出分辨率</b>的 RGBA：RGB 是经单应变换的壁画原色，Alpha 是该机重叠交接权重（单机区 α=255）。标定 JSON 内嵌壁画，可随时重新打开完整恢复。</p>
+      <div class="btn-row">
+        <button class="btn primary" id="exportA" type="button">导出 A PNG</button>
+        <button class="btn accent-b" id="exportB" type="button">导出 B PNG</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="exportAll" type="button">一键导出 2×PNG + 标定</button>
+        <button class="btn ghost" id="exportCalib" type="button">导出标定 JSON</button>
+        <span class="file-link btn ghost">导入标定 JSON
+          <input type="file" id="calibFile" accept=".json,application/json">
+        </span>
+      </div>
+      <label class="chk" style="margin-top:8px"><input type="checkbox" id="exportPremul">额外导出“预乘 RGB 版”PNG（供不支持 Alpha 的播放器）</label>
+      <p class="note" id="importNote" style="margin-top:8px"></p>
+    </section>
+
+    <section class="card help">
+      <h2>操作与原理</h2>
+      <ol>
+        <li>载入壁画 PNG（或直接用内置样例），确认壁画墙面矩形的毫米尺寸与坐标原点。</li>
+        <li>按现场测量填写/拖动两台投影机输出画面的 <b>左上→右上→右下→左下</b> 四个墙角落点；四角可为任意不同大小的凸四边形，斜投由单应变换处理。</li>
+        <li>切换“双机合成 / 单机 A / 单机 B”，观察红色探针线跨过重叠带是否连续；用亮度剖面与灰条/灰梯检查重叠内、边缘、单机区亮度是否一致、有无亮一截。</li>
+        <li>无效修改（自交、面积过小、角点过近）会指出具体机器并保留上一次可用结果。</li>
+        <li>导出两张原生分辨率 PNG 与标定 JSON；用复验面板或把 PNG 拷到别处，配合 JSON 重开即可复现同一合成。</li>
+      </ol>
+      <div class="formula">重叠带权重（墙面点 x，d_p = 到 p 四边形边界的内侧距离）：
+w_A = d_A / (d_A + d_B)，  w_B = d_B / (d_A + d_B)   →  w_A + w_B = 1
+单机覆盖区：w_p = 1（原图亮度不变）
+墙面合成：out = Σ C_p·α_p / Σ α_p（归一化加权，消除栅格重采样漂移）
+几何链路：投影图像素 ⇄ 墙面 mm（单应 H，四角对应）⇄ 壁画像素（矩形映射）</div>
+      <p class="note">本工具为纯静态页面，无外部网络请求与依赖；将 <code>projection/</code> 目录拷走，双击 <code>index.html</code> 即可离线使用（推荐 Chrome/Edge/Safari 新版）。</p>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot">Projection Blend Studio · 离线双机投影标定 / 边缘融合预览 / 出图 · 核心数学层附带 Node 单元测试</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="lib/core.js"></script>
+<script src="lib/app.js"></script>
+</body>
+</html>

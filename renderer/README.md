@@ -28,7 +28,3 @@ Open `http://localhost:4173/demo/` to inspect the static scene. The server runs 
 ## Evidence
 
 The unit tests use a recording Canvas 2D context to verify the renderer's command contract. They do not substitute for browser rendering; use the demo to inspect the actual output.
-
-## 双机展墙融合（edge blend）
-
-同一仓库内另有一个独立的离线工具：平面墙、两台投影机、毫米墙面坐标的融合预览与出图。说明与用法见 [README-edgeblend.md](./README-edgeblend.md)，浏览器入口为 `demo/edgeblend/`，代码在 `src/edgeblend/`。原 Canvas 场景基线不受影响。

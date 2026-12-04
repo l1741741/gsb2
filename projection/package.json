@@ -1,0 +1,19 @@
+{
+  "name": "projection-blend-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "双机投影墙面融合：离线预览、角点标定、重叠带亮度交接、PNG/标定导出与回读复验",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test test/core.test.js",
+    "serve": "python3 -m http.server 4200",
+    "render-preview": "node scripts/render-preview.cjs",
+    "smoke": "node test/browser-smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.0"
+  }
+}

@@ -1,12 +1,10 @@
 {
   "name": "gsb2-canvas-scene-renderer",
-  "version": "1.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "demo": "python3 -m http.server 4173",
-    "sample": "node scripts/preview-to-png.mjs artifacts-preview",
-    "check-demo": "node scripts/check-demo.mjs"
+    "demo": "python3 -m http.server 4173"
   }
 }
