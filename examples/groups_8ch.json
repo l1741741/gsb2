@@ -1,0 +1,17 @@
+{
+  "limit_db": -6.0,
+  "oversample": 8,
+  "half_width": 16,
+  "lookahead_ms": 5.0,
+  "release_ms": 100.0,
+  "guard_db": 0.2,
+  "merge_gap_ms": 10.0,
+  "channel_names": ["front-L", "front-R", "rear-L", "rear-R", "center", "sub", "side-L", "side-R"],
+  "groups": [
+    {"name": "front", "channels": [0, 1]},
+    {"name": "rear", "channels": [2, 3]},
+    {"name": "center", "channels": [4]},
+    {"name": "sub", "channels": [5]},
+    {"name": "sides", "channels": [6, 7]}
+  ]
+}
