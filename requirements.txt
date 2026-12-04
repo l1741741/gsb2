@@ -1,0 +1,5 @@
+# duckmix 只依赖 Python 标准库（wave / array / math / csv / json / argparse /
+# unittest 等），要求 Python 3.9+，无需安装任何第三方包。
+#
+# 运行测试也不需要 pytest:
+#   python3 -m unittest discover -s tests -v

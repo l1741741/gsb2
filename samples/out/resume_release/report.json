@@ -1,0 +1,157 @@
+{
+  "tool": "duckmix",
+  "version": "0.1.0",
+  "name": "resume_release",
+  "created_utc": "2026-12-04T16:28:39Z",
+  "coordinate_system": "输出文件时间轴，单位秒，0=底声 WAV 起点；采样率与底声一致。对白第 j 样本位于输出第 j+dialogue_offset_samples 样本。",
+  "inputs": {
+    "dialogue": {
+      "path": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/dialogue_resume.wav",
+      "sr": 44100,
+      "nchannels": 1,
+      "frames": 220500,
+      "duration_sec": 5.0
+    },
+    "ambient": {
+      "path": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/ambient.wav",
+      "sr": 44100,
+      "nchannels": 2,
+      "frames": 286650,
+      "duration_sec": 6.5
+    }
+  },
+  "output": {
+    "sr": 44100,
+    "nchannels": 2,
+    "frames": 286650,
+    "duration_sec": 6.5
+  },
+  "options": {
+    "dialogue_offset_sec": 0.0,
+    "dialogue_offset_samples": 0,
+    "enter_db": -24.0,
+    "exit_db": -36.0,
+    "enter_confirm_sec": 0.08,
+    "hold_sec": 0.3,
+    "analysis_block_ms": 10.0,
+    "duck_db": -12.0,
+    "duck_gain": 0.251188643150958,
+    "duck_time_sec": 0.15,
+    "release_time_sec": 0.8,
+    "mode": "both",
+    "protect_input_sec": [],
+    "protect_merged_sec": []
+  },
+  "trigger_intervals": [
+    {
+      "index": 0,
+      "start_sec": 0.87,
+      "end_sec": 2.29,
+      "duration_sec": 1.42,
+      "start_sample": 38367,
+      "end_sample": 100989,
+      "speech_onset_sec": 0.8,
+      "speech_onset_sample": 35280
+    },
+    {
+      "index": 1,
+      "start_sec": 2.83,
+      "end_sec": 4.89,
+      "duration_sec": 2.06,
+      "start_sample": 124803,
+      "end_sample": 215649,
+      "speech_onset_sec": 2.76,
+      "speech_onset_sample": 121716
+    }
+  ],
+  "gain_events": [
+    {
+      "index": 0,
+      "kind": "hold-normal",
+      "start_sec": 0.0,
+      "end_sec": 0.87,
+      "start_gain": 1.0,
+      "end_gain": 1.0,
+      "duration_sec": 0.87
+    },
+    {
+      "index": 1,
+      "kind": "duck-ramp",
+      "start_sec": 0.87,
+      "end_sec": 1.02,
+      "start_gain": 1.0,
+      "end_gain": 0.251188643150958,
+      "duration_sec": 0.15
+    },
+    {
+      "index": 2,
+      "kind": "hold-duck",
+      "start_sec": 1.02,
+      "end_sec": 2.29,
+      "start_gain": 0.251188643150958,
+      "end_gain": 0.251188643150958,
+      "duration_sec": 1.27
+    },
+    {
+      "index": 3,
+      "kind": "release-ramp",
+      "start_sec": 2.29,
+      "end_sec": 2.83,
+      "start_gain": 0.251188643150958,
+      "end_gain": 0.7566363090240613,
+      "duration_sec": 0.54
+    },
+    {
+      "index": 4,
+      "kind": "duck-ramp",
+      "start_sec": 2.83,
+      "end_sec": 2.9312698412698412,
+      "start_gain": 0.7566363090240613,
+      "end_gain": 0.251188643150958,
+      "duration_sec": 0.10126984126984127
+    },
+    {
+      "index": 5,
+      "kind": "hold-duck",
+      "start_sec": 2.9312698412698412,
+      "end_sec": 4.89,
+      "start_gain": 0.251188643150958,
+      "end_gain": 0.251188643150958,
+      "duration_sec": 1.9587301587301587
+    },
+    {
+      "index": 6,
+      "kind": "release-ramp",
+      "start_sec": 4.89,
+      "end_sec": 5.69,
+      "start_gain": 0.251188643150958,
+      "end_gain": 1.0,
+      "duration_sec": 0.8
+    },
+    {
+      "index": 7,
+      "kind": "hold-normal",
+      "start_sec": 5.69,
+      "end_sec": 6.5,
+      "start_gain": 1.0,
+      "end_gain": 1.0,
+      "duration_sec": 0.81
+    }
+  ],
+  "clipping": {
+    "output": "mix",
+    "affected_channel_samples": 0,
+    "affected_frames": 0,
+    "mix_peak_linear": 0.5961456822835609,
+    "handling": "超过 [-1,1] 的混音样本在写 16-bit PCM 前饱和到 ±32767/±32768，不做整数回绕"
+  },
+  "outputs": {
+    "ambient": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/resume_release/resume_release_ambient.wav",
+    "mix": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/resume_release/resume_release_mix.wav",
+    "review": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/resume_release/review.html",
+    "report_json": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/resume_release/report.json",
+    "triggers_csv": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/resume_release/triggers.csv",
+    "gain_csv": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/resume_release/gain_events.csv",
+    "summary_txt": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/resume_release/summary.txt"
+  }
+}

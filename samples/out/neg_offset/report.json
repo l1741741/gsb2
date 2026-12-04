@@ -1,0 +1,120 @@
+{
+  "tool": "duckmix",
+  "version": "0.1.0",
+  "name": "neg_offset",
+  "created_utc": "2026-12-04T16:28:38Z",
+  "coordinate_system": "输出文件时间轴，单位秒，0=底声 WAV 起点；采样率与底声一致。对白第 j 样本位于输出第 j+dialogue_offset_samples 样本。",
+  "inputs": {
+    "dialogue": {
+      "path": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/dialogue_neg.wav",
+      "sr": 44100,
+      "nchannels": 1,
+      "frames": 110250,
+      "duration_sec": 2.5
+    },
+    "ambient": {
+      "path": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/ambient.wav",
+      "sr": 44100,
+      "nchannels": 2,
+      "frames": 286650,
+      "duration_sec": 6.5
+    }
+  },
+  "output": {
+    "sr": 44100,
+    "nchannels": 2,
+    "frames": 286650,
+    "duration_sec": 6.5
+  },
+  "options": {
+    "dialogue_offset_sec": -0.9,
+    "dialogue_offset_samples": -39690,
+    "enter_db": -24.0,
+    "exit_db": -36.0,
+    "enter_confirm_sec": 0.1,
+    "hold_sec": 0.4,
+    "analysis_block_ms": 10.0,
+    "duck_db": -12.0,
+    "duck_gain": 0.251188643150958,
+    "duck_time_sec": 0.2,
+    "release_time_sec": 0.5,
+    "mode": "both",
+    "protect_input_sec": [],
+    "protect_merged_sec": []
+  },
+  "trigger_intervals": [
+    {
+      "index": 0,
+      "start_sec": 0.1,
+      "end_sec": 1.79,
+      "duration_sec": 1.69,
+      "start_sample": 4410,
+      "end_sample": 78939,
+      "speech_onset_sec": 0.01,
+      "speech_onset_sample": 441
+    }
+  ],
+  "gain_events": [
+    {
+      "index": 0,
+      "kind": "hold-normal",
+      "start_sec": 0.0,
+      "end_sec": 0.1,
+      "start_gain": 1.0,
+      "end_gain": 1.0,
+      "duration_sec": 0.1
+    },
+    {
+      "index": 1,
+      "kind": "duck-ramp",
+      "start_sec": 0.1,
+      "end_sec": 0.3,
+      "start_gain": 1.0,
+      "end_gain": 0.251188643150958,
+      "duration_sec": 0.2
+    },
+    {
+      "index": 2,
+      "kind": "hold-duck",
+      "start_sec": 0.3,
+      "end_sec": 1.79,
+      "start_gain": 0.251188643150958,
+      "end_gain": 0.251188643150958,
+      "duration_sec": 1.49
+    },
+    {
+      "index": 3,
+      "kind": "release-ramp",
+      "start_sec": 1.79,
+      "end_sec": 2.29,
+      "start_gain": 0.251188643150958,
+      "end_gain": 1.0,
+      "duration_sec": 0.5
+    },
+    {
+      "index": 4,
+      "kind": "hold-normal",
+      "start_sec": 2.29,
+      "end_sec": 6.5,
+      "start_gain": 1.0,
+      "end_gain": 1.0,
+      "duration_sec": 4.21
+    }
+  ],
+  "clipping": {
+    "output": "mix",
+    "affected_channel_samples": 0,
+    "affected_frames": 0,
+    "mix_peak_linear": 0.58551025390625,
+    "handling": "超过 [-1,1] 的混音样本在写 16-bit PCM 前饱和到 ±32767/±32768，不做整数回绕"
+  },
+  "outputs": {
+    "ambient": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/neg_offset/neg_offset_ambient.wav",
+    "mix": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/neg_offset/neg_offset_mix.wav",
+    "review": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/neg_offset/review.html",
+    "report_json": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/neg_offset/report.json",
+    "triggers_csv": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/neg_offset/triggers.csv",
+    "gain_csv": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/neg_offset/gain_events.csv",
+    "summary_txt": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/neg_offset/summary.txt"
+  }
+}

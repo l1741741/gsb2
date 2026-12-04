@@ -1,0 +1,236 @@
+{
+  "tool": "duckmix",
+  "version": "0.1.0",
+  "name": "protected_cross",
+  "created_utc": "2026-12-04T16:28:39Z",
+  "coordinate_system": "输出文件时间轴，单位秒，0=底声 WAV 起点；采样率与底声一致。对白第 j 样本位于输出第 j+dialogue_offset_samples 样本。",
+  "inputs": {
+    "dialogue": {
+      "path": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/dialogue_cross.wav",
+      "sr": 44100,
+      "nchannels": 1,
+      "frames": 264600,
+      "duration_sec": 6.0
+    },
+    "ambient": {
+      "path": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/ambient.wav",
+      "sr": 44100,
+      "nchannels": 2,
+      "frames": 286650,
+      "duration_sec": 6.5
+    }
+  },
+  "output": {
+    "sr": 44100,
+    "nchannels": 2,
+    "frames": 286650,
+    "duration_sec": 6.5
+  },
+  "options": {
+    "dialogue_offset_sec": 0.0,
+    "dialogue_offset_samples": 0,
+    "enter_db": -24.0,
+    "exit_db": -36.0,
+    "enter_confirm_sec": 0.1,
+    "hold_sec": 0.4,
+    "analysis_block_ms": 10.0,
+    "duck_db": -12.0,
+    "duck_gain": 0.251188643150958,
+    "duck_time_sec": 0.2,
+    "release_time_sec": 0.5,
+    "mode": "both",
+    "protect_input_sec": [
+      [
+        2.95,
+        3.4
+      ],
+      [
+        3.35,
+        3.9
+      ],
+      [
+        4.65,
+        4.85
+      ],
+      [
+        4.85,
+        5.15
+      ]
+    ],
+    "protect_merged_sec": [
+      [
+        2.95,
+        3.9
+      ],
+      [
+        4.65,
+        5.15
+      ]
+    ]
+  },
+  "trigger_intervals": [
+    {
+      "index": 0,
+      "start_sec": 0.9,
+      "end_sec": 5.79,
+      "duration_sec": 4.89,
+      "start_sample": 39690,
+      "end_sample": 255339,
+      "speech_onset_sec": 0.81,
+      "speech_onset_sample": 35721
+    }
+  ],
+  "gain_events": [
+    {
+      "index": 0,
+      "kind": "hold-normal",
+      "start_sec": 0.0,
+      "end_sec": 0.9,
+      "start_gain": 1.0,
+      "end_gain": 1.0,
+      "duration_sec": 0.9
+    },
+    {
+      "index": 1,
+      "kind": "duck-ramp",
+      "start_sec": 0.9,
+      "end_sec": 1.1,
+      "start_gain": 1.0,
+      "end_gain": 0.251188643150958,
+      "duration_sec": 0.2
+    },
+    {
+      "index": 2,
+      "kind": "hold-duck",
+      "start_sec": 1.1,
+      "end_sec": 2.4499546485260772,
+      "start_gain": 0.251188643150958,
+      "end_gain": 0.251188643150958,
+      "duration_sec": 1.3499546485260772
+    },
+    {
+      "index": 3,
+      "kind": "release-ramp",
+      "start_sec": 2.4499546485260772,
+      "end_sec": 2.9499546485260772,
+      "start_gain": 0.251188643150958,
+      "end_gain": 1.0,
+      "duration_sec": 0.5
+    },
+    {
+      "index": 4,
+      "kind": "hold-normal",
+      "start_sec": 2.9499546485260772,
+      "end_sec": 2.95,
+      "start_gain": 1.0,
+      "end_gain": 1.0,
+      "duration_sec": 4.5351473922902495e-05
+    },
+    {
+      "index": 5,
+      "kind": "protected",
+      "start_sec": 2.95,
+      "end_sec": 3.9,
+      "start_gain": 1.0,
+      "end_gain": 1.0,
+      "duration_sec": 0.95
+    },
+    {
+      "index": 6,
+      "kind": "duck-ramp",
+      "start_sec": 3.9,
+      "end_sec": 4.1,
+      "start_gain": 1.0,
+      "end_gain": 0.251188643150958,
+      "duration_sec": 0.2
+    },
+    {
+      "index": 7,
+      "kind": "hold-duck",
+      "start_sec": 4.1,
+      "end_sec": 4.149954648526077,
+      "start_gain": 0.251188643150958,
+      "end_gain": 0.251188643150958,
+      "duration_sec": 0.049954648526077096
+    },
+    {
+      "index": 8,
+      "kind": "release-ramp",
+      "start_sec": 4.149954648526077,
+      "end_sec": 4.649954648526077,
+      "start_gain": 0.251188643150958,
+      "end_gain": 1.0,
+      "duration_sec": 0.5
+    },
+    {
+      "index": 9,
+      "kind": "hold-normal",
+      "start_sec": 4.649954648526077,
+      "end_sec": 4.65,
+      "start_gain": 1.0,
+      "end_gain": 1.0,
+      "duration_sec": 4.5351473922902495e-05
+    },
+    {
+      "index": 10,
+      "kind": "protected",
+      "start_sec": 4.65,
+      "end_sec": 5.15,
+      "start_gain": 1.0,
+      "end_gain": 1.0,
+      "duration_sec": 0.5
+    },
+    {
+      "index": 11,
+      "kind": "duck-ramp",
+      "start_sec": 5.15,
+      "end_sec": 5.35,
+      "start_gain": 1.0,
+      "end_gain": 0.251188643150958,
+      "duration_sec": 0.2
+    },
+    {
+      "index": 12,
+      "kind": "hold-duck",
+      "start_sec": 5.35,
+      "end_sec": 5.79,
+      "start_gain": 0.251188643150958,
+      "end_gain": 0.251188643150958,
+      "duration_sec": 0.44
+    },
+    {
+      "index": 13,
+      "kind": "release-ramp",
+      "start_sec": 5.79,
+      "end_sec": 6.29,
+      "start_gain": 0.251188643150958,
+      "end_gain": 1.0,
+      "duration_sec": 0.5
+    },
+    {
+      "index": 14,
+      "kind": "hold-normal",
+      "start_sec": 6.29,
+      "end_sec": 6.5,
+      "start_gain": 1.0,
+      "end_gain": 1.0,
+      "duration_sec": 0.21
+    }
+  ],
+  "clipping": {
+    "output": "mix",
+    "affected_channel_samples": 0,
+    "affected_frames": 0,
+    "mix_peak_linear": 0.986602783203125,
+    "handling": "超过 [-1,1] 的混音样本在写 16-bit PCM 前饱和到 ±32767/±32768，不做整数回绕"
+  },
+  "outputs": {
+    "ambient": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/protected_cross/protected_cross_ambient.wav",
+    "mix": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/protected_cross/protected_cross_mix.wav",
+    "review": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/protected_cross/review.html",
+    "report_json": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/protected_cross/report.json",
+    "triggers_csv": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/protected_cross/triggers.csv",
+    "gain_csv": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/protected_cross/gain_events.csv",
+    "summary_txt": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/protected_cross/summary.txt"
+  }
+}

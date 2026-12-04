@@ -1,0 +1,212 @@
+{
+  "neg_offset": {
+    "ok": true,
+    "checks": [
+      {
+        "label": "输出长度以底声为准 (6.50s)",
+        "ok": true,
+        "detail": "duration=6.5000"
+      },
+      {
+        "label": "产物文件齐全 (wav/report/csv/html)",
+        "ok": true,
+        "detail": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/neg_offset"
+      },
+      {
+        "label": "负偏移样本数 = -0.9s",
+        "ok": true,
+        "detail": "-39690"
+      },
+      {
+        "label": "头部标记音被裁掉：只剩 1 个触发区间（主语段从输出 0s 开始）",
+        "ok": true,
+        "detail": "triggers=[(0.1, 1.79)]"
+      },
+      {
+        "label": "首个触发落在主语段映射位置附近 (0.05–0.50s)",
+        "ok": true,
+        "detail": "start=0.100"
+      },
+      {
+        "label": "触发结束在主语段+保持之后 (1.5–2.4s)",
+        "ok": true,
+        "detail": "end=1.790"
+      },
+      {
+        "label": "偏移映射方向正确 (输出0 -> 对白0.90s)",
+        "ok": true,
+        "detail": "j(0)=39690"
+      },
+      {
+        "label": "头部标记区间全部落在输出坐标 <0",
+        "ok": true,
+        "detail": "marker [0,0.25s] -> output [-0.90,-0.65s]"
+      }
+    ],
+    "review": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/neg_offset/review.html"
+  },
+  "short_pause": {
+    "ok": true,
+    "checks": [
+      {
+        "label": "输出长度以底声为准 (6.50s)",
+        "ok": true,
+        "detail": "duration=6.5000"
+      },
+      {
+        "label": "产物文件齐全 (wav/report/csv/html)",
+        "ok": true,
+        "detail": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/short_pause"
+      },
+      {
+        "label": "0.12s 短停顿未拆分段：恰有 1 个触发区间",
+        "ok": true,
+        "detail": "triggers=[(0.69, 3.79)]"
+      },
+      {
+        "label": "触发覆盖整段（起点 ~0.7s）",
+        "ok": true,
+        "detail": "start=0.690"
+      },
+      {
+        "label": "语段结束+保持后才解除（end > 3.7s）",
+        "ok": true,
+        "detail": "end=3.790"
+      },
+      {
+        "label": "停顿期间底声保持压低 (g <= 0.30)",
+        "ok": true,
+        "detail": "1.84s:g=0.2512 1.88s:g=0.2512 1.91s:g=0.2512"
+      },
+      {
+        "label": "停顿窗口内增益无回升（最大 g <= D+0.02）",
+        "ok": true,
+        "detail": "max=0.2512"
+      }
+    ],
+    "review": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/short_pause/review.html"
+  },
+  "resume_release": {
+    "ok": true,
+    "checks": [
+      {
+        "label": "输出长度以底声为准 (6.50s)",
+        "ok": true,
+        "detail": "duration=6.5000"
+      },
+      {
+        "label": "产物文件齐全 (wav/report/csv/html)",
+        "ok": true,
+        "detail": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/resume_release"
+      },
+      {
+        "label": "间隔超过保持时长：出现 2 个触发区间",
+        "ok": true,
+        "detail": "triggers=[(0.87, 2.29), (2.83, 4.89)]"
+      },
+      {
+        "label": "所有增益段接点连续、样本边界对齐",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "label": "单样本增益跳变不超过过渡斜率（无突变接点）",
+        "ok": true,
+        "detail": "max_jump=1.132e-04, limit=1.132e-04"
+      },
+      {
+        "label": "存在「回升途中被重新压低」的反向接点，且下降段从实际音量起步",
+        "ok": true,
+        "detail": "up->end g=0.7566; down->start g=0.7566 at t=2.830s"
+      },
+      {
+        "label": "反向接点两侧增益严格相等（无跳变）",
+        "ok": true,
+        "detail": "0.7566363090240613 vs 0.7566363090240613"
+      },
+      {
+        "label": "第二段说话后增益重新压到目标 (t=3.6s g ≈ D)",
+        "ok": true,
+        "detail": "g(3.6)=0.2512"
+      },
+      {
+        "label": "report.json 增益事件链同样连续",
+        "ok": true,
+        "detail": "8 events"
+      }
+    ],
+    "review": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/resume_release/review.html"
+  },
+  "protected_cross": {
+    "ok": true,
+    "checks": [
+      {
+        "label": "输出长度以底声为准 (6.50s)",
+        "ok": true,
+        "detail": "duration=6.5000"
+      },
+      {
+        "label": "产物文件齐全 (wav/report/csv/html)",
+        "ok": true,
+        "detail": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/protected_cross"
+      },
+      {
+        "label": "重叠+相邻区间合并为 [[2.95,3.90],[4.65,5.15]]",
+        "ok": true,
+        "detail": "[[2.95, 3.9], [4.65, 5.15]]"
+      },
+      {
+        "label": "免压低区间内部增益恒为 1（提示音原样）",
+        "ok": true,
+        "detail": "3.2:1.000000 3.5:1.000000 3.8:1.000000 4.8:1.000000 5.0:1.000000"
+      },
+      {
+        "label": "导出的 protected 增益段与标注区间两端精确对齐",
+        "ok": true,
+        "detail": "[[2.95, 3.9], [4.65, 5.15]]"
+      },
+      {
+        "label": "免压低结束瞬间 g=1，随后按压低过渡平滑下降到 D",
+        "ok": true,
+        "detail": "g(3.90)=1.000000, g(4.10)=0.2512"
+      },
+      {
+        "label": "ambient-only 导出在免压低区间与输入底声逐样本一致",
+        "ok": true,
+        "detail": "max_diff=0.000e+00"
+      }
+    ],
+    "review": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/protected_cross/review.html"
+  },
+  "clip": {
+    "ok": true,
+    "checks": [
+      {
+        "label": "输出长度以底声为准 (6.50s)",
+        "ok": true,
+        "detail": "duration=6.5000"
+      },
+      {
+        "label": "产物文件齐全 (wav/report/csv/html)",
+        "ok": true,
+        "detail": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/clip"
+      },
+      {
+        "label": "摘要给出超限采样数量 (>0)",
+        "ok": true,
+        "detail": "samples=7966 frames=4595 peak=1.139"
+      },
+      {
+        "label": "输出为合法 int16 且出现饱和轨（无整数回绕）",
+        "ok": true,
+        "detail": "n=573300, +32767=3534, -32768=4450, min=-32768, max=32767"
+      },
+      {
+        "label": "双向超限都饱和到轨（+32767 / -32768），未发生回绕",
+        "ok": true,
+        "detail": "pos=3534, neg=4450, clipped=7966"
+      }
+    ],
+    "review": "/Users/lichao/works/gsb2/tasks/47570/repo/samples/out/clip/review.html"
+  }
+}

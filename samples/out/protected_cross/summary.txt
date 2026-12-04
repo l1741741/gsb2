@@ -1,0 +1,16 @@
+duckmix v0.1.0 混音摘要
+  输出时长      : 6.500 s (286650 样本 @ 44100 Hz)
+  对白偏移      : +0.000 s (+0 样本；正值延后进入，负值裁掉头部)
+  阈值/确认/保持: 进入 -24.0 dB / 退出 -36.0 dB / 确认 0.1s / 短停顿保持 0.4s
+  压低          : -12.0 dB (增益 0.2512)，下降过渡 0.2s，回升过渡 0.5s
+  触发对白区间  : 1 段
+  免压低区间    : 2 段（合并后）
+      - [2.950, 3.900] s
+      - [4.650, 5.150] s
+  混音超限      : 0 个采样（无需饱和）
+  产物 mix         : /Users/lichao/works/gsb2/tasks/47570/repo/samples/out/protected_cross/protected_cross_mix.wav
+  产物 ambient     : /Users/lichao/works/gsb2/tasks/47570/repo/samples/out/protected_cross/protected_cross_ambient.wav
+  产物 review      : /Users/lichao/works/gsb2/tasks/47570/repo/samples/out/protected_cross/review.html
+  产物 report_json : /Users/lichao/works/gsb2/tasks/47570/repo/samples/out/protected_cross/report.json
+  产物 triggers_csv: /Users/lichao/works/gsb2/tasks/47570/repo/samples/out/protected_cross/triggers.csv
+  产物 gain_csv    : /Users/lichao/works/gsb2/tasks/47570/repo/samples/out/protected_cross/gain_events.csv
