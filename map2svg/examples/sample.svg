@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="20" viewBox="0 0 32 20">
+<!-- map2svg 导出：1 单位 = 1 像素；每个区域一条 path，data-* 属性可追回输入位置 -->
+<g id="regions" fill-rule="evenodd" stroke="none">
+<g id="color-4caf50" data-name="草地" fill="#4caf50">
+<path id="r0" d="M3,5L3,3L5,3L5,5ZM5,5L7,5L7,7L5,7ZM13,2L13,0L0,0L0,15L15,15L15,10L14,10L13,10L10,10L10,2Z" data-region-id="0" data-color="#4caf50" data-name="草地" data-pixel-area="173" data-bbox="0,0,15,15" data-centroid="6.309,8.113"/>
+<path id="r2" d="M22,3L28,3L28,9L22,9ZM14,0L14,2L18,2L18,10L16,10L16,15L32,15L32,0Z" data-region-id="2" data-color="#4caf50" data-name="草地" data-pixel-area="192" data-bbox="14,0,32,15" data-centroid="24.208,7.771"/>
+<path id="r9" d="M24,7L26,7L26,5L24,5Z" data-region-id="9" data-color="#4caf50" data-name="草地" data-pixel-area="4" data-bbox="24,5,26,7" data-centroid="25,6"/>
+<path id="r11" d="M29,17L31,17L31,19L30,19L30,18L29,18ZM32,16L0,16L0,20L32,20Z" data-region-id="11" data-color="#4caf50" data-name="草地" data-pixel-area="125" data-bbox="0,16,32,20" data-centroid="15.66,18.004"/>
+</g>
+<g id="color-2196f3" data-name="水域" fill="#2196f3">
+<path id="r1" d="M13,0L13,2L13,10L14,10L14,2L14,0Z" data-region-id="1" data-color="#2196f3" data-name="水域" data-pixel-area="10" data-bbox="13,0,14,10" data-centroid="13.5,5"/>
+<path id="r6" d="M22,9L28,9L28,3L22,3ZM23,4L27,4L27,8L23,8Z" data-region-id="6" data-color="#2196f3" data-name="水域" data-pixel-area="20" data-bbox="22,3,28,9" data-centroid="25,6"/>
+<path id="r10" d="M15,15L0,15L0,16L32,16L32,15L16,15Z" data-region-id="10" data-color="#2196f3" data-name="水域" data-pixel-area="32" data-bbox="0,15,32,16" data-centroid="16,15.5"/>
+</g>
+<g id="color-1b5e20" data-name="森林" fill="#1b5e20">
+<path id="r3" d="M13,2L10,2L10,10L13,10Z" data-region-id="3" data-color="#1b5e20" data-name="森林" data-pixel-area="24" data-bbox="10,2,13,10" data-centroid="11.5,6"/>
+<path id="r4" d="M16,15L16,10L18,10L18,2L14,2L14,10L15,10L15,15Z" data-region-id="4" data-color="#1b5e20" data-name="森林" data-pixel-area="37" data-bbox="14,2,18,15" data-centroid="15.932,6.878"/>
+<path id="r7" d="M23,8L27,8L27,4L23,4ZM24,5L26,5L26,7L24,7Z" data-region-id="7" data-color="#1b5e20" data-name="森林" data-pixel-area="12" data-bbox="23,4,27,8" data-centroid="25,6"/>
+</g>
+<g id="color-e53935" data-name="城区" fill="#e53935">
+<path id="r5" d="M5,5L5,3L3,3L3,5Z" data-region-id="5" data-color="#e53935" data-name="城区" data-pixel-area="4" data-bbox="3,3,5,5" data-centroid="4,4"/>
+<path id="r8" d="M5,7L7,7L7,5L5,5Z" data-region-id="8" data-color="#e53935" data-name="城区" data-pixel-area="4" data-bbox="5,5,7,7" data-centroid="6,6"/>
+</g>
+</g>
+</svg>

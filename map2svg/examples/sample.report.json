@@ -1,0 +1,566 @@
+{
+  "input": {
+    "path": "examples/sample.png",
+    "width": 32,
+    "height": 20
+  },
+  "epsilon": 0.0,
+  "legend": {
+    "#4caf50": "草地",
+    "#2196f3": "水域",
+    "#1b5e20": "森林",
+    "#e53935": "城区"
+  },
+  "regions": [
+    {
+      "id": 0,
+      "color": "#4caf50",
+      "name": "草地",
+      "pixel_area": 173,
+      "bbox": [
+        0,
+        0,
+        15,
+        15
+      ],
+      "centroid": [
+        6.309,
+        8.113
+      ],
+      "holes": 2,
+      "adjacent": [
+        {
+          "region": 1,
+          "color": "#2196f3",
+          "name": "水域",
+          "shared_border": 3
+        },
+        {
+          "region": 3,
+          "color": "#1b5e20",
+          "name": "森林",
+          "shared_border": 14
+        },
+        {
+          "region": 4,
+          "color": "#1b5e20",
+          "name": "森林",
+          "shared_border": 6
+        },
+        {
+          "region": 5,
+          "color": "#e53935",
+          "name": "城区",
+          "shared_border": 8
+        },
+        {
+          "region": 8,
+          "color": "#e53935",
+          "name": "城区",
+          "shared_border": 8
+        },
+        {
+          "region": 10,
+          "color": "#2196f3",
+          "name": "水域",
+          "shared_border": 15
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "color": "#2196f3",
+      "name": "水域",
+      "pixel_area": 10,
+      "bbox": [
+        13,
+        0,
+        14,
+        10
+      ],
+      "centroid": [
+        13.5,
+        5.0
+      ],
+      "holes": 0,
+      "adjacent": [
+        {
+          "region": 0,
+          "color": "#4caf50",
+          "name": "草地",
+          "shared_border": 3
+        },
+        {
+          "region": 2,
+          "color": "#4caf50",
+          "name": "草地",
+          "shared_border": 2
+        },
+        {
+          "region": 3,
+          "color": "#1b5e20",
+          "name": "森林",
+          "shared_border": 8
+        },
+        {
+          "region": 4,
+          "color": "#1b5e20",
+          "name": "森林",
+          "shared_border": 8
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "color": "#4caf50",
+      "name": "草地",
+      "pixel_area": 192,
+      "bbox": [
+        14,
+        0,
+        32,
+        15
+      ],
+      "centroid": [
+        24.208,
+        7.771
+      ],
+      "holes": 1,
+      "adjacent": [
+        {
+          "region": 1,
+          "color": "#2196f3",
+          "name": "水域",
+          "shared_border": 2
+        },
+        {
+          "region": 4,
+          "color": "#1b5e20",
+          "name": "森林",
+          "shared_border": 19
+        },
+        {
+          "region": 6,
+          "color": "#2196f3",
+          "name": "水域",
+          "shared_border": 24
+        },
+        {
+          "region": 10,
+          "color": "#2196f3",
+          "name": "水域",
+          "shared_border": 16
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "color": "#1b5e20",
+      "name": "森林",
+      "pixel_area": 24,
+      "bbox": [
+        10,
+        2,
+        13,
+        10
+      ],
+      "centroid": [
+        11.5,
+        6.0
+      ],
+      "holes": 0,
+      "adjacent": [
+        {
+          "region": 0,
+          "color": "#4caf50",
+          "name": "草地",
+          "shared_border": 14
+        },
+        {
+          "region": 1,
+          "color": "#2196f3",
+          "name": "水域",
+          "shared_border": 8
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "color": "#1b5e20",
+      "name": "森林",
+      "pixel_area": 37,
+      "bbox": [
+        14,
+        2,
+        18,
+        15
+      ],
+      "centroid": [
+        15.932,
+        6.878
+      ],
+      "holes": 0,
+      "adjacent": [
+        {
+          "region": 0,
+          "color": "#4caf50",
+          "name": "草地",
+          "shared_border": 6
+        },
+        {
+          "region": 1,
+          "color": "#2196f3",
+          "name": "水域",
+          "shared_border": 8
+        },
+        {
+          "region": 2,
+          "color": "#4caf50",
+          "name": "草地",
+          "shared_border": 19
+        },
+        {
+          "region": 10,
+          "color": "#2196f3",
+          "name": "水域",
+          "shared_border": 1
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "color": "#e53935",
+      "name": "城区",
+      "pixel_area": 4,
+      "bbox": [
+        3,
+        3,
+        5,
+        5
+      ],
+      "centroid": [
+        4.0,
+        4.0
+      ],
+      "holes": 0,
+      "adjacent": [
+        {
+          "region": 0,
+          "color": "#4caf50",
+          "name": "草地",
+          "shared_border": 8
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "color": "#2196f3",
+      "name": "水域",
+      "pixel_area": 20,
+      "bbox": [
+        22,
+        3,
+        28,
+        9
+      ],
+      "centroid": [
+        25.0,
+        6.0
+      ],
+      "holes": 1,
+      "adjacent": [
+        {
+          "region": 2,
+          "color": "#4caf50",
+          "name": "草地",
+          "shared_border": 24
+        },
+        {
+          "region": 7,
+          "color": "#1b5e20",
+          "name": "森林",
+          "shared_border": 16
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "color": "#1b5e20",
+      "name": "森林",
+      "pixel_area": 12,
+      "bbox": [
+        23,
+        4,
+        27,
+        8
+      ],
+      "centroid": [
+        25.0,
+        6.0
+      ],
+      "holes": 1,
+      "adjacent": [
+        {
+          "region": 6,
+          "color": "#2196f3",
+          "name": "水域",
+          "shared_border": 16
+        },
+        {
+          "region": 9,
+          "color": "#4caf50",
+          "name": "草地",
+          "shared_border": 8
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "color": "#e53935",
+      "name": "城区",
+      "pixel_area": 4,
+      "bbox": [
+        5,
+        5,
+        7,
+        7
+      ],
+      "centroid": [
+        6.0,
+        6.0
+      ],
+      "holes": 0,
+      "adjacent": [
+        {
+          "region": 0,
+          "color": "#4caf50",
+          "name": "草地",
+          "shared_border": 8
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "color": "#4caf50",
+      "name": "草地",
+      "pixel_area": 4,
+      "bbox": [
+        24,
+        5,
+        26,
+        7
+      ],
+      "centroid": [
+        25.0,
+        6.0
+      ],
+      "holes": 0,
+      "adjacent": [
+        {
+          "region": 7,
+          "color": "#1b5e20",
+          "name": "森林",
+          "shared_border": 8
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "color": "#2196f3",
+      "name": "水域",
+      "pixel_area": 32,
+      "bbox": [
+        0,
+        15,
+        32,
+        16
+      ],
+      "centroid": [
+        16.0,
+        15.5
+      ],
+      "holes": 0,
+      "adjacent": [
+        {
+          "region": 0,
+          "color": "#4caf50",
+          "name": "草地",
+          "shared_border": 15
+        },
+        {
+          "region": 2,
+          "color": "#4caf50",
+          "name": "草地",
+          "shared_border": 16
+        },
+        {
+          "region": 4,
+          "color": "#1b5e20",
+          "name": "森林",
+          "shared_border": 1
+        },
+        {
+          "region": 11,
+          "color": "#4caf50",
+          "name": "草地",
+          "shared_border": 32
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "color": "#4caf50",
+      "name": "草地",
+      "pixel_area": 125,
+      "bbox": [
+        0,
+        16,
+        32,
+        20
+      ],
+      "centroid": [
+        15.66,
+        18.004
+      ],
+      "holes": 1,
+      "adjacent": [
+        {
+          "region": 10,
+          "color": "#2196f3",
+          "name": "水域",
+          "shared_border": 32
+        }
+      ]
+    }
+  ],
+  "unknown_colors": [
+    {
+      "color": "#ff00ff",
+      "count": 3,
+      "pixels": [
+        [
+          29,
+          17
+        ],
+        [
+          30,
+          17
+        ],
+        [
+          30,
+          18
+        ]
+      ],
+      "truncated": false
+    }
+  ],
+  "warnings": [],
+  "validation": {
+    "pixel_exact": true,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "overlap_pixels": [],
+    "overlap_count": 0,
+    "adjacency_preserved": true,
+    "adjacency_added": [],
+    "adjacency_lost": [],
+    "per_region": [
+      {
+        "region": 0,
+        "pixel_area": 173,
+        "reconstructed_area": 173,
+        "vector_area": 173.0,
+        "area_delta": 0.0,
+        "pixels_lost": 0
+      },
+      {
+        "region": 1,
+        "pixel_area": 10,
+        "reconstructed_area": 10,
+        "vector_area": 10.0,
+        "area_delta": 0.0,
+        "pixels_lost": 0
+      },
+      {
+        "region": 2,
+        "pixel_area": 192,
+        "reconstructed_area": 192,
+        "vector_area": 192.0,
+        "area_delta": 0.0,
+        "pixels_lost": 0
+      },
+      {
+        "region": 3,
+        "pixel_area": 24,
+        "reconstructed_area": 24,
+        "vector_area": 24.0,
+        "area_delta": 0.0,
+        "pixels_lost": 0
+      },
+      {
+        "region": 4,
+        "pixel_area": 37,
+        "reconstructed_area": 37,
+        "vector_area": 37.0,
+        "area_delta": 0.0,
+        "pixels_lost": 0
+      },
+      {
+        "region": 5,
+        "pixel_area": 4,
+        "reconstructed_area": 4,
+        "vector_area": 4.0,
+        "area_delta": 0.0,
+        "pixels_lost": 0
+      },
+      {
+        "region": 6,
+        "pixel_area": 20,
+        "reconstructed_area": 20,
+        "vector_area": 20.0,
+        "area_delta": 0.0,
+        "pixels_lost": 0
+      },
+      {
+        "region": 7,
+        "pixel_area": 12,
+        "reconstructed_area": 12,
+        "vector_area": 12.0,
+        "area_delta": 0.0,
+        "pixels_lost": 0
+      },
+      {
+        "region": 8,
+        "pixel_area": 4,
+        "reconstructed_area": 4,
+        "vector_area": 4.0,
+        "area_delta": 0.0,
+        "pixels_lost": 0
+      },
+      {
+        "region": 9,
+        "pixel_area": 4,
+        "reconstructed_area": 4,
+        "vector_area": 4.0,
+        "area_delta": 0.0,
+        "pixels_lost": 0
+      },
+      {
+        "region": 10,
+        "pixel_area": 32,
+        "reconstructed_area": 32,
+        "vector_area": 32.0,
+        "area_delta": 0.0,
+        "pixels_lost": 0
+      },
+      {
+        "region": 11,
+        "pixel_area": 125,
+        "reconstructed_area": 125,
+        "vector_area": 125.0,
+        "area_delta": 0.0,
+        "pixels_lost": 0
+      }
+    ]
+  }
+}
