@@ -28,6 +28,7 @@ __pycache__/
 venv/
 dist/
 build/
+*.egg-info/
 target/
 bin/
 *.exe
@@ -42,3 +43,6 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- filmcorrect 示例脚本生成的数据集与产物（由 examples/make_demo.py 重建） ----
+examples/demo/

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "filmcorrect"
+version = "0.1.0"
+description = "灯箱翻拍黑白底片的离线不均匀校正工具（暗场扣除 + 亮场平场 + 稳健多帧合成）"
+readme = "filmcorrect/README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+demo = ["Pillow>=10.0"]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+filmcorrect = "filmcorrect.cli:main"
+
+[tool.setuptools]
+packages = ["filmcorrect"]

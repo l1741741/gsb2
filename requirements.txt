@@ -1,0 +1,4 @@
+numpy>=1.24
+# 可选：仅 examples/make_demo.py 生成对比拼图时需要；
+# 工具本体（filmcorrect 包）只依赖 numpy，PNG 编解码为标准库实现。
+Pillow>=10.0
