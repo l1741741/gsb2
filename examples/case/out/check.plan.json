@@ -1,0 +1,308 @@
+{
+  "tool": "replaymerge",
+  "schema_version": 1,
+  "manifest": "/Users/lichao/works/gsb2/tasks/47932/repo/examples/case/manifest.json",
+  "options": {
+    "fps": "30",
+    "fps_decimal": "30.000000",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "gap_mode": "black",
+    "canvas_width": 1280,
+    "canvas_height": 720,
+    "audio_codec": "aac",
+    "video_codec": "libx264",
+    "crf": "20",
+    "preset": "veryfast"
+  },
+  "time_origin": {
+    "collection_origin_mapped_to_output_zero_seconds": "0.000000",
+    "meaning": "所有视频帧与音频样点共用此时间原点; 输出 t=0 对应采集轴该时刻"
+  },
+  "total": {
+    "duration_seconds": "12.000000",
+    "video_frames": 360,
+    "audio_samples": 576000,
+    "video_stream_duration_seconds": "12.000000000",
+    "audio_stream_duration_seconds": "12.000000000"
+  },
+  "segments": [
+    {
+      "index": 0,
+      "id": "A",
+      "label": "来源 A: 红色画面 + 523.25Hz 短音",
+      "source_file": "sources/source_a.mp4",
+      "resolved_path": "/Users/lichao/works/gsb2/tasks/47932/repo/examples/case/sources/source_a.mp4",
+      "media": {
+        "path": "/Users/lichao/works/gsb2/tasks/47932/repo/examples/case/sources/source_a.mp4",
+        "exists": true,
+        "openable": true,
+        "error": null,
+        "duration_seconds": "5",
+        "format": "mov,mp4,m4a,3gp,3g2,mj2",
+        "video": {
+          "codec": "h264",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30",
+          "avg_frame_rate": "30",
+          "nb_frames": 150,
+          "duration_seconds": "5"
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate": 48000,
+          "channels": 2,
+          "channel_layout": "stereo",
+          "duration_seconds": "5"
+        }
+      },
+      "collection_origin_seconds": "0.000000",
+      "requested_range_file_seconds": [
+        "0.000000",
+        "4.000000"
+      ],
+      "requested_collection_interval": [
+        "0.000000",
+        "4.000000"
+      ],
+      "status": "used",
+      "errors": [],
+      "actual_source_range_seconds": [
+        "0.000000",
+        "4.000000"
+      ],
+      "actual_collection_interval": [
+        "0.000000",
+        "4.000000"
+      ],
+      "output_item_seq": 0
+    },
+    {
+      "index": 1,
+      "id": "B",
+      "label": "来源 B: 蓝色画面 + 659.25Hz 短音 (与 A 重叠 3..4s)",
+      "source_file": "sources/source_b.mp4",
+      "resolved_path": "/Users/lichao/works/gsb2/tasks/47932/repo/examples/case/sources/source_b.mp4",
+      "media": {
+        "path": "/Users/lichao/works/gsb2/tasks/47932/repo/examples/case/sources/source_b.mp4",
+        "exists": true,
+        "openable": true,
+        "error": null,
+        "duration_seconds": "5",
+        "format": "mov,mp4,m4a,3gp,3g2,mj2",
+        "video": {
+          "codec": "h264",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30",
+          "avg_frame_rate": "30",
+          "nb_frames": 150,
+          "duration_seconds": "5"
+        },
+        "audio": {
+          "codec": "aac",
+          "sample_rate": 48000,
+          "channels": 2,
+          "channel_layout": "stereo",
+          "duration_seconds": "5"
+        }
+      },
+      "collection_origin_seconds": "3.000000",
+      "requested_range_file_seconds": [
+        "0.000000",
+        "4.000000"
+      ],
+      "requested_collection_interval": [
+        "3.000000",
+        "7.000000"
+      ],
+      "status": "used",
+      "errors": [],
+      "actual_source_range_seconds": [
+        "1.000000",
+        "4.000000"
+      ],
+      "actual_collection_interval": [
+        "4.000000",
+        "7.000000"
+      ],
+      "output_item_seq": 1,
+      "overlap": {
+        "lost_prefix_collection_interval": [
+          "3.000000",
+          "4.000000"
+        ],
+        "kept_by": "A",
+        "rule": "重叠部分由采集起点更早的有效段保留, 本段从剩余区间接上"
+      }
+    },
+    {
+      "index": 2,
+      "id": "C",
+      "label": "来源 C: 绿色画面 + 无音轨 (静音填充)",
+      "source_file": "sources/source_c.mp4",
+      "resolved_path": "/Users/lichao/works/gsb2/tasks/47932/repo/examples/case/sources/source_c.mp4",
+      "media": {
+        "path": "/Users/lichao/works/gsb2/tasks/47932/repo/examples/case/sources/source_c.mp4",
+        "exists": true,
+        "openable": true,
+        "error": null,
+        "duration_seconds": "4",
+        "format": "mov,mp4,m4a,3gp,3g2,mj2",
+        "video": {
+          "codec": "h264",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "30",
+          "avg_frame_rate": "30",
+          "nb_frames": 120,
+          "duration_seconds": "4"
+        },
+        "audio": null
+      },
+      "collection_origin_seconds": "8.500000",
+      "requested_range_file_seconds": [
+        "0.000000",
+        "3.500000"
+      ],
+      "requested_collection_interval": [
+        "8.500000",
+        "12.000000"
+      ],
+      "status": "used",
+      "errors": [],
+      "actual_source_range_seconds": [
+        "0.000000",
+        "3.500000"
+      ],
+      "actual_collection_interval": [
+        "8.500000",
+        "12.000000"
+      ],
+      "output_item_seq": 3
+    }
+  ],
+  "timeline": [
+    {
+      "seq": 0,
+      "type": "source",
+      "target_interval_output_seconds": [
+        "0.000000",
+        "4.000000"
+      ],
+      "target_clock": [
+        "0:00.000",
+        "0:04.000"
+      ],
+      "duration_seconds": "4.000000",
+      "video_frames": 120,
+      "audio_samples": 192000,
+      "segment_id": "A",
+      "source_file": "sources/source_a.mp4",
+      "actual_source_range_seconds": [
+        "0.000000",
+        "4.000000"
+      ],
+      "collection_interval": [
+        "0.000000",
+        "4.000000"
+      ],
+      "audio": "source"
+    },
+    {
+      "seq": 1,
+      "type": "source",
+      "target_interval_output_seconds": [
+        "4.000000",
+        "7.000000"
+      ],
+      "target_clock": [
+        "0:04.000",
+        "0:07.000"
+      ],
+      "duration_seconds": "3.000000",
+      "video_frames": 90,
+      "audio_samples": 144000,
+      "segment_id": "B",
+      "source_file": "sources/source_b.mp4",
+      "actual_source_range_seconds": [
+        "1.000000",
+        "4.000000"
+      ],
+      "collection_interval": [
+        "4.000000",
+        "7.000000"
+      ],
+      "audio": "source"
+    },
+    {
+      "seq": 2,
+      "type": "gap",
+      "target_interval_output_seconds": [
+        "7.000000",
+        "8.500000"
+      ],
+      "target_clock": [
+        "0:07.000",
+        "0:08.500"
+      ],
+      "duration_seconds": "1.500000",
+      "video_frames": 45,
+      "audio_samples": 72000,
+      "gap_strategy": "black",
+      "collection_interval": [
+        "7.000000",
+        "8.500000"
+      ],
+      "audio": "silence"
+    },
+    {
+      "seq": 3,
+      "type": "source",
+      "target_interval_output_seconds": [
+        "8.500000",
+        "12.000000"
+      ],
+      "target_clock": [
+        "0:08.500",
+        "0:12.000"
+      ],
+      "duration_seconds": "3.500000",
+      "video_frames": 105,
+      "audio_samples": 168000,
+      "segment_id": "C",
+      "source_file": "sources/source_c.mp4",
+      "actual_source_range_seconds": [
+        "0.000000",
+        "3.500000"
+      ],
+      "collection_interval": [
+        "8.500000",
+        "12.000000"
+      ],
+      "audio": "silence_filled_no_audio_track"
+    }
+  ],
+  "fill_strategies": {
+    "gap_mode": "black",
+    "black_gap_count": 1,
+    "black_gap_duration_seconds": "1.500000",
+    "hold_gap_count": 0,
+    "hold_gap_duration_seconds": "0.000000",
+    "no_audio_segments_silence_filled": [
+      "C"
+    ],
+    "silence_audio_item_count": 2
+  },
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "无音轨真实段将以静音填充等长音频: C"
+    ]
+  }
+}

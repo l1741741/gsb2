@@ -1,0 +1,42 @@
+{
+  "tool": "replaymerge-demo-case",
+  "description": "三来源对照案例: A 红/523Hz, B 蓝/659Hz 与 A 重叠 1s, C 绿/无音轨; B 与 C 之间有 1.5s(45 帧) 缺口。",
+  "options": {
+    "fps": 30,
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "gap_mode": "black"
+  },
+  "segments": [
+    {
+      "id": "A",
+      "label": "来源 A: 红色画面 + 523.25Hz 短音",
+      "file": "sources/source_a.mp4",
+      "origin": "0ms",
+      "range": {
+        "in": "0ms",
+        "out": "4s"
+      }
+    },
+    {
+      "id": "B",
+      "label": "来源 B: 蓝色画面 + 659.25Hz 短音 (与 A 重叠 3..4s)",
+      "file": "sources/source_b.mp4",
+      "origin": "3000ms",
+      "range": {
+        "in": "0",
+        "out": "4"
+      }
+    },
+    {
+      "id": "C",
+      "label": "来源 C: 绿色画面 + 无音轨 (静音填充)",
+      "file": "sources/source_c.mp4",
+      "origin": "17/2",
+      "range": {
+        "in": "0",
+        "out": "7/2"
+      }
+    }
+  ]
+}
