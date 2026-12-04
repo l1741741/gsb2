@@ -1,0 +1,70 @@
+{
+  "format": "proof-acrylic-scene",
+  "version": 1,
+  "name": "场景三 · 相距 0.14 但不相交的两层（正交镜头）",
+  "background": { "kind": "checker", "rgbA": [250, 251, 252], "rgbB": [214, 220, 228], "cellPx": 24 },
+  "camera": {
+    "mode": "ortho",
+    "orthoHeight": 2.25,
+    "target": [0, 0.72, 0],
+    "yawDeg": 26,
+    "pitchDeg": 6,
+    "distance": 3.2,
+    "near": 0.01,
+    "far": 100
+  },
+  "materials": [
+    { "id": "amber-acrylic", "name": "琥珀亚克力（后层）", "rgb": [232, 150, 42], "alpha": 0.52, "side": "double" },
+    { "id": "cyan-acrylic", "name": "青蓝亚克力（前层）", "rgb": [38, 168, 198], "alpha": 0.52, "side": "double" },
+    { "id": "mat-floor", "name": "哑光地面", "rgb": [206, 211, 218], "alpha": 1.0, "side": "double" }
+  ],
+  "meshes": [
+    {
+      "id": "plate-near",
+      "name": "近距双层竖板（1.50 × 1.05）",
+      "positions": [
+        -0.75, -0.525, 0,
+         0.75, -0.525, 0,
+         0.75,  0.525, 0,
+        -0.75,  0.525, 0
+      ],
+      "indices": [0, 1, 2, 0, 2, 3]
+    },
+    {
+      "id": "floor-plane",
+      "name": "地面（8 × 8）",
+      "positions": [
+        -4, 0,  4,
+         4, 0,  4,
+         4, 0, -4,
+        -4, 0, -4
+      ],
+      "indices": [0, 1, 2, 0, 2, 3],
+      "material": "mat-floor"
+    }
+  ],
+  "instances": [
+    {
+      "id": "inst-amber-back",
+      "name": "琥珀层（z = -0.07）",
+      "mesh": "plate-near",
+      "position": [0, 0.72, -0.07],
+      "rotationDeg": [0, 0, 0],
+      "material": "amber-acrylic"
+    },
+    {
+      "id": "inst-cyan-front",
+      "name": "青蓝层（z = +0.07，与后层间距 0.14）",
+      "mesh": "plate-near",
+      "position": [0, 0.72, 0.07],
+      "rotationDeg": [0, 0, 0],
+      "material": "cyan-acrylic"
+    },
+    {
+      "id": "inst-floor",
+      "name": "地面",
+      "mesh": "floor-plane",
+      "position": [0, 0, 0]
+    }
+  ]
+}

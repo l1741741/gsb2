@@ -1,0 +1,275 @@
+{
+  "generatedAt": "2026-12-04T17:59:24.318Z",
+  "resolution": [
+    1280,
+    720
+  ],
+  "scenes": [
+    {
+      "id": "cross-plates",
+      "file": "cross-plates.json",
+      "triangles": 6,
+      "instances": 3,
+      "camera": {
+        "mode": "perspective",
+        "target": [
+          0,
+          0.72,
+          0
+        ],
+        "yawDeg": 0,
+        "pitchDeg": 6,
+        "distance": 3.5,
+        "fovDeg": 40,
+        "orthoHeight": 2.4,
+        "near": 0.01,
+        "far": 100
+      },
+      "resolution": [
+        1280,
+        720
+      ],
+      "stats": {
+        "width": 1280,
+        "height": 720,
+        "pixelCount": 921600,
+        "triangleCount": 6,
+        "rawHitCount": 697753,
+        "maxTransparentLayers": 2,
+        "layerHistogram": [
+          747050,
+          58544,
+          116006
+        ],
+        "overCapPixels": 0,
+        "overCapMaxLayers": 0,
+        "renderMs": 657.69525,
+        "cancelled": false
+      },
+      "outputPng": "output/cross-plates-fixed.png"
+    },
+    {
+      "id": "near-layers",
+      "file": "near-layers.json",
+      "triangles": 6,
+      "instances": 3,
+      "camera": {
+        "mode": "ortho",
+        "target": [
+          0,
+          0.72,
+          0
+        ],
+        "yawDeg": 26,
+        "pitchDeg": 6,
+        "distance": 3.2,
+        "fovDeg": 42,
+        "orthoHeight": 2.25,
+        "near": 0.01,
+        "far": 100
+      },
+      "resolution": [
+        1280,
+        720
+      ],
+      "stats": {
+        "width": 1280,
+        "height": 720,
+        "pixelCount": 921600,
+        "triangleCount": 6,
+        "rawHitCount": 619542,
+        "maxTransparentLayers": 2,
+        "layerHistogram": [
+          768414,
+          17658,
+          135528
+        ],
+        "overCapPixels": 0,
+        "overCapMaxLayers": 0,
+        "renderMs": 653.0307079999998,
+        "cancelled": false
+      },
+      "outputPng": "output/near-layers-fixed.png"
+    },
+    {
+      "id": "opaque-occluder",
+      "file": "opaque-occluder.json",
+      "triangles": 30,
+      "instances": 5,
+      "camera": {
+        "mode": "perspective",
+        "target": [
+          0,
+          0.72,
+          0.05
+        ],
+        "yawDeg": 8,
+        "pitchDeg": 7,
+        "distance": 4,
+        "fovDeg": 42,
+        "orthoHeight": 2.4,
+        "near": 0.01,
+        "far": 100
+      },
+      "resolution": [
+        1280,
+        720
+      ],
+      "stats": {
+        "width": 1280,
+        "height": 720,
+        "pixelCount": 921600,
+        "triangleCount": 30,
+        "rawHitCount": 718312,
+        "maxTransparentLayers": 2,
+        "layerHistogram": [
+          784069,
+          101295,
+          36236
+        ],
+        "overCapPixels": 0,
+        "overCapMaxLayers": 0,
+        "renderMs": 1126.6080419999998,
+        "cancelled": false
+      },
+      "outputPng": "output/opaque-occluder-fixed.png"
+    }
+  ],
+  "checks": [
+    {
+      "name": "[cross-plates] 打乱实例顺序后画面逐字节一致",
+      "ok": true,
+      "detail": "3686400 字节全部相同"
+    },
+    {
+      "name": "[cross-plates] 实例顺序完全反转后画面逐字节一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[cross-plates] cap=1 与 cap=8 的合成像素完全相同（绝不静默丢层）",
+      "ok": true,
+      "detail": "cap=1 时超限像素 116006，最多 2 层"
+    },
+    {
+      "name": "[cross-plates] cap=1 能统计出超限像素",
+      "ok": true,
+      "detail": "overCap=116006, maxLayers=2"
+    },
+    {
+      "name": "[cross-plates] BVH 收集的命中与暴力求交一致（5 个探针像素）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[cross] 交线两侧都存在“红片最近”与“蓝片最近”的像素",
+      "ok": true,
+      "detail": "红近=339, 蓝近=337, 两片同屏=452"
+    },
+    {
+      "name": "[cross] 中心行在交线投影附近发生红/蓝近层次序翻转",
+      "ok": true,
+      "detail": "翻转位置=639"
+    },
+    {
+      "name": "[cross] 交线左右最近片身份相反",
+      "ok": true,
+      "detail": "左=红 右=蓝"
+    },
+    {
+      "name": "[cross] 交线两侧最终像素颜色不同（顺序影响混色）",
+      "ok": true,
+      "detail": "左 RGBA=182,99,132,255 右 RGBA=121,117,187,255"
+    },
+    {
+      "name": "[near-layers] 打乱实例顺序后画面逐字节一致",
+      "ok": true,
+      "detail": "3686400 字节全部相同"
+    },
+    {
+      "name": "[near-layers] 实例顺序完全反转后画面逐字节一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[near-layers] cap=1 与 cap=8 的合成像素完全相同（绝不静默丢层）",
+      "ok": true,
+      "detail": "cap=1 时超限像素 135528，最多 2 层"
+    },
+    {
+      "name": "[near-layers] cap=1 能统计出超限像素",
+      "ok": true,
+      "detail": "overCap=135528, maxLayers=2"
+    },
+    {
+      "name": "[near-layers] BVH 收集的命中与暴力求交一致（5 个探针像素）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[near] 重叠区像素稳定合成两层（透明层数=2）",
+      "ok": true,
+      "detail": "双层像素=531"
+    },
+    {
+      "name": "[near] 视差边缘存在只命中单层的像素（两层确实分离、未相交）",
+      "ok": true,
+      "detail": "单层像素=63"
+    },
+    {
+      "name": "[near] 所有双层像素的近/远顺序一致（青前琥珀后，正交投影）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[near] 两层间距 0.14 大于默认合并容差 1e-4，未被错误合并",
+      "ok": true,
+      "detail": "maxTransparent=2"
+    },
+    {
+      "name": "[opaque-occluder] 打乱实例顺序后画面逐字节一致",
+      "ok": true,
+      "detail": "3686400 字节全部相同"
+    },
+    {
+      "name": "[opaque-occluder] 实例顺序完全反转后画面逐字节一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[opaque-occluder] cap=1 与 cap=8 的合成像素完全相同（绝不静默丢层）",
+      "ok": true,
+      "detail": "cap=1 时超限像素 36236，最多 2 层"
+    },
+    {
+      "name": "[opaque-occluder] cap=1 能统计出超限像素",
+      "ok": true,
+      "detail": "overCap=36236, maxLayers=2"
+    },
+    {
+      "name": "[opaque-occluder] BVH 收集的命中与暴力求交一致（5 个探针像素）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[occluder] 存在“不透明柜台在前、红板在后方”的像素且红板被截断（最终=柜台色）",
+      "ok": true,
+      "detail": "像素数=96, 最大色差=0"
+    },
+    {
+      "name": "[occluder] 存在“半透明蓝板压在不透明柜台”的像素且混色前底色确为柜台色",
+      "ok": true,
+      "detail": "像素数=60, 步骤不符=0"
+    },
+    {
+      "name": "[occluder] 红板未被遮挡区域直接参与合成",
+      "ok": true,
+      "detail": "像素数=122"
+    }
+  ],
+  "summary": {
+    "total": 26,
+    "passed": 26,
+    "failed": 0
+  }
+}

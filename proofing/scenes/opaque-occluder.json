@@ -1,0 +1,141 @@
+{
+  "format": "proof-acrylic-scene",
+  "version": 1,
+  "name": "场景二 · 不透明柜台截断后方红板，前方蓝板压住柜台",
+  "background": { "kind": "solid", "rgb": [236, 239, 243] },
+  "camera": {
+    "mode": "perspective",
+    "fovDeg": 42,
+    "target": [0.0, 0.72, 0.05],
+    "yawDeg": 8,
+    "pitchDeg": 7,
+    "distance": 4.0,
+    "near": 0.01,
+    "far": 100
+  },
+  "materials": [
+    { "id": "red-acrylic", "name": "红色亚克力（后方）", "rgb": [224, 52, 60], "alpha": 0.60, "side": "double" },
+    { "id": "blue-acrylic", "name": "蓝色亚克力（前方）", "rgb": [43, 108, 224], "alpha": 0.62, "side": "double" },
+    { "id": "counter-white", "name": "柜台哑光白", "rgb": [238, 239, 242], "alpha": 1.0, "side": "double" },
+    { "id": "counter-top", "name": "柜台台面深灰", "rgb": [122, 130, 142], "alpha": 1.0, "side": "double" },
+    { "id": "mat-floor", "name": "哑光地面", "rgb": [206, 211, 218], "alpha": 1.0, "side": "double" }
+  ],
+  "meshes": [
+    {
+      "id": "plate-large",
+      "name": "大竖板（1.90 × 1.15）",
+      "positions": [
+        -0.95, -0.575, 0,
+         0.95, -0.575, 0,
+         0.95,  0.575, 0,
+        -0.95,  0.575, 0
+      ],
+      "indices": [0, 1, 2, 0, 2, 3]
+    },
+    {
+      "id": "plate-mid",
+      "name": "中竖板（1.10 × 1.05）",
+      "positions": [
+        -0.55, -0.525, 0,
+         0.55, -0.525, 0,
+         0.55,  0.525, 0,
+        -0.55,  0.525, 0
+      ],
+      "indices": [0, 1, 2, 0, 2, 3]
+    },
+    {
+      "id": "box-counter",
+      "name": "柜台箱体（1.00 × 0.84 × 0.60）",
+      "positions": [
+        -0.50, -0.42, -0.30,
+         0.50, -0.42, -0.30,
+         0.50,  0.42, -0.30,
+        -0.50,  0.42, -0.30,
+        -0.50, -0.42,  0.30,
+         0.50, -0.42,  0.30,
+         0.50,  0.42,  0.30,
+        -0.50,  0.42,  0.30
+      ],
+      "indices": [
+        4, 5, 6, 4, 6, 7,
+        0, 2, 1, 0, 3, 2,
+        1, 2, 6, 1, 6, 5,
+        0, 4, 7, 0, 7, 3,
+        3, 2, 6, 3, 6, 7,
+        0, 1, 5, 0, 5, 4
+      ],
+      "material": "counter-white"
+    },
+    {
+      "id": "box-top",
+      "name": "柜台台面（1.06 × 0.06 × 0.66）",
+      "positions": [
+        -0.53, -0.03, -0.33,
+         0.53, -0.03, -0.33,
+         0.53,  0.03, -0.33,
+        -0.53,  0.03, -0.33,
+        -0.53, -0.03,  0.33,
+         0.53, -0.03,  0.33,
+         0.53,  0.03,  0.33,
+        -0.53,  0.03,  0.33
+      ],
+      "indices": [
+        4, 5, 6, 4, 6, 7,
+        0, 2, 1, 0, 3, 2,
+        1, 2, 6, 1, 6, 5,
+        0, 4, 7, 0, 7, 3,
+        3, 2, 6, 3, 6, 7,
+        0, 1, 5, 0, 5, 4
+      ],
+      "material": "counter-top"
+    },
+    {
+      "id": "floor-plane",
+      "name": "地面（8 × 8）",
+      "positions": [
+        -4, 0,  4,
+         4, 0,  4,
+         4, 0, -4,
+        -4, 0, -4
+      ],
+      "indices": [0, 1, 2, 0, 2, 3],
+      "material": "mat-floor"
+    }
+  ],
+  "instances": [
+    {
+      "id": "inst-red-back",
+      "name": "红板（柜台后方）",
+      "mesh": "plate-large",
+      "position": [0.0, 0.82, -0.55],
+      "rotationDeg": [0, 0, 0],
+      "material": "red-acrylic"
+    },
+    {
+      "id": "inst-counter",
+      "name": "白色柜台（不透明）",
+      "mesh": "box-counter",
+      "position": [0.28, 0.42, 0.05]
+    },
+    {
+      "id": "inst-counter-top",
+      "name": "深灰台面（不透明）",
+      "mesh": "box-top",
+      "position": [0.28, 0.87, 0.05]
+    },
+    {
+      "id": "inst-blue-front",
+      "name": "蓝板（柜台前方）",
+      "mesh": "plate-mid",
+      "position": [-0.38, 0.72, 0.85],
+      "rotationDeg": [0, -14, 0],
+      "material": "blue-acrylic"
+    },
+    {
+      "id": "inst-floor",
+      "name": "地面",
+      "mesh": "floor-plane",
+      "position": [0, 0, 0]
+    }
+  ]
+}

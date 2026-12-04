@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>亚克力相交校样页 · Acrylic Intersection Proof</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">◆</span>
+        <div>
+          <h1>亚克力相交校样页</h1>
+          <span class="brand-sub">逐像素实际深度合成 · 相交 / 遮挡 / 混色审计 · 离线 TypeScript</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btnOpen" class="btn" type="button">📂 打开场景文件…</button>
+        <input id="fileInput" type="file" accept=".json,application/json" hidden />
+        <button id="btnFixedPng" class="btn" type="button" title="用场景自带固定镜头渲染 1280×720 干净对照图并下载">🎯 导出固定镜头对照 PNG</button>
+        <button id="btnExportPng" class="btn btn-primary" type="button">🖼 导出当前画面 PNG</button>
+        <button id="btnExportJson" class="btn" type="button" disabled>🔍 导出像素检查 JSON</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- 左：场景 / 镜头 / 渲染设置 / 统计 -->
+      <aside class="panel panel-left">
+        <section class="card">
+          <h2>① 场景</h2>
+          <div class="scene-cards">
+            <button class="scene-card active" data-scene="cross-plates" type="button">
+              <b>交叉透明板</b><span>红 × 蓝相交，交线两侧次序翻转</span>
+            </button>
+            <button class="scene-card" data-scene="opaque-occluder" type="button">
+              <b>不透明遮挡</b><span>柜台截断红板，蓝板压在柜台上</span>
+            </button>
+            <button class="scene-card" data-scene="near-layers" type="button">
+              <b>近距双层</b><span>间距 0.14 不相交 · 正交镜头</span>
+            </button>
+          </div>
+          <div id="dropHint" class="drop-hint">也可把场景 <code>.json</code> 拖到窗口任意位置加载</div>
+          <div class="row">
+            <button id="btnReorder" class="btn btn-warn" type="button">🔀 打乱实例顺序（顺序无关验证）</button>
+          </div>
+          <div id="reorderStatus" class="status-line"></div>
+          <div id="sceneMeta" class="meta"></div>
+        </section>
+
+        <section class="card">
+          <h2>② 镜头与查看</h2>
+          <div class="segmented" id="camMode">
+            <button data-mode="perspective" class="seg active" type="button">透视</button>
+            <button data-mode="ortho" class="seg" type="button">正交</button>
+          </div>
+          <label class="slider-row" id="rowFov">
+            <span>垂直视场 <em id="fovVal">42°</em></span>
+            <input id="fovRange" type="range" min="20" max="80" step="1" value="42" />
+          </label>
+          <label class="slider-row" id="rowOrtho" hidden>
+            <span>正交可视高度 <em id="orthoVal">2.25</em></span>
+            <input id="orthoRange" type="range" min="0.8" max="6" step="0.05" value="2.25" />
+          </label>
+          <div class="row">
+            <button id="btnResetCamera" class="btn" type="button">↺ 重置为场景固定镜头</button>
+          </div>
+          <p class="help">左键拖动＝旋转镜头；右键 / Shift+拖动 / 中键＝平移；滚轮＝缩放。点击画面像素进行检查。</p>
+        </section>
+
+        <section class="card">
+          <h2>③ 渲染与层数预算</h2>
+          <label class="field">渲染分辨率（缓冲像素）
+            <select id="resSelect">
+              <option value="960,540">960 × 540</option>
+              <option value="1280,720" selected>1280 × 720</option>
+              <option value="1600,900">1600 × 900</option>
+              <option value="1920,1080">1920 × 1080</option>
+            </select>
+          </label>
+          <label class="field">背景
+            <select id="bgSelect">
+              <option value="scene" selected>场景定义</option>
+              <option value="light">浅灰</option>
+              <option value="white">纯白</option>
+              <option value="checker">屏幕棋盘</option>
+            </select>
+          </label>
+          <label class="slider-row">
+            <span>重合深度容差 <em id="epsVal">1e-4</em></span>
+            <input id="epsRange" type="range" min="0" max="60" step="1" value="30" />
+          </label>
+          <label class="check-row">
+            <input id="mergeCheck" type="checkbox" checked />
+            <span>合并同材质的重合 / 相接边重复命中</span>
+          </label>
+          <label class="slider-row">
+            <span>透明层工作上限 <em id="capVal">8 层</em></span>
+            <input id="capRange" type="range" min="1" max="32" step="1" value="8" />
+          </label>
+          <label class="field">超限 / 密度标记
+            <select id="overlaySelect">
+              <option value="none" selected>原图（不叠加标记）</option>
+              <option value="overcap">超限像素显眼标记</option>
+              <option value="heat">透明层数热力图</option>
+            </select>
+          </label>
+          <details class="rules">
+            <summary>校样规则（双面 / 相接面 / 上限）</summary>
+            <ul>
+              <li>每个像素对全部三角面做实际射线求交，命中按 <b>深度 t 排序</b> 后远→近 source-over 合成；结果只取决于几何，与实例在文件中的排列无关。</li>
+              <li>双面三角面对一条射线只产生 <b>一个</b> 命中（不按正反面重复计数），朝向仅记录在检查报告中。</li>
+              <li>同一网格相邻三角面在共享边处的同材质重复命中，按深度容差 <b>合并为一层</b>；不同材质在交线处同深则各自成层并标注 tie。</li>
+              <li>不透明层（α=1）会覆盖其后方所有更远层；半透明层压在不透明物上时，before 色就是不透明底色。</li>
+              <li>层数上限是<b>告警预算</b>：超过的像素打标记并统计，渲染始终合成全部层，绝不静默丢层。</li>
+            </ul>
+          </details>
+        </section>
+
+        <section class="card stats-card">
+          <h2>④ 统计</h2>
+          <div class="stats-grid">
+            <div><span>像素总数</span><b id="statPixels">–</b></div>
+            <div><span>三角面</span><b id="statTri">–</b></div>
+            <div><span>最大透明层数</span><b id="statMaxLayers">–</b></div>
+            <div><span>渲染耗时</span><b id="statMs">–</b></div>
+            <div class="stat-wide"><span>超上限像素</span><b id="statOverCap" class="ok">–</b></div>
+          </div>
+          <div id="histogram" class="histogram" aria-label="透明层数直方图"></div>
+          <p id="histLegend" class="hist-legend"></p>
+        </section>
+      </aside>
+
+      <!-- 中：画布舞台 -->
+      <main class="stage" id="stage">
+        <div class="stack" id="stack">
+          <canvas id="view" width="1280" height="720" aria-label="校样渲染画布，点击检查像素"></canvas>
+          <canvas id="mark" width="1280" height="720"></canvas>
+          <div class="badge badge-tl" id="badgeTL">加载中…</div>
+          <div class="badge badge-tr" id="badgeTR" hidden></div>
+          <div class="progress" id="progressWrap" hidden><div class="progress-bar" id="progressBar"></div></div>
+          <div class="pick-tip" id="pickTip">点击任意像素，检查参与表面、深度与混色前后颜色</div>
+        </div>
+        <div class="drop-overlay" id="dropOverlay" hidden>松开以加载场景 JSON</div>
+      </main>
+
+      <!-- 右：像素检查 -->
+      <aside class="panel panel-right">
+        <section class="card inspector">
+          <h2>像素检查</h2>
+          <div id="inspectBody">
+            <div class="inspect-empty">
+              <div class="inspect-empty-icon">🔬</div>
+              <p>在左侧画面中点击一个像素。</p>
+              <p class="muted">这里会列出该像素射线命中的全部表面、深度、朝向、合并情况，以及每一步混色的前 / 后颜色。</p>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script type="module" src="./dist/main.js"></script>
+  </body>
+</html>

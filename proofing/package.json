@@ -1,0 +1,17 @@
+{
+  "name": "acrylic-proofing-page",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline TypeScript proofing page for intersecting transparent acrylic plates: per-pixel depth compositing, pixel inspection, layer-budget warnings and fixed-camera comparison output.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/engine.test.mjs",
+    "check": "npm run build && node scripts/render-check.mjs",
+    "smoke": "node scripts/browser-smoke.mjs",
+    "serve": "python3 -m http.server 4180 --bind 127.0.0.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

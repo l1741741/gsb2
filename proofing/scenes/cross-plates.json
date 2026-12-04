@@ -1,0 +1,72 @@
+{
+  "format": "proof-acrylic-scene",
+  "version": 1,
+  "name": "场景一 · 交叉透明板（交线两侧次序翻转）",
+  "background": { "kind": "solid", "rgb": [236, 239, 243] },
+  "camera": {
+    "mode": "perspective",
+    "fovDeg": 40,
+    "target": [0, 0.72, 0],
+    "yawDeg": 0,
+    "pitchDeg": 6,
+    "distance": 3.5,
+    "near": 0.01,
+    "far": 100
+  },
+  "materials": [
+    { "id": "red-acrylic", "name": "红色亚克力", "rgb": [224, 52, 60], "alpha": 0.58, "side": "double" },
+    { "id": "blue-acrylic", "name": "蓝色亚克力", "rgb": [43, 108, 224], "alpha": 0.58, "side": "double" },
+    { "id": "mat-floor", "name": "哑光地面", "rgb": [206, 211, 218], "alpha": 1.0, "side": "double" }
+  ],
+  "meshes": [
+    {
+      "id": "acrylic-plate",
+      "name": "亚克力竖板（1.70 × 1.25）",
+      "positions": [
+        -0.85, -0.625, 0,
+         0.85, -0.625, 0,
+         0.85,  0.625, 0,
+        -0.85,  0.625, 0
+      ],
+      "indices": [0, 1, 2, 0, 2, 3]
+    },
+    {
+      "id": "floor-plane",
+      "name": "地面（8 × 8）",
+      "positions": [
+        -4, 0,  4,
+         4, 0,  4,
+         4, 0, -4,
+        -4, 0, -4
+      ],
+      "indices": [0, 1, 2, 0, 2, 3],
+      "material": "mat-floor"
+    }
+  ],
+  "instances": [
+    {
+      "id": "inst-blue",
+      "name": "蓝片（绕 Y -34°）",
+      "mesh": "acrylic-plate",
+      "position": [0, 0.72, 0],
+      "rotationDeg": [0, -34, 0],
+      "scale": 1,
+      "material": "blue-acrylic"
+    },
+    {
+      "id": "inst-red",
+      "name": "红片（绕 Y +34°）",
+      "mesh": "acrylic-plate",
+      "position": [0, 0.72, 0],
+      "rotationDeg": [0, 34, 0],
+      "scale": 1,
+      "material": "red-acrylic"
+    },
+    {
+      "id": "inst-floor",
+      "name": "地面",
+      "mesh": "floor-plane",
+      "position": [0, 0, 0]
+    }
+  ]
+}
