@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>三维标注摆放与遮挡规则预览</title>
+  <style>
+    :root {
+      --bg: #0e1c28;
+      --panel: #162838;
+      --panel-2: #1d3346;
+      --line: rgba(230, 238, 245, 0.18);
+      --text: #e6eef5;
+      --muted: #93a7b8;
+      --accent: #ffd166;
+      --warn: #ef8354;
+      --ok: #8ac992;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font: 14px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 16px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+    .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .controls label { color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    button, select {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    input[type="range"] { width: 140px; accent-color: var(--accent); }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      height: calc(100vh - 57px);
+    }
+    #viewport {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 35%, #173043 0%, #0d1a26 75%);
+    }
+    #scene { display: block; width: 100%; height: 100%; cursor: grab; }
+    #scene.dragging { cursor: grabbing; }
+    #hud {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      pointer-events: none;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+    }
+    #labels { position: absolute; inset: 0; pointer-events: none; }
+    .label {
+      position: absolute;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: rgba(22, 40, 56, 0.92);
+      border: 1px solid rgba(230, 238, 245, 0.35);
+      color: var(--text);
+      font-size: 13px;
+      white-space: nowrap;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .label:hover, .label.active {
+      border-color: var(--accent);
+      background: rgba(40, 58, 74, 0.96);
+    }
+    .label .prio { color: var(--muted); font-size: 11px; margin-left: 6px; }
+    aside {
+      background: var(--panel);
+      border-left: 1px solid var(--line);
+      overflow-y: auto;
+      padding: 12px;
+    }
+    aside h2 { font-size: 13px; margin: 14px 0 6px; color: var(--muted); font-weight: 600; }
+    aside h2:first-child { margin-top: 0; }
+    .entry {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 7px 9px;
+      margin-bottom: 5px;
+      border-radius: 6px;
+      background: var(--panel-2);
+      border: 1px solid transparent;
+    }
+    .entry .name { font-weight: 600; }
+    .entry .meta { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .entry.visible { border-left: 3px solid var(--ok); }
+    .entry.occluded { border-left: 3px solid var(--warn); }
+    .entry.offscreen { border-left: 3px solid #6d8294; }
+    .entry.no_space { border-left: 3px solid #c9a227; }
+    .entry.active { border-color: var(--accent); }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      margin-left: 6px;
+      background: rgba(255,255,255,0.08);
+      color: var(--muted);
+    }
+    #report-view {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 15, 22, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+    }
+    #report-view.open { display: flex; }
+    #report-view .card {
+      width: min(760px, 92vw);
+      max-height: 84vh;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    #report-view pre {
+      margin: 0;
+      overflow: auto;
+      background: #0a151f;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      flex: 1;
+    }
+    .row-actions { display: flex; gap: 8px; justify-content: flex-end; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>三维标注摆放 / 遮挡规则预览</h1>
+    <div class="controls">
+      <label>投影
+        <select id="mode">
+          <option value="perspective">透视</option>
+          <option value="orthographic">正交</option>
+        </select>
+      </label>
+      <label>挡板角度 <input id="baffle" type="range" min="-90" max="0" value="-90" />
+        <span id="baffle-val">−90°（向上打开）</span>
+      </label>
+      <button id="reset">复位机位</button>
+      <label><input id="auto-rotate" type="checkbox" /> 自动旋转</label>
+      <button id="export">导出当前机位结果 (JSON)</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="viewport">
+      <canvas id="scene"></canvas>
+      <div id="labels"></div>
+      <div id="hud">拖拽旋转 · 滚轮缩放 · 点击名称/标签高亮锚点</div>
+    </div>
+    <aside id="sidebar"></aside>
+  </main>
+
+  <div id="report-view">
+    <div class="card">
+      <strong>当前机位标注结果（同时已触发浏览器下载）</strong>
+      <pre id="report-text"></pre>
+      <div class="row-actions">
+        <button id="report-close">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

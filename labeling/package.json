@@ -1,0 +1,11 @@
+{
+  "name": "gsb2-3d-labeling-preview",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "generate-sample": "node scripts/generate-sample-cli.js",
+    "demo": "python3 -m http.server 4174"
+  }
+}
