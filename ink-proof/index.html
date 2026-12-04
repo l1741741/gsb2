@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>压感线稿校样页 · Ink Proof</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 20c4-1 5-7 9-11 2-2 4-3 6-3-1 3-2 5-4 7-3 3-7 4-11 7Z"/>
+              <path d="M14 6l4 4"/>
+            </svg>
+          </span>
+          <div class="brand-text">
+            <h1>压感线稿校样页</h1>
+            <p>本地笔迹回放 · 稳定 Ribbon 边缘 · 高分辨率透明 PNG</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span id="file-badge" class="file-badge" title="当前数据来源">内置样例</span>
+          <button id="btn-open" class="btn primary" type="button">打开笔迹文件</button>
+          <button id="btn-sample" class="btn" type="button">载入样例</button>
+          <input id="file-input" type="file" accept=".json,application/json" hidden />
+        </div>
+      </header>
+
+      <aside class="sidebar" aria-label="校样控制面板">
+        <section class="panel">
+          <h2>数据文件</h2>
+          <div id="file-stats" class="stats-grid"></div>
+          <div class="btn-row">
+            <button id="btn-download-sample" class="btn small" type="button">下载样例 JSON</button>
+            <button id="btn-open-2" class="btn small" type="button">选择本地文件…</button>
+          </div>
+          <p class="hint">
+            规范格式：归一化坐标 <code>x/y∈0..1</code>、毫秒 <code>t</code>、压力 <code>p∈0..1</code>、
+            按笔分段。也兼容 <code>strokes</code>/<code>points</code>/<code>segments</code>、
+            <code>[x,y,t,p]</code> 元组、<code>pressure</code> 字段与扁平 <code>strokeId</code>/<code>penUp</code> 流。
+            可直接把 JSON 拖入页面。
+          </p>
+          <div id="parse-warnings" class="warnings" hidden></div>
+        </section>
+
+        <section class="panel">
+          <h2>视图与定位</h2>
+          <div class="segmented" id="view-mode" role="group" aria-label="视图模式">
+            <button type="button" data-mode="fit" class="seg active">适应窗口</button>
+            <button type="button" data-mode="actual" class="seg">原尺寸 100%</button>
+          </div>
+          <div class="slider-row">
+            <label for="zoom">显示缩放 <span id="zoom-value" class="value-badge">100%</span></label>
+            <input id="zoom" type="range" min="0.25" max="6" step="0.05" value="1" />
+          </div>
+          <div class="btn-row">
+            <button id="zoom-out" class="btn icon" type="button" aria-label="缩小">−</button>
+            <button id="zoom-in" class="btn icon" type="button" aria-label="放大">＋</button>
+            <button id="zoom-fit" class="btn small" type="button">重新适应</button>
+          </div>
+          <div class="check-grid">
+            <label class="check"><input type="checkbox" id="ov-grid" checked /> 文档网格</label>
+            <label class="check"><input type="checkbox" id="ov-points" checked /> 采样点</label>
+            <label class="check"><input type="checkbox" id="ov-polyline" /> 原始折线</label>
+            <label class="check"><input type="checkbox" id="ov-issues" checked /> 问题标记</label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>笔触模拟</h2>
+          <div class="slider-row">
+            <label for="brush-maxWidth">最大笔宽（满压） <span id="val-maxWidth" class="value-badge">7.0 px</span></label>
+            <input id="brush-maxWidth" type="range" min="1" max="24" step="0.5" value="7" />
+          </div>
+          <div class="slider-row">
+            <label for="brush-minWidth">最小笔宽（零压） <span id="val-minWidth" class="value-badge">0.8 px</span></label>
+            <input id="brush-minWidth" type="range" min="0" max="8" step="0.25" value="0.8" />
+          </div>
+          <div class="slider-row">
+            <label for="brush-pressureGamma">压感响应曲线 <span id="val-pressureGamma" class="value-badge">0.90</span></label>
+            <input id="brush-pressureGamma" type="range" min="0.4" max="2.5" step="0.05" value="0.9" />
+          </div>
+          <div class="slider-row">
+            <label for="brush-speedResponse">速度减细强度 <span id="val-speedResponse" class="value-badge">60%</span></label>
+            <input id="brush-speedResponse" type="range" min="0" max="1" step="0.01" value="0.6" />
+          </div>
+          <div class="slider-row">
+            <label for="brush-speedRef">速度参考 <span id="val-speedRef" class="value-badge">1000 px/s</span></label>
+            <input id="brush-speedRef" type="range" min="200" max="3000" step="50" value="1000" />
+          </div>
+          <div class="slider-row">
+            <label for="brush-widthSmoothing">笔宽平滑 <span id="val-widthSmoothing" class="value-badge">35%</span></label>
+            <input id="brush-widthSmoothing" type="range" min="0" max="1" step="0.01" value="0.35" />
+          </div>
+          <div class="slider-row">
+            <label for="brush-inkAlpha">墨迹不透明度 <span id="val-inkAlpha" class="value-badge">90%</span></label>
+            <input id="brush-inkAlpha" type="range" min="0.1" max="1" step="0.01" value="0.9" />
+          </div>
+          <div class="inline-row">
+            <label for="brush-inkColor">墨色</label>
+            <input id="brush-inkColor" type="color" value="#16233b" />
+            <span id="ink-color-value" class="mono">#16233b</span>
+          </div>
+          <div class="segmented" id="pipeline-mode" role="group" aria-label="渲染管线">
+            <button type="button" data-pipeline="ribbon" class="seg active">稳定 Ribbon（推荐）</button>
+            <button type="button" data-pipeline="segments" class="seg">逐段对照（复现问题）</button>
+          </div>
+          <p class="hint" id="pipeline-note">
+            稳定管线：整笔平滑轮廓 + 独立图层合成，交叉不重复加深、慢转弯无尖角。
+            对照管线保留朴素逐段 Butt 四边形，用于在放大时定位尖角与交叉加深。
+          </p>
+        </section>
+
+        <section class="panel">
+          <h2>体检与自检</h2>
+          <div id="data-stats" class="data-stats"></div>
+          <div id="issue-summary" class="issue-summary"></div>
+          <ul id="issue-list" class="issue-list"></ul>
+          <div class="btn-row">
+            <button id="btn-selftest" class="btn small" type="button">运行像素自检</button>
+            <span id="selftest-status" class="selftest-status"></span>
+          </div>
+          <div id="selftest-report" class="selftest-report" aria-live="polite"></div>
+        </section>
+
+        <section class="panel">
+          <h2>导出</h2>
+          <div class="segmented" id="export-scale" role="group" aria-label="导出倍率">
+            <button type="button" data-scale="1" class="seg active">1× 原尺寸</button>
+            <button type="button" data-scale="2" class="seg">2×</button>
+            <button type="button" data-scale="3" class="seg">3×</button>
+            <button type="button" data-scale="4" class="seg">4×</button>
+          </div>
+          <div class="slider-row">
+            <label for="export-scale-custom">自定义倍率 <span id="custom-scale-value" class="value-badge">2.0×</span></label>
+            <input id="export-scale-custom" type="range" min="0.5" max="8" step="0.5" value="2" />
+          </div>
+          <label class="check"><input type="checkbox" id="export-current-frame" /> 导出当前回放时刻帧（默认导出整幅）</label>
+          <div class="btn-stack">
+            <button id="btn-export-png" class="btn primary block" type="button">导出透明 PNG</button>
+            <button id="btn-export-json" class="btn block" type="button">导出可重放笔迹 JSON</button>
+          </div>
+          <p class="hint" id="export-info">导出始终使用稳定 Ribbon 管线；倍率变化时位置与笔宽等比缩放。</p>
+        </section>
+
+        <footer class="sidebar-foot">Ink Proof · 纯本地运行，文件不会上传</footer>
+      </aside>
+
+      <main class="main">
+        <div class="stage-scroll" id="stage-scroll">
+          <div class="stage-inner" id="stage-inner">
+            <canvas id="stage" aria-label="笔迹线稿校样画布"></canvas>
+          </div>
+          <div id="drop-hint" class="drop-hint" hidden>松开以载入笔迹 JSON</div>
+          <div id="stage-legend" class="stage-legend"></div>
+          <div id="zoom-badge" class="zoom-badge"></div>
+        </div>
+
+        <footer class="timeline-dock" aria-label="回放时间条">
+          <div class="transport">
+            <button id="btn-first" class="btn icon" type="button" title="回到开头" aria-label="回到开头">⏮</button>
+            <button id="btn-step-back" class="btn icon" type="button" title="后退 50ms" aria-label="后退 50 毫秒">◀</button>
+            <button id="btn-play" class="btn primary icon play-btn" type="button" title="播放 / 暂停（空格）" aria-label="播放">▶</button>
+            <button id="btn-step-fwd" class="btn icon" type="button" title="前进 50ms" aria-label="前进 50 毫秒">▶</button>
+            <button id="btn-last" class="btn icon" type="button" title="跳到结尾" aria-label="跳到结尾">⏭</button>
+            <select id="play-speed" class="select" aria-label="播放速度">
+              <option value="0.25">0.25×</option>
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+            </select>
+            <label class="check loop-check"><input type="checkbox" id="loop-play" /> 循环</label>
+          </div>
+          <div class="time-track">
+            <input id="time-slider" type="range" min="0" max="1000" step="1" value="0" aria-label="回放时间" />
+            <div class="time-labels">
+              <span id="time-current" class="mono">0 ms</span>
+              <span id="time-hint" class="time-hint">拖动可回到任意时刻；同一时刻的画面与逐帧回放完全一致</span>
+              <span id="time-duration" class="mono">0 ms</span>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="./dist/app.js"></script>
+  </body>
+</html>
