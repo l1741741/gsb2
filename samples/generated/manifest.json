@@ -1,0 +1,68 @@
+[
+  {
+    "file": "sample_709_tagged.mp4",
+    "content_matrix": "bt709",
+    "content_range": "limited",
+    "tagged_matrix": "bt709",
+    "tagged_range": "tv",
+    "width": 640,
+    "height": 360,
+    "frames": 12,
+    "fps": 12
+  },
+  {
+    "file": "sample_601_tagged.mp4",
+    "content_matrix": "bt601",
+    "content_range": "limited",
+    "tagged_matrix": "bt470bg",
+    "tagged_range": "tv",
+    "width": 640,
+    "height": 360,
+    "frames": 12,
+    "fps": 12
+  },
+  {
+    "file": "sample_fullrange_tagged.mp4",
+    "content_matrix": "bt709",
+    "content_range": "full",
+    "tagged_matrix": "bt709",
+    "tagged_range": "pc",
+    "width": 640,
+    "height": 360,
+    "frames": 12,
+    "fps": 12
+  },
+  {
+    "file": "sample_missing_tags.mp4",
+    "content_matrix": "bt709",
+    "content_range": "limited",
+    "tagged_matrix": null,
+    "tagged_range": null,
+    "width": 640,
+    "height": 360,
+    "frames": 12,
+    "fps": 12
+  },
+  {
+    "file": "sample_wrong_matrix.mp4",
+    "content_matrix": "bt709",
+    "content_range": "limited",
+    "tagged_matrix": "bt470bg",
+    "tagged_range": "tv",
+    "width": 640,
+    "height": 360,
+    "frames": 12,
+    "fps": 12
+  },
+  {
+    "file": "sample_wrong_range.mp4",
+    "content_matrix": "bt709",
+    "content_range": "full",
+    "tagged_matrix": "bt709",
+    "tagged_range": "tv",
+    "width": 640,
+    "height": 360,
+    "frames": 12,
+    "fps": 12
+  }
+]

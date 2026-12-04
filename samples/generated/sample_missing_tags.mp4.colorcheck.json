@@ -1,0 +1,13 @@
+{
+  "_comment": "示例标记文件：针对漏写标签的样片给出人工确认的解释",
+  "interpretation": {
+    "matrix": "bt709",
+    "range": "limited"
+  },
+  "frames": {
+    "0": {
+      "matrix": "bt709",
+      "range": "limited"
+    }
+  }
+}
