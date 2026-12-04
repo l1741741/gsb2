@@ -20,6 +20,9 @@ data.json
 *.sqlite3
 tmp/
 
+# sdf-icon 自检与预览产物 (samples/*.png 为随仓库样例, 保留)
+sdf-icon/artefacts/
+
 # ---- 依赖与构建产物 ----
 node_modules/
 __pycache__/

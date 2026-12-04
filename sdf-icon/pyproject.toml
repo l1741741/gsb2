@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdfkit"
+version = "1.0.0"
+description = "Monochrome icon to signed distance texture converter and local preview"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+sdfkit = "sdfkit.__main__:main"
+
+[tool.setuptools]
+packages = ["sdfkit"]
