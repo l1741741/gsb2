@@ -1,0 +1,10 @@
+{
+  "comment": "mixed_order.mp4 的多区间检查规格：两段相反场序 + 跨切换 + 越界 + 空区间",
+  "intervals": [
+    {"id": "part_tff", "start": 0.5, "end": 3.5, "note": "前半 TFF 构造段"},
+    {"id": "part_bff", "start": 4.5, "end": 7.5, "note": "后半 BFF 构造段"},
+    {"id": "across_cut", "start": 3.5, "end": 4.5, "note": "跨越 4s 硬切换"},
+    {"id": "tail_beyond_eof", "start": 9.0, "end": 10.0, "note": "文件只有 8s"},
+    {"id": "empty", "start": 1.0, "end": 1.0}
+  ]
+}

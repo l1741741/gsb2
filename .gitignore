@@ -42,3 +42,10 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- fieldcheck 工具运行产物 ----
+fieldcheck-out/
+fieldcheck-samples/
+demo-work/
+intervals.json
+
