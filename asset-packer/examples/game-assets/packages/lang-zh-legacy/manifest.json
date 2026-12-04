@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "lang-zh-legacy",
+  "name": "旧版简体中文语言包（回退目标）",
+  "resources": [
+    {
+      "id": "tex.title",
+      "type": "texture",
+      "source": "assets/title.png",
+      "comment": "回退旧语言包时生效的标题贴图：ZH-OLD 橄榄色版本，与新语言包同名但字节不同"
+    },
+    {
+      "id": "sfx.click",
+      "type": "audio",
+      "source": "assets/audio/click.wav",
+      "comment": "旧版 520Hz 方波点击音"
+    },
+    {
+      "id": "tex.banner-legacy",
+      "type": "texture",
+      "source": "assets/banner-legacy.png",
+      "comment": "旧包独有横幅；启用旧包时取代新包的 tex.banner-zh"
+    }
+  ]
+}

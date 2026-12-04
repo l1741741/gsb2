@@ -1,0 +1,4 @@
+{
+  "description": "退回旧版中文语言包：title/click 改由 lang-zh-legacy 提供，横幅换成旧版",
+  "packages": ["base", "lang-zh-legacy"]
+}

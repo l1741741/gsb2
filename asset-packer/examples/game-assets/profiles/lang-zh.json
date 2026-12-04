@@ -1,0 +1,4 @@
+{
+  "description": "基础包 + 新版简体中文语言包：title/click 被同名资源替换，额外获得中文横幅",
+  "packages": ["base", "lang-zh"]
+}

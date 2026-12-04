@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "base",
+  "name": "基础包（一定存在）",
+  "resources": [
+    {
+      "id": "tex.title",
+      "type": "texture",
+      "source": "assets/textures/title.png",
+      "comment": "基础标题贴图；注意它在 textures/ 子目录，语言包同名文件放在各自 assets/ 根下"
+    },
+    {
+      "id": "sfx.click",
+      "type": "audio",
+      "source": "assets/audio/click.wav",
+      "comment": "基础 UI 点击音（880Hz）"
+    },
+    {
+      "id": "scene.main",
+      "type": "scene",
+      "source": "assets/scenes/main.scene.json",
+      "references": ["tex.title", "sfx.click"],
+      "comment": "主标题场景：引用标题贴图与点击音效；只认资源 ID，不关心文件目录"
+    }
+  ]
+}

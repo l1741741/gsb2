@@ -1,0 +1,4 @@
+{
+  "description": "玩家只装基础包：读到 BASE 蓝色标题与 880Hz 点击音",
+  "packages": ["base"]
+}

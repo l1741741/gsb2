@@ -1,0 +1,26 @@
+{
+  "kind": "scene",
+  "id": "scene.event",
+  "title": "2024 Event Scene",
+  "layout": { "width": 640, "height": 480 },
+  "nodes": [
+    {
+      "id": "event-background",
+      "type": "sprite",
+      "textureId": "tex.event-bg",
+      "x": 320,
+      "y": 240
+    },
+    {
+      "id": "join-button",
+      "type": "button",
+      "label": "Join Event",
+      "soundId": "sfx.click",
+      "x": 320,
+      "y": 420,
+      "width": 200,
+      "height": 56
+    }
+  ],
+  "resourceRefs": ["tex.event-bg", "sfx.click"]
+}

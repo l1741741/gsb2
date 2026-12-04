@@ -1,0 +1,4 @@
+{
+  "description": "故意保留的残缺组合：启用了活动场景包 event-2024 却没有启用其贴图提供包 event-art；只有这个组合会触发“引用停用包”错误",
+  "packages": ["base", "lang-zh", "event-2024"]
+}

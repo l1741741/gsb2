@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "lang-zh",
+  "name": "简体中文语言包（新版）",
+  "resources": [
+    {
+      "id": "tex.title",
+      "type": "texture",
+      "source": "assets/title.png",
+      "comment": "替换基础 tex.title：文件名也叫 title.png，但位于语言包自己的目录，字节是 ZH-CN 红色版本"
+    },
+    {
+      "id": "sfx.click",
+      "type": "audio",
+      "source": "assets/audio/click.wav",
+      "comment": "替换基础 sfx.click：同名 click.wav，双音中文包音效"
+    },
+    {
+      "id": "tex.banner-zh",
+      "type": "texture",
+      "source": "assets/banner-zh.png",
+      "comment": "语言包独有资源：仅在启用 lang-zh 时进入加载映射"
+    }
+  ]
+}

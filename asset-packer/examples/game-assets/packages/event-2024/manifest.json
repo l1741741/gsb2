@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "event-2024",
+  "name": "2024 活动内容包（场景）",
+  "resources": [
+    {
+      "id": "scene.event",
+      "type": "scene",
+      "source": "assets/scenes/event.scene.json",
+      "references": ["tex.event-bg", "sfx.click"],
+      "comment": "活动场景引用活动背景贴图 tex.event-bg（由 event-art 包提供）与通用点击音"
+    }
+  ]
+}

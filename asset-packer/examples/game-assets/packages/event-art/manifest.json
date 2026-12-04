@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "event-art",
+  "name": "2024 活动美术包（贴图）",
+  "resources": [
+    {
+      "id": "tex.event-bg",
+      "type": "texture",
+      "source": "assets/event-bg.png",
+      "comment": "活动场景背景；只有同时启用 event-art 时，scene.event 的引用才能解析"
+    }
+  ]
+}

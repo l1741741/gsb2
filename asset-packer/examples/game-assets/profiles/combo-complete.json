@@ -1,0 +1,4 @@
+{
+  "description": "完整合法组合：基础 + 新中文 + 2024 活动场景 + 活动美术，跨包引用可解析",
+  "packages": ["base", "lang-zh", "event-2024", "event-art"]
+}

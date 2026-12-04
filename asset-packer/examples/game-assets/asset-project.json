@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "gsb2-language-pack-demo",
+  "basePackage": "base",
+  "profilesDir": "profiles",
+  "outDir": "dist",
+  "packages": {
+    "base": {
+      "manifest": "packages/base/manifest.json"
+    },
+    "lang-zh": {
+      "manifest": "packages/lang-zh/manifest.json"
+    },
+    "lang-zh-legacy": {
+      "manifest": "packages/lang-zh-legacy/manifest.json"
+    },
+    "event-2024": {
+      "manifest": "packages/event-2024/manifest.json"
+    },
+    "event-art": {
+      "manifest": "packages/event-art/manifest.json"
+    }
+  }
+}

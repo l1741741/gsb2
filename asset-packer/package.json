@@ -1,0 +1,25 @@
+{
+  "name": "@gsb2/asset-packer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "项目内资源清单检查与打包工具：多包启用顺序解析、替换/引用诊断、原子打包与配置差异查询（TypeScript，零运行时依赖）",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "bin": {
+    "asset-packer": "./src/cli.ts"
+  },
+  "scripts": {
+    "gen-assets": "node scripts/generate-assets.ts",
+    "demo": "node scripts/demo.ts",
+    "check": "node src/cli.ts check --all",
+    "build-samples": "node scripts/demo.ts --build-only",
+    "test": "node --test test/resolve.test.ts test/sample-e2e.test.ts test/cli.test.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.3"
+  }
+}

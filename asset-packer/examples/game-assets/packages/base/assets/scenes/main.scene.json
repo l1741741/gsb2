@@ -1,0 +1,34 @@
+{
+  "kind": "scene",
+  "id": "scene.main",
+  "title": "Base Title Screen",
+  "layout": { "width": 960, "height": 540 },
+  "nodes": [
+    {
+      "id": "title-sprite",
+      "type": "sprite",
+      "textureId": "tex.title",
+      "x": 480,
+      "y": 170,
+      "scale": 2
+    },
+    {
+      "id": "subtitle",
+      "type": "label",
+      "text": "gsb2 asset packer demo",
+      "x": 480,
+      "y": 260
+    },
+    {
+      "id": "start-button",
+      "type": "button",
+      "label": "Start",
+      "soundId": "sfx.click",
+      "x": 480,
+      "y": 380,
+      "width": 220,
+      "height": 64
+    }
+  ],
+  "resourceRefs": ["tex.title", "sfx.click"]
+}

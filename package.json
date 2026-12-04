@@ -1,0 +1,14 @@
+{
+  "name": "gsb2-task-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "gsb2 任务工作仓库：asset-packer 资源清单工具与 renderer Canvas 基线",
+  "scripts": {
+    "test:packer": "npm --prefix asset-packer test",
+    "typecheck:packer": "npm --prefix asset-packer run typecheck",
+    "demo:packer": "npm --prefix asset-packer run demo",
+    "gen-assets": "npm --prefix asset-packer run gen-assets",
+    "check:packer": "npm --prefix asset-packer run check",
+    "test:renderer": "npm --prefix renderer test"
+  }
+}
