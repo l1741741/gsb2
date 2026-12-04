@@ -1,0 +1,50 @@
+{
+  "masterFps": 30,
+  "animations": [
+    {
+      "id": "attack",
+      "fps": 30,
+      "durationFrames": 24,
+      "loop": false,
+      "groups": [
+        { "id": "hitbox", "firesPerLoop": 1, "follow": "old", "switchAt": "end", "enterAction": "HitboxOn", "exitAction": "HitboxOff" },
+        { "id": "trail", "firesPerLoop": 1, "follow": "new", "switchAt": "start", "enterAction": "TrailOn", "exitAction": "TrailOff" }
+      ],
+      "events": [
+        { "id": "atk_hit", "kind": "range", "startFrame": 8, "endFrame": 16, "group": "hitbox" },
+        { "id": "atk_trail", "kind": "range", "startFrame": 4, "endFrame": 20, "group": "trail" }
+      ]
+    },
+    {
+      "id": "heavy",
+      "fps": 30,
+      "durationFrames": 30,
+      "loop": false,
+      "groups": [
+        { "id": "hitbox", "firesPerLoop": 1, "follow": "old", "switchAt": "end", "enterAction": "HitboxOn", "exitAction": "HitboxOff" },
+        { "id": "trail", "firesPerLoop": 1, "follow": "new", "switchAt": "start", "enterAction": "TrailOn", "exitAction": "TrailOff" }
+      ],
+      "events": [
+        { "id": "heavy_hit", "kind": "range", "startFrame": 10, "endFrame": 18, "group": "hitbox" },
+        { "id": "heavy_trail", "kind": "range", "startFrame": 2, "endFrame": 26, "group": "trail" }
+      ]
+    }
+  ],
+  "initial": { "animation": "attack", "frame": 0 },
+  "commands": [
+    { "t": "advance", "frames": 10 },
+    { "t": "blend", "animation": "heavy", "startFrame": 0, "blendFrames": 10 },
+    { "t": "advance", "frames": 10 },
+    { "t": "advance", "frames": 8 }
+  ],
+  "observations": [
+    { "at": 10, "eventId": "atk_trail", "effect": "enter", "action": "TrailOn" },
+    { "at": 10, "eventId": "atk_hit", "effect": "enter", "action": "HitboxOn" },
+    { "at": 20, "eventId": "atk_hit", "effect": "exit", "action": "HitboxOff" },
+    { "at": 20, "eventId": "heavy_trail", "effect": "enter", "action": "TrailOn" },
+    { "at": 20, "eventId": "heavy_hit", "effect": "enter", "action": "HitboxOn" },
+    { "at": 24, "eventId": "heavy_hit", "effect": "enter", "action": "HitboxOn" },
+    { "at": 28, "eventId": "heavy_hit", "effect": "exit", "action": "HitboxOff" }
+  ],
+  "caseNote": "案例C1：混合中途切换。hitbox 跟随旧动画、在混合窗口结束(T1)交接；trail 跟随新动画、混合开始(T0)即交接。观测日志里故意混入一条第16帧的重复 HitboxOn（变速/跳帧导致的二次开盒），报告的 observationDiff 应把它标成 duplicate。"
+}

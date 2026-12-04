@@ -1,0 +1,54 @@
+{
+  "masterFps": 30,
+  "animations": [
+    {
+      "id": "attack",
+      "fps": 30,
+      "durationFrames": 24,
+      "loop": false,
+      "groups": [
+        { "id": "hitbox", "firesPerLoop": 1, "follow": "old", "switchAt": "end", "enterAction": "HitboxOn", "exitAction": "HitboxOff" },
+        { "id": "trail", "firesPerLoop": 1, "follow": "new", "switchAt": "start", "enterAction": "TrailOn", "exitAction": "TrailOff" }
+      ],
+      "events": [
+        { "id": "atk_hit", "kind": "range", "startFrame": 8, "endFrame": 16, "group": "hitbox" },
+        { "id": "atk_trail", "kind": "range", "startFrame": 4, "endFrame": 20, "group": "trail" }
+      ]
+    },
+    {
+      "id": "heavy",
+      "fps": 30,
+      "durationFrames": 30,
+      "loop": false,
+      "groups": [
+        { "id": "hitbox", "firesPerLoop": 1, "follow": "old", "switchAt": "end", "enterAction": "HitboxOn", "exitAction": "HitboxOff" },
+        { "id": "trail", "firesPerLoop": 1, "follow": "new", "switchAt": "start", "enterAction": "TrailOn", "exitAction": "TrailOff" }
+      ],
+      "events": [
+        { "id": "heavy_hit", "kind": "range", "startFrame": 10, "endFrame": 18, "group": "hitbox" },
+        { "id": "heavy_trail", "kind": "range", "startFrame": 2, "endFrame": 26, "group": "trail" }
+      ]
+    },
+    {
+      "id": "dodge",
+      "fps": 30,
+      "durationFrames": 12,
+      "loop": false,
+      "groups": [
+        { "id": "iframes", "firesPerLoop": 1, "enterAction": "InvincibleOn", "exitAction": "InvincibleOff" }
+      ],
+      "events": [
+        { "id": "dodge_iframes", "kind": "range", "startFrame": 1, "endFrame": 10, "group": "iframes" }
+      ]
+    }
+  ],
+  "initial": { "animation": "attack", "frame": 0 },
+  "commands": [
+    { "t": "advance", "frames": 10 },
+    { "t": "blend", "animation": "heavy", "startFrame": 0, "blendFrames": 10 },
+    { "t": "advance", "frames": 5 },
+    { "t": "jump", "animation": "dodge", "frame": 0 },
+    { "t": "advance", "frames": 12 }
+  ],
+  "caseNote": "案例C2：混合尚未结束就被 jump 打断并切到第三个动作。旧层残留的 hitbox 必须以 cause=jump 可靠关闭（executed=false 仅对齐留痕），新层 trail 随切换退出，dodge 的无敌帧区间正常开合。"
+}

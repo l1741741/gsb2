@@ -1,0 +1,30 @@
+{
+  "masterFps": 30,
+  "animations": [
+    {
+      "id": "combo_loop",
+      "fps": 30,
+      "durationFrames": 16,
+      "loop": true,
+      "groups": [
+        { "id": "hitbox", "firesPerLoop": 1, "enterAction": "HitboxOn", "exitAction": "HitboxOff" },
+        { "id": "sfx", "firesPerLoop": 1, "action": "PlaySpin" }
+      ],
+      "events": [
+        { "id": "spin_hit", "kind": "range", "startFrame": 13, "endFrame": 16, "group": "hitbox" },
+        { "id": "spin_sfx", "kind": "notify", "frame": 0, "group": "sfx", "action": "PlaySpin" }
+      ]
+    }
+  ],
+  "initial": { "animation": "combo_loop", "frame": 14 },
+  "commands": [
+    { "t": "advance", "frames": 6 },
+    { "t": "advance", "frames": 2 },
+    { "t": "rate", "rate": -1 },
+    { "t": "advance", "frames": 3 },
+    { "t": "rate", "rate": 1 },
+    { "t": "jump", "animation": "combo_loop", "frame": 14, "iteration": 5 },
+    { "t": "advance", "frames": 4 }
+  ],
+  "caseNote": "案例B：循环边界上的事件。区间 [13,16) 在回绕到第0帧时必须先 exit 再由新循环重入；第0帧通知在每个循环开头触发一次；反向经过边界时 enter/exit 互换；jump 只对齐状态不回放，随后再次跨边界应记为预期重入而非重复触发。"
+}

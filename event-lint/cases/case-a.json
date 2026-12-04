@@ -1,0 +1,25 @@
+{
+  "masterFps": 30,
+  "animations": [
+    {
+      "id": "attack",
+      "fps": 30,
+      "durationFrames": 20,
+      "loop": false,
+      "groups": [
+        { "id": "hitbox", "firesPerLoop": 1, "enterAction": "HitboxOn", "exitAction": "HitboxOff" },
+        { "id": "sfx", "firesPerLoop": 1, "action": "PlayWhoosh" }
+      ],
+      "events": [
+        { "id": "hit_window", "kind": "range", "startFrame": 8, "endFrame": 12, "group": "hitbox" },
+        { "id": "whoosh", "kind": "notify", "frame": 10, "group": "sfx", "action": "PlayWhoosh" }
+      ]
+    }
+  ],
+  "initial": { "animation": "attack", "frame": 2 },
+  "commands": [
+    { "t": "advance", "frames": 12 },
+    { "t": "advance", "frames": 10 }
+  ],
+  "caseNote": "案例A：一次 advance(12) 从第2帧走到第14帧，整段命中盒有效区间 [8,12) 与第10帧通知被同一帧步跨过，enter/fire/exit 必须按真实顺序保留；随后 advance(10) 走到动画末尾。"
+}
