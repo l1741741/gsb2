@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>音游谱面检查器 · Chart Inspector</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">♪</div>
+        <div class="brand-text">
+          <h1>音游谱面检查器 <span class="badge-local">本地 · 作者专用 · 不上传</span></h1>
+          <p id="chart-subtitle">正在载入内置示例谱面…</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-sample" class="btn" type="button">载入示例谱面</button>
+        <button id="btn-open" class="btn btn-primary" type="button">打开 JSON 谱面</button>
+        <input id="file-input" type="file" accept=".json,application/json" hidden>
+        <button id="btn-export-md" class="btn" type="button">导出报告 MD</button>
+        <button id="btn-export-json" class="btn" type="button">导出报告 JSON</button>
+        <button id="btn-download-sample" class="btn btn-ghost" type="button">下载示例 JSON</button>
+      </div>
+    </header>
+
+    <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+    <main class="layout">
+      <section class="stage-column">
+        <div class="card transport-card">
+          <div class="hud">
+            <div class="hud-item hud-time">
+              <span class="hud-label">播放器时间</span>
+              <span id="hud-time-ms" class="hud-value mono">0 ms</span>
+              <span id="hud-clock" class="hud-sub mono">00:00.000</span>
+            </div>
+            <div class="hud-item hud-beat">
+              <span class="hud-label">谱面拍数</span>
+              <span id="hud-beat" class="hud-value">第 1 拍 · 格 0/8</span>
+              <span id="hud-tick" class="hud-sub mono">tick 0 · 拍坐标 0.00</span>
+            </div>
+            <div id="hud-stop" class="hud-stop" hidden>
+              ⏸ 停拍中：播放时间继续走，谱面锁定 <b id="hud-stop-tick"></b>（剩余 <span id="hud-stop-remain"></span>）
+            </div>
+          </div>
+
+          <div class="transport-row">
+            <button id="btn-prev" class="btn icon-btn" type="button" title="上一个音符（←）" aria-label="上一个音符">⏮</button>
+            <button id="btn-play" class="btn btn-play" type="button" title="播放 / 暂停（空格）" aria-label="播放或暂停">▶</button>
+            <button id="btn-next" class="btn icon-btn" type="button" title="下一个音符（→）" aria-label="下一个音符">⏭</button>
+            <input id="seek-bar" class="seek-bar" type="range" min="0" max="1000" step="1" value="0" aria-label="播放器时间拖动">
+            <span id="seek-total" class="mono seek-total">/ 0 ms</span>
+          </div>
+
+          <div class="control-row">
+            <label class="threshold-control" for="threshold-number">
+              最小判定间隔
+              <input id="threshold-number" class="num-input" type="number" min="0" max="10000" step="1" value="80">
+              <span class="unit">ms</span>
+              <input id="threshold-range" class="threshold-range" type="range" min="0" max="200" step="1" value="80" aria-label="阈值滑块">
+            </label>
+            <div id="track-chips" class="track-chips" aria-label="轨道显示切换"></div>
+            <div class="view-controls">
+              <button id="btn-zoom-out" class="btn icon-btn" type="button" title="缩小">－</button>
+              <button id="btn-fit" class="btn" type="button">全览</button>
+              <button id="btn-zoom-in" class="btn icon-btn" type="button" title="放大">＋</button>
+              <button id="btn-follow" class="btn toggle active" type="button" aria-pressed="true">跟随播放</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card canvas-card">
+          <div class="canvas-wrap" id="canvas-wrap">
+            <canvas id="roll-canvas" aria-label="谱面时间轴：横轴为播放器时间，显示拍线、速度变化、停拍色带与各轨道点按 / 长按"></canvas>
+          </div>
+          <div class="canvas-legend" id="canvas-legend"></div>
+          <p class="canvas-tip">操作：点击音符选中并定位；在空白处按住拖动 = 拖动定位；滚轮以指针为中心缩放；← / → 单步音符；空格播放 / 暂停。</p>
+        </div>
+
+        <details class="card convention-card" open>
+          <summary>时间换算与边界约定（音符定位 · 规则检查 · 预览走带共用同一份换算）</summary>
+          <ul id="convention-list" class="convention-list"></ul>
+          <p class="schema-hint">
+            JSON 字段：<code>divisions</code>（每拍整数格）、<code>initialBpm</code>、
+            <code>beatPoints[].tick</code>、<code>tempoChanges[{tick,bpm}]</code>、
+            <code>stops[{tick,durationMs}]</code>、<code>tracks[{id,name,color}]</code>、
+            <code>notes[{id,trackId,type:"tap"|"hold",tick,endTick?}]</code>。
+            可用 <code>npm run gen:sample</code> 重新生成示例文件。
+          </p>
+        </details>
+      </section>
+
+      <aside class="side-column">
+        <section class="card panel">
+          <div class="panel-head">
+            <h2>问题列表 <span id="issue-count" class="count-badge">0</span></h2>
+            <span class="panel-hint">点击条目定位到轨道与时间</span>
+          </div>
+          <div id="issue-list" class="issue-list"></div>
+        </section>
+
+        <section class="card panel">
+          <div class="panel-head"><h2>核对表 · 预期毫秒</h2></div>
+          <div id="check-table" class="check-table"></div>
+          <div id="threshold-cases" class="threshold-cases"></div>
+          <div id="drag-check" class="drag-check"></div>
+        </section>
+
+        <section class="card panel">
+          <div class="panel-head">
+            <h2>音符列表</h2>
+            <span id="note-count" class="panel-hint"></span>
+          </div>
+          <div id="note-list" class="note-list"></div>
+        </section>
+
+        <section class="card panel">
+          <div class="panel-head"><h2>合法齐奏与停拍观察</h2></div>
+          <div id="unison-list" class="unison-list"></div>
+          <div id="observation-list" class="observation-list"></div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      本地作者检查工具：谱面只在本机浏览器 / Node 中处理，不发起任何网络请求；核心换算与规则由 TypeScript 实现并附带 node:test 测试。
+    </footer>
+
+    <script type="module" src="./dist/ui/main.js"></script>
+  </body>
+</html>

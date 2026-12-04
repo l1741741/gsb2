@@ -1,0 +1,16 @@
+{
+  "name": "gsb2-task-47578",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GSB2 任务 47578 工作仓库：TypeScript 音游谱面检查器（inspector/）与 Canvas 场景基线（renderer/）",
+  "scripts": {
+    "test": "cd inspector && npm test",
+    "test:ui": "cd inspector && npm run test:ui",
+    "typecheck": "cd inspector && npm run typecheck",
+    "build:inspector": "cd inspector && npm run build",
+    "demo:inspector": "cd inspector && npm run demo",
+    "gen:sample": "cd inspector && npm run gen:sample",
+    "table": "cd inspector && npm run table",
+    "test:renderer": "cd renderer && npm test"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "gsb2-chart-inspector",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "音游谱面本地作者检查工具：统一时间换算、同轨冲突检查、停拍/变速可视化与报告导出（TypeScript，零运行时依赖）",
+  "scripts": {
+    "test": "node --test tests/timeline.test.ts tests/rules.test.ts tests/sample.test.ts tests/report.test.ts tests/transport.test.ts tests/roll.test.ts",
+    "test:ui": "node scripts/build-web.mjs && node --test tests/ui.smoke.test.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build-web.mjs",
+    "gen:sample": "node src/cli.ts gen-sample",
+    "table": "node src/cli.ts table",
+    "check:sample": "node src/cli.ts check samples/sample-chart.json --threshold 80 --format md",
+    "demo": "python3 -m http.server 4188"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^22.10.0",
+    "jsdom": "^26.0.0",
+    "typescript": "^5.9.3"
+  }
+}

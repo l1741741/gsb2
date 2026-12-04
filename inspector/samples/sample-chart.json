@@ -1,0 +1,199 @@
+{
+  "format": "gsb-chart-inspector",
+  "version": 1,
+  "title": "示例谱面 · 变速 / 停拍 / 同轨冲突 / 齐奏",
+  "divisions": 8,
+  "initialBpm": 125,
+  "beatPoints": [
+    {
+      "tick": 0
+    },
+    {
+      "tick": 8
+    },
+    {
+      "tick": 16
+    },
+    {
+      "tick": 24
+    },
+    {
+      "tick": 32
+    },
+    {
+      "tick": 40
+    },
+    {
+      "tick": 48
+    },
+    {
+      "tick": 56
+    },
+    {
+      "tick": 64
+    },
+    {
+      "tick": 72
+    },
+    {
+      "tick": 80
+    },
+    {
+      "tick": 88
+    },
+    {
+      "tick": 96
+    }
+  ],
+  "tempoChanges": [
+    {
+      "tick": 32,
+      "bpm": 150
+    },
+    {
+      "tick": 48,
+      "bpm": 100
+    }
+  ],
+  "stops": [
+    {
+      "tick": 48,
+      "durationMs": 500,
+      "triggerSide": "entry"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "lane-A",
+      "name": "轨道 A",
+      "color": "#ff6b81"
+    },
+    {
+      "id": "lane-B",
+      "name": "轨道 B",
+      "color": "#4dd0e1"
+    },
+    {
+      "id": "lane-C",
+      "name": "轨道 C",
+      "color": "#81c784"
+    },
+    {
+      "id": "lane-D",
+      "name": "轨道 D",
+      "color": "#ffd54f"
+    }
+  ],
+  "notes": [
+    {
+      "id": "n01",
+      "trackId": "lane-A",
+      "type": "tap",
+      "tick": 0
+    },
+    {
+      "id": "n02",
+      "trackId": "lane-B",
+      "type": "tap",
+      "tick": 0
+    },
+    {
+      "id": "n05",
+      "trackId": "lane-A",
+      "type": "hold",
+      "tick": 8,
+      "endTick": 16
+    },
+    {
+      "id": "n06",
+      "trackId": "lane-A",
+      "type": "hold",
+      "tick": 12,
+      "endTick": 20
+    },
+    {
+      "id": "n07",
+      "trackId": "lane-A",
+      "type": "tap",
+      "tick": 18
+    },
+    {
+      "id": "n08",
+      "trackId": "lane-B",
+      "type": "hold",
+      "tick": 40,
+      "endTick": 56
+    },
+    {
+      "id": "n09",
+      "trackId": "lane-B",
+      "type": "tap",
+      "tick": 64
+    },
+    {
+      "id": "n10",
+      "trackId": "lane-C",
+      "type": "tap",
+      "tick": 8
+    },
+    {
+      "id": "n11",
+      "trackId": "lane-C",
+      "type": "tap",
+      "tick": 9
+    },
+    {
+      "id": "n03",
+      "trackId": "lane-C",
+      "type": "tap",
+      "tick": 64
+    },
+    {
+      "id": "n12",
+      "trackId": "lane-C",
+      "type": "tap",
+      "tick": 80
+    },
+    {
+      "id": "n04",
+      "trackId": "lane-D",
+      "type": "tap",
+      "tick": 64
+    },
+    {
+      "id": "n13",
+      "trackId": "lane-D",
+      "type": "tap",
+      "tick": 68
+    },
+    {
+      "id": "n14",
+      "trackId": "lane-D",
+      "type": "tap",
+      "tick": 69
+    },
+    {
+      "id": "n15",
+      "trackId": "lane-D",
+      "type": "hold",
+      "tick": 72,
+      "endTick": 80
+    },
+    {
+      "id": "n16",
+      "trackId": "lane-D",
+      "type": "hold",
+      "tick": 80,
+      "endTick": 88
+    },
+    {
+      "id": "n17",
+      "trackId": "lane-D",
+      "type": "tap",
+      "tick": 96
+    }
+  ],
+  "settings": {
+    "minJudgeGapMs": 80
+  }
+}

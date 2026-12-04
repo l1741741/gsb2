@@ -1,0 +1,12 @@
+# 依赖目录不入库（测试 / 类型检查需要时 npm install）
+node_modules/
+
+# 构建产物 web/dist 选择入库：本工具零运行时依赖，
+# 保留最新构建可让快照开箱即用（npm run demo 直接访问 /web/）；
+# 源码变更后用 `npm run build` 重新生成即可。
+!web/dist/
+!web/dist/**
+
+# 本地浏览器 / 截图临时目录
+.chrome-profile/
+*.png
