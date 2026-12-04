@@ -1,0 +1,67 @@
+{
+  "seed": 20261204,
+  "horizon": 40,
+  "globalCapacity": 12,
+  "maxSpawnsPerTickPerRoute": 4,
+  "enemyTypes": [
+    { "id": "grunt",  "capacity": 1, "lifespan": 8 },
+    { "id": "runner", "capacity": 1, "lifespan": 5 },
+    { "id": "brute",  "capacity": 3, "lifespan": 6 }
+  ],
+  "routes": [
+    {
+      "id": "north",
+      "capacity": 6,
+      "closures": [{ "from": 4, "to": 9 }]
+    },
+    {
+      "id": "south",
+      "capacity": 5,
+      "closures": [{ "from": 10, "to": 13 }]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "pack-grunt",
+      "weight": 5,
+      "members": { "grunt": 3 }
+    },
+    {
+      "id": "pack-runner",
+      "weight": 3,
+      "members": { "runner": 2 }
+    },
+    {
+      "id": "pack-brute",
+      "weight": 2,
+      "members": { "brute": 1, "grunt": 1 }
+    }
+  ],
+  "windows": [
+    {
+      "id": "north-early",
+      "from": 2,
+      "to": 6,
+      "routeId": "north",
+      "candidates": ["pack-grunt", "pack-runner", "pack-brute"]
+    },
+    {
+      "id": "north-recovery",
+      "from": 12,
+      "to": 14,
+      "routeId": "north",
+      "candidates": ["pack-runner"]
+    },
+    {
+      "id": "south-wave",
+      "from": 6,
+      "to": 11,
+      "routeId": "south",
+      "candidates": ["pack-grunt", "pack-brute"]
+    }
+  ],
+  "deferPolicy": {
+    "retryDelay": 2,
+    "maxWait": 6
+  }
+}

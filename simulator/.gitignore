@@ -1,0 +1,6 @@
+# 浏览器构建产物（由 npm run build 从 TypeScript 源擦除生成）
+/dist/
+/web/app.js
+
+# Node 运行痕迹
+*.log

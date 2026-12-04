@@ -1,0 +1,16 @@
+{
+  "name": "gsb2-defense-spawn-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "防守模式刷怪节奏离线推演器（零依赖 TypeScript）",
+  "scripts": {
+    "test": "node scripts/build-web.mjs && node --test",
+    "build": "node scripts/build-web.mjs",
+    "demo": "node scripts/serve.mjs",
+    "sim": "node src/cli.ts run configs/demo.json"
+  },
+  "engines": {
+    "node": ">=22.6"
+  }
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>防守模式刷怪推演器</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header>
+      <h1>防守模式刷怪节奏离线推演器</h1>
+      <p class="subtitle">
+        整数节拍推演 · 确定性随机种子 · 路线封闭/容量/每节拍放出限制 · 双结果并排对比
+      </p>
+      <div class="toolbar">
+        <button id="run-all" type="button">推演两份结果</button>
+        <button id="diff-btn" type="button">定位第一处差异</button>
+        <span id="diff-banner" class="banner" hidden></span>
+      </div>
+    </header>
+
+    <main class="panes">
+      <section class="pane" id="pane-A">
+        <div class="pane-head">
+          <h2>结果 A</h2>
+          <div class="pane-actions">
+            <button data-action="run" data-pane="A" type="button">推演</button>
+            <button data-action="export" data-pane="A" type="button">导出 CSV</button>
+          </div>
+        </div>
+        <details class="editor" open>
+          <summary>配置（JSON；改种子、限制与路线封闭时间都在这里）</summary>
+          <textarea data-role="config" spellcheck="false"></textarea>
+          <div class="status" data-role="status"></div>
+        </details>
+        <div class="stats" data-role="stats"></div>
+        <div class="timelines" data-role="timelines"></div>
+        <div class="event-table-wrap">
+          <table class="event-table">
+            <thead>
+              <tr>
+                <th>#</th><th>节拍</th><th>类型</th><th>路线</th><th>时段</th>
+                <th>候选</th><th>原计划</th><th>延期次数</th><th>原因</th>
+              </tr>
+            </thead>
+            <tbody data-role="rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="pane" id="pane-B">
+        <div class="pane-head">
+          <h2>结果 B</h2>
+          <div class="pane-actions">
+            <button data-action="run" data-pane="B" type="button">推演</button>
+            <button data-action="export" data-pane="B" type="button">导出 CSV</button>
+          </div>
+        </div>
+        <details class="editor" open>
+          <summary>配置（JSON；通常只改 seed 或某条路线的 closures 做对照）</summary>
+          <textarea data-role="config" spellcheck="false"></textarea>
+          <div class="status" data-role="status"></div>
+        </details>
+        <div class="stats" data-role="stats"></div>
+        <div class="timelines" data-role="timelines"></div>
+        <div class="event-table-wrap">
+          <table class="event-table">
+            <thead>
+              <tr>
+                <th>#</th><th>节拍</th><th>类型</th><th>路线</th><th>时段</th>
+                <th>候选</th><th>原计划</th><th>延期次数</th><th>原因</th>
+              </tr>
+            </thead>
+            <tbody data-role="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <aside id="detail" class="detail" hidden>
+      <div class="detail-head">
+        <h3>事件详情</h3>
+        <button id="detail-close" type="button">×</button>
+      </div>
+      <div id="detail-body"></div>
+    </aside>
+
+    <footer>
+      <span class="legend">
+        <i class="dot spawn"></i>刷出
+        <i class="dot defer"></i>延期
+        <i class="dot abandon"></i>放弃
+        <i class="dot expire"></i>到期
+        <i class="closure-swatch"></i>路线封闭
+        <i class="occupancy-swatch"></i>实际占用（占容量比例）
+      </span>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
