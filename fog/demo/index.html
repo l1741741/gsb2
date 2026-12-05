@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>体积雾校样 · Volumetric Fog Proof</title>
+  <style>
+    :root {
+      --panel: #1c2128;
+      --panel-2: #242b34;
+      --line: #333d49;
+      --text: #d6dde6;
+      --muted: #8b97a5;
+      --accent: #7db4ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #11151a;
+      color: var(--text);
+      font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    header {
+      padding: 10px 16px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    header h1 { font-size: 15px; margin: 0; }
+    header span { color: var(--muted); font-size: 12px; }
+    main {
+      display: grid;
+      grid-template-columns: minmax(420px, 1fr) 340px;
+      gap: 14px;
+      padding: 14px;
+      align-items: start;
+    }
+    .stage {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 6px;
+      overflow: hidden;
+      /* Checkerboard makes the fully transparent background explicit. */
+      background:
+        conic-gradient(#2a313a 0 25%, #1f252c 0 50%, #2a313a 0 75%, #1f252c 0)
+        0 0 / 24px 24px;
+      cursor: crosshair;
+    }
+    .canvas-wrap canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #overlay { pointer-events: none; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    aside {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      display: grid;
+      gap: 14px;
+    }
+    section.block h2 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+    section.block { border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+    section.block:last-child { border-bottom: none; padding-bottom: 0; }
+    .row { display: flex; gap: 8px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
+    label { color: var(--muted); }
+    button, select, input[type="text"], input[type="number"] {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 5px 9px;
+      font: inherit;
+    }
+    button { cursor: pointer; }
+    button:hover { border-color: var(--accent); }
+    input[type="range"] { flex: 1; }
+    input[type="color"] {
+      width: 34px; height: 26px; padding: 0; border: 1px solid var(--line);
+      border-radius: 5px; background: var(--panel-2);
+    }
+    .readout {
+      background: #14181d;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font: 11px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: pre-wrap;
+      max-height: 300px;
+      overflow: auto;
+    }
+    .readout .dim { color: var(--muted); }
+    .readout .ok { color: #8fd6a0; }
+    .readout .warn { color: #e6b566; }
+    .hint { color: var(--muted); font-size: 11px; margin-top: 6px; }
+    .pill {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    input[type="file"] { display: none; }
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>体积雾校样</h1>
+    <span>规则密度格 · 光线步进 · Beer–Lambert 透光 · 纯本地离线运行</span>
+  </header>
+
+  <main>
+    <div class="stage">
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="view" width="320" height="240"></canvas>
+        <canvas id="overlay" width="320" height="240"></canvas>
+      </div>
+      <div class="toolbar">
+        <button id="exportPng">导出 PNG</button>
+        <button id="exportJson">导出取点数值 JSON</button>
+        <button id="swapGrids" title="交换雾区输入顺序，结果应保持一致">交换雾区顺序</button>
+        <span class="pill" id="renderInfo">—</span>
+      </div>
+      <p class="hint">
+        左键拖动旋转 · 右键/Shift+拖动平移 · 滚轮推拉 · 单击画面取点核对该视线数据。
+        棋盘格表示背景完全透明的区域。
+      </p>
+    </div>
+
+    <aside>
+      <section class="block">
+        <h2>样张 / 导入</h2>
+        <div class="row">
+          <select id="sampleSelect"></select>
+          <button id="loadSample">载入</button>
+        </div>
+        <div class="row">
+          <input type="file" id="importFile" accept=".json,application/json">
+          <button type="button" id="importButton">导入场景 JSON</button>
+          <span class="pill">示例：demo/sample-scene.json</span>
+        </div>
+        <div class="hint" id="sceneName">—</div>
+      </section>
+
+      <section class="block">
+        <h2>机位</h2>
+        <div class="row" id="cameraPresets"></div>
+      </section>
+
+      <section class="block">
+        <h2>采样精细度</h2>
+        <div class="row">
+          <select id="stepSelect">
+            <option value="0.5">粗 · 步长 0.50</option>
+            <option value="0.25" selected>中 · 步长 0.25</option>
+            <option value="0.125">细 · 步长 0.125</option>
+            <option value="0.0625">极细 · 步长 0.0625</option>
+          </select>
+          <select id="resSelect">
+            <option value="160x120">160 × 120</option>
+            <option value="240x180">240 × 180</option>
+            <option value="320x240" selected>320 × 240</option>
+            <option value="400x300">400 × 300</option>
+          </select>
+        </div>
+        <div class="row">
+          <label><input type="checkbox" id="bgToggle"> 不透明背景</label>
+          <input type="color" id="bgColor" value="#20242b" disabled>
+        </div>
+        <div class="row">
+          <label>消光系数
+            <input type="number" id="extinction" value="1.2" min="0" max="5" step="0.1" style="width:70px">
+          </label>
+        </div>
+        <button id="stepCompare">对当前取点做步长对比</button>
+      </section>
+
+      <section class="block">
+        <h2>剖面查看</h2>
+        <div class="row">
+          <label><input type="checkbox" id="clipToggle"> 启用剖切面</label>
+        </div>
+        <div class="row">
+          <label>法向轴</label>
+          <select id="clipAxis">
+            <option value="0">X</option>
+            <option value="1">Y</option>
+            <option value="2" selected>Z</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>位置</label>
+          <input type="range" id="clipPos" min="-10" max="10" step="0.1" value="0">
+          <span class="pill" id="clipPosValue">0.0</span>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>屏幕取点</h2>
+        <div class="readout" id="probeReadout">单击画面任意像素，这里会给出该视线穿过的有效雾长、实体截断位置与最终透光量。</div>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
