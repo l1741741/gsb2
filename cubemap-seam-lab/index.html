@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>立方体贴图接缝校样 Cubemap Seam Lab</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>立方体贴图接缝校样</h1>
+  <p>离线工具：六张正方形 PNG → 指定面与面内旋转 → 全景预览 / 展开图 / 12 边与 8 角接缝报告。配置保存在浏览器本地，重开页面朝向不变。</p>
+</header>
+
+<section id="io">
+  <h2>1. 输入与朝向</h2>
+  <div class="toolbar">
+    <button id="btn-sample-good" type="button">载入样张：连续方向图</button>
+    <button id="btn-sample-bad" type="button">载入样张：+Y 面旋错 90°</button>
+    <button id="btn-download" type="button" disabled>下载六个面 PNG</button>
+    <button id="btn-reset" type="button">清除本地配置</button>
+    <span id="status" role="status"></span>
+  </div>
+  <table id="face-table">
+    <thead>
+      <tr><th>面</th><th>图像文件</th><th>面内旋转（顺时针）</th><th>预览与方向标记</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<section id="views">
+  <h2>2. 预览与展开图</h2>
+  <p class="hint">拖动任意全景图旋转视角；点击全景图会在展开图上标出对应面与像素（靠近边时同时标出接缝另一侧）。</p>
+  <div class="toolbar">
+    <label>视场缩放 <input type="range" id="fov-slider" min="10" max="100" value="100"> <span id="fov-label">360°×180°</span></label>
+  </div>
+  <div class="panos">
+    <figure>
+      <figcaption>原采样（面内双线性，边缘钳制）
+        <label><input type="checkbox" id="chk-nearest"> 改用最近邻</label>
+      </figcaption>
+      <canvas id="pano-a" width="512" height="256"></canvas>
+    </figure>
+    <figure>
+      <figcaption>跨面插值（双线性跨边/角重投影）</figcaption>
+      <canvas id="pano-b" width="512" height="256"></canvas>
+    </figure>
+  </div>
+  <canvas id="net" width="640" height="480"></canvas>
+  <p id="selection-readout" class="readout"></p>
+</section>
+
+<section id="report">
+  <h2>3. 接缝报告</h2>
+  <p class="hint">点击任意行：视角转向该边/角/面，并在展开图中高亮。差值为 RGB 通道最大绝对差（0–255）。</p>
+  <h3>按面汇总</h3>
+  <table id="face-summary"><thead>
+    <tr><th>面</th><th>涉及边最大差</th><th>涉及边平均差</th><th>判定</th></tr>
+  </thead><tbody></tbody></table>
+  <h3>12 条边逐像素比较</h3>
+  <table id="edge-table"><thead>
+    <tr><th>边</th><th>规范走向</th><th>反向读取</th><th>最大差</th><th>最大差位置</th><th>两侧颜色</th><th>平均差</th></tr>
+  </thead><tbody></tbody></table>
+  <h3>8 个角的三个来源</h3>
+  <table id="corner-table"><thead>
+    <tr><th>角</th><th>来源 1</th><th>来源 2</th><th>来源 3</th><th>最大两两差</th></tr>
+  </thead><tbody></tbody></table>
+</section>
+
+<script type="module" src="app/main.js"></script>
+</body>
+</html>
