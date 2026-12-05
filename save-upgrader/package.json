@@ -1,0 +1,25 @@
+{
+  "name": "gsb2-save-upgrader",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "原创探索游戏离线存档升版工具：v1/v2/v3 三版本地 JSON 存档的相邻迁移与最旧档直达；道具合并/拆堆/待领取；任务、奖励、检查点引用同步改写；预览与确认导出；批次坏档隔离。零运行时依赖。",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "bin": {
+    "save-upgrade": "./src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "preview": "node src/cli.ts preview",
+    "export": "node src/cli.ts export",
+    "verify:samples": "node scripts/verify-samples.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "5.9"
+  }
+}

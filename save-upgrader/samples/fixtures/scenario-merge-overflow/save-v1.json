@@ -1,0 +1,36 @@
+{
+  "game": "mist-valley",
+  "formatVersion": 1,
+  "saveId": "TEST-OVERFLOW-002",
+  "saveName": "关卡组回归档-两种药草合并溢出",
+  "player": { "name": "阿禾", "level": 2, "hp": 40 },
+  "inventory": {
+    "herb_green": 12,
+    "herb_red": 34
+  },
+  "quests": {
+    "q_herb_gather": {
+      "id": "q_herb_gather",
+      "title": "药草补给",
+      "state": "in_progress",
+      "progress": 20,
+      "target": 50,
+      "prereq": null,
+      "next": null,
+      "rewardClaimed": false,
+      "rewards": [
+        { "kind": "item", "itemId": "herb_red", "amount": 2 }
+      ],
+      "note": "本档专门验证合并溢出：青药草12 + 赤药草34 = 46；新道具 herb 单堆上限10，理论拆 10/10/10/10/6 共5堆；v2 材料栏只有4个堆位，前4堆入包（40），最后6进入 pendingClaims(merge_overflow)。"
+    }
+  },
+  "checkpoints": [
+    {
+      "id": "cp_camp",
+      "name": "营地药圃",
+      "questId": "q_herb_gather",
+      "progress": 20,
+      "next": null
+    }
+  ]
+}

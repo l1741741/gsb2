@@ -1,0 +1,66 @@
+{
+  "game": "mist-valley",
+  "formatVersion": 2,
+  "saveId": "TEST-NORMAL-001",
+  "saveName": "关卡组回归档-正常链路(v2时代测试档)",
+  "player": { "name": "林晓", "level": 4, "hp": 82 },
+  "inventory": {
+    "capacity": 4,
+    "stacks": [
+      { "id": "herb", "count": 5 },
+      { "id": "wood_plank", "count": 20 },
+      { "id": "wood_plank", "count": 5 },
+      { "id": "lantern_oil", "count": 20 }
+    ],
+    "note": "与 save-v1.json 是同一份测试档在 v2 版本运行后的状态：青药草4+赤药草1已合并为 herb×5；wood×25 按单堆20拆成 20+5；oil×20 为一堆。"
+  },
+  "quests": {
+    "q_herb_gather": {
+      "id": "q_herb_gather",
+      "title": "药草补给",
+      "state": "claimed",
+      "progress": 5,
+      "target": 5,
+      "prereq": null,
+      "next": null,
+      "rewardClaimed": true,
+      "rewards": [
+        { "kind": "item", "itemId": "herb", "amount": 6 }
+      ]
+    },
+    "q_bridge_repair": {
+      "id": "q_bridge_repair",
+      "title": "修补木桥",
+      "state": "in_progress",
+      "progress": 4,
+      "target": 6,
+      "prereq": null,
+      "next": "q_ruins_explore",
+      "rewardClaimed": false,
+      "rewards": [
+        { "kind": "item", "itemId": "wood_plank", "amount": 10 }
+      ]
+    },
+    "q_ruins_explore": {
+      "id": "q_ruins_explore",
+      "title": "遗迹侦察",
+      "state": "in_progress",
+      "progress": 1,
+      "target": 3,
+      "prereq": "q_bridge_repair",
+      "next": null,
+      "rewardClaimed": false,
+      "rewards": [
+        { "kind": "item", "itemId": "lantern_oil", "amount": 5 }
+      ]
+    }
+  },
+  "checkpoints": [
+    { "id": "cp_camp", "name": "营地", "questId": "q_herb_gather", "progress": 5, "next": "cp_bridge_head" },
+    { "id": "cp_bridge_head", "name": "桥头", "questId": "q_bridge_repair", "progress": 4, "next": "cp_ruins_gate" },
+    { "id": "cp_ruins_gate", "name": "遗迹大门", "questId": "q_ruins_explore", "progress": 1, "next": null }
+  ],
+  "pendingClaims": [
+    { "id": "mail-001", "itemId": "lantern_oil", "count": 4, "reason": "mail_attachment", "source": "mail:merchant" }
+  ]
+}

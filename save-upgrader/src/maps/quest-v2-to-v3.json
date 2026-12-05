@@ -1,0 +1,40 @@
+{
+  "mapSetId": "gsb2-id-maps-2026-12",
+  "stage": { "fromVersion": 2, "toVersion": 3 },
+  "description": "v3 任务编号重整：正常任务 1:1 改名；旧 q_tower 在 v3 拆成东塔/西塔两条互斥支线（多种可能，禁止自动选择）；q_festival 节日任务下线且无承接（映射丢失）。检查点编号同步改名，cp_tower_top / cp_festival_square 随内容删除。",
+  "quests": [
+    { "from": "q_herb_gather", "to": "quest_herb_supply", "kind": "rename", "label": "药草补给" },
+    { "from": "q_bridge_repair", "to": "quest_bridge_mend", "kind": "rename", "label": "修补木桥" },
+    { "from": "q_ruins_explore", "to": "quest_ruins_recon", "kind": "rename", "label": "遗迹侦察" },
+    {
+      "from": "q_tower",
+      "kind": "split",
+      "candidates": ["quest_tower_east", "quest_tower_west"],
+      "label": "登塔（旧编号）",
+      "note": "v3 把旧「登塔」拆为东塔、西塔两条互斥支线，旧档没有记录玩家选择的分支"
+    },
+    {
+      "from": "q_festival",
+      "kind": "removed",
+      "label": "雾谷祭（旧编号）",
+      "note": "雾谷祭节日任务在 v3 已下线，没有承接任务"
+    }
+  ],
+  "checkpoints": [
+    { "from": "cp_camp", "to": "cp_camp_base", "kind": "rename", "label": "营地" },
+    { "from": "cp_bridge_head", "to": "cp_bridge_plank", "kind": "rename", "label": "桥头" },
+    { "from": "cp_ruins_gate", "to": "cp_ruins_gate_v3", "kind": "rename", "label": "遗迹大门" },
+    {
+      "from": "cp_tower_top",
+      "kind": "removed",
+      "label": "塔顶检查点（旧）",
+      "note": "塔顶检查点随登塔任务拆分，v3 中没有对应检查点"
+    },
+    {
+      "from": "cp_festival_square",
+      "kind": "removed",
+      "label": "祭典广场检查点（旧）",
+      "note": "祭典广场检查点随雾谷祭任务下线"
+    }
+  ]
+}

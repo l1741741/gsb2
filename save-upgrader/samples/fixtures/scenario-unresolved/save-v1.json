@@ -1,0 +1,74 @@
+{
+  "game": "mist-valley",
+  "formatVersion": 1,
+  "saveId": "TEST-UNRESOLVED-003",
+  "saveName": "关卡组回归档-任务引用无解/多解",
+  "player": { "name": "老周", "level": 6, "hp": 120 },
+  "inventory": {
+    "herb_green": 3,
+    "wood": 8,
+    "oil": 2
+  },
+  "quests": {
+    "q_herb_gather": {
+      "id": "q_herb_gather",
+      "title": "药草补给",
+      "state": "claimed",
+      "progress": 5,
+      "target": 5,
+      "prereq": null,
+      "next": null,
+      "rewardClaimed": true,
+      "rewards": [
+        { "kind": "item", "itemId": "herb_green", "amount": 5 }
+      ],
+      "note": "可正常解析的锚点任务，证明同一份档里能迁移的部分照常迁移。"
+    },
+    "q_bridge_repair": {
+      "id": "q_bridge_repair",
+      "title": "修补木桥",
+      "state": "claimed",
+      "progress": 6,
+      "target": 6,
+      "prereq": null,
+      "next": "q_tower",
+      "rewardClaimed": true,
+      "rewards": [
+        { "kind": "item", "itemId": "wood", "amount": 10 }
+      ],
+      "note": "它的 next 指向多解的 q_tower，这条边也会被报为无法安全改写。"
+    },
+    "q_tower": {
+      "id": "q_tower",
+      "title": "登塔",
+      "state": "in_progress",
+      "progress": 2,
+      "target": 3,
+      "prereq": "q_bridge_repair",
+      "next": "q_festival",
+      "rewardClaimed": false,
+      "rewards": [
+        { "kind": "item", "itemId": "oil", "amount": 1 }
+      ],
+      "note": "q_tower 在 v3 拆成 quest_tower_east / quest_tower_west，存档没有分支记录 => 多种可能映射。"
+    },
+    "q_festival": {
+      "id": "q_festival",
+      "title": "雾谷祭",
+      "state": "in_progress",
+      "progress": 1,
+      "target": 1,
+      "prereq": null,
+      "next": null,
+      "rewardClaimed": false,
+      "rewards": [],
+      "note": "节日任务在 v3 下线且无承接 => 映射丢失；q_tower.next 与 cp_festival_square.questId 都指向它。"
+    }
+  },
+  "checkpoints": [
+    { "id": "cp_camp", "name": "营地", "questId": "q_herb_gather", "progress": 5, "next": "cp_bridge_head" },
+    { "id": "cp_bridge_head", "name": "桥头", "questId": "q_bridge_repair", "progress": 6, "next": "cp_tower_top" },
+    { "id": "cp_tower_top", "name": "塔顶", "questId": "q_tower", "progress": 2, "next": "cp_festival_square" },
+    { "id": "cp_festival_square", "name": "祭典广场", "questId": "q_festival", "progress": 1, "next": null }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "mapSetId": "gsb2-id-maps-2026-12",
+  "stage": { "fromVersion": 1, "toVersion": 2 },
+  "description": "v1 旧档为扁平 inventory 数量表；v2 背包改为堆栈模型。两份旧道具（青药草/赤药草）在本版合并为同一新道具 herb。stackSlots 是 v2 背包材料栏总堆位；stackMax 是每种道具单堆上限。迁移约定：合并后按 stackMax 拆堆，堆位放不下的数量写入 pendingClaims(merge_overflow)。",
+  "backpack": { "stackSlots": 4 },
+  "items": [
+    { "from": "herb_green", "to": "herb", "name": "青药草", "rule": "merge", "group": "herb", "note": "与 herb_red 合并为 herb" },
+    { "from": "herb_red", "to": "herb", "name": "赤药草", "rule": "merge", "group": "herb", "note": "与 herb_green 合并为 herb" },
+    { "from": "wood", "to": "wood_plank", "name": "木料", "rule": "rename" },
+    { "from": "oil", "to": "lantern_oil", "name": "灯油", "rule": "rename" },
+    { "from": "coin_copper", "to": "coin", "name": "铜币", "rule": "rename" }
+  ],
+  "targetCatalog": {
+    "herb": { "name": "药草", "stackMax": 10 },
+    "wood_plank": { "name": "木板", "stackMax": 20 },
+    "lantern_oil": { "name": "灯油", "stackMax": 20 },
+    "coin": { "name": "铜币", "stackMax": 999 }
+  }
+}

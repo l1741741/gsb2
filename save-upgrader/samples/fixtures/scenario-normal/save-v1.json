@@ -1,0 +1,90 @@
+{
+  "game": "mist-valley",
+  "formatVersion": 1,
+  "saveId": "TEST-NORMAL-001",
+  "saveName": "关卡组回归档-正常链路",
+  "player": { "name": "林晓", "level": 4, "hp": 82 },
+  "inventory": {
+    "herb_green": 4,
+    "herb_red": 1,
+    "wood": 25,
+    "oil": 20
+  },
+  "quests": {
+    "q_herb_gather": {
+      "id": "q_herb_gather",
+      "title": "药草补给",
+      "state": "claimed",
+      "progress": 5,
+      "target": 5,
+      "prereq": null,
+      "next": null,
+      "rewardClaimed": true,
+      "rewards": [
+        { "kind": "item", "itemId": "herb_green", "amount": 6 }
+      ],
+      "note": "奖励 herb_green×6 当时已发放；玩家后来炼药消耗了部分，当前背包 herb_green=4、另有野外采的 herb_red=1。迁移只改编号，绝不补发。"
+    },
+    "q_bridge_repair": {
+      "id": "q_bridge_repair",
+      "title": "修补木桥",
+      "state": "in_progress",
+      "progress": 4,
+      "target": 6,
+      "prereq": null,
+      "next": "q_ruins_explore",
+      "rewardClaimed": false,
+      "rewards": [
+        { "kind": "item", "itemId": "wood", "amount": 10 }
+      ],
+      "note": "进度 4/6；奖励尚未领取，奖励引用的 wood 必须改到新编号，否则玩家通关后会发到失效道具。"
+    },
+    "q_ruins_explore": {
+      "id": "q_ruins_explore",
+      "title": "遗迹侦察",
+      "state": "in_progress",
+      "progress": 1,
+      "target": 3,
+      "prereq": "q_bridge_repair",
+      "next": null,
+      "rewardClaimed": false,
+      "rewards": [
+        { "kind": "item", "itemId": "oil", "amount": 5 }
+      ],
+      "note": "与 q_bridge_repair 通过 prereq/next 互相引用，迁移后两条边都要改写。"
+    }
+  },
+  "checkpoints": [
+    {
+      "id": "cp_camp",
+      "name": "营地",
+      "questId": "q_herb_gather",
+      "progress": 5,
+      "next": "cp_bridge_head"
+    },
+    {
+      "id": "cp_bridge_head",
+      "name": "桥头",
+      "questId": "q_bridge_repair",
+      "progress": 4,
+      "next": "cp_ruins_gate"
+    },
+    {
+      "id": "cp_ruins_gate",
+      "name": "遗迹大门",
+      "questId": "q_ruins_explore",
+      "progress": 1,
+      "next": null
+    }
+  ],
+  "pendingRewards": [
+    {
+      "id": "mail-001",
+      "itemId": "oil",
+      "amount": 4,
+      "reason": "mail_attachment",
+      "source": "mail:merchant",
+      "note": "商人邮件里尚未领取的灯油附件，迁移后进入 pendingClaims 并改写编号。"
+    }
+  ]
+}

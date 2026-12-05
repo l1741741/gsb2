@@ -1,0 +1,8 @@
+{
+  "game": "mist-valley",
+  "formatVersion": 1,
+  "player": { "name": "坏档示例-结构不符" },
+  "inventory": "我是一个错误的字符串，而不是数量映射对象",
+  "quests": [],
+  "checkpoints": { "not": "an array" }
+}

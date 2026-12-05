@@ -1,0 +1,17 @@
+{
+  "mapSetId": "gsb2-id-maps-2026-12",
+  "stage": { "fromVersion": 2, "toVersion": 3 },
+  "description": "v2→v3 道具编号统一加 item_ 前缀（1:1 改名，不改变数量与堆结构）。待领取记录、奖励引用中的道具编号同步改写。",
+  "items": [
+    { "from": "herb", "to": "item_herb", "name": "药草" },
+    { "from": "wood_plank", "to": "item_wood_plank", "name": "木板" },
+    { "from": "lantern_oil", "to": "item_lantern_oil", "name": "灯油" },
+    { "from": "coin", "to": "item_coin", "name": "铜币" }
+  ],
+  "targetCatalog": {
+    "item_herb": { "name": "药草", "stackMax": 10 },
+    "item_wood_plank": { "name": "木板", "stackMax": 20 },
+    "item_lantern_oil": { "name": "灯油", "stackMax": 20 },
+    "item_coin": { "name": "铜币", "stackMax": 999 }
+  }
+}

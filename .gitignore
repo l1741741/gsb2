@@ -42,3 +42,8 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- save-upgrader 升版工具运行产物 ----
+save-upgrader/out/
+save-upgrader/tmp/
+
