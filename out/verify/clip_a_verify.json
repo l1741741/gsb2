@@ -1,0 +1,29 @@
+{
+  "source": "/Users/lichao/works/gsb2/tasks/48318/repo/out/clips/clip_a.mp4",
+  "masked": "/Users/lichao/works/gsb2/tasks/48318/repo/out/masked/clip_a_masked.mp4",
+  "frames": {
+    "source": 96,
+    "output": 96
+  },
+  "audio": "音轨保留 (aac->aac), 时长 3.400s -> 3.400s",
+  "cuts": [
+    64
+  ],
+  "cut_frame_check": {
+    "64": {
+      "in_err": 0,
+      "out_err": 0,
+      "out_allowed": 31,
+      "in_max": 4,
+      "out_max": 9,
+      "bad": false
+    }
+  },
+  "offscreen_entries": 4,
+  "frames_with_masks": 96,
+  "max_in_diff": 10,
+  "max_out_diff": 36,
+  "tolerance": 14,
+  "problems": [],
+  "passed": true
+}

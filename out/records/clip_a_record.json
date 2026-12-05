@@ -1,0 +1,2878 @@
+{
+  "source": "/Users/lichao/works/gsb2/tasks/48318/repo/out/clips/clip_a.mp4",
+  "output": "/Users/lichao/works/gsb2/tasks/48318/repo/out/masked/clip_a_masked.mp4",
+  "width": 480,
+  "height": 270,
+  "fps": "30",
+  "frame_count_source": 96,
+  "frame_count_output": 96,
+  "cuts": [
+    64
+  ],
+  "frames": [
+    {
+      "frame": 0,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            380,
+            200,
+            410,
+            230
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            20,
+            40,
+            56,
+            76
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 1,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            383,
+            198,
+            413,
+            229
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            23,
+            40,
+            60,
+            77
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 2,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            386,
+            197,
+            416,
+            228
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            26,
+            41,
+            63,
+            77
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 3,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            389,
+            196,
+            419,
+            227
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            29,
+            41,
+            66,
+            78
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 4,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            392,
+            195,
+            422,
+            226
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            32,
+            42,
+            69,
+            78
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 5,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            395,
+            194,
+            425,
+            224
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            36,
+            42,
+            72,
+            79
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 6,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            398,
+            192,
+            428,
+            223
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            39,
+            43,
+            76,
+            79
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 7,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            401,
+            191,
+            431,
+            222
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            42,
+            43,
+            79,
+            80
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 8,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            404,
+            190,
+            434,
+            221
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            45,
+            44,
+            82,
+            80
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 9,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            407,
+            189,
+            437,
+            220
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            48,
+            44,
+            85,
+            81
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 10,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            410,
+            188,
+            440,
+            218
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            52,
+            45,
+            88,
+            81
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 11,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            413,
+            186,
+            443,
+            217
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            55,
+            45,
+            92,
+            82
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 12,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            416,
+            185,
+            446,
+            216
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            58,
+            46,
+            95,
+            82
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 13,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            419,
+            184,
+            449,
+            215
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            61,
+            46,
+            98,
+            83
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 14,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            422,
+            183,
+            452,
+            214
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            64,
+            47,
+            101,
+            83
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 15,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            425,
+            182,
+            455,
+            212
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            68,
+            47,
+            104,
+            84
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 16,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            428,
+            180,
+            458,
+            211
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            71,
+            48,
+            108,
+            84
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 17,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            431,
+            179,
+            461,
+            210
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            74,
+            48,
+            111,
+            85
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 18,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            434,
+            178,
+            464,
+            209
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            77,
+            49,
+            114,
+            85
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 19,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            437,
+            177,
+            467,
+            208
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            80,
+            49,
+            117,
+            86
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 20,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            440,
+            176,
+            470,
+            206
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            84,
+            50,
+            120,
+            86
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 21,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            443,
+            174,
+            473,
+            205
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            87,
+            50,
+            124,
+            87
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 22,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            446,
+            173,
+            476,
+            204
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            90,
+            51,
+            127,
+            87
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 23,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            449,
+            172,
+            479,
+            203
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            93,
+            51,
+            130,
+            88
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 24,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            452,
+            171,
+            480,
+            202
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            96,
+            52,
+            133,
+            88
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 25,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            455,
+            170,
+            480,
+            200
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            100,
+            52,
+            136,
+            89
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 26,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            458,
+            168,
+            480,
+            199
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            103,
+            53,
+            140,
+            89
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 27,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            461,
+            167,
+            480,
+            198
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            106,
+            53,
+            143,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 28,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            464,
+            166,
+            480,
+            197
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            109,
+            54,
+            146,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 29,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            467,
+            165,
+            480,
+            196
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            112,
+            54,
+            149,
+            91
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 30,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            470,
+            164,
+            480,
+            194
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            116,
+            55,
+            152,
+            91
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 31,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            473,
+            162,
+            480,
+            193
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            119,
+            55,
+            156,
+            92
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 32,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            476,
+            161,
+            480,
+            192
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            122,
+            56,
+            159,
+            92
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 33,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            479,
+            160,
+            480,
+            191
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            125,
+            56,
+            162,
+            93
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 34,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            128,
+            57,
+            165,
+            93
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 35,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            132,
+            57,
+            168,
+            94
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 36,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            135,
+            58,
+            172,
+            94
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 37,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            138,
+            58,
+            175,
+            95
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 38,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            141,
+            59,
+            178,
+            95
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 39,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            144,
+            59,
+            181,
+            96
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 40,
+      "rects": [
+        {
+          "object": "flash_plate",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            200,
+            199,
+            281,
+            224
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            148,
+            60,
+            184,
+            96
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 41,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            151,
+            60,
+            188,
+            97
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 42,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            154,
+            61,
+            191,
+            97
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 43,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            157,
+            61,
+            194,
+            98
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 44,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            160,
+            62,
+            197,
+            98
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 45,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            164,
+            62,
+            200,
+            99
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 46,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            167,
+            63,
+            204,
+            99
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 47,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            170,
+            63,
+            207,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 48,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            173,
+            64,
+            210,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 49,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            176,
+            64,
+            213,
+            101
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 50,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            180,
+            65,
+            216,
+            101
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 51,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            183,
+            65,
+            220,
+            102
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 52,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            186,
+            66,
+            223,
+            102
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 53,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            189,
+            66,
+            226,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 54,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            192,
+            67,
+            229,
+            103
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 55,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            196,
+            67,
+            232,
+            104
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 56,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            199,
+            68,
+            236,
+            104
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 57,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            202,
+            68,
+            239,
+            105
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 58,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            205,
+            69,
+            242,
+            105
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 59,
+      "rects": [
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            208,
+            69,
+            245,
+            106
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 60,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            478,
+            62,
+            480,
+            93
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            212,
+            70,
+            248,
+            106
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 61,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            472,
+            63,
+            480,
+            93
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            215,
+            70,
+            252,
+            107
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 62,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            467,
+            63,
+            480,
+            94
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            218,
+            71,
+            255,
+            107
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 63,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            467,
+            63,
+            480,
+            94
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            221,
+            71,
+            258,
+            108
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 64,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            456,
+            64,
+            480,
+            95
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            224,
+            72,
+            261,
+            108
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 65,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            450,
+            65,
+            480,
+            96
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            228,
+            72,
+            264,
+            109
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 66,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            445,
+            66,
+            475,
+            96
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            231,
+            73,
+            268,
+            109
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 67,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            439,
+            66,
+            470,
+            97
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            234,
+            73,
+            271,
+            110
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 68,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            434,
+            67,
+            464,
+            98
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            237,
+            74,
+            274,
+            110
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 69,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            428,
+            67,
+            459,
+            98
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            240,
+            74,
+            277,
+            111
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 70,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            423,
+            68,
+            453,
+            99
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            244,
+            75,
+            280,
+            111
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 71,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            417,
+            69,
+            448,
+            99
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            247,
+            75,
+            284,
+            112
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 72,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            412,
+            69,
+            442,
+            100
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            250,
+            76,
+            287,
+            112
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 73,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            406,
+            70,
+            437,
+            101
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            253,
+            76,
+            290,
+            113
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 74,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            401,
+            70,
+            431,
+            101
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            256,
+            77,
+            293,
+            113
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 75,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            395,
+            71,
+            426,
+            102
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            260,
+            77,
+            296,
+            114
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 76,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            390,
+            72,
+            420,
+            102
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            263,
+            78,
+            300,
+            114
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 77,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            384,
+            72,
+            415,
+            103
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            266,
+            78,
+            303,
+            115
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 78,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            379,
+            73,
+            409,
+            104
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            269,
+            79,
+            306,
+            115
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 79,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            373,
+            73,
+            404,
+            104
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            272,
+            79,
+            309,
+            116
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 80,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            368,
+            74,
+            398,
+            105
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            276,
+            80,
+            312,
+            116
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 81,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            362,
+            75,
+            393,
+            105
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            279,
+            80,
+            316,
+            117
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 82,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            357,
+            75,
+            387,
+            106
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            282,
+            81,
+            319,
+            117
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 83,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            351,
+            76,
+            382,
+            107
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            285,
+            81,
+            322,
+            118
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 84,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            346,
+            76,
+            376,
+            107
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            288,
+            82,
+            325,
+            118
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 85,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            340,
+            77,
+            371,
+            108
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            292,
+            82,
+            328,
+            119
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 86,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            335,
+            78,
+            365,
+            108
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            295,
+            83,
+            332,
+            119
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 87,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            329,
+            78,
+            360,
+            109
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            298,
+            83,
+            335,
+            120
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 88,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            324,
+            79,
+            354,
+            110
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            301,
+            84,
+            338,
+            120
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 89,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            318,
+            79,
+            349,
+            110
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            304,
+            84,
+            341,
+            121
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 90,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            313,
+            80,
+            343,
+            111
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            308,
+            85,
+            344,
+            121
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 91,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            307,
+            81,
+            338,
+            111
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            311,
+            85,
+            348,
+            122
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 92,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            302,
+            81,
+            332,
+            112
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            314,
+            86,
+            351,
+            122
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 93,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            296,
+            82,
+            327,
+            113
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            317,
+            86,
+            354,
+            123
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 94,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            291,
+            82,
+            321,
+            113
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            320,
+            87,
+            357,
+            123
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 95,
+      "rects": [
+        {
+          "object": "marker_blue",
+          "color": [
+            40,
+            40,
+            40
+          ],
+          "rect": [
+            285,
+            83,
+            316,
+            114
+          ]
+        },
+        {
+          "object": "marker_red",
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            324,
+            87,
+            360,
+            124
+          ]
+        }
+      ]
+    }
+  ],
+  "offscreen": [
+    {
+      "frame": 56,
+      "object": "marker_blue",
+      "rect_float": [
+        500.0,
+        60.0,
+        30.0,
+        30.0
+      ]
+    },
+    {
+      "frame": 57,
+      "object": "marker_blue",
+      "rect_float": [
+        494.5,
+        60.6,
+        30.0,
+        30.0
+      ]
+    },
+    {
+      "frame": 58,
+      "object": "marker_blue",
+      "rect_float": [
+        489.0,
+        61.2,
+        30.0,
+        30.0
+      ]
+    },
+    {
+      "frame": 59,
+      "object": "marker_blue",
+      "rect_float": [
+        483.5,
+        61.8,
+        30.0,
+        30.0
+      ]
+    }
+  ],
+  "events": [
+    "对象 marker_red 分段#0 在切镜帧 [64] 处断开",
+    "对象 marker_blue 分段#1 在切镜帧 [64] 处断开"
+  ]
+}
