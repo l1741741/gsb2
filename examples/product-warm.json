@@ -1,0 +1,428 @@
+{
+  "tool": "lutproof",
+  "version": "1.0.0",
+  "color_space_convention": "PNG 通道按 sRGB 编码码值归一化（8bit /255，16bit /65535）；LUT 格坐标与输出处于同一归一化编码域（DOMAIN 默认 0..1）；插值与串接全程 float64，仅在输出 PNG 时按 output_depth 四舍五入量化；alpha 直通（同深度原样保留），不做 gamma/线性转换。",
+  "input": {
+    "path": "assets/samples/product-transparent-16.png",
+    "width": 256,
+    "height": 256,
+    "bit_depth": 16,
+    "color_type": 6,
+    "channels": 4,
+    "profile": {
+      "srgb_rendering_intent": 0,
+      "text:Software": "lutproof"
+    }
+  },
+  "chain_order": [
+    {
+      "path": "assets/luts/warm-tint-17.cube",
+      "title": "Warm tint 17 (lutproof bundled)",
+      "size": 17,
+      "domain_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "domain_max": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "oor_mode": "clamp",
+  "output": {
+    "path": "examples/out/product-warm-tint-16.png",
+    "bit_depth": 16,
+    "color_type": 6,
+    "channels": 4
+  },
+  "stage_stats": [
+    {
+      "lut_title": "Warm tint 17 (lutproof bundled)",
+      "lut_source": "assets/luts/warm-tint-17.cube",
+      "size": 17,
+      "mode": "clamp",
+      "pixels": 65536,
+      "oor_pixels": 0,
+      "oor_channel_hits": 0,
+      "oor": {
+        "R": {
+          "low": 0,
+          "high": 0
+        },
+        "G": {
+          "low": 0,
+          "high": 0
+        },
+        "B": {
+          "low": 0,
+          "high": 0
+        }
+      }
+    }
+  ],
+  "probes": [
+    {
+      "x": 128,
+      "y": 140,
+      "input_depth": 16,
+      "input_codes": [
+        36044,
+        32768,
+        27525,
+        65535
+      ],
+      "stages": [
+        {
+          "lut": {
+            "title": "Warm tint 17 (lutproof bundled)",
+            "source": "assets/luts/warm-tint-17.cube",
+            "size": 17
+          },
+          "mode": "clamp",
+          "value_in": [
+            0.5499961852445259,
+            0.5000076295109483,
+            0.420004577706569
+          ],
+          "value_out_float": [
+            0.5918953235918869,
+            0.5074853762157285,
+            0.37879779559583554
+          ],
+          "oor_pixel": false,
+          "grid_lower_indices": [
+            8,
+            8,
+            6
+          ],
+          "interp_weights": [
+            0.7999389639124139,
+            0.00012207217517357094,
+            0.7200732433051042
+          ],
+          "coordinates": [
+            {
+              "channel": "R",
+              "value_in": 0.5499961852445259,
+              "lattice_u_raw": 8.799938963912414,
+              "oor_side": null,
+              "lattice_u_used": 8.799938963912414,
+              "lower_index": 8,
+              "frac_to_upper": 0.7999389639124139
+            },
+            {
+              "channel": "G",
+              "value_in": 0.5000076295109483,
+              "lattice_u_raw": 8.000122072175174,
+              "oor_side": null,
+              "lattice_u_used": 8.000122072175174,
+              "lower_index": 8,
+              "frac_to_upper": 0.00012207217517357094
+            },
+            {
+              "channel": "B",
+              "value_in": 0.420004577706569,
+              "lattice_u_raw": 6.720073243305104,
+              "oor_side": null,
+              "lattice_u_used": 6.720073243305104,
+              "lower_index": 6,
+              "frac_to_upper": 0.7200732433051042
+            }
+          ],
+          "corner_node_outputs": [
+            [
+              0.5435090202806901,
+              0.5074777750283594,
+              0.33496111154040065
+            ],
+            [
+              0.6039965143196662,
+              0.5074777750283594,
+              0.33496111154040065
+            ],
+            [
+              0.5435090202806901,
+              0.5697457518071,
+              0.33496111154040065
+            ],
+            [
+              0.6039965143196662,
+              0.5697457518071,
+              0.33496111154040065
+            ],
+            [
+              0.5435090202806901,
+              0.5074777750283594,
+              0.39583920201662287
+            ],
+            [
+              0.6039965143196662,
+              0.5074777750283594,
+              0.39583920201662287
+            ],
+            [
+              0.5435090202806901,
+              0.5697457518071,
+              0.39583920201662287
+            ],
+            [
+              0.6039965143196662,
+              0.5697457518071,
+              0.39583920201662287
+            ]
+          ]
+        }
+      ],
+      "output_depth": 16,
+      "output_rgb_codes": [
+        38790,
+        33258,
+        24825
+      ],
+      "output_alpha_code": 65535
+    },
+    {
+      "x": 97,
+      "y": 140,
+      "input_depth": 16,
+      "input_codes": [
+        55487,
+        54455,
+        51923,
+        65535
+      ],
+      "stages": [
+        {
+          "lut": {
+            "title": "Warm tint 17 (lutproof bundled)",
+            "source": "assets/luts/warm-tint-17.cube",
+            "size": 17
+          },
+          "mode": "clamp",
+          "value_in": [
+            0.8466773479819943,
+            0.8309300373846037,
+            0.7922941939421683
+          ],
+          "value_out_float": [
+            0.8729833592999561,
+            0.8364656274735567,
+            0.7498973137173579
+          ],
+          "oor_pixel": false,
+          "grid_lower_indices": [
+            13,
+            13,
+            12
+          ],
+          "interp_weights": [
+            0.5468375677119095,
+            0.2948805981536591,
+            0.6767071030746923
+          ],
+          "coordinates": [
+            {
+              "channel": "R",
+              "value_in": 0.8466773479819943,
+              "lattice_u_raw": 13.54683756771191,
+              "oor_side": null,
+              "lattice_u_used": 13.54683756771191,
+              "lower_index": 13,
+              "frac_to_upper": 0.5468375677119095
+            },
+            {
+              "channel": "G",
+              "value_in": 0.8309300373846037,
+              "lattice_u_raw": 13.294880598153659,
+              "oor_side": null,
+              "lattice_u_used": 13.294880598153659,
+              "lower_index": 13,
+              "frac_to_upper": 0.2948805981536591
+            },
+            {
+              "channel": "B",
+              "value_in": 0.7922941939421683,
+              "lattice_u_raw": 12.676707103074692,
+              "oor_side": null,
+              "lattice_u_used": 12.676707103074692,
+              "lower_index": 12,
+              "frac_to_upper": 0.6767071030746923
+            }
+          ],
+          "corner_node_outputs": [
+            [
+              0.8411092786567038,
+              0.8181888225622763,
+              0.7070504321617609
+            ],
+            [
+              0.8993973015089385,
+              0.8181888225622763,
+              0.7070504321617609
+            ],
+            [
+              0.8411092786567038,
+              0.880169180122988,
+              0.7070504321617609
+            ],
+            [
+              0.8993973015089385,
+              0.880169180122988,
+              0.7070504321617609
+            ],
+            [
+              0.8411092786567038,
+              0.8181888225622763,
+              0.7703671630796389
+            ],
+            [
+              0.8993973015089385,
+              0.8181888225622763,
+              0.7703671630796389
+            ],
+            [
+              0.8411092786567038,
+              0.880169180122988,
+              0.7703671630796389
+            ],
+            [
+              0.8993973015089385,
+              0.880169180122988,
+              0.7703671630796389
+            ]
+          ]
+        }
+      ],
+      "output_depth": 16,
+      "output_rgb_codes": [
+        57211,
+        54818,
+        49145
+      ],
+      "output_alpha_code": 65535
+    },
+    {
+      "x": 128,
+      "y": 214,
+      "input_depth": 16,
+      "input_codes": [
+        1311,
+        1311,
+        1966,
+        24903
+      ],
+      "stages": [
+        {
+          "lut": {
+            "title": "Warm tint 17 (lutproof bundled)",
+            "source": "assets/luts/warm-tint-17.cube",
+            "size": 17
+          },
+          "mode": "clamp",
+          "value_in": [
+            0.020004577706569007,
+            0.020004577706569007,
+            0.029999237048905166
+          ],
+          "value_out_float": [
+            0.039972325468986235,
+            0.024566982936539302,
+            0.020799759602984455
+          ],
+          "oor_pixel": false,
+          "grid_lower_indices": [
+            0,
+            0,
+            0
+          ],
+          "interp_weights": [
+            0.3200732433051041,
+            0.3200732433051041,
+            0.47998779278248266
+          ],
+          "coordinates": [
+            {
+              "channel": "R",
+              "value_in": 0.020004577706569007,
+              "lattice_u_raw": 0.3200732433051041,
+              "oor_side": null,
+              "lattice_u_used": 0.3200732433051041,
+              "lower_index": 0,
+              "frac_to_upper": 0.3200732433051041
+            },
+            {
+              "channel": "G",
+              "value_in": 0.020004577706569007,
+              "lattice_u_raw": 0.3200732433051041,
+              "oor_side": null,
+              "lattice_u_used": 0.3200732433051041,
+              "lower_index": 0,
+              "frac_to_upper": 0.3200732433051041
+            },
+            {
+              "channel": "B",
+              "value_in": 0.029999237048905166,
+              "lattice_u_raw": 0.47998779278248266,
+              "oor_side": null,
+              "lattice_u_used": 0.47998779278248266,
+              "lower_index": 0,
+              "frac_to_upper": 0.47998779278248266
+            }
+          ],
+          "corner_node_outputs": [
+            [
+              0.015,
+              0.004,
+              0.0
+            ],
+            [
+              0.09302065930635074,
+              0.004,
+              0.0
+            ],
+            [
+              0.015,
+              0.06825711416600416,
+              0.0
+            ],
+            [
+              0.09302065930635074,
+              0.06825711416600416,
+              0.0
+            ],
+            [
+              0.015,
+              0.004,
+              0.0433339345619782
+            ],
+            [
+              0.09302065930635074,
+              0.004,
+              0.0433339345619782
+            ],
+            [
+              0.015,
+              0.06825711416600416,
+              0.0433339345619782
+            ],
+            [
+              0.09302065930635074,
+              0.06825711416600416,
+              0.0433339345619782
+            ]
+          ]
+        }
+      ],
+      "output_depth": 16,
+      "output_rgb_codes": [
+        2620,
+        1610,
+        1363
+      ],
+      "output_alpha_code": 24903
+    }
+  ]
+}

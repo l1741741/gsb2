@@ -1,0 +1,208 @@
+==========================================================
+ 1/3 单元测试 (python -m unittest discover -s tests)
+==========================================================
+/Users/lichao/works/gsb2/tasks/48327/repo/tests/test_cli_pipeline.py:45: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/claude-501/tmpiotdj9s2/r.json' mode='r' encoding='utf-8'>
+  rep = json.load(open(os.path.join(self.dir, "r.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...错误: 无法读取 LUT /tmp/claude-501/tmp54ctpzn1/nope.cube: [Errno 2] No such file or directory: '/tmp/claude-501/tmp54ctpzn1/nope.cube'
+......................
+----------------------------------------------------------------------
+Ran 25 tests in 0.743s
+
+OK
+已写出结果 PNG: /tmp/claude-501/tmpiotdj9s2/out.png (3x1, 16bit, RGBA)
+串接顺序与越界统计（处理中不量化）：
+  表1 identity.cube [id] N=33 mode=clamp 像素=3 越界像素=0 越界通道次数=0（R 低0/高0 G 低0/高0 B 低0/高0）
+
+● 像素坐标 (2, 0)｜输入 16 位原始码值 (12345, 20000, 30000, alpha=40000)
+  ├─ 表1: id [N=33, 越界处理=clamp]
+  │    R: 归一化输入=0.188372625  格坐标 u_raw=6.027924010
+  │        → 实际落点 u=6.027924010  下格索引 i0=6  向上权重 f=0.027924010
+  │    G: 归一化输入=0.305180438  格坐标 u_raw=9.765774014
+  │        → 实际落点 u=9.765774014  下格索引 i0=9  向上权重 f=0.765774014
+  │    B: 归一化输入=0.457770657  格坐标 u_raw=14.648661021
+  │        → 实际落点 u=14.648661021  下格索引 i0=14  向上权重 f=0.648661021
+  │    格单元下角索引 (ir0,ig0,ib0)=(6,9,14)  权重 (fr,fg,fb)=(0.027924,0.765774,0.648661)
+  │    三线性插值输出 float64 = (0.188372625315, 0.305180437934, 0.457770656901)
+  └─ 末端量化为 16 位输出码值 (12345, 20000, 30000, alpha=40000)
+
+已写出 JSON 报告: /tmp/claude-501/tmpiotdj9s2/r.json
+已在 /tmp/claude-501/tmpcbqkr31u/assets 生成可重建校样资产：
+  card:16          /tmp/claude-501/tmpcbqkr31u/assets/cards/boundary-card-16.png
+  card:8           /tmp/claude-501/tmpcbqkr31u/assets/cards/boundary-card-8.png
+  lut:identity.cube /tmp/claude-501/tmpcbqkr31u/assets/luts/identity.cube
+  lut:rb-swap-2.cube /tmp/claude-501/tmpcbqkr31u/assets/luts/rb-swap-2.cube
+  lut:warm-bias-2.cube /tmp/claude-501/tmpcbqkr31u/assets/luts/warm-bias-2.cube
+  lut:warm-tint-17.cube /tmp/claude-501/tmpcbqkr31u/assets/luts/warm-tint-17.cube
+  manifest:16      /tmp/claude-501/tmpcbqkr31u/assets/cards/boundary-card-16.manifest.json
+  manifest:8       /tmp/claude-501/tmpcbqkr31u/assets/cards/boundary-card-8.manifest.json
+  sample:product-16 /tmp/claude-501/tmpcbqkr31u/assets/samples/product-transparent-16.png
+  sample:product-8 /tmp/claude-501/tmpcbqkr31u/assets/samples/product-transparent-8.png
+  sample:still-16  /tmp/claude-501/tmpcbqkr31u/assets/samples/still-gradient-16.png
+
+建议先运行: python3 -m lutproof.cli selftest
+已写出分级结果 PNG: /tmp/claude-501/tmp6fklm158/graded.png
+已写出同坐标比较图: /tmp/claude-501/tmp6fklm158/sheet.png (560x292)
+串接顺序与越界统计（处理中不量化）：
+  表1 identity.cube [id] N=33 mode=clamp 像素=3 越界像素=0 越界通道次数=0（R 低0/高0 G 低0/高0 B 低0/高0）
+  表2 swap.cube [RB swap] N=2 mode=clamp 像素=3 越界像素=0 越界通道次数=0（R 低0/高0 G 低0/高0 B 低0/高0）
+
+● 像素坐标 (1, 0)｜输入 16 位原始码值 (65535, 65535, 65535, alpha=65535)
+  ├─ 表1: id [N=33, 越界处理=clamp]
+  │    R: 归一化输入=1.000000000  格坐标 u_raw=32.000000000
+  │        → 实际落点 u=32.000000000  下格索引 i0=31  向上权重 f=1.000000000
+  │    G: 归一化输入=1.000000000  格坐标 u_raw=32.000000000
+  │        → 实际落点 u=32.000000000  下格索引 i0=31  向上权重 f=1.000000000
+  │    B: 归一化输入=1.000000000  格坐标 u_raw=32.000000000
+  │        → 实际落点 u=32.000000000  下格索引 i0=31  向上权重 f=1.000000000
+  │    格单元下角索引 (ir0,ig0,ib0)=(31,31,31)  权重 (fr,fg,fb)=(1.000000,1.000000,1.000000)
+  │    三线性插值输出 float64 = (1, 1, 1)
+  ├─ 表2: RB swap [N=2, 越界处理=clamp]
+  │    R: 归一化输入=1.000000000  格坐标 u_raw=1.000000000
+  │        → 实际落点 u=1.000000000  下格索引 i0=0  向上权重 f=1.000000000
+  │    G: 归一化输入=1.000000000  格坐标 u_raw=1.000000000
+  │        → 实际落点 u=1.000000000  下格索引 i0=0  向上权重 f=1.000000000
+  │    B: 归一化输入=1.000000000  格坐标 u_raw=1.000000000
+  │        → 实际落点 u=1.000000000  下格索引 i0=0  向上权重 f=1.000000000
+  │    格单元下角索引 (ir0,ig0,ib0)=(0,0,0)  权重 (fr,fg,fb)=(1.000000,1.000000,1.000000)
+  │    三线性插值输出 float64 = (1, 1, 1)
+  └─ 末端量化为 16 位输出码值 (65535, 65535, 65535, alpha=65535)
+==========================================================
+ 2/3 内置核对套件 (恒等16位/格点边缘/越界/串接/透明度/色卡)
+==========================================================
+lutproof selftest  (Python 3.14.7, 工作目录 /tmp/claude-501/lutproof-selftest-aopi0_qn)
+
+========================================================================
+0. 生成内置资产（与 CLI assets 同一工厂）
+========================================================================
+  PASS  写出 4 张内置 LUT
+  PASS  写出 8/16 位边界色卡 + manifest
+  PASS  写出 16 位静帧与 8/16 位透明产品图
+
+========================================================================
+1. PNG 编解码：8/16 位 RGB/RGBA 逐码值往返
+========================================================================
+  PASS  rgb8 往返码值完全一致
+  PASS  rgb8 位深/颜色类型正确
+  PASS  rgb16 往返码值完全一致
+  PASS  rgb16 位深/颜色类型正确
+  PASS  rgba8 往返码值完全一致
+  PASS  rgba8 位深/颜色类型正确
+  PASS  rgba16 往返码值完全一致
+  PASS  rgba16 位深/颜色类型正确
+  PASS  sips 可解码我们写出的 8 位色卡
+  PASS  sips 可解码我们写出的 16 位静帧
+
+========================================================================
+2. .cube 解析：格数、R 最快顺序、DOMAIN 输入范围
+========================================================================
+  PASS  identity.cube 解析为 33³
+  PASS  R 最快排列：节点 (5,7,11) = (5/32,7/32,11/32)
+  PASS  DOMAIN_MIN/MAX 被解析
+  PASS  域下限颜色精确落在 (0,0,0) 格点并读到首行数据
+  PASS  域上限颜色走最外层角点（lower=N-2, frac=1）
+
+========================================================================
+3. 任意颜色插值：恒等表精度 + 格点/格边/最外层一致
+========================================================================
+  PASS  33³ 恒等表对任意颜色插值误差 < 1e-12
+  PASS  [identity N=6(/5 坐标)] 全部 216 个格点采样 == 节点值 (tol=1e-10)
+  PASS  [warm-tint-17 非线性表] 全部 4913 个格点采样 == 节点值 (tol=1e-09)
+  PASS  [rb-swap-2 置换表] 全部 8 个格点采样 == 节点值 (tol=1e-12)
+  PASS  [warm-bias-2 仿射表] 全部 8 个格点采样 == 节点值 (tol=1e-12)
+  PASS  格边中点 (0.5,0,0) 等价沿棱一维插值且符合仿射解析值
+  PASS  R<->B 交换表任意点精确 (r,g,b)->(b,g,r)
+  PASS  最外层 (0,0,0)/(1,1,1) 与角点一致
+
+========================================================================
+4. 越界处理：统计数量 + clamp/mirror/repeat 落点
+========================================================================
+  PASS  clamp：越界像素=3、通道次数=5
+  PASS  越界分通道统计 R低1/高1 G低2 B高1
+  PASS  clamp 输出夹到最外层（p1 R=1，p3 各通道夹到 0/1）
+  PASS  mirror：1.2->0.8、-0.2->0.2、-0.1->0.1、1.3->0.7（三角反射）
+  PASS  repeat：1.2->0.2、-0.2->0.8、-0.1->0.9、1.3->0.3（按域宽周期）
+  PASS  探针轨迹标记越界侧且 clamp 与边界采样相同
+  PASS  逐像素处理：单像素结果与批量图中同坐标像素一致（不影响邻居）
+
+========================================================================
+5. 串接两张表：顺序、float 精度、交换后可看出不同
+========================================================================
+  PASS  串接 A(warm-bias)->B(rb-swap) 数值 == 解析复合（float64 中途不量化）
+  PASS  串接 B(rb-swap)->A(warm-bias) 数值 == 解析复合
+  PASS  两张不对易表交换顺序后结果明显不同（最大通道差 > 0.05）
+  PASS  串接报告包含每阶段越界统计
+
+========================================================================
+6. CLI 端到端：恒等表 vs 16 位输入逐码值一致
+========================================================================
+  PASS  CLI identity 16bit apply 退出码 0
+  PASS  输出为 16 位 RGBA PNG
+  PASS  ★ 恒等表 + 16 位输入：输出码值与输入逐码值完全一致（含 alpha=0 杂色像素）
+  PASS  JSON 报告记录颜色空间约定与链顺序
+  PASS  恒等表 + 8 位 RGBA 全码值(0..255) 往返完全一致
+  PASS  16 位输入经恒等表后量化到 8 位符合 round-half-up 公式（含 alpha）
+
+========================================================================
+7. 串接 CLI 实例：AB/BA 数值与透明度逐码值核对 + 比较图
+========================================================================
+  PASS  CLI 串接 AB 退出码 0
+  PASS  CLI 串接 BA 退出码 0
+  PASS  ★ 串接 AB（warm-bias→rb-swap）4 个像素 RGBA 逐码值 == 解析期望，alpha 原样
+  PASS  ★ 串接 BA（rb-swap→warm-bias）4 个像素 RGBA 逐码值 == 解析期望，alpha 原样
+  PASS  交换顺序后 4 个测试像素中至少 3 个结果不同（对照可见非对易）
+  PASS  compare CLI (AB) 退出码 0 且生成比较图
+  PASS  比较图 AB 是有效的 8 位 RGB PNG 且尺寸大于原图
+  PASS  compare CLI (BA) 退出码 0 且生成比较图
+  PASS  比较图 BA 是有效的 8 位 RGB PNG 且尺寸大于原图
+  PASS  两种顺序的比较图字节不同（美术可在对照中看出交换差异）
+  PASS  probe --json 退出码 0
+  PASS  probe JSON 含两阶段格位置/权重/浮点输出与最终码值
+
+========================================================================
+8. 完全透明像素：不参与预览颜色、合成不串色
+========================================================================
+  PASS  alpha=0 杂色像素 (8,0) 合成后为棋盘暗格 (205,205,205)，无品红溢出
+  PASS  alpha=0 杂色像素 (0,0) 合成后为棋盘亮格 (255,255,255)，无绿色溢出
+  PASS  半透明像素 (10,0) 按 source-over 正确合成 (202,152,127)
+  PASS  比较图探针 P0 中心 (8,0) 未被十字覆盖且保持棋盘色
+  PASS  比较图确实绘制了洋红探针标记
+  PASS  透明测试图经恒等表后 RGBA 码值不变
+  PASS  含透明像素的比较图可写出并被回读为 8 位 RGB
+  PASS  真实透明产品图 compare（暖调+交换串接、3 探针）退出码 0
+
+========================================================================
+9. 可重建边界色卡：manifest 逐色块中心核对
+========================================================================
+  PASS  boundary-card-8：98 个色块中心码值全部 == manifest 期望（格点/棱/外表面/角点）
+  PASS  boundary-card-16：98 个色块中心码值全部 == manifest 期望（格点/棱/外表面/角点）
+  PASS  boundary_card(8) 可直接重建且尺寸/manifest 稳定
+
+========================================================================
+10. CLI 冒烟：info / assets / --help
+========================================================================
+  PASS  info identity 输出格尺寸 33³ 与范围
+  PASS  --help 退出码 0 且列出子命令
+  PASS  assets 子命令在新目录重建全部资产
+  PASS  缺失 LUT 时 CLI 以非零码退出并给出中文错误
+
+########################################################################
+SELFTEST 汇总: 通过 70，失败 0
+########################################################################
+==========================================================
+ 3/3 重建自带资产 assets/
+==========================================================
+已重建资产到 assets：
+  card:16          assets/cards/boundary-card-16.png
+  card:8           assets/cards/boundary-card-8.png
+  lut:identity.cube assets/luts/identity.cube
+  lut:rb-swap-2.cube assets/luts/rb-swap-2.cube
+  lut:warm-bias-2.cube assets/luts/warm-bias-2.cube
+  lut:warm-tint-17.cube assets/luts/warm-tint-17.cube
+  manifest:16      assets/cards/boundary-card-16.manifest.json
+  manifest:8       assets/cards/boundary-card-8.manifest.json
+  sample:product-16 assets/samples/product-transparent-16.png
+  sample:product-8 assets/samples/product-transparent-8.png
+  sample:still-16  assets/samples/still-gradient-16.png
+
+全部验证步骤通过 ✅

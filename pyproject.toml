@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lutproof"
+version = "1.0.0"
+description = "本地 Python 3D LUT 校样工具：.cube 三维颜色格、8/16 位 RGB/RGBA PNG、串接与同坐标比较图"
+readme = "lutproof/README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "lutproof for the art team" }]
+dependencies = []
+
+[project.scripts]
+lutproof = "lutproof.cli:main"
+
+[tool.setuptools]
+packages = ["lutproof"]
+
+[tool.setuptools.package-data]
+lutproof = ["README.md"]

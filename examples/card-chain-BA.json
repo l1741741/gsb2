@@ -1,0 +1,763 @@
+{
+  "tool": "lutproof",
+  "version": "1.0.0",
+  "color_space_convention": "PNG 通道按 sRGB 编码码值归一化（8bit /255，16bit /65535）；LUT 格坐标与输出处于同一归一化编码域（DOMAIN 默认 0..1）；插值与串接全程 float64，仅在输出 PNG 时按 output_depth 四舍五入量化；alpha 直通（同深度原样保留），不做 gamma/线性转换。",
+  "input": {
+    "path": "assets/cards/boundary-card-8.png",
+    "width": 760,
+    "height": 724,
+    "bit_depth": 8,
+    "color_type": 2,
+    "channels": 3,
+    "profile": {
+      "srgb_rendering_intent": 0,
+      "text:Software": "lutproof"
+    }
+  },
+  "chain_order": [
+    {
+      "path": "assets/luts/rb-swap-2.cube",
+      "title": "R-B swap 2 (lutproof bundled)",
+      "size": 2,
+      "domain_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "domain_max": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "path": "assets/luts/warm-bias-2.cube",
+      "title": "Warm bias affine 2 (lutproof bundled)",
+      "size": 2,
+      "domain_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "domain_max": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "oor_mode": "clamp",
+  "output": {
+    "path": "examples/out/card-chain-BA.png",
+    "bit_depth": 8,
+    "color_type": 2,
+    "channels": 3
+  },
+  "stage_stats": [
+    {
+      "lut_title": "R-B swap 2 (lutproof bundled)",
+      "lut_source": "assets/luts/rb-swap-2.cube",
+      "size": 2,
+      "mode": "clamp",
+      "pixels": 550240,
+      "oor_pixels": 0,
+      "oor_channel_hits": 0,
+      "oor": {
+        "R": {
+          "low": 0,
+          "high": 0
+        },
+        "G": {
+          "low": 0,
+          "high": 0
+        },
+        "B": {
+          "low": 0,
+          "high": 0
+        }
+      }
+    },
+    {
+      "lut_title": "Warm bias affine 2 (lutproof bundled)",
+      "lut_source": "assets/luts/warm-bias-2.cube",
+      "size": 2,
+      "mode": "clamp",
+      "pixels": 550240,
+      "oor_pixels": 0,
+      "oor_channel_hits": 0,
+      "oor": {
+        "R": {
+          "low": 0,
+          "high": 0
+        },
+        "G": {
+          "low": 0,
+          "high": 0
+        },
+        "B": {
+          "low": 0,
+          "high": 0
+        }
+      }
+    }
+  ],
+  "probes": [
+    {
+      "x": 429,
+      "y": 111,
+      "input_depth": 8,
+      "input_codes": [
+        153,
+        0,
+        0
+      ],
+      "stages": [
+        {
+          "lut": {
+            "title": "R-B swap 2 (lutproof bundled)",
+            "source": "assets/luts/rb-swap-2.cube",
+            "size": 2
+          },
+          "mode": "clamp",
+          "value_in": [
+            0.6,
+            0.0,
+            0.0
+          ],
+          "value_out_float": [
+            0.0,
+            0.0,
+            0.6
+          ],
+          "oor_pixel": false,
+          "grid_lower_indices": [
+            0,
+            0,
+            0
+          ],
+          "interp_weights": [
+            0.6,
+            0.0,
+            0.0
+          ],
+          "coordinates": [
+            {
+              "channel": "R",
+              "value_in": 0.6,
+              "lattice_u_raw": 0.6,
+              "oor_side": null,
+              "lattice_u_used": 0.6,
+              "lower_index": 0,
+              "frac_to_upper": 0.6
+            },
+            {
+              "channel": "G",
+              "value_in": 0.0,
+              "lattice_u_raw": 0.0,
+              "oor_side": null,
+              "lattice_u_used": 0.0,
+              "lower_index": 0,
+              "frac_to_upper": 0.0
+            },
+            {
+              "channel": "B",
+              "value_in": 0.0,
+              "lattice_u_raw": 0.0,
+              "oor_side": null,
+              "lattice_u_used": 0.0,
+              "lower_index": 0,
+              "frac_to_upper": 0.0
+            }
+          ],
+          "corner_node_outputs": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "lut": {
+            "title": "Warm bias affine 2 (lutproof bundled)",
+            "source": "assets/luts/warm-bias-2.cube",
+            "size": 2
+          },
+          "mode": "clamp",
+          "value_in": [
+            0.0,
+            0.0,
+            0.6
+          ],
+          "value_out_float": [
+            0.05,
+            0.0,
+            0.53
+          ],
+          "oor_pixel": false,
+          "grid_lower_indices": [
+            0,
+            0,
+            0
+          ],
+          "interp_weights": [
+            0.0,
+            0.0,
+            0.6
+          ],
+          "coordinates": [
+            {
+              "channel": "R",
+              "value_in": 0.0,
+              "lattice_u_raw": 0.0,
+              "oor_side": null,
+              "lattice_u_used": 0.0,
+              "lower_index": 0,
+              "frac_to_upper": 0.0
+            },
+            {
+              "channel": "G",
+              "value_in": 0.0,
+              "lattice_u_raw": 0.0,
+              "oor_side": null,
+              "lattice_u_used": 0.0,
+              "lower_index": 0,
+              "frac_to_upper": 0.0
+            },
+            {
+              "channel": "B",
+              "value_in": 0.6,
+              "lattice_u_raw": 0.6,
+              "oor_side": null,
+              "lattice_u_used": 0.6,
+              "lower_index": 0,
+              "frac_to_upper": 0.6
+            }
+          ],
+          "corner_node_outputs": [
+            [
+              0.05,
+              0.0,
+              0.02
+            ],
+            [
+              0.9500000000000001,
+              0.0,
+              0.02
+            ],
+            [
+              0.05,
+              0.95,
+              0.02
+            ],
+            [
+              0.9500000000000001,
+              0.95,
+              0.02
+            ],
+            [
+              0.05,
+              0.0,
+              0.87
+            ],
+            [
+              0.9500000000000001,
+              0.0,
+              0.87
+            ],
+            [
+              0.05,
+              0.95,
+              0.87
+            ],
+            [
+              0.9500000000000001,
+              0.95,
+              0.87
+            ]
+          ]
+        }
+      ],
+      "output_depth": 8,
+      "output_rgb_codes": [
+        13,
+        0,
+        135
+      ],
+      "output_alpha_code": null
+    },
+    {
+      "x": 190,
+      "y": 474,
+      "input_depth": 8,
+      "input_codes": [
+        153,
+        102,
+        0
+      ],
+      "stages": [
+        {
+          "lut": {
+            "title": "R-B swap 2 (lutproof bundled)",
+            "source": "assets/luts/rb-swap-2.cube",
+            "size": 2
+          },
+          "mode": "clamp",
+          "value_in": [
+            0.6,
+            0.4,
+            0.0
+          ],
+          "value_out_float": [
+            0.0,
+            0.4,
+            0.6
+          ],
+          "oor_pixel": false,
+          "grid_lower_indices": [
+            0,
+            0,
+            0
+          ],
+          "interp_weights": [
+            0.6,
+            0.4,
+            0.0
+          ],
+          "coordinates": [
+            {
+              "channel": "R",
+              "value_in": 0.6,
+              "lattice_u_raw": 0.6,
+              "oor_side": null,
+              "lattice_u_used": 0.6,
+              "lower_index": 0,
+              "frac_to_upper": 0.6
+            },
+            {
+              "channel": "G",
+              "value_in": 0.4,
+              "lattice_u_raw": 0.4,
+              "oor_side": null,
+              "lattice_u_used": 0.4,
+              "lower_index": 0,
+              "frac_to_upper": 0.4
+            },
+            {
+              "channel": "B",
+              "value_in": 0.0,
+              "lattice_u_raw": 0.0,
+              "oor_side": null,
+              "lattice_u_used": 0.0,
+              "lower_index": 0,
+              "frac_to_upper": 0.0
+            }
+          ],
+          "corner_node_outputs": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "lut": {
+            "title": "Warm bias affine 2 (lutproof bundled)",
+            "source": "assets/luts/warm-bias-2.cube",
+            "size": 2
+          },
+          "mode": "clamp",
+          "value_in": [
+            0.0,
+            0.4,
+            0.6
+          ],
+          "value_out_float": [
+            0.05,
+            0.38,
+            0.53
+          ],
+          "oor_pixel": false,
+          "grid_lower_indices": [
+            0,
+            0,
+            0
+          ],
+          "interp_weights": [
+            0.0,
+            0.4,
+            0.6
+          ],
+          "coordinates": [
+            {
+              "channel": "R",
+              "value_in": 0.0,
+              "lattice_u_raw": 0.0,
+              "oor_side": null,
+              "lattice_u_used": 0.0,
+              "lower_index": 0,
+              "frac_to_upper": 0.0
+            },
+            {
+              "channel": "G",
+              "value_in": 0.4,
+              "lattice_u_raw": 0.4,
+              "oor_side": null,
+              "lattice_u_used": 0.4,
+              "lower_index": 0,
+              "frac_to_upper": 0.4
+            },
+            {
+              "channel": "B",
+              "value_in": 0.6,
+              "lattice_u_raw": 0.6,
+              "oor_side": null,
+              "lattice_u_used": 0.6,
+              "lower_index": 0,
+              "frac_to_upper": 0.6
+            }
+          ],
+          "corner_node_outputs": [
+            [
+              0.05,
+              0.0,
+              0.02
+            ],
+            [
+              0.9500000000000001,
+              0.0,
+              0.02
+            ],
+            [
+              0.05,
+              0.95,
+              0.02
+            ],
+            [
+              0.9500000000000001,
+              0.95,
+              0.02
+            ],
+            [
+              0.05,
+              0.0,
+              0.87
+            ],
+            [
+              0.9500000000000001,
+              0.0,
+              0.87
+            ],
+            [
+              0.05,
+              0.95,
+              0.87
+            ],
+            [
+              0.9500000000000001,
+              0.95,
+              0.87
+            ]
+          ]
+        }
+      ],
+      "output_depth": 8,
+      "output_rgb_codes": [
+        13,
+        97,
+        135
+      ],
+      "output_alpha_code": null
+    },
+    {
+      "x": 456,
+      "y": 648,
+      "input_depth": 8,
+      "input_codes": [
+        51,
+        51,
+        51
+      ],
+      "stages": [
+        {
+          "lut": {
+            "title": "R-B swap 2 (lutproof bundled)",
+            "source": "assets/luts/rb-swap-2.cube",
+            "size": 2
+          },
+          "mode": "clamp",
+          "value_in": [
+            0.2,
+            0.2,
+            0.2
+          ],
+          "value_out_float": [
+            0.2,
+            0.2,
+            0.2
+          ],
+          "oor_pixel": false,
+          "grid_lower_indices": [
+            0,
+            0,
+            0
+          ],
+          "interp_weights": [
+            0.2,
+            0.2,
+            0.2
+          ],
+          "coordinates": [
+            {
+              "channel": "R",
+              "value_in": 0.2,
+              "lattice_u_raw": 0.2,
+              "oor_side": null,
+              "lattice_u_used": 0.2,
+              "lower_index": 0,
+              "frac_to_upper": 0.2
+            },
+            {
+              "channel": "G",
+              "value_in": 0.2,
+              "lattice_u_raw": 0.2,
+              "oor_side": null,
+              "lattice_u_used": 0.2,
+              "lower_index": 0,
+              "frac_to_upper": 0.2
+            },
+            {
+              "channel": "B",
+              "value_in": 0.2,
+              "lattice_u_raw": 0.2,
+              "oor_side": null,
+              "lattice_u_used": 0.2,
+              "lower_index": 0,
+              "frac_to_upper": 0.2
+            }
+          ],
+          "corner_node_outputs": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "lut": {
+            "title": "Warm bias affine 2 (lutproof bundled)",
+            "source": "assets/luts/warm-bias-2.cube",
+            "size": 2
+          },
+          "mode": "clamp",
+          "value_in": [
+            0.2,
+            0.2,
+            0.2
+          ],
+          "value_out_float": [
+            0.23000000000000004,
+            0.19,
+            0.19
+          ],
+          "oor_pixel": false,
+          "grid_lower_indices": [
+            0,
+            0,
+            0
+          ],
+          "interp_weights": [
+            0.2,
+            0.2,
+            0.2
+          ],
+          "coordinates": [
+            {
+              "channel": "R",
+              "value_in": 0.2,
+              "lattice_u_raw": 0.2,
+              "oor_side": null,
+              "lattice_u_used": 0.2,
+              "lower_index": 0,
+              "frac_to_upper": 0.2
+            },
+            {
+              "channel": "G",
+              "value_in": 0.2,
+              "lattice_u_raw": 0.2,
+              "oor_side": null,
+              "lattice_u_used": 0.2,
+              "lower_index": 0,
+              "frac_to_upper": 0.2
+            },
+            {
+              "channel": "B",
+              "value_in": 0.2,
+              "lattice_u_raw": 0.2,
+              "oor_side": null,
+              "lattice_u_used": 0.2,
+              "lower_index": 0,
+              "frac_to_upper": 0.2
+            }
+          ],
+          "corner_node_outputs": [
+            [
+              0.05,
+              0.0,
+              0.02
+            ],
+            [
+              0.9500000000000001,
+              0.0,
+              0.02
+            ],
+            [
+              0.05,
+              0.95,
+              0.02
+            ],
+            [
+              0.9500000000000001,
+              0.95,
+              0.02
+            ],
+            [
+              0.05,
+              0.0,
+              0.87
+            ],
+            [
+              0.9500000000000001,
+              0.0,
+              0.87
+            ],
+            [
+              0.05,
+              0.95,
+              0.87
+            ],
+            [
+              0.9500000000000001,
+              0.95,
+              0.87
+            ]
+          ]
+        }
+      ],
+      "output_depth": 8,
+      "output_rgb_codes": [
+        59,
+        48,
+        48
+      ],
+      "output_alpha_code": null
+    }
+  ]
+}

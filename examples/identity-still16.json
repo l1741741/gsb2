@@ -1,0 +1,425 @@
+{
+  "tool": "lutproof",
+  "version": "1.0.0",
+  "color_space_convention": "PNG 通道按 sRGB 编码码值归一化（8bit /255，16bit /65535）；LUT 格坐标与输出处于同一归一化编码域（DOMAIN 默认 0..1）；插值与串接全程 float64，仅在输出 PNG 时按 output_depth 四舍五入量化；alpha 直通（同深度原样保留），不做 gamma/线性转换。",
+  "input": {
+    "path": "assets/samples/still-gradient-16.png",
+    "width": 384,
+    "height": 256,
+    "bit_depth": 16,
+    "color_type": 2,
+    "channels": 3,
+    "profile": {
+      "srgb_rendering_intent": 0,
+      "text:Software": "lutproof"
+    }
+  },
+  "chain_order": [
+    {
+      "path": "assets/luts/identity.cube",
+      "title": "Identity 33x33x33 (lutproof bundled)",
+      "size": 33,
+      "domain_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "domain_max": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "oor_mode": "clamp",
+  "output": {
+    "path": "examples/out/identity-still16.png",
+    "bit_depth": 16,
+    "color_type": 2,
+    "channels": 3
+  },
+  "stage_stats": [
+    {
+      "lut_title": "Identity 33x33x33 (lutproof bundled)",
+      "lut_source": "assets/luts/identity.cube",
+      "size": 33,
+      "mode": "clamp",
+      "pixels": 98304,
+      "oor_pixels": 0,
+      "oor_channel_hits": 0,
+      "oor": {
+        "R": {
+          "low": 0,
+          "high": 0
+        },
+        "G": {
+          "low": 0,
+          "high": 0
+        },
+        "B": {
+          "low": 0,
+          "high": 0
+        }
+      }
+    }
+  ],
+  "probes": [
+    {
+      "x": 192,
+      "y": 128,
+      "input_depth": 16,
+      "input_codes": [
+        32768,
+        32768,
+        32768
+      ],
+      "stages": [
+        {
+          "lut": {
+            "title": "Identity 33x33x33 (lutproof bundled)",
+            "source": "assets/luts/identity.cube",
+            "size": 33
+          },
+          "mode": "clamp",
+          "value_in": [
+            0.5000076295109483,
+            0.5000076295109483,
+            0.5000076295109483
+          ],
+          "value_out_float": [
+            0.5000076295109483,
+            0.5000076295109483,
+            0.5000076295109483
+          ],
+          "oor_pixel": false,
+          "grid_lower_indices": [
+            16,
+            16,
+            16
+          ],
+          "interp_weights": [
+            0.0002441443503471419,
+            0.0002441443503471419,
+            0.0002441443503471419
+          ],
+          "coordinates": [
+            {
+              "channel": "R",
+              "value_in": 0.5000076295109483,
+              "lattice_u_raw": 16.000244144350347,
+              "oor_side": null,
+              "lattice_u_used": 16.000244144350347,
+              "lower_index": 16,
+              "frac_to_upper": 0.0002441443503471419
+            },
+            {
+              "channel": "G",
+              "value_in": 0.5000076295109483,
+              "lattice_u_raw": 16.000244144350347,
+              "oor_side": null,
+              "lattice_u_used": 16.000244144350347,
+              "lower_index": 16,
+              "frac_to_upper": 0.0002441443503471419
+            },
+            {
+              "channel": "B",
+              "value_in": 0.5000076295109483,
+              "lattice_u_raw": 16.000244144350347,
+              "oor_side": null,
+              "lattice_u_used": 16.000244144350347,
+              "lower_index": 16,
+              "frac_to_upper": 0.0002441443503471419
+            }
+          ],
+          "corner_node_outputs": [
+            [
+              0.5,
+              0.5,
+              0.5
+            ],
+            [
+              0.53125,
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              0.53125,
+              0.5
+            ],
+            [
+              0.53125,
+              0.53125,
+              0.5
+            ],
+            [
+              0.5,
+              0.5,
+              0.53125
+            ],
+            [
+              0.53125,
+              0.5,
+              0.53125
+            ],
+            [
+              0.5,
+              0.53125,
+              0.53125
+            ],
+            [
+              0.53125,
+              0.53125,
+              0.53125
+            ]
+          ]
+        }
+      ],
+      "output_depth": 16,
+      "output_rgb_codes": [
+        32768,
+        32768,
+        32768
+      ],
+      "output_alpha_code": null
+    },
+    {
+      "x": 300,
+      "y": 70,
+      "input_depth": 16,
+      "input_codes": [
+        65535,
+        64224,
+        61603
+      ],
+      "stages": [
+        {
+          "lut": {
+            "title": "Identity 33x33x33 (lutproof bundled)",
+            "source": "assets/luts/identity.cube",
+            "size": 33
+          },
+          "mode": "clamp",
+          "value_in": [
+            1.0,
+            0.979995422293431,
+            0.9400015259021897
+          ],
+          "value_out_float": [
+            1.0,
+            0.979995422293431,
+            0.9400015259021897
+          ],
+          "oor_pixel": false,
+          "grid_lower_indices": [
+            31,
+            31,
+            30
+          ],
+          "interp_weights": [
+            1.0,
+            0.35985351338979044,
+            0.08004882887006914
+          ],
+          "coordinates": [
+            {
+              "channel": "R",
+              "value_in": 1.0,
+              "lattice_u_raw": 32.0,
+              "oor_side": null,
+              "lattice_u_used": 32,
+              "lower_index": 31,
+              "frac_to_upper": 1.0
+            },
+            {
+              "channel": "G",
+              "value_in": 0.979995422293431,
+              "lattice_u_raw": 31.35985351338979,
+              "oor_side": null,
+              "lattice_u_used": 31.35985351338979,
+              "lower_index": 31,
+              "frac_to_upper": 0.35985351338979044
+            },
+            {
+              "channel": "B",
+              "value_in": 0.9400015259021897,
+              "lattice_u_raw": 30.08004882887007,
+              "oor_side": null,
+              "lattice_u_used": 30.08004882887007,
+              "lower_index": 30,
+              "frac_to_upper": 0.08004882887006914
+            }
+          ],
+          "corner_node_outputs": [
+            [
+              0.96875,
+              0.96875,
+              0.9375
+            ],
+            [
+              1.0,
+              0.96875,
+              0.9375
+            ],
+            [
+              0.96875,
+              1.0,
+              0.9375
+            ],
+            [
+              1.0,
+              1.0,
+              0.9375
+            ],
+            [
+              0.96875,
+              0.96875,
+              0.96875
+            ],
+            [
+              1.0,
+              0.96875,
+              0.96875
+            ],
+            [
+              0.96875,
+              1.0,
+              0.96875
+            ],
+            [
+              1.0,
+              1.0,
+              0.96875
+            ]
+          ]
+        }
+      ],
+      "output_depth": 16,
+      "output_rgb_codes": [
+        65535,
+        64224,
+        61603
+      ],
+      "output_alpha_code": null
+    },
+    {
+      "x": 72,
+      "y": 190,
+      "input_depth": 16,
+      "input_codes": [
+        3277,
+        3932,
+        5243
+      ],
+      "stages": [
+        {
+          "lut": {
+            "title": "Identity 33x33x33 (lutproof bundled)",
+            "source": "assets/luts/identity.cube",
+            "size": 33
+          },
+          "mode": "clamp",
+          "value_in": [
+            0.05000381475547418,
+            0.05999847409781033,
+            0.08000305180437933
+          ],
+          "value_out_float": [
+            0.05000381475547418,
+            0.05999847409781033,
+            0.08000305180437933
+          ],
+          "oor_pixel": false,
+          "grid_lower_indices": [
+            1,
+            1,
+            2
+          ],
+          "interp_weights": [
+            0.6001220721751737,
+            0.9199511711299306,
+            0.5600976577401386
+          ],
+          "coordinates": [
+            {
+              "channel": "R",
+              "value_in": 0.05000381475547418,
+              "lattice_u_raw": 1.6001220721751737,
+              "oor_side": null,
+              "lattice_u_used": 1.6001220721751737,
+              "lower_index": 1,
+              "frac_to_upper": 0.6001220721751737
+            },
+            {
+              "channel": "G",
+              "value_in": 0.05999847409781033,
+              "lattice_u_raw": 1.9199511711299306,
+              "oor_side": null,
+              "lattice_u_used": 1.9199511711299306,
+              "lower_index": 1,
+              "frac_to_upper": 0.9199511711299306
+            },
+            {
+              "channel": "B",
+              "value_in": 0.08000305180437933,
+              "lattice_u_raw": 2.5600976577401386,
+              "oor_side": null,
+              "lattice_u_used": 2.5600976577401386,
+              "lower_index": 2,
+              "frac_to_upper": 0.5600976577401386
+            }
+          ],
+          "corner_node_outputs": [
+            [
+              0.03125,
+              0.03125,
+              0.0625
+            ],
+            [
+              0.0625,
+              0.03125,
+              0.0625
+            ],
+            [
+              0.03125,
+              0.0625,
+              0.0625
+            ],
+            [
+              0.0625,
+              0.0625,
+              0.0625
+            ],
+            [
+              0.03125,
+              0.03125,
+              0.09375
+            ],
+            [
+              0.0625,
+              0.03125,
+              0.09375
+            ],
+            [
+              0.03125,
+              0.0625,
+              0.09375
+            ],
+            [
+              0.0625,
+              0.0625,
+              0.09375
+            ]
+          ]
+        }
+      ],
+      "output_depth": 16,
+      "output_rgb_codes": [
+        3277,
+        3932,
+        5243
+      ],
+      "output_alpha_code": null
+    }
+  ]
+}
