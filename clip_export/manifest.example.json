@@ -1,0 +1,16 @@
+{
+  "clips": [
+    {
+      "name": "示例片段A",
+      "start": 10,
+      "end": 17,
+      "output": "deliver/clip_a.mp4"
+    },
+    {
+      "name": "示例片段B",
+      "start": 3,
+      "end": 7,
+      "output": "deliver/clip_b.mp4"
+    }
+  ]
+}
