@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>水面流场 WebGL 校样场景</title>
+    <style>
+      :root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; }
+      body { margin: 0; min-height: 100vh; background: #101923; color: #e7eef4; display: flex; justify-content: center; }
+      main { width: min(1180px, calc(100vw - 32px)); padding: 16px 0 32px; }
+      h1 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
+      p.sub { margin: 0 0 12px; color: #a9bac8; font-size: 13px; }
+      .layout { display: grid; grid-template-columns: 1fr 300px; gap: 16px; align-items: start; }
+      .stage { position: relative; width: 100%; }
+      .stage canvas { display: block; width: 100%; height: auto; border: 1px solid #405462; border-radius: 10px; background: #132638; }
+      #overlay { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+      fieldset { border: 1px solid #33485a; border-radius: 10px; margin: 0 0 12px; padding: 10px 12px; }
+      legend { font-size: 13px; color: #9fc0d4; padding: 0 6px; }
+      label { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; margin: 6px 0; }
+      input[type="number"] { width: 76px; background: #0d1a26; color: #e7eef4; border: 1px solid #3a5265; border-radius: 6px; padding: 3px 6px; }
+      input[type="file"] { font-size: 11px; width: 150px; }
+      button, .btn { background: #1d3a52; color: #e7eef4; border: 1px solid #3a5a75; border-radius: 7px; padding: 5px 10px; font-size: 13px; cursor: pointer; margin: 2px 4px 2px 0; }
+      button:hover { background: #26506f; }
+      button.active { background: #2f6b8f; border-color: #5aa0c8; }
+      .row { margin: 4px 0; }
+      #readout { font-family: ui-monospace, monospace; font-size: 12px; white-space: pre-wrap; color: #bfe0f2; min-height: 90px; }
+      #status { font-size: 12px; color: #8fd0a0; min-height: 16px; }
+      .hint { font-size: 12px; color: #7d93a5; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>水面流场 WebGL 校样场景</h1>
+      <p class="sub">俯视固定机位：流纹随局部流速移动，深度衰减岸边波纹，水域掩码同时约束内岛与外缘。点击画面查看格子数值。</p>
+      <div class="layout">
+        <div>
+          <div class="stage">
+            <canvas id="gl" width="960" height="640"></canvas>
+            <canvas id="overlay" width="960" height="640"></canvas>
+          </div>
+          <p class="hint">叠加层：箭头 = 流向流速格（长度∝速度）。点选任意位置读取该格数值。</p>
+          <fieldset>
+            <legend>格子数值</legend>
+            <div id="readout">（未点选）</div>
+          </fieldset>
+        </div>
+        <div>
+          <fieldset>
+            <legend>数据源</legend>
+            <div class="row">
+              <button data-sample="bend" class="active">回流弯道</button>
+              <button data-sample="pond">静水小池</button>
+              <button data-sample="island">一格水深岛</button>
+            </div>
+            <label>水面范围 <input type="file" id="file-mask" accept=".json"></label>
+            <label>深度格 <input type="file" id="file-depth" accept=".json"></label>
+            <label>流向流速格 <input type="file" id="file-flow" accept=".json"></label>
+            <div class="row"><button id="apply-import">导入并应用</button></div>
+            <div class="hint">JSON 格式：{"width":W,"height":H,"data":[...]}；流向格 data 为 2·W·H 个数或 [[vx,vy],…]。</div>
+          </fieldset>
+          <fieldset>
+            <legend>播放控制</legend>
+            <div class="row">
+              <button id="play">暂停</button>
+              <button id="step">逐帧 +1/60s</button>
+            </div>
+            <label>跳到时刻(s) <input type="number" id="jump-time" value="10" min="0" step="0.1"></label>
+            <div class="row"><button id="jump">时间跳转</button></div>
+            <div class="row" id="clock-display">t = 0.000s　相位 = 0.000</div>
+          </fieldset>
+          <fieldset>
+            <legend>渲染参数</legend>
+            <label>循环周期(s) <input type="number" id="period" value="4" min="0.2" step="0.1"></label>
+            <label>推移幅度 <input type="number" id="flow-scale" value="0.08" min="0" step="0.01"></label>
+            <label>波纹饱和水深(m) <input type="number" id="depth-ref" value="0.6" min="0.01" step="0.05"></label>
+            <label>泡沫下限(m) <input type="number" id="foam-min" value="0.1" min="0" step="0.05"></label>
+            <label>泡沫上限(m) <input type="number" id="foam-max" value="0.8" min="0" step="0.05"></label>
+            <label>岸线泡沫 <input type="checkbox" id="foam-enabled" checked></label>
+            <label>箭头叠加 <input type="checkbox" id="show-arrows" checked></label>
+            <div class="hint">修改循环周期从当前时刻生效，当前相位不变，整幅画面不会同帧跳变。</div>
+          </fieldset>
+          <fieldset>
+            <legend>输出</legend>
+            <div class="row">
+              <button id="export-frame">导出当前帧 PNG</button>
+              <button id="export-params">保存参数 JSON</button>
+            </div>
+            <div id="status"></div>
+          </fieldset>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
