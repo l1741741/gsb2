@@ -1,0 +1,18 @@
+{
+  "segments": [
+    {
+      "start": 8000,
+      "end": 27999,
+      "width": 0.0,
+      "fade_in": "20ms",
+      "fade_out": "20ms"
+    },
+    {
+      "start": "5000",
+      "end": 8000,
+      "width": 0.5,
+      "fade_in": "5ms",
+      "fade_out": "5ms"
+    }
+  ]
+}
