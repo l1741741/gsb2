@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>法线贴图切线空间检查器</title>
+    <style>
+      :root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; background: #101923; color: #e7eef4; }
+      main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 12px; padding: 12px; }
+      h1 { font-size: 16px; margin: 0 0 4px; }
+      .hint { color: #a9bac8; font-size: 12px; margin: 0 0 8px; }
+      canvas { display: block; width: 100%; height: calc(100vh - 90px); min-height: 420px;
+               border: 1px solid #405462; border-radius: 10px; background: #132638; cursor: crosshair; }
+      aside { font-size: 13px; overflow-y: auto; max-height: calc(100vh - 24px); }
+      section { border: 1px solid #2c3e4c; border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+      section h2 { font-size: 13px; margin: 0 0 8px; color: #9fc3dd; }
+      label { display: block; margin: 6px 0; }
+      input[type="range"] { width: 100%; }
+      button, .filebtn { background: #1d304a; color: #dcebff; border: 1px solid #3a5270; border-radius: 6px;
+               padding: 4px 10px; font-size: 12px; cursor: pointer; margin: 2px 4px 2px 0; }
+      button:hover { background: #27405f; }
+      .row { display: flex; flex-wrap: wrap; gap: 2px; }
+      .bad-item { display: block; width: 100%; text-align: left; margin: 3px 0; }
+      .bad-item.focused { outline: 2px solid #f0c040; }
+      pre { background: #0c141d; border-radius: 6px; padding: 8px; font-size: 11px;
+            white-space: pre-wrap; word-break: break-all; max-height: 260px; overflow-y: auto; }
+      .legend span { display: inline-block; margin-right: 10px; }
+      .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div>
+        <h1>法线贴图切线空间检查器</h1>
+        <p class="hint">拖动旋转视角 · 滚轮缩放 · 点击表面拾取采样点，查看几何法线 / 切线 / 副切线</p>
+        <canvas id="view" aria-label="网格法线贴图检查视图"></canvas>
+      </div>
+      <aside>
+        <section>
+          <h2>网格（OBJ：v / vt / vn / f）</h2>
+          <div class="row">
+            <input type="file" id="meshFile" accept=".obj,text/plain">
+            <button id="loadSampleMesh">样例：镜像条带</button>
+            <button id="loadDefectsMesh">样例：缺陷网格</button>
+          </div>
+          <div id="meshInfo" class="hint"></div>
+        </section>
+        <section>
+          <h2>法线贴图（RGB）</h2>
+          <div class="row">
+            <input type="file" id="mapFile" accept="image/*">
+            <button id="loadSampleMap">样例：倾斜高低纹</button>
+            <button id="loadFlatMap">样例：平坦</button>
+          </div>
+        </section>
+        <section>
+          <h2>光照与解释</h2>
+          <label>方位角 <span id="azVal"></span>°
+            <input type="range" id="azimuth" min="0" max="360" value="40">
+          </label>
+          <label>仰角 <span id="elVal"></span>°
+            <input type="range" id="elevation" min="5" max="90" value="55">
+          </label>
+          <label><input type="checkbox" id="useMap" checked> 启用法线贴图（关闭=直接用顶点法线）</label>
+          <label><input type="checkbox" id="flipGreen"> 翻转绿通道（DirectX 风格 Y−）</label>
+          <label><input type="checkbox" id="forceW"> 强制副切线正手性（复现镜像侧凹变鼓）</label>
+          <label><input type="checkbox" id="highlightBad" checked> 高亮坏面</label>
+          <div class="row">
+            <button id="focusSeam">对准镜像接缝</button>
+            <button id="resetCam">重置相机</button>
+          </div>
+        </section>
+        <section>
+          <h2>采样点</h2>
+          <div class="legend">
+            <span><span class="sw" style="background:#3b8cff"></span>法线 N</span>
+            <span><span class="sw" style="background:#ff4040"></span>切线 T</span>
+            <span><span class="sw" style="background:#40ff60"></span>副切线 B</span>
+          </div>
+          <pre id="pickInfo">点击网格表面拾取…</pre>
+        </section>
+        <section>
+          <h2>坏面（点击定位到网格）</h2>
+          <div id="badList"><span class="hint">暂无</span></div>
+          <button id="exportReport">导出面级报告 JSON</button>
+        </section>
+      </aside>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
