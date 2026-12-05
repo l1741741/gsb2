@@ -1,0 +1,426 @@
+{
+  "tool": "fabric_repair",
+  "version": "1.0.0",
+  "inputs": {
+    "image": "examples/../fixtures/fabric/damaged.png",
+    "mask": "examples/../fixtures/fabric/mask.png",
+    "refs": [],
+    "truth": "examples/../fixtures/fabric/source.png",
+    "_outputs": {
+      "result": "demo_output/batch/fabric_auto_c2__result.png",
+      "compare": "demo_output/batch/fabric_auto_c2__compare.png",
+      "unfilled_mask": "demo_output/batch/fabric_auto_c2__unfilled.png",
+      "report_json": "demo_output/batch/fabric_auto_c2__report.json",
+      "report_markdown": "demo_output/batch/fabric_auto_c2__report.md",
+      "annotated": "demo_output/batch/fabric_auto_c2__annotated.png",
+      "candidates_sheet": "demo_output/batch/fabric_auto_c2__candidates.png"
+    }
+  },
+  "size_wh": [
+    720,
+    520
+  ],
+  "parameters": {
+    "patch_size_px": 13,
+    "candidate_index": 0,
+    "seed": 20261206,
+    "candidates_total": 2,
+    "weights": {
+      "structure": 0.55,
+      "zone": 0.1,
+      "orientation": 0.25,
+      "max_rgb_mse_gate": 0.3
+    },
+    "iterations": 202,
+    "elapsed_sec": 4.44,
+    "mean_best_rgb_mse": 0.00013
+  },
+  "texture_zones": [
+    {
+      "zone": 0,
+      "representative_rgb": [
+        50,
+        63,
+        88
+      ],
+      "tone_center": 62.91,
+      "orientation_deg": 36.52,
+      "weave_period_px": 6.4,
+      "mask_pixels": 3537
+    },
+    {
+      "zone": 1,
+      "representative_rgb": [
+        166,
+        151,
+        120
+      ],
+      "tone_center": 151.37,
+      "orientation_deg": 34.15,
+      "weave_period_px": 6.4,
+      "mask_pixels": 1690
+    }
+  ],
+  "partition_lines": [
+    {
+      "line_angle_deg": 89.54,
+      "normal_angle_deg": 179.54,
+      "rho_px": -381.97,
+      "normal_xy": [
+        -0.99997,
+        0.00803
+      ],
+      "inliers": 813,
+      "span_px": 519.0
+    }
+  ],
+  "source_pool": {
+    "mode": "outside_mask",
+    "pool_pixels": 369173,
+    "explicit_ref_boxes": []
+  },
+  "components": [
+    {
+      "component_id": 1,
+      "bbox_xywh": [
+        57,
+        0,
+        307,
+        520
+      ],
+      "area_px": 3181,
+      "touches_border": [
+        "top",
+        "bottom"
+      ],
+      "zones": [
+        0
+      ],
+      "filled_px": 3181,
+      "unfilled_px": 0,
+      "patch_events": 117,
+      "reference_ranges": [
+        {
+          "x": 146,
+          "y": 352,
+          "w": 66,
+          "h": 24,
+          "patch_uses": 15
+        },
+        {
+          "x": 112,
+          "y": 389,
+          "w": 29,
+          "h": 19,
+          "patch_uses": 13
+        },
+        {
+          "x": 107,
+          "y": 5,
+          "w": 15,
+          "h": 42,
+          "patch_uses": 12
+        },
+        {
+          "x": 116,
+          "y": 180,
+          "w": 14,
+          "h": 34,
+          "patch_uses": 8
+        },
+        {
+          "x": 109,
+          "y": 48,
+          "w": 15,
+          "h": 34,
+          "patch_uses": 6
+        },
+        {
+          "x": 147,
+          "y": 383,
+          "w": 17,
+          "h": 18,
+          "patch_uses": 6
+        },
+        {
+          "x": 124,
+          "y": 321,
+          "w": 14,
+          "h": 28,
+          "patch_uses": 5
+        },
+        {
+          "x": 254,
+          "y": 352,
+          "w": 36,
+          "h": 19,
+          "patch_uses": 5
+        },
+        {
+          "x": 121,
+          "y": 362,
+          "w": 18,
+          "h": 21,
+          "patch_uses": 5
+        },
+        {
+          "x": 220,
+          "y": 342,
+          "w": 34,
+          "h": 18,
+          "patch_uses": 4
+        }
+      ]
+    },
+    {
+      "component_id": 2,
+      "bbox_xywh": [
+        467,
+        81,
+        177,
+        17
+      ],
+      "area_px": 567,
+      "touches_border": [],
+      "zones": [
+        1
+      ],
+      "filled_px": 567,
+      "unfilled_px": 0,
+      "patch_events": 26,
+      "reference_ranges": [
+        {
+          "x": 670,
+          "y": 438,
+          "w": 39,
+          "h": 24,
+          "patch_uses": 6
+        },
+        {
+          "x": 677,
+          "y": 410,
+          "w": 27,
+          "h": 19,
+          "patch_uses": 5
+        },
+        {
+          "x": 585,
+          "y": 455,
+          "w": 17,
+          "h": 26,
+          "patch_uses": 4
+        },
+        {
+          "x": 477,
+          "y": 69,
+          "w": 27,
+          "h": 14,
+          "patch_uses": 3
+        },
+        {
+          "x": 477,
+          "y": 86,
+          "w": 32,
+          "h": 14,
+          "patch_uses": 3
+        },
+        {
+          "x": 706,
+          "y": 404,
+          "w": 13,
+          "h": 13,
+          "patch_uses": 2
+        },
+        {
+          "x": 660,
+          "y": 423,
+          "w": 13,
+          "h": 13,
+          "patch_uses": 1
+        },
+        {
+          "x": 630,
+          "y": 436,
+          "w": 13,
+          "h": 13,
+          "patch_uses": 1
+        },
+        {
+          "x": 611,
+          "y": 444,
+          "w": 13,
+          "h": 13,
+          "patch_uses": 1
+        }
+      ]
+    },
+    {
+      "component_id": 3,
+      "bbox_xywh": [
+        297,
+        117,
+        227,
+        187
+      ],
+      "area_px": 929,
+      "touches_border": [],
+      "zones": [
+        0,
+        1
+      ],
+      "filled_px": 929,
+      "unfilled_px": 0,
+      "patch_events": 41,
+      "reference_ranges": [
+        {
+          "x": 362,
+          "y": 152,
+          "w": 46,
+          "h": 42,
+          "patch_uses": 6
+        },
+        {
+          "x": 281,
+          "y": 107,
+          "w": 34,
+          "h": 41,
+          "patch_uses": 5
+        },
+        {
+          "x": 394,
+          "y": 310,
+          "w": 14,
+          "h": 28,
+          "patch_uses": 4
+        },
+        {
+          "x": 303,
+          "y": 107,
+          "w": 24,
+          "h": 22,
+          "patch_uses": 3
+        },
+        {
+          "x": 316,
+          "y": 149,
+          "w": 27,
+          "h": 21,
+          "patch_uses": 3
+        },
+        {
+          "x": 395,
+          "y": 483,
+          "w": 13,
+          "h": 25,
+          "patch_uses": 3
+        },
+        {
+          "x": 363,
+          "y": 32,
+          "w": 13,
+          "h": 17,
+          "patch_uses": 2
+        },
+        {
+          "x": 395,
+          "y": 213,
+          "w": 14,
+          "h": 25,
+          "patch_uses": 2
+        },
+        {
+          "x": 395,
+          "y": 239,
+          "w": 13,
+          "h": 17,
+          "patch_uses": 2
+        },
+        {
+          "x": 432,
+          "y": 244,
+          "w": 22,
+          "h": 17,
+          "patch_uses": 2
+        }
+      ]
+    },
+    {
+      "component_id": 4,
+      "bbox_xywh": [
+        598,
+        420,
+        122,
+        55
+      ],
+      "area_px": 550,
+      "touches_border": [
+        "right"
+      ],
+      "zones": [
+        1
+      ],
+      "filled_px": 550,
+      "unfilled_px": 0,
+      "patch_events": 18,
+      "reference_ranges": [
+        {
+          "x": 644,
+          "y": 418,
+          "w": 51,
+          "h": 29,
+          "patch_uses": 11
+        },
+        {
+          "x": 696,
+          "y": 409,
+          "w": 20,
+          "h": 16,
+          "patch_uses": 3
+        },
+        {
+          "x": 696,
+          "y": 431,
+          "w": 20,
+          "h": 16,
+          "patch_uses": 2
+        },
+        {
+          "x": 613,
+          "y": 447,
+          "w": 13,
+          "h": 13,
+          "patch_uses": 1
+        },
+        {
+          "x": 641,
+          "y": 457,
+          "w": 13,
+          "h": 13,
+          "patch_uses": 1
+        }
+      ]
+    }
+  ],
+  "explicit_ref_box_uses": [],
+  "totals": {
+    "mask_pixels": 5227,
+    "filled_pixels": 5227,
+    "unfilled_pixels": 0,
+    "unfilled_fraction": 0.0
+  },
+  "truth_metrics_in_mask": {
+    "psnr_db": 38.519,
+    "mae": 2.332,
+    "mse": 9.145,
+    "pixels": 5227
+  },
+  "outputs": {
+    "result": "demo_output/batch/fabric_auto_c2__result.png",
+    "compare": "demo_output/batch/fabric_auto_c2__compare.png",
+    "unfilled_mask": "demo_output/batch/fabric_auto_c2__unfilled.png",
+    "report_json": "demo_output/batch/fabric_auto_c2__report.json",
+    "report_markdown": "demo_output/batch/fabric_auto_c2__report.md",
+    "annotated": "demo_output/batch/fabric_auto_c2__annotated.png",
+    "candidates_sheet": "demo_output/batch/fabric_auto_c2__candidates.png"
+  }
+}

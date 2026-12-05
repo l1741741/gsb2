@@ -1,0 +1,26 @@
+{
+  "jobs": [
+    {
+      "name": "fabric_auto_c2",
+      "image": "../fixtures/fabric/damaged.png",
+      "mask": "../fixtures/fabric/mask.png",
+      "truth": "../fixtures/fabric/source.png",
+      "candidates": 2,
+      "seed": 20261206
+    },
+    {
+      "name": "fabric_two_refs",
+      "image": "../fixtures/fabric/damaged.png",
+      "mask": "../fixtures/fabric/mask.png",
+      "refs": ["20,210,104,104", "556,176,124,124"],
+      "truth": "../fixtures/fabric/source.png",
+      "candidates": 1
+    },
+    {
+      "name": "scarce_insufficient",
+      "image": "../fixtures/scarce/damaged.png",
+      "mask": "../fixtures/scarce/mask.png",
+      "patch_size": 15
+    }
+  ]
+}

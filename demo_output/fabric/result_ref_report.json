@@ -1,0 +1,329 @@
+{
+  "tool": "fabric_repair",
+  "version": "1.0.0",
+  "inputs": {
+    "image": "fixtures/fabric/damaged.png",
+    "mask": "fixtures/fabric/mask.png",
+    "refs": [
+      "20,210,104,104",
+      "556,176,124,124"
+    ],
+    "truth": "fixtures/fabric/source.png",
+    "_outputs": {
+      "result": "demo_output/fabric/result_ref.png",
+      "compare": "demo_output/fabric/result_ref_compare.png",
+      "unfilled_mask": "demo_output/fabric/result_ref_unfilled.png",
+      "report_json": "demo_output/fabric/result_ref_report.json",
+      "report_markdown": "demo_output/fabric/result_ref_report.md",
+      "annotated": "demo_output/fabric/result_ref_annotated.png",
+      "candidates_sheet": null
+    }
+  },
+  "size_wh": [
+    720,
+    520
+  ],
+  "parameters": {
+    "patch_size_px": 13,
+    "candidate_index": 0,
+    "seed": 20261206,
+    "candidates_total": 1,
+    "weights": {
+      "structure": 0.55,
+      "zone": 0.1,
+      "orientation": 0.25,
+      "max_rgb_mse_gate": 0.3
+    },
+    "iterations": 202,
+    "elapsed_sec": 4.46,
+    "mean_best_rgb_mse": 0.00103
+  },
+  "texture_zones": [
+    {
+      "zone": 0,
+      "representative_rgb": [
+        50,
+        63,
+        88
+      ],
+      "tone_center": 62.91,
+      "orientation_deg": 36.52,
+      "weave_period_px": 6.4,
+      "mask_pixels": 3537
+    },
+    {
+      "zone": 1,
+      "representative_rgb": [
+        166,
+        151,
+        120
+      ],
+      "tone_center": 151.37,
+      "orientation_deg": 34.15,
+      "weave_period_px": 6.4,
+      "mask_pixels": 1690
+    }
+  ],
+  "partition_lines": [
+    {
+      "line_angle_deg": 89.54,
+      "normal_angle_deg": 179.54,
+      "rho_px": -381.97,
+      "normal_xy": [
+        -0.99997,
+        0.00803
+      ],
+      "inliers": 813,
+      "span_px": 519.0
+    }
+  ],
+  "source_pool": {
+    "mode": "explicit_refs",
+    "pool_pixels": 26192,
+    "explicit_ref_boxes": [
+      {
+        "ref_index": 0,
+        "box_xywh": [
+          20,
+          210,
+          104,
+          104
+        ]
+      },
+      {
+        "ref_index": 1,
+        "box_xywh": [
+          556,
+          176,
+          124,
+          124
+        ]
+      }
+    ]
+  },
+  "components": [
+    {
+      "component_id": 1,
+      "bbox_xywh": [
+        57,
+        0,
+        307,
+        520
+      ],
+      "area_px": 3181,
+      "touches_border": [
+        "top",
+        "bottom"
+      ],
+      "zones": [
+        0
+      ],
+      "filled_px": 3181,
+      "unfilled_px": 0,
+      "patch_events": 117,
+      "reference_ranges": [
+        {
+          "x": 111,
+          "y": 210,
+          "w": 13,
+          "h": 13,
+          "patch_uses": 73
+        },
+        {
+          "x": 43,
+          "y": 285,
+          "w": 16,
+          "h": 19,
+          "patch_uses": 44
+        }
+      ]
+    },
+    {
+      "component_id": 2,
+      "bbox_xywh": [
+        467,
+        81,
+        177,
+        17
+      ],
+      "area_px": 567,
+      "touches_border": [],
+      "zones": [
+        1
+      ],
+      "filled_px": 567,
+      "unfilled_px": 0,
+      "patch_events": 26,
+      "reference_ranges": [
+        {
+          "x": 556,
+          "y": 230,
+          "w": 14,
+          "h": 20,
+          "patch_uses": 13
+        },
+        {
+          "x": 615,
+          "y": 281,
+          "w": 15,
+          "h": 17,
+          "patch_uses": 11
+        },
+        {
+          "x": 641,
+          "y": 186,
+          "w": 13,
+          "h": 14,
+          "patch_uses": 2
+        }
+      ]
+    },
+    {
+      "component_id": 3,
+      "bbox_xywh": [
+        297,
+        117,
+        227,
+        187
+      ],
+      "area_px": 929,
+      "touches_border": [],
+      "zones": [
+        0,
+        1
+      ],
+      "filled_px": 929,
+      "unfilled_px": 0,
+      "patch_events": 41,
+      "reference_ranges": [
+        {
+          "x": 109,
+          "y": 216,
+          "w": 14,
+          "h": 37,
+          "patch_uses": 15
+        },
+        {
+          "x": 653,
+          "y": 210,
+          "w": 17,
+          "h": 20,
+          "patch_uses": 11
+        },
+        {
+          "x": 576,
+          "y": 270,
+          "w": 20,
+          "h": 17,
+          "patch_uses": 9
+        },
+        {
+          "x": 556,
+          "y": 259,
+          "w": 13,
+          "h": 16,
+          "patch_uses": 3
+        },
+        {
+          "x": 560,
+          "y": 176,
+          "w": 13,
+          "h": 13,
+          "patch_uses": 1
+        },
+        {
+          "x": 26,
+          "y": 216,
+          "w": 13,
+          "h": 13,
+          "patch_uses": 1
+        },
+        {
+          "x": 646,
+          "y": 285,
+          "w": 13,
+          "h": 13,
+          "patch_uses": 1
+        }
+      ]
+    },
+    {
+      "component_id": 4,
+      "bbox_xywh": [
+        598,
+        420,
+        122,
+        55
+      ],
+      "area_px": 550,
+      "touches_border": [
+        "right"
+      ],
+      "zones": [
+        1
+      ],
+      "filled_px": 550,
+      "unfilled_px": 0,
+      "patch_events": 18,
+      "reference_ranges": [
+        {
+          "x": 615,
+          "y": 279,
+          "w": 15,
+          "h": 19,
+          "patch_uses": 11
+        },
+        {
+          "x": 556,
+          "y": 234,
+          "w": 13,
+          "h": 16,
+          "patch_uses": 7
+        }
+      ]
+    }
+  ],
+  "explicit_ref_box_uses": [
+    {
+      "ref_index": 0,
+      "box_xywh": [
+        20,
+        210,
+        104,
+        104
+      ],
+      "patch_uses": 133
+    },
+    {
+      "ref_index": 1,
+      "box_xywh": [
+        556,
+        176,
+        124,
+        124
+      ],
+      "patch_uses": 69
+    }
+  ],
+  "totals": {
+    "mask_pixels": 5227,
+    "filled_pixels": 5227,
+    "unfilled_pixels": 0,
+    "unfilled_fraction": 0.0
+  },
+  "truth_metrics_in_mask": {
+    "psnr_db": 30.046,
+    "mae": 5.112,
+    "mse": 64.344,
+    "pixels": 5227
+  },
+  "outputs": {
+    "result": "demo_output/fabric/result_ref.png",
+    "compare": "demo_output/fabric/result_ref_compare.png",
+    "unfilled_mask": "demo_output/fabric/result_ref_unfilled.png",
+    "report_json": "demo_output/fabric/result_ref_report.json",
+    "report_markdown": "demo_output/fabric/result_ref_report.md",
+    "annotated": "demo_output/fabric/result_ref_annotated.png",
+    "candidates_sheet": null
+  }
+}

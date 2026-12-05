@@ -1,0 +1,6 @@
+{
+  "width": 128,
+  "height": 96,
+  "known_strip_width": 8,
+  "note": "已知区域仅 8px 宽，patch=15 时无完整源块，应全部输出为未补遮罩"
+}

@@ -1,0 +1,95 @@
+{
+  "jobs": [
+    {
+      "out": "demo_output/batch/fabric_auto_c2__result.png",
+      "compare": "demo_output/batch/fabric_auto_c2__compare.png",
+      "unfilled_mask": "demo_output/batch/fabric_auto_c2__unfilled.png",
+      "report_json": "demo_output/batch/fabric_auto_c2__report.json",
+      "report_markdown": "demo_output/batch/fabric_auto_c2__report.md",
+      "annotated": "demo_output/batch/fabric_auto_c2__annotated.png",
+      "mask_px": 5227,
+      "filled_px": 5227,
+      "unfilled_px": 0,
+      "components": 4,
+      "lines": 1,
+      "zones": [
+        [
+          0,
+          36.52,
+          6.4
+        ],
+        [
+          1,
+          34.15,
+          6.4
+        ]
+      ],
+      "metrics": {
+        "psnr_db": 38.519,
+        "mae": 2.332,
+        "mse": 9.145,
+        "pixels": 5227
+      },
+      "name": "fabric_auto_c2"
+    },
+    {
+      "out": "demo_output/batch/fabric_two_refs__result.png",
+      "compare": "demo_output/batch/fabric_two_refs__compare.png",
+      "unfilled_mask": "demo_output/batch/fabric_two_refs__unfilled.png",
+      "report_json": "demo_output/batch/fabric_two_refs__report.json",
+      "report_markdown": "demo_output/batch/fabric_two_refs__report.md",
+      "annotated": "demo_output/batch/fabric_two_refs__annotated.png",
+      "mask_px": 5227,
+      "filled_px": 5227,
+      "unfilled_px": 0,
+      "components": 4,
+      "lines": 1,
+      "zones": [
+        [
+          0,
+          36.52,
+          6.4
+        ],
+        [
+          1,
+          34.15,
+          6.4
+        ]
+      ],
+      "metrics": {
+        "psnr_db": 30.046,
+        "mae": 5.112,
+        "mse": 64.344,
+        "pixels": 5227
+      },
+      "name": "fabric_two_refs"
+    },
+    {
+      "out": "demo_output/batch/scarce_insufficient__result.png",
+      "compare": "demo_output/batch/scarce_insufficient__compare.png",
+      "unfilled_mask": "demo_output/batch/scarce_insufficient__unfilled.png",
+      "report_json": "demo_output/batch/scarce_insufficient__report.json",
+      "report_markdown": "demo_output/batch/scarce_insufficient__report.md",
+      "annotated": "demo_output/batch/scarce_insufficient__annotated.png",
+      "mask_px": 11520,
+      "filled_px": 0,
+      "unfilled_px": 11520,
+      "components": 1,
+      "lines": 1,
+      "zones": [
+        [
+          0,
+          89.03,
+          8.0
+        ],
+        [
+          1,
+          89.1,
+          8.0
+        ]
+      ],
+      "metrics": null,
+      "name": "scarce_insufficient"
+    }
+  ]
+}

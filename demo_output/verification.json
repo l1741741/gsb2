@@ -1,0 +1,179 @@
+{
+  "thresholds": {
+    "line_angle_tol": 1.5,
+    "line_rho_tol": 2.0,
+    "ori_median_tol": 8.0,
+    "ori_meta_tol": 6.0,
+    "period_tol": 2.5,
+    "psnr_mask": 26.0,
+    "mae_mask": 14.0
+  },
+  "checks": [
+    {
+      "name": "[auto] 遮罩外像素与受损输入逐像素一致",
+      "pass": true,
+      "detail": "diff_pixels=0"
+    },
+    {
+      "name": "[auto] 样例遮罩外受损图==未受损参考",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[auto] 自动模式无未补像素",
+      "pass": true,
+      "detail": "unfilled=0"
+    },
+    {
+      "name": "[auto] 修补后竖直分区线角度/位置连续",
+      "pass": true,
+      "detail": "angle=89.54 x@260=384.09 inliers=828"
+    },
+    {
+      "name": "[auto] 跨线划痕处边线剖面接上",
+      "pass": true,
+      "detail": "peak_err=0px ratio=1.01 corr=1.000 MAE=1.2"
+    },
+    {
+      "name": "[auto] 修补区织纹方向与真值/设定一致",
+      "pass": true,
+      "detail": "median_err=0.27° meta_err=0.07°"
+    },
+    {
+      "name": "[auto] 修补区织纹尺度与邻域相符",
+      "pass": true,
+      "detail": "estimated=6.40px meta=7.0px"
+    },
+    {
+      "name": "[auto] 遮罩内与未受损参考接近",
+      "pass": true,
+      "detail": "PSNR=38.52dB MAE=2.33"
+    },
+    {
+      "name": "[ref] 遮罩外像素与受损输入逐像素一致",
+      "pass": true,
+      "detail": "diff_pixels=0"
+    },
+    {
+      "name": "[ref] 样例遮罩外受损图==未受损参考",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[ref] 参考模式无未补像素",
+      "pass": true,
+      "detail": "unfilled=0"
+    },
+    {
+      "name": "[ref] 修补后竖直分区线角度/位置连续",
+      "pass": true,
+      "detail": "angle=89.55 x@260=384.10 inliers=833"
+    },
+    {
+      "name": "[ref] 跨线划痕处边线剖面接上",
+      "pass": true,
+      "detail": "peak_err=0px ratio=0.84 corr=0.984 MAE=4.8"
+    },
+    {
+      "name": "[ref] 修补区织纹方向与真值/设定一致",
+      "pass": true,
+      "detail": "median_err=1.52° meta_err=0.39°"
+    },
+    {
+      "name": "[ref] 修补区织纹尺度与邻域相符",
+      "pass": true,
+      "detail": "estimated=6.40px meta=7.0px"
+    },
+    {
+      "name": "[ref] 遮罩内与未受损参考接近",
+      "pass": true,
+      "detail": "PSNR=30.05dB MAE=5.11"
+    },
+    {
+      "name": "[scarce] 素材不足时未补遮罩==输入遮罩",
+      "pass": true,
+      "detail": "mask=11520 unfilled=11520 path=/Users/lichao/works/gsb2/tasks/48316/repo/demo_output/scarce/result_unfilled.png"
+    }
+  ],
+  "fabric": {
+    "auto": {
+      "path": "/Users/lichao/works/gsb2/tasks/48316/repo/demo_output/fabric/result_auto.png",
+      "outside_mask_exact_vs_damaged": true,
+      "fixture_damaged_outside_eq_truth": true,
+      "unfilled_pixels": 0,
+      "detected_lines": [
+        {
+          "line_angle_deg": 89.543,
+          "normal_angle_deg": 179.543,
+          "rho_px": -382.0,
+          "normal_xy": [
+            -0.99997,
+            0.00798
+          ],
+          "inliers": 828,
+          "span_px": 519.0
+        }
+      ],
+      "crossing_profile": {
+        "peak_pos_err_px": 0,
+        "strength_ratio": 1.009,
+        "profile_corr": 1.0,
+        "band_mae": 1.18
+      },
+      "orientation": {
+        "median_angdiff_vs_truth": 0.27,
+        "weighted_mean_angdiff": 0.4,
+        "recovered_direction_deg": 34.93,
+        "meta_direction_deg": 35.0,
+        "meta_error_deg": 0.07
+      },
+      "period_estimated_px": 6.4,
+      "mask_quality": {
+        "psnr_db": 38.52,
+        "mae": 2.33
+      }
+    },
+    "ref": {
+      "path": "/Users/lichao/works/gsb2/tasks/48316/repo/demo_output/fabric/result_ref.png",
+      "outside_mask_exact_vs_damaged": true,
+      "fixture_damaged_outside_eq_truth": true,
+      "unfilled_pixels": 0,
+      "detected_lines": [
+        {
+          "line_angle_deg": 89.545,
+          "normal_angle_deg": 179.545,
+          "rho_px": -382.02,
+          "normal_xy": [
+            -0.99997,
+            0.00794
+          ],
+          "inliers": 833,
+          "span_px": 519.0
+        }
+      ],
+      "crossing_profile": {
+        "peak_pos_err_px": 0,
+        "strength_ratio": 0.843,
+        "profile_corr": 0.984,
+        "band_mae": 4.8
+      },
+      "orientation": {
+        "median_angdiff_vs_truth": 1.52,
+        "weighted_mean_angdiff": 2.66,
+        "recovered_direction_deg": 34.61,
+        "meta_direction_deg": 35.0,
+        "meta_error_deg": 0.39
+      },
+      "period_estimated_px": 6.4,
+      "mask_quality": {
+        "psnr_db": 30.05,
+        "mae": 5.11
+      }
+    }
+  },
+  "scarce": {
+    "mask_px": 11520,
+    "unfilled_px": 11520,
+    "path": "/Users/lichao/works/gsb2/tasks/48316/repo/demo_output/scarce/result_unfilled.png"
+  }
+}

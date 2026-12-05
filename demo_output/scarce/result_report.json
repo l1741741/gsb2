@@ -1,0 +1,124 @@
+{
+  "tool": "fabric_repair",
+  "version": "1.0.0",
+  "inputs": {
+    "image": "fixtures/scarce/damaged.png",
+    "mask": "fixtures/scarce/mask.png",
+    "refs": [],
+    "truth": null,
+    "_outputs": {
+      "result": "demo_output/scarce/result.png",
+      "compare": "demo_output/scarce/result_compare.png",
+      "unfilled_mask": "demo_output/scarce/result_unfilled.png",
+      "report_json": "demo_output/scarce/result_report.json",
+      "report_markdown": "demo_output/scarce/result_report.md",
+      "annotated": "demo_output/scarce/result_annotated.png",
+      "candidates_sheet": null
+    }
+  },
+  "size_wh": [
+    128,
+    96
+  ],
+  "parameters": {
+    "patch_size_px": 15,
+    "candidate_index": 0,
+    "seed": 20261206,
+    "candidates_total": 1,
+    "weights": {
+      "structure": 0.55,
+      "zone": 0.1,
+      "orientation": 0.25,
+      "max_rgb_mse_gate": 0.3
+    },
+    "iterations": 0,
+    "elapsed_sec": 0.0,
+    "mean_best_rgb_mse": 1.0
+  },
+  "texture_zones": [
+    {
+      "zone": 0,
+      "representative_rgb": [
+        88,
+        77,
+        63
+      ],
+      "tone_center": 78.8,
+      "orientation_deg": 89.03,
+      "weave_period_px": 8.0,
+      "mask_pixels": 943
+    },
+    {
+      "zone": 1,
+      "representative_rgb": [
+        92,
+        81,
+        68
+      ],
+      "tone_center": 82.4,
+      "orientation_deg": 89.1,
+      "weave_period_px": 8.0,
+      "mask_pixels": 10577
+    }
+  ],
+  "partition_lines": [
+    {
+      "line_angle_deg": 175.54,
+      "normal_angle_deg": 265.54,
+      "rho_px": -24.87,
+      "normal_xy": [
+        -0.07776,
+        -0.99697
+      ],
+      "inliers": 67,
+      "span_px": 36.1
+    }
+  ],
+  "source_pool": {
+    "mode": "outside_mask",
+    "pool_pixels": 768,
+    "explicit_ref_boxes": []
+  },
+  "components": [
+    {
+      "component_id": 1,
+      "bbox_xywh": [
+        8,
+        0,
+        120,
+        96
+      ],
+      "area_px": 11520,
+      "touches_border": [
+        "top",
+        "bottom",
+        "right"
+      ],
+      "zones": [
+        0,
+        1
+      ],
+      "filled_px": 0,
+      "unfilled_px": 11520,
+      "patch_events": 0,
+      "reference_ranges": []
+    }
+  ],
+  "explicit_ref_box_uses": [],
+  "totals": {
+    "mask_pixels": 11520,
+    "filled_pixels": 0,
+    "unfilled_pixels": 11520,
+    "unfilled_fraction": 1.0
+  },
+  "truth_metrics_in_mask": null,
+  "outputs": {
+    "result": "demo_output/scarce/result.png",
+    "compare": "demo_output/scarce/result_compare.png",
+    "unfilled_mask": "demo_output/scarce/result_unfilled.png",
+    "report_json": "demo_output/scarce/result_report.json",
+    "report_markdown": "demo_output/scarce/result_report.md",
+    "annotated": "demo_output/scarce/result_annotated.png",
+    "candidates_sheet": null
+  }
+}

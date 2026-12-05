@@ -1,0 +1,94 @@
+{
+  "width": 720,
+  "height": 520,
+  "seed": 20261206,
+  "partition": {
+    "line_x": 384,
+    "angle_deg": 90.0,
+    "left_zone": "dark",
+    "right_zone": "light"
+  },
+  "weave": {
+    "direction_deg": 35.0,
+    "period_px": 7.0,
+    "normal_xy": [
+      -0.573576436351046,
+      0.8191520442889918
+    ]
+  },
+  "zone_colors": {
+    "dark": [
+      52,
+      66,
+      92
+    ],
+    "light": [
+      178,
+      162,
+      128
+    ]
+  },
+  "strokes": [
+    {
+      "name": "s1_edge_vertical",
+      "p0": [
+        122,
+        -8
+      ],
+      "p1": [
+        150,
+        528
+      ],
+      "w": 3
+    },
+    {
+      "name": "s2_cross_boundary",
+      "p0": [
+        298,
+        118
+      ],
+      "p1": [
+        522,
+        302
+      ],
+      "w": 2
+    },
+    {
+      "name": "s3_light_horizontal",
+      "p0": [
+        468,
+        82
+      ],
+      "p1": [
+        642,
+        96
+      ],
+      "w": 2
+    },
+    {
+      "name": "s4_dark_diagonal",
+      "p0": [
+        58,
+        402
+      ],
+      "p1": [
+        362,
+        330
+      ],
+      "w": 2
+    },
+    {
+      "name": "s5_right_edge",
+      "p0": [
+        600,
+        472
+      ],
+      "p1": [
+        728,
+        418
+      ],
+      "w": 3
+    }
+  ],
+  "mask_pixels": 5227
+}

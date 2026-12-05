@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# fabric-repair 命令行便捷入口：优先使用仓库内 .venv，否则用系统 python3。
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [ -x "$ROOT/.venv/bin/python" ]; then
+  PY="$ROOT/.venv/bin/python"
+else
+  PY="${PYTHON:-python3}"
+fi
+export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
+exec "$PY" -m fabric_repair.cli "$@"
