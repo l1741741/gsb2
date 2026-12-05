@@ -1,0 +1,16 @@
+{
+  "name": "gsb2-curtain-physics-preview",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地门帘布料物理预览：确定性 Verlet/PBD 求解、移动挂点、断裂回放与 Canvas 调试渲染",
+  "scripts": {
+    "test": "node --experimental-strip-types --test \"tests/**/*.test.ts\"",
+    "build": "node --experimental-strip-types tools/build.ts",
+    "golden": "node --experimental-strip-types tools/golden.ts",
+    "demo": "npm run build && python3 -m http.server 43219 --directory dist"
+  },
+  "engines": {
+    "node": ">=22.6"
+  }
+}

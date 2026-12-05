@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>门帘布料物理本地预览</title>
+    <style>
+      :root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; }
+      body { margin: 0; min-height: 100vh; background: #101923; color: #e7eef4; padding: 20px; }
+      main { width: min(1040px, calc(100vw - 40px)); margin: 0 auto; }
+      h1 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+      p.hint { margin: 0 0 14px; color: #a9bac8; font-size: 13px; }
+      canvas { display: block; width: 100%; height: auto; border: 1px solid #405462; border-radius: 10px; background: #132638; }
+      .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; align-items: center; }
+      button, select { background: #1d3a50; color: #e7eef4; border: 1px solid #405462; border-radius: 7px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
+      button:hover, select:hover { border-color: #6f94a6; }
+      input[type="range"] { flex: 1; min-width: 180px; accent-color: #7ee0c0; }
+      #info { font-size: 13px; color: #cfe0e8; margin: 8px 0; }
+      #event-log { font-size: 12px; color: #ffb454; padding-left: 18px; margin: 6px 0; min-height: 18px; }
+      label { font-size: 12px; color: #a9bac8; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>横版关卡门帘 · 本地物理预览</h1>
+      <p class="hint">
+        Verlet + 位置动力学，固定步长 1/240s。橙色连接表示当前受力明显，绿色为挂点，红色为已松开挂点；
+        虚线轨道是挂架关键帧。稳定性失败时画布底部红条报告时刻与障碍，播放自动停止。
+      </p>
+      <canvas id="scene" aria-label="门帘物理预览画布"></canvas>
+      <div class="toolbar">
+        <label>场景
+          <select id="scenario"></select>
+        </label>
+        <button id="play">播放</button>
+        <button id="step">单步</button>
+        <button id="restart">回到起点</button>
+        <button id="stall">模拟 0.4s 卡顿补帧</button>
+        <label>速率
+          <select id="rate"></select>
+        </label>
+        <input id="seek" type="range" min="0" max="1000" value="0" aria-label="播放时刻跳转">
+      </div>
+      <div class="toolbar">
+        <button id="move-hanger">此刻移动挂架（+26, -6）</button>
+        <button id="release-pin">此刻松开末端挂点</button>
+        <button id="export">导出回放 JSON</button>
+      </div>
+      <div id="info"></div>
+      <ul id="event-log"></ul>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

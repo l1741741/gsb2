@@ -1,0 +1,46 @@
+{
+  "comment": "门帘场景导入示例：与 buildShortCurtain 生成的结构等价，演示从本地 JSON 读入结点、连接、挂点、挂架、风力时段与障碍的完整字段。加载入口见 src/scene.ts 的 loadScene。",
+  "nodes": [
+    { "x": 120, "y": 90 }, { "x": 140, "y": 90 }, { "x": 160, "y": 90 },
+    { "x": 120, "y": 108 }, { "x": 140, "y": 108 }, { "x": 160, "y": 108 }
+  ],
+  "masses": [1],
+  "links": [
+    { "id": "L-h-0-0", "a": 0, "b": 1, "stretchLimit": 1.6, "breakAfter": 1 },
+    { "id": "L-h-1-0", "a": 1, "b": 2, "stretchLimit": 1.6, "breakAfter": 1 },
+    { "id": "L-v-0-0", "a": 0, "b": 3, "stretchLimit": 1.6, "breakAfter": 1 },
+    { "id": "L-v-1-0", "a": 1, "b": 4, "stretchLimit": 1.6, "breakAfter": 1 },
+    { "id": "L-v-2-0", "a": 2, "b": 5, "stretchLimit": 1.6, "breakAfter": 1 },
+    { "id": "L-h-0-1", "a": 3, "b": 4, "stretchLimit": 1.6, "breakAfter": 1 },
+    { "id": "L-h-1-1", "a": 4, "b": 5, "stretchLimit": 1.6, "breakAfter": 1 }
+  ],
+  "pins": [
+    { "nodeId": 0, "target": { "kind": "hanger", "hangerId": "rack", "offset": { "x": 0, "y": 0 } } },
+    { "nodeId": 2, "target": { "kind": "hanger", "hangerId": "rack", "offset": { "x": 40, "y": 0 } } }
+  ],
+  "hangers": [
+    {
+      "id": "rack",
+      "keyframes": [
+        { "time": 0, "pos": { "x": 120, "y": 90 } },
+        { "time": 2, "pos": { "x": 220, "y": 90 } }
+      ]
+    }
+  ],
+  "wind": [
+    { "start": 0.5, "end": 1.5, "base": { "x": 60, "y": 0 }, "gustAmplitude": 40, "gustFrequency": 1.2 }
+  ],
+  "obstacles": [
+    { "id": "crate", "kind": "rect", "x": 210, "y": 180, "width": 60, "height": 80 },
+    { "id": "barrel", "kind": "circle", "x": 330, "y": 220, "radius": 26 }
+  ],
+  "solver": {
+    "fixedDt": 0.004166666666666667,
+    "gravity": 980,
+    "iterations": 8,
+    "nodeRadius": 2,
+    "maxTravelPerStep": 48,
+    "shallowPenetrationLimit": 8,
+    "windSeed": 1129529428
+  }
+}
