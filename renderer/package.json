@@ -5,6 +5,13 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "demo": "python3 -m http.server 4173"
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "check:blocks": "node scripts/check-blocks.ts",
+    "demo": "npm run build && python3 -m http.server 4173"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3"
   }
 }

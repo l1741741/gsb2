@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>区块加载生命周期验证页</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        --bg: #0e1720;
+        --panel: #15232e;
+        --line: #2d4252;
+        --text: #e7eef4;
+        --muted: #9fb2c1;
+        --unloaded: #4c5a67;
+        --loading: #d9a441;
+        --ready: #3f9d68;
+        --failed: #c9504c;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); }
+      main { width: min(1180px, calc(100vw - 32px)); margin: 24px auto 48px; }
+      h1 { margin: 0 0 6px; font-size: 20px; }
+      h2 { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--muted); }
+      p.lede { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+      .layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); gap: 16px; align-items: start; }
+      .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+      canvas { display: block; width: 100%; height: auto; border-radius: 8px; background: #0b141c; }
+      .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+      button, select {
+        font: inherit; color: var(--text); background: #203443; border: 1px solid var(--line);
+        border-radius: 8px; padding: 7px 12px; cursor: pointer;
+      }
+      button:hover { background: #294252; }
+      label { font-size: 13px; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
+      #delay-range { width: 130px; }
+      ul#hud-statuses { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+      ul#hud-statuses li { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+      ul#hud-statuses small { color: var(--muted); margin-left: auto; }
+      .dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+      .facts { font-size: 13px; line-height: 1.6; color: var(--muted); display: grid; gap: 6px; }
+      .facts b { color: var(--text); font-weight: 600; }
+      .hint { margin: 6px 0 0; font-size: 12px; color: #8fa6b6; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+      .legend span { display: inline-flex; align-items: center; gap: 6px; }
+      #feedback { margin-top: 10px; font-size: 13px; color: #cfe0ec; min-height: 1.4em; }
+      #hud-failures { color: #f0a9a5; }
+      @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>区块加载生命周期验证页</h1>
+      <p class="lede">
+        三间相连的房间按区块读取。跨越边界时只保留「所在区块 + 相邻区块」。
+        所有读盘延时由手动时钟控制，不会自己走；点「推进时间」结算到期的读盘，点「跑完在途读盘」一次结算全部。
+        共用道具只出现一份；卸载区块不会移除另一区仍在用的道具；已修改的道具状态在卸载与重新加载后延续。
+      </p>
+      <div class="layout">
+        <section class="panel">
+          <canvas id="scene" width="1180" height="540" style="aspect-ratio: 1180 / 540" aria-label="三间房区块加载预览"></canvas>
+          <div class="controls">
+            <select id="focus-select" aria-label="角色所在区块"></select>
+            <button id="btn-step" type="button">推进时间</button>
+            <button id="btn-jump" type="button">跑完在途读盘</button>
+            <button id="btn-retry" type="button">重试失败区块</button>
+            <button id="btn-reload" type="button">重读当前区块</button>
+            <button id="btn-reset" type="button">重置</button>
+            <label>读盘基准延时 <input id="delay-range" type="range" min="20" max="900" step="20" value="300"><span id="delay-label">300ms</span></label>
+            <label><input id="fail-toggle" type="checkbox"> 下次重读失败</label>
+          </div>
+          <div class="legend">
+            <span><i class="dot" style="background:var(--unloaded)"></i>已卸载</span>
+            <span><i class="dot" style="background:var(--loading)"></i>加载中</span>
+            <span><i class="dot" style="background:var(--ready)"></i>已在场景</span>
+            <span><i class="dot" style="background:var(--failed)"></i>读取失败</span>
+          </div>
+          <p id="feedback"></p>
+          <p class="hint">提示：点击画布上的道具可切换它的状态（宝箱开合、门锁、火把、金币），随后卸载并重新进入该区查看状态是否延续。</p>
+        </section>
+        <aside class="panel">
+          <h2>区块状态</h2>
+          <ul id="hud-statuses"></ul>
+          <h2>场景统计</h2>
+          <div class="facts">
+            <div>手动时钟：<b id="hud-time">0ms</b></div>
+            <div>角色所在：<b id="hud-focus">中厅</b></div>
+            <div>实体 / 引用：<b id="hud-counts"></b></div>
+            <div>可见实体状态：<b id="hud-state"></b></div>
+            <div>读取失败：<b id="hud-failures"></b></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <!-- Compiled by npm run build (tsc emits to dist/). Serve the renderer directory. -->
+    <script type="module" src="../../dist/demo/blocks/preview.js"></script>
+  </body>
+</html>
