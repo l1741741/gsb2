@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>板件展开 · 三维查看与导图</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>板件展开</h1>
+        <p class="sub">本地 OBJ → 共面板件 → 二维展开 → SVG 与尺寸表</p>
+      </div>
+      <span class="tools-badge">无外部依赖 · 数据不出本机</span>
+    </header>
+
+    <main>
+      <section class="panel controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">输入与容差</h2>
+        <div class="row">
+          <label class="file-label">
+            <span>选择 OBJ</span>
+            <input id="file" type="file" accept=".obj,text/plain">
+          </label>
+          <button id="load-sample" type="button">载入示例小模型</button>
+        </div>
+        <div class="row">
+          <label>
+            <span>间距容差 (<span id="units-inline">mm</span>)</span>
+            <input id="tolerance" type="number" min="0" step="0.01" value="0.05">
+          </label>
+          <label>
+            <span>共面角容差 (°)</span>
+            <input id="angle" type="number" min="0.001" max="179" step="0.1" value="0.5">
+          </label>
+          <label>
+            <span>单位</span>
+            <input id="units" type="text" value="mm" maxlength="6">
+          </label>
+        </div>
+        <div class="row">
+          <label>
+            <span>参考上方向 (x, y, z)</span>
+            <input id="up" type="text" value="0, 1, 0">
+          </label>
+          <button id="apply" type="button" class="primary">重新分析</button>
+        </div>
+        <div id="input-status" class="status" role="status">等待载入模型。</div>
+        <div class="row toggle-row">
+          <label class="inline-check"><input id="toggle-tri" type="checkbox" checked> 显示拼三角线</label>
+          <label class="inline-check"><input id="toggle-dir" type="checkbox" checked> 显示板面方向</label>
+        </div>
+      </section>
+
+      <section class="panel plates" aria-labelledby="plates-title">
+        <h2 id="plates-title">板件</h2>
+        <ul id="plate-list" class="plate-list"></ul>
+        <div class="row actions">
+          <button id="export-svg" type="button">导出 SVG（全部板件）</button>
+          <button id="export-csv" type="button">导出尺寸表 CSV</button>
+          <button id="export-json" type="button">导出检测报告 JSON</button>
+        </div>
+      </section>
+
+      <section class="panel viewer" aria-labelledby="viewer-title">
+        <h2 id="viewer-title">三维原模型</h2>
+        <canvas id="model-view" width="720" height="520" aria-label="三维模型视图，可点击选择板件"></canvas>
+        <div id="model-hint" class="hint">拖动旋转 · 滚轮缩放 · 单击板面选择</div>
+      </section>
+
+      <section class="panel flat" aria-labelledby="flat-title">
+        <h2 id="flat-title">二维展开面</h2>
+        <canvas id="plate-view" width="720" height="520" aria-label="选中板件的二维展开面与真实尺寸"></canvas>
+        <div id="plate-hint" class="hint">板号、单位与导出文件一致；尺寸为模型真实尺寸。</div>
+      </section>
+
+      <section class="panel direction" aria-labelledby="direction-title">
+        <h2 id="direction-title">方向与朝向</h2>
+        <div id="direction-body" class="direction-body"></div>
+      </section>
+
+      <section class="panel report" aria-labelledby="report-title">
+        <h2 id="report-title">检测报告</h2>
+        <div id="report-body" class="report-body"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>所有几何计算在本页面内执行，不发送模型或数据。</span>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

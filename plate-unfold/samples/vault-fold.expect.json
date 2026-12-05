@@ -1,0 +1,41 @@
+{
+  "description": "Expected numbers for samples/vault-fold.obj in mm. Generated from the sample constants, not from the analyser.",
+  "units": "mm",
+  "tolerance": 0.05,
+  "angleToleranceDeg": 0.5,
+  "vault": {
+    "width": 60,
+    "height": 100,
+    "outerArea": 5437.5,
+    "holeArea": 750,
+    "notchArea": 562.5,
+    "netArea": 4687.5,
+    "holeCentroid3D": [
+      25.98076211353316,
+      14.999999999999998,
+      50
+    ],
+    "faceCount": 50
+  },
+  "fold": {
+    "width": 15,
+    "height": 100,
+    "area": 1500,
+    "bendDeg": 3,
+    "firstFace": 51,
+    "faceCount": 16
+  },
+  "fin": {
+    "firstFace": 67,
+    "faces": [
+      67,
+      68,
+      69
+    ],
+    "areas": [
+      375,
+      375,
+      300
+    ]
+  }
+}

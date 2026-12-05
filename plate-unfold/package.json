@@ -1,0 +1,11 @@
+{
+  "name": "gsb2-plate-unfold",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Coplanar plate unfolding, SVG and dimension-table export for local OBJ meshes",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "demo": "python3 -m http.server 4174 --directory ."
+  }
+}
