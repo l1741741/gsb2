@@ -1,10 +1,22 @@
 {
   "name": "gsb2-canvas-scene-renderer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test",
+    "test:renderer": "node --test tests",
+    "test:motion": "node --test motion/tests",
+    "typecheck": "tsc -p tsconfig.json",
+    "samples": "node motion/scripts/generate-samples.mjs",
+    "build:web": "node motion/scripts/build-web.mjs",
+    "smoke:ui": "node motion/scripts/smoke-ui.mjs",
+    "verify:web": "node motion/scripts/build-web.mjs && node motion/scripts/smoke-ui.mjs",
+    "predemo": "node motion/scripts/build-web.mjs",
     "demo": "python3 -m http.server 4173"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
   }
 }

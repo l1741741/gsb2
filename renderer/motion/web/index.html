@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>动作过渡校样工具 · Motion Transition Proofer</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>动作过渡校样工具 <span class="sub">直跑 → 左转 / 右转 · 根节点与双脚地面轨迹</span></h1>
+        <p class="tagline">用原始根节点与双脚采样解释切换滑脚：同一只脚还踩在地上，普通混合却已经把它滑开；保留支撑脚的结果与冲突诊断同屏可回放。</p>
+      </div>
+      <div id="globalStatus" class="global-status" role="status">正在加载自带样张…</div>
+    </header>
+
+    <div class="layout">
+      <aside class="panel controls">
+        <section class="card">
+          <h2>1 · 文本动作片段</h2>
+          <div class="field">
+            <label for="sourceSelect">源片段（切换前）</label>
+            <select id="sourceSelect"></select>
+          </div>
+          <div class="field">
+            <label for="targetSelect">目标动作（切换后）</label>
+            <select id="targetSelect"></select>
+          </div>
+          <div class="btn-row">
+            <button id="loadSampleBtn" type="button" class="primary">加载自带直跑转弯样张</button>
+          </div>
+          <details class="import-box">
+            <summary>导入 / 粘贴文本片段</summary>
+            <textarea id="clipText" rows="7" spellcheck="false" placeholder="# 示例格式&#10;name = my_run&#10;cycle = 1.0&#10;samples&#10;t root_x root_y heading_deg Lx Ly Rx Ry&#10;0.00 0 0 0 -0.1 0.1 0.1 -0.1&#10;...&#10;end&#10;contact L 0.80 1.25"></textarea>
+            <div class="btn-row">
+              <button id="importTextBtn" type="button">导入文本</button>
+              <label class="file-btn">选择 .txt 文件
+                <input id="clipFile" type="file" accept=".txt,.clip,text/plain" hidden>
+              </label>
+            </div>
+          </details>
+          <div id="clipStatus" class="status"></div>
+          <div id="clipInfo" class="clip-info"></div>
+        </section>
+
+        <section class="card">
+          <h2>2 · 切换设置</h2>
+          <div class="field">
+            <div class="field-head">
+              <label for="phaseRange">源周期任意相位开始切换 φ</label>
+              <output id="phaseValue">0.90 s</output>
+            </div>
+            <input id="phaseRange" type="range" min="0" max="0.999" step="0.01" value="0.9">
+            <div class="quick-row">
+              <button type="button" data-phase="0">相位 0</button>
+              <button type="button" data-phase="half">相位 50%</button>
+              <button type="button" data-phase="seam">接缝相位 0.90</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label for="durRange">过渡时长 D</label>
+              <output id="durValue">0.80 s</output>
+            </div>
+            <input id="durRange" type="range" min="0.1" max="2.0" step="0.05" value="0.8">
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label for="tphaseRange">目标片段起始相位</label>
+              <output id="tphaseValue">0.00 s</output>
+            </div>
+            <input id="tphaseRange" type="range" min="0" max="0.799" step="0.01" value="0">
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="curveSelect">混合曲线</label>
+              <select id="curveSelect">
+                <option value="smoothstep">smoothstep（缓入缓出）</option>
+                <option value="linear">linear（线性）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="lockFootSelect">支撑脚</label>
+              <select id="lockFootSelect">
+                <option value="auto">自动（切换时着地的脚）</option>
+                <option value="L">强制左脚 L</option>
+                <option value="R">强制右脚 R</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>3 · 时间条与播放</h2>
+          <div class="btn-row play-row">
+            <button id="playBtn" type="button" class="primary">▶ 顺播</button>
+            <button id="resetBtn" type="button">回到起点</button>
+            <label class="inline-check"><input id="loopCheck" type="checkbox" checked> 循环</label>
+            <select id="speedSelect" aria-label="播放速度">
+              <option value="0.25">0.25×</option>
+              <option value="0.5" selected>0.5×</option>
+              <option value="1">1×</option>
+            </select>
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label for="timeRange">校样时间（拖时间条 / 顺播同一求值）</label>
+              <output id="timeValue">0.00 s</output>
+            </div>
+            <input id="timeRange" type="range" min="0" max="2.3" step="0.001" value="0">
+          </div>
+          <div class="layer-grid">
+            <label><input type="checkbox" data-layer="source" checked> 原始源轨迹 <span class="chip" style="--c:#5aa9ff"></span></label>
+            <label><input type="checkbox" data-layer="target" checked> 原始目标轨迹 <span class="chip" style="--c:#ffb454"></span></label>
+            <label><input type="checkbox" data-layer="plain" checked> 普通混合 <span class="chip" style="--c:#ff5d6c"></span></label>
+            <label><input type="checkbox" data-layer="locked" checked> 保留支撑脚 <span class="chip" style="--c:#3ddc97"></span></label>
+            <label><input type="checkbox" data-layer="diagnostics" checked> 接触点 / 冲突诊断 <span class="chip" style="--c:#ffd166"></span></label>
+          </div>
+        </section>
+      </aside>
+
+      <main class="stage">
+        <section class="canvas-card">
+          <div class="canvas-head">
+            <h2>地面轨迹（世界坐标，米）</h2>
+            <div class="legend">
+              <span><i class="line" style="background:#5aa9ff"></i>源 根</span>
+              <span><i class="line dashed" style="--dash:#5f93d6"></i>源 脚(R 虚线)</span>
+              <span><i class="line" style="background:#ffb454"></i>目标 根</span>
+              <span><i class="line" style="background:#ff5d6c"></i>普通混合</span>
+              <span><i class="line" style="background:#3ddc97"></i>保留支撑脚</span>
+              <span><i class="diamond" style="background:#ffd166"></i>切换前锚点</span>
+              <span><i class="square" style="background:#c792ea"></i>目标落点</span>
+              <span><i class="line" style="background:#ff3b5c"></i>冲突几何</span>
+            </div>
+          </div>
+          <canvas id="ground" width="1180" height="640" aria-label="根节点与双脚世界坐标地面轨迹"></canvas>
+        </section>
+
+        <section class="canvas-card">
+          <div class="canvas-head">
+            <h2>时间轴 · 着地区间 / 过渡窗 / 冲突（可点击拖动寻帧）</h2>
+          </div>
+          <canvas id="timeline" width="1180" height="196" aria-label="动作时间轴与冲突区间"></canvas>
+        </section>
+
+        <section id="diagnostics" class="diagnostics" aria-live="polite">
+          <div class="diag-empty">加载样张后显示锚点、目标落点、冲突时间与朝向接缝诊断。</div>
+        </section>
+
+        <section class="canvas-card">
+          <h2>当前时刻采样读数</h2>
+          <div class="table-scroll">
+            <table id="frameTable" class="frame-table">
+              <thead>
+                <tr><th>结果</th><th>根 x</th><th>根 y</th><th>朝向°</th><th>左脚 x</th><th>左脚 y</th><th>右脚 x</th><th>右脚 y</th><th>权重 w</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer">
+      纯 TypeScript 核心 + Canvas 2D 绘制，无第三方运行时依赖；测试见 <code>motion/tests/</code>，格式说明见 <code>motion/README.md</code>。
+    </footer>
+    <script type="module" src="./runtime/main.js"></script>
+  </body>
+</html>
