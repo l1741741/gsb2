@@ -1,0 +1,81 @@
+{
+  "name": "样本四：综合故障样本（断链、死路、不可达台词）",
+  "start": "plaza",
+  "variables": [
+    { "name": "invited", "kind": "boolean", "initial": false, "note": "是否收到请柬" },
+    {
+      "name": "badge",
+      "kind": "enum",
+      "initial": "none",
+      "values": ["none", "bronze", "gold"],
+      "note": "佩戴的徽章"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "plaza",
+      "line": "广场北侧是宴会厅。",
+      "choices": [
+        {
+          "id": "get_invited",
+          "text": "向迎宾员说明来意，拿到请柬",
+          "effects": [{ "variable": "invited", "value": true }],
+          "next": "foyer"
+        },
+        {
+          "id": "walk_in",
+          "text": "直接走向宴会厅",
+          "next": "foyer"
+        },
+        {
+          "id": "wrong_map",
+          "text": "照着旧地图走侧门",
+          "next": "demolished_wing"
+        }
+      ]
+    },
+    {
+      "id": "foyer",
+      "line": "门厅里，管家核对入场资格。",
+      "choices": [
+        {
+          "id": "present_invite",
+          "text": "出示请柬",
+          "when": { "variable": "invited", "op": "eq", "value": true },
+          "next": "banquet"
+        },
+        {
+          "id": "show_gold",
+          "text": "亮出金徽章",
+          "when": { "variable": "badge", "op": "eq", "value": "gold" },
+          "next": "banquet"
+        },
+        {
+          "id": "buy_bronze",
+          "text": "买一枚铜徽章试试",
+          "when": { "variable": "badge", "op": "eq", "value": "none" },
+          "effects": [{ "variable": "badge", "value": "bronze" }],
+          "next": "foyer"
+        }
+      ]
+    },
+    {
+      "id": "banquet",
+      "line": "宴会厅灯火通明。",
+      "choices": [
+        { "id": "toast", "text": "举杯致意", "next": "banquet_end" }
+      ]
+    },
+    {
+      "id": "banquet_end",
+      "line": "宴会圆满结束。"
+    },
+    {
+      "id": "orphan_room",
+      "line": "这间密室的台词永远不会被任何人读到。",
+      "choices": [
+        { "id": "leave_orphan", "text": "离开密室", "next": "plaza" }
+      ]
+    }
+  ]
+}

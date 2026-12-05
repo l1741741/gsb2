@@ -1,0 +1,23 @@
+{
+  "name": "gsb2-dialogue-lint",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地对白图校验工具：状态可达性、断链、死路、不可达台词、回访环与陷阱环分析，带本地重放页。",
+  "scripts": {
+    "clean": "rm -rf dist-cli dist-web dist-test",
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.web.json && node scripts/copy-static.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.web.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "pretest": "tsc -p tsconfig.test.json",
+    "test": "node --test dist-test/tests/*.test.js",
+    "analyze": "node dist-cli/src/cli.js analyze",
+    "replay": "node dist-cli/src/cli.js replay",
+    "replay:demo": "node dist-cli/src/cli.js replay samples/revisit-exit.json --steps ask_rumor",
+    "serve": "node scripts/serve.mjs",
+    "demo": "npm run build && node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

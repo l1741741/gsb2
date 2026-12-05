@@ -1,0 +1,11 @@
+# 构建产物
+dist-cli/
+dist-web/
+dist-test/
+
+# 依赖
+node_modules/
+
+# 系统与临时
+.DS_Store
+*.log

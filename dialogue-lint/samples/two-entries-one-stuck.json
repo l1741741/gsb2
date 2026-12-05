@@ -1,0 +1,66 @@
+{
+  "name": "样本三：两个入口汇到同一节点，仅持假文书的入口卡死",
+  "start": "courtyard",
+  "variables": [
+    {
+      "name": "document",
+      "kind": "enum",
+      "initial": "none",
+      "values": ["none", "real", "fake"],
+      "note": "手中文书：无 / 真文书 / 假文书"
+    },
+    { "name": "guard_off_duty", "kind": "boolean", "initial": false, "note": "守卫是否已换班离岗（离岗则无处贿赂）" }
+  ],
+  "nodes": [
+    {
+      "id": "courtyard",
+      "line": "衙门前院，左右两侧各有一条路。",
+      "choices": [
+        {
+          "id": "take_real",
+          "text": "走左廊，从书吏处领到真文书",
+          "effects": [{ "variable": "document", "value": "real" }],
+          "next": "gate"
+        },
+        {
+          "id": "take_fake",
+          "text": "走右廊，从掮客手里买到假文书；交接耽搁太久，守卫已换班",
+          "effects": [
+            { "variable": "document", "value": "fake" },
+            { "variable": "guard_off_duty", "value": true }
+          ],
+          "next": "gate"
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "line": "两廊在守卫面前汇成一道门。",
+      "choices": [
+        {
+          "id": "show_real",
+          "text": "出示真文书进门",
+          "when": { "variable": "document", "op": "eq", "value": "real" },
+          "next": "inner_hall"
+        },
+        {
+          "id": "bribe_guard",
+          "text": "塞钱请当班守卫通融",
+          "when": { "variable": "guard_off_duty", "op": "eq", "value": false },
+          "next": "inner_hall"
+        }
+      ]
+    },
+    {
+      "id": "inner_hall",
+      "line": "你站在了衙门内堂。",
+      "choices": [
+        { "id": "done", "text": "离开衙门", "next": "outside_end" }
+      ]
+    },
+    {
+      "id": "outside_end",
+      "line": "事情办妥，你走出衙门。"
+    }
+  ]
+}

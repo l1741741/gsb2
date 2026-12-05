@@ -1,0 +1,82 @@
+{
+  "name": "样本二：互斥条件把人困在档案室",
+  "start": "corridor",
+  "variables": [
+    { "name": "has_key", "kind": "boolean", "initial": false, "note": "是否持有铜钥匙" },
+    {
+      "name": "door_seal",
+      "kind": "enum",
+      "initial": "sealed",
+      "values": ["sealed", "broken"],
+      "note": "门锁封印状态"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "corridor",
+      "line": "走廊尽头是档案室的门。",
+      "choices": [
+        { "id": "open_door", "text": "推开档案室的门", "next": "archive" }
+      ]
+    },
+    {
+      "id": "archive",
+      "line": "档案室里只有翻动文件的回声。出口需要钥匙且封印已破。",
+      "choices": [
+        {
+          "id": "take_key",
+          "text": "拿起桌上的铜钥匙",
+          "when": {
+            "and": [
+              { "variable": "has_key", "op": "eq", "value": false },
+              { "variable": "door_seal", "op": "eq", "value": "sealed" }
+            ]
+          },
+          "effects": [{ "variable": "has_key", "value": true }],
+          "next": "archive"
+        },
+        {
+          "id": "put_key",
+          "text": "把钥匙放回桌上",
+          "when": { "variable": "has_key", "op": "eq", "value": true },
+          "effects": [{ "variable": "has_key", "value": false }],
+          "next": "archive"
+        },
+        {
+          "id": "break_seal",
+          "text": "撬开封印",
+          "when": { "variable": "has_key", "op": "eq", "value": false },
+          "effects": [{ "variable": "door_seal", "value": "broken" }],
+          "next": "archive"
+        },
+        {
+          "id": "restore_seal",
+          "text": "重新贴好封印",
+          "when": {
+            "and": [
+              { "variable": "has_key", "op": "eq", "value": true },
+              { "variable": "door_seal", "op": "eq", "value": "broken" }
+            ]
+          },
+          "effects": [{ "variable": "door_seal", "value": "sealed" }],
+          "next": "archive"
+        },
+        {
+          "id": "exit_door",
+          "text": "用钥匙打开破封的门离开",
+          "when": {
+            "and": [
+              { "variable": "has_key", "op": "eq", "value": true },
+              { "variable": "door_seal", "op": "eq", "value": "broken" }
+            ]
+          },
+          "next": "freedom"
+        }
+      ]
+    },
+    {
+      "id": "freedom",
+      "line": "门轴轻响，你走出了档案室。"
+    }
+  ]
+}

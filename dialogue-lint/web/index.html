@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>对白校验本地重放台</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>对白校验本地重放台</h1>
+      <p class="muted">
+        加载内置样本或本地 JSON 图，逐步重放选择路径；分析报告、条件求值与值变化与命令行工具共用同一引擎，全部本地运行，无外部请求。
+      </p>
+    </header>
+
+    <section class="toolbar">
+      <label>
+        内置样本
+        <select id="sample-select"></select>
+      </label>
+      <button id="load-sample">加载样本</button>
+      <label class="file-label">
+        加载本地图文件
+        <input id="file-input" type="file" accept=".json,application/json" />
+      </label>
+      <span id="graph-source" class="muted"></span>
+    </section>
+
+    <h2 id="graph-name"></h2>
+
+    <div class="grid">
+      <section class="panel">
+        <h3>逐步重放</h3>
+        <p>当前节点：<strong id="current-node"></strong></p>
+        <p id="current-line" class="line"></p>
+        <div class="button-row">
+          <button id="step-back">回退一步</button>
+          <button id="reset-run">回到起点</button>
+          <span class="muted">正常结尾：<span id="terminal-slot">否</span></span>
+        </div>
+        <h4>当前状态</h4>
+        <div id="state-slot"></div>
+        <h4>可用选择</h4>
+        <div id="choices-slot"></div>
+        <h4>定位指纹（与输入写法无关）</h4>
+        <code id="fingerprint-slot" class="fingerprint"></code>
+        <h4>已走步骤</h4>
+        <div id="history-slot"></div>
+      </section>
+
+      <section class="panel">
+        <h3>分析报告</h3>
+        <div id="report-slot"></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h3>按路径文本重放</h3>
+      <p class="muted">
+        三种同义步骤写法可混用，逗号/空白/换行分隔：<code>choice_id</code>、<code>node_id:choice_id</code>、
+        <code>node_id#2</code>（节点内第 2 个选择）。
+      </p>
+      <textarea id="path-input" rows="3" placeholder="例如：take_real, gate:show_real&#10;或 courtyard#1 gate#1"></textarea>
+      <button id="run-path">重放这条路径</button>
+      <div id="path-result"></div>
+    </section>
+
+    <section class="panel">
+      <h3>同义输入顺序一致性比对</h3>
+      <p class="muted">在 A、B 中分别用不同写法描述同一条路径，工具比对规范化后的定位指纹与终点。</p>
+      <div class="grid-2">
+        <label>写法 A<textarea id="equiv-a" rows="3"></textarea></label>
+        <label>写法 B<textarea id="equiv-b" rows="3"></textarea></label>
+      </div>
+      <button id="run-equiv">比对定位结果</button>
+      <div id="equiv-result"></div>
+    </section>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

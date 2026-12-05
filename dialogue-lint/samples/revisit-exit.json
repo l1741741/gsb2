@@ -1,0 +1,80 @@
+{
+  "name": "样本一：回访酒馆，拿到新值后可以离开",
+  "start": "street",
+  "variables": [
+    { "name": "heard_rumor", "kind": "boolean", "initial": false, "note": "是否听过传闻" },
+    {
+      "name": "favor",
+      "kind": "enum",
+      "initial": "none",
+      "values": ["none", "wine", "blessing"],
+      "note": "在酒馆攒下的人情类型"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "street",
+      "line": "雨夜的街口，酒馆亮着灯。",
+      "choices": [
+        { "id": "enter", "text": "走进酒馆", "next": "tavern" }
+      ]
+    },
+    {
+      "id": "tavern",
+      "line": "老板娘擦着杯子：又来啦？",
+      "choices": [
+        {
+          "id": "ask_rumor",
+          "text": "打听城门的传闻",
+          "effects": [{ "variable": "heard_rumor", "value": true }],
+          "next": "tavern"
+        },
+        {
+          "id": "buy_wine",
+          "text": "请老板娘喝一杯",
+          "when": { "variable": "favor", "op": "eq", "value": "none" },
+          "effects": [{ "variable": "favor", "value": "wine" }],
+          "next": "tavern"
+        },
+        {
+          "id": "pray",
+          "text": "为店里祈福",
+          "when": { "variable": "heard_rumor", "op": "eq", "value": true },
+          "effects": [{ "variable": "favor", "value": "blessing" }],
+          "next": "tavern"
+        },
+        {
+          "id": "say_goodbye",
+          "text": "亮出人情道别，走小路出城",
+          "when": {
+            "or": [
+              { "variable": "favor", "op": "eq", "value": "wine" },
+              { "variable": "favor", "op": "eq", "value": "blessing" }
+            ]
+          },
+          "next": "secret_path"
+        },
+        {
+          "id": "force_path",
+          "text": "硬闯正门",
+          "next": "front_gate"
+        }
+      ]
+    },
+    {
+      "id": "secret_path",
+      "line": "老板娘收下人情，指了条巡夜人看不见的小路。",
+      "choices": [
+        { "id": "finish_secret", "text": "沿小路离开", "next": "safe_end" }
+      ]
+    },
+    {
+      "id": "front_gate",
+      "line": "正门守卫记下你的名字，把你扣在门房等到天亮——这也是一种离开酒馆的方式。"
+    },
+    {
+      "id": "safe_end",
+      "line": "天亮前，你已经在城外的路上。"
+    }
+  ]
+}

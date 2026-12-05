@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gsb2.local/dialogue-lint/graph.schema.json",
+  "title": "对白图 DialogueGraph",
+  "type": "object",
+  "required": ["name", "start", "variables", "nodes"],
+  "additionalProperties": false,
+  "properties": {
+    "name": { "type": "string", "description": "图名，报告与重放页展示用。" },
+    "start": { "type": "string", "description": "起点节点 id。" },
+    "variables": {
+      "type": "array",
+      "description": "有限域变量声明与默认状态。",
+      "items": { "$ref": "#/$defs/variableDef" }
+    },
+    "nodes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/node" }
+    }
+  },
+  "$defs": {
+    "literal": {
+      "oneOf": [{ "type": "boolean" }, { "type": "string" }]
+    },
+    "variableDef": {
+      "type": "object",
+      "required": ["name", "kind", "initial"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "kind": { "enum": ["boolean", "enum"] },
+        "initial": { "$ref": "#/$defs/literal" },
+        "values": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "kind=enum 时必填且非空，列出全部合法枚举值。"
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "conditionTree": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["variable", "op", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "variable": { "type": "string" },
+            "op": { "enum": ["eq", "neq"] },
+            "value": { "$ref": "#/$defs/literal" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["and"],
+          "additionalProperties": false,
+          "properties": { "and": { "type": "array", "items": { "$ref": "#/$defs/conditionTree" } } }
+        },
+        {
+          "type": "object",
+          "required": ["or"],
+          "additionalProperties": false,
+          "properties": { "or": { "type": "array", "items": { "$ref": "#/$defs/conditionTree" } } }
+        },
+        {
+          "type": "object",
+          "required": ["not"],
+          "additionalProperties": false,
+          "properties": { "not": { "$ref": "#/$defs/conditionTree" } }
+        }
+      ]
+    },
+    "effect": {
+      "type": "object",
+      "required": ["variable", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "variable": { "type": "string" },
+        "value": { "$ref": "#/$defs/literal" }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "required": ["id", "text", "next"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "description": "选择 id，图内唯一；重放路径用它定位。" },
+        "text": { "type": "string" },
+        "when": { "$ref": "#/$defs/conditionTree" },
+        "effects": {
+          "type": "array",
+          "description": "选择后原子应用的赋值；同一条选择内不可对同一变量赋值两次。",
+          "items": { "$ref": "#/$defs/effect" }
+        },
+        "next": { "type": "string" }
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": ["id", "line"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "line": { "type": "string" },
+        "choices": {
+          "type": "array",
+          "description": "为空或不写表示正常结尾节点。",
+          "items": { "$ref": "#/$defs/choice" }
+        },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}
