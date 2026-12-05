@@ -1,0 +1,14 @@
+{
+  "name": "alpha-mip-proof",
+  "version": "1.0.0",
+  "private": true,
+  "description": "透明通孔贴图的 WebGL 本地远景覆盖率校样页（普通缩小 vs 覆盖率校正）",
+  "scripts": {
+    "test": "node tools/selftest.cjs",
+    "samples": "node tools/gen-samples.cjs",
+    "serve": "python3 -m http.server 4189"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

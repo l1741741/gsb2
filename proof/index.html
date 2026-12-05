@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>透明孔贴图 · WebGL 远景覆盖率校样页</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div>
+        <h1>透明孔贴图 · 远景降采样校样</h1>
+        <p class="subtitle">
+          本地 RGBA PNG → 各级降采样；以原图在指定 alpha 阈值下的通过比例为参照，
+          并排比较「普通盒式缩小」与「覆盖率校正」，同一机位、同一阈值，配合像素统计调远景贴图。
+        </p>
+      </div>
+      <div class="header-badge" id="checkPill" data-state="idle">自检未运行</div>
+    </header>
+
+    <!-- 来源与参数 -->
+    <section class="panel controls-panel" aria-label="素材与参数">
+      <div class="control-group">
+        <span class="group-title">素材</span>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnLoadPng" type="button">选择本地 RGBA PNG</button>
+          <button class="btn" id="btnStrip" type="button">内置 · 细条+圆孔</button>
+          <button class="btn" id="btnSample95" type="button">内置 · 9×5 末列样张</button>
+          <button class="btn" id="btnLoadZip" type="button">载入导出 ZIP</button>
+        </div>
+        <input type="file" id="pngFile" accept="image/png,.png" hidden>
+        <input type="file" id="zipFile" accept=".zip,application/zip" hidden>
+        <div class="source-info" id="sourceInfo">尚未载入素材（默认载入内置细条+圆孔贴图）</div>
+        <div class="export-banner" id="exportBanner" hidden>
+          <b id="exportBannerTitle">已载入导出包</b>
+          <span id="exportBannerText"></span>
+          <ul class="issue-list" id="exportIssues"></ul>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="group-title">阈值与参照</span>
+        <div class="slider-row">
+          <label for="threshold">alpha 通过阈值</label>
+          <input type="range" id="threshold" min="0" max="255" step="1" value="128">
+          <output class="mono badge" id="thresholdVal">128</output>
+        </div>
+        <div class="ref-line" id="refInfo">参照比例：—</div>
+        <div class="chip-row" id="levelChips" role="tablist" aria-label="锁定级别"></div>
+      </div>
+
+      <div class="control-group">
+        <span class="group-title">镜头与显示</span>
+        <div class="slider-row">
+          <label for="distance">镜头远近</label>
+          <input type="range" id="distance" min="0" max="1000" step="1" value="409">
+          <button class="btn btn-small" id="btnResetCamera" type="button">复位机位</button>
+        </div>
+        <div class="option-row">
+          <label class="select-label">过滤
+            <select id="filterMode">
+              <option value="linear">线性（级间混合）</option>
+              <option value="nearest">最近邻（看像素）</option>
+            </select>
+          </label>
+          <label class="select-label">显示
+            <select id="viewMode">
+              <option value="cutout">阈值裁切（alpha test）</option>
+              <option value="blend">Alpha 混合</option>
+              <option value="mask">通过掩码</option>
+            </select>
+          </label>
+          <label class="check-label"><input type="checkbox" id="gridToggle"> 像素网格</label>
+        </div>
+        <div class="hint">在画面上滚动滚轮可推拉镜头；点级别芯片或统计表行可锁定该级。</div>
+      </div>
+    </section>
+
+    <!-- WebGL 双视口 -->
+    <section class="panel viewer-panel" aria-label="A/B 并排预览">
+      <div class="viewer-stage" id="viewerStage">
+        <canvas id="glcanvas" aria-label="普通缩小版与校正版并排 WebGL 预览"></canvas>
+        <div class="pane-divider" aria-hidden="true"></div>
+        <div class="pane-label left">
+          <b class="tag tag-plain">普通缩小版</b>
+          <span class="pane-sub mono" id="plainLevelInfo">—</span>
+        </div>
+        <div class="pane-label right">
+          <b class="tag tag-corr">覆盖率校正版</b>
+          <span class="pane-sub mono" id="corrLevelInfo">—</span>
+        </div>
+        <div class="hud-bar mono" id="hudText">初始化 WebGL…</div>
+        <div class="webgl-error" id="webglError" hidden></div>
+      </div>
+    </section>
+
+    <!-- 像素统计 -->
+    <section class="stats-section" aria-label="各级像素统计">
+      <div class="summary-cards">
+        <div class="stat-card">
+          <span class="stat-label">原图参照通过比例 r₀</span>
+          <b class="stat-value mono" id="cardRef">—</b>
+          <span class="stat-sub" id="cardRefDetail">—</span>
+          <span class="mini-bar"><i id="cardRefBar"></i></span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">当前阈值</span>
+          <b class="stat-value mono" id="cardThreshold">128</b>
+          <span class="stat-sub">alpha ≥ T 计为通过</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">级别链</span>
+          <b class="stat-value mono" id="cardLevels">—</b>
+          <span class="stat-sub" id="cardSizes">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">最小级尺寸</span>
+          <b class="stat-value mono" id="cardMin">—</b>
+          <span class="stat-sub">终止于两边均为 1 像素</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">校正版最近整数命中</span>
+          <b class="stat-value mono teal" id="cardHit">—</b>
+          <span class="stat-sub">每级通过数 = round(r₀·N)</span>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <h2><span class="dot dot-plain"></span>普通盒式缩小链 <small>成对平均 + 奇数尾列/尾行保留 + 预乘颜色</small></h2>
+        <div class="table-scroll">
+          <table class="stats-table" id="tablePlain">
+            <thead>
+              <tr>
+                <th>级别</th><th>尺寸</th><th>像素数</th><th>通过数</th><th>实际通过比例</th>
+                <th>参照目标 r₀·N</th><th>最接近通过数</th><th>计数误差</th><th>比例误差</th><th>PNG</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyPlain"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <h2><span class="dot dot-corr"></span>覆盖率校正链 <small>同级同阈值，alpha 边界平移使通过数贴近参照</small></h2>
+        <div class="table-scroll">
+          <table class="stats-table" id="tableCorrected">
+            <thead>
+              <tr>
+                <th>级别</th><th>尺寸</th><th>像素数</th><th>通过数</th><th>实际通过比例</th>
+                <th>参照目标 r₀·N</th><th>最接近通过数</th><th>计数误差</th><th>比例误差</th><th>PNG</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyCorrected"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="table-note">
+        「计数误差」= |实际通过数 − r₀·N|（像素）；「比例误差」= |实际比例 − r₀|。
+        当本级像素数小到 r₀·N 不是整数时，「最接近通过数」是四舍五入后的最近整数，
+        其与目标的残差即量化极限（校正版的计数误差应等于该残差）。点击任意行可锁定该级别。
+      </p>
+    </section>
+
+    <!-- 导出 -->
+    <section class="panel export-panel" aria-label="导出">
+      <div class="export-actions">
+        <button class="btn btn-accent" id="btnExportZip" type="button">导出全部级别 PNG + 清单（ZIP）</button>
+        <span class="export-status" id="exportStatus">导出包内含 plain/corrected 两条链的每一级 PNG，以及 manifest.json（尺寸、阈值、参照比例、各级通过比例与误差）。</span>
+      </div>
+      <div class="export-actions secondary">
+        <button class="btn" id="btnLoadSampleFile" type="button">载入附带 samples/last-column-9x5.png</button>
+        <span class="hint">仓库内 <code>proof/samples/</code> 已附带生成好的 <code>strip-holes-512x128.png</code> 与 <code>last-column-9x5.png</code>；file:// 直开时请用「选择本地 RGBA PNG」从该目录载入。</span>
+      </div>
+    </section>
+
+    <!-- 自检 -->
+    <section class="panel selftest-panel" aria-label="验收自检">
+      <div class="selftest-head">
+        <h2>内置验收自检（含 9×5 末列样张）</h2>
+        <button class="btn btn-small" id="btnRunCheck" type="button">重新运行</button>
+      </div>
+      <ul class="check-list" id="checkList">
+        <li class="check-pending"><span class="mark">…</span><div><b>等待运行</b><span>页面加载后自动执行</span></div></li>
+      </ul>
+    </section>
+
+    <details class="methodology panel">
+      <summary>算法与使用说明</summary>
+      <div class="method-body">
+        <h3>两条链的区别</h3>
+        <p><b>普通缩小版</b>：每级把源像素按至多 2×2 区块做盒式平均。颜色用预乘 alpha
+          （ΣRGB·A / ΣA），所以完全透明像素里的任意 RGB 都不会染到网丝边缘；alpha 直接平均后量化到 8bit。
+          远景下网丝与通孔被混在同一区块，平均 alpha 越过/跌出阈值时，就会出现「细孔封上」或「整片变稀」。</p>
+        <p><b>覆盖率校正版</b>：对每一级，先由原图在阈值 T 下得到参照比例 r₀，再求本级最接近的目标通过数
+          C=round(r₀·N)。把本级普通 alpha 整体平移 T−k（k 为第 C 大的 alpha），让阈值跨越位置落在
+          恰好 C 个像素的边界上，并对并列边界做确定性 ±1 对齐。校正只改 alpha、不动颜色，因此导出的 PNG
+          在引擎里用同一个 alpha test 阈值即可获得与参照一致的覆盖率。</p>
+        <h3>边界与尺寸</h3>
+        <p>级别尺寸按 ceil(w/2)、ceil(h/2) 递减；宽或高为奇数时，最后一列/最后一行作为 solo 输出像素
+          参与平均；某一边先到 1 后保持 1，直到两边都是 1。9×5 样张的链为
+          9×5 → 5×3 → 3×2 → 2×1 → 1×1，其最后一列在 5×3 级仍完整保留为最右列 3 个通过像素。</p>
+        <h3>导出与载入</h3>
+        <p>「导出全部」生成一个 ZIP：<code>plain_L{级}_{宽}x{高}.png</code>、
+          <code>corrected_L{级}_{宽}x{高}.png</code> 与 <code>manifest.json</code>。
+          用「载入导出 ZIP」可把导出物重新解码进同一预览，并逐项核对清单中的尺寸与通过数。
+          统计表每行的 <b>PNG</b> 按钮可单独下载该级贴图。</p>
+        <h3>本地运行</h3>
+        <p>本页无外部依赖，可直接双击 <code>index.html</code>（经典脚本，file:// 可用）；
+          也可在 <code>proof/</code> 目录执行 <code>python3 -m http.server 4189</code> 后访问
+          <code>http://127.0.0.1:4189/</code>。Node 验收：<code>npm test</code>（即
+          <code>node tools/selftest.cjs</code>）；重新生成样例 PNG：<code>npm run samples</code>。</p>
+      </div>
+    </details>
+
+    <footer class="site-footer">
+      AlphaProof 校样页 · 纯本地运行，不上传任何贴图 · WebGL2 + 原生 JS，无第三方依赖
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/pipeline.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/codec.js"></script>
+  <script src="js/viewer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
