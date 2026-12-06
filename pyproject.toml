@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chroma-proof"
+version = "1.0.0"
+description = "Local JPEG chroma-subsampling (4:4:4/4:2:2/4:2:0) proofing command for finalized RGB PNG ads"
+readme = "PROOF.md"
+requires-python = ">=3.10"
+dependencies = [
+    "Pillow>=10.0",
+    "numpy>=1.24",
+]
+
+[project.scripts]
+chroma-proof = "chroma_proof.cli:main"
+
+[tool.setuptools]
+packages = ["chroma_proof"]

@@ -42,3 +42,9 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- chroma_proof 校样运行产物 ----
+proof_out/
+proof_line/
+*.egg-info/
+.venv/

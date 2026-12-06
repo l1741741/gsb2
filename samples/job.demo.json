@@ -1,0 +1,367 @@
+{
+  "job": "chroma-proof-demo",
+  "quality": 80,
+  "diff_range": "auto",
+  "output": "../proof_out/demo",
+  "notes": "合成校样: 121x99 奇数主图含等亮异色细竖/横线、红字 SALE、蓝线与无色灰字; vshift_* 与 hshift_* 是只差 1 像素起点的等大裁框组。上排/各组对比 4:4:4、4:2:2、4:2:0; whole=整张编码后读局部, crop=同区域先裁出再单独编码。另含 64x48 偶数图与两个坏输入。",
+  "chroma_legend": [
+    {
+      "index": 0,
+      "name": "red",
+      "rgb": [
+        229,
+        88,
+        71
+      ],
+      "target_ycbcr": [
+        128,
+        96,
+        200
+      ],
+      "recomputed_Y": 128.22,
+      "vertical_line_x": 12,
+      "horizontal_line_y": 29
+    },
+    {
+      "index": 1,
+      "name": "orange",
+      "rgb": [
+        251,
+        71,
+        100
+      ],
+      "target_ycbcr": [
+        128,
+        112,
+        216
+      ],
+      "recomputed_Y": 128.13,
+      "vertical_line_x": 20,
+      "horizontal_line_y": 31
+    },
+    {
+      "index": 2,
+      "name": "green",
+      "rgb": [
+        72,
+        170,
+        57
+      ],
+      "target_ycbcr": [
+        128,
+        88,
+        88
+      ],
+      "recomputed_Y": 127.82,
+      "vertical_line_x": 28,
+      "horizontal_line_y": 33
+    },
+    {
+      "index": 3,
+      "name": "cyan",
+      "rgb": [
+        83,
+        126,
+        255
+      ],
+      "target_ycbcr": [
+        128,
+        200,
+        96
+      ],
+      "recomputed_Y": 127.85,
+      "vertical_line_x": 36,
+      "horizontal_line_y": 35
+    },
+    {
+      "index": 4,
+      "name": "blue",
+      "rgb": [
+        128,
+        103,
+        255
+      ],
+      "target_ycbcr": [
+        128,
+        200,
+        128
+      ],
+      "recomputed_Y": 127.8,
+      "vertical_line_x": 44,
+      "horizontal_line_y": 37
+    },
+    {
+      "index": 5,
+      "name": "magenta",
+      "rgb": [
+        229,
+        52,
+        255
+      ],
+      "target_ycbcr": [
+        128,
+        200,
+        200
+      ],
+      "recomputed_Y": 128.06,
+      "vertical_line_x": 52,
+      "horizontal_line_y": 39
+    }
+  ],
+  "images": [
+    {
+      "name": "odd_chart_121x99",
+      "path": "chart_odd_121x99.png",
+      "description": "奇数尺寸合成图: 最后一列/行有边框与贴边彩色特征",
+      "boxes": [
+        {
+          "name": "edge_br",
+          "x": 105,
+          "y": 83,
+          "w": 16,
+          "h": 16
+        },
+        {
+          "name": "edge_tr",
+          "x": 105,
+          "y": 0,
+          "w": 16,
+          "h": 16
+        },
+        {
+          "name": "chroma_v_overview",
+          "x": 8,
+          "y": 8,
+          "w": 50,
+          "h": 20
+        },
+        {
+          "name": "chroma_h_overview",
+          "x": 8,
+          "y": 27,
+          "w": 50,
+          "h": 15
+        },
+        {
+          "name": "vshift_0",
+          "x": 9,
+          "y": 8,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "name": "vshift_1",
+          "x": 10,
+          "y": 8,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "name": "vshift_2",
+          "x": 11,
+          "y": 8,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "name": "vshift_3",
+          "x": 12,
+          "y": 8,
+          "w": 14,
+          "h": 14
+        },
+        {
+          "name": "hshift_0",
+          "x": 10,
+          "y": 30,
+          "w": 44,
+          "h": 12
+        },
+        {
+          "name": "hshift_1",
+          "x": 10,
+          "y": 31,
+          "w": 44,
+          "h": 12
+        },
+        {
+          "name": "hshift_2",
+          "x": 10,
+          "y": 32,
+          "w": 44,
+          "h": 12
+        },
+        {
+          "name": "hshift_3",
+          "x": 10,
+          "y": 33,
+          "w": 44,
+          "h": 12
+        },
+        {
+          "name": "ad_sale_redtext",
+          "x": 8,
+          "y": 46,
+          "w": 60,
+          "h": 18
+        },
+        {
+          "name": "ad_blue_lines",
+          "x": 8,
+          "y": 66,
+          "w": 108,
+          "h": 18
+        },
+        {
+          "name": "gray_thin_text",
+          "x": 8,
+          "y": 84,
+          "w": 52,
+          "h": 12
+        }
+      ],
+      "lines": [
+        {
+          "name": "line_v_red_vshift0",
+          "box": "vshift_0",
+          "orient": "v",
+          "at": 3
+        },
+        {
+          "name": "line_v_red_vshift1",
+          "box": "vshift_1",
+          "orient": "v",
+          "at": 2
+        },
+        {
+          "name": "line_v_red_vshift2",
+          "box": "vshift_2",
+          "orient": "v",
+          "at": 1
+        },
+        {
+          "name": "line_v_red_vshift3",
+          "box": "vshift_3",
+          "orient": "v",
+          "at": 0
+        },
+        {
+          "name": "line_h_cross_vlines",
+          "box": "vshift_0",
+          "orient": "h",
+          "at": 4
+        },
+        {
+          "name": "line_h_green_hshift0",
+          "box": "hshift_0",
+          "orient": "h",
+          "at": 3
+        },
+        {
+          "name": "line_h_green_hshift1",
+          "box": "hshift_1",
+          "orient": "h",
+          "at": 2
+        },
+        {
+          "name": "line_h_green_hshift2",
+          "box": "hshift_2",
+          "orient": "h",
+          "at": 1
+        },
+        {
+          "name": "line_h_green_hshift3",
+          "box": "hshift_3",
+          "orient": "h",
+          "at": 0
+        },
+        {
+          "name": "line_h_graytext",
+          "box": "gray_thin_text",
+          "orient": "h",
+          "at": 4
+        },
+        {
+          "name": "line_h_sale",
+          "box": "ad_sale_redtext",
+          "orient": "h",
+          "at": 9
+        },
+        {
+          "name": "line_v_blueline",
+          "box": "ad_blue_lines",
+          "orient": "v",
+          "at": 88
+        }
+      ]
+    },
+    {
+      "name": "even_chart_64x48",
+      "path": "chart_even_64x48.png",
+      "description": "偶数尺寸对照图",
+      "boxes": [
+        {
+          "name": "even_edge_br",
+          "x": 48,
+          "y": 32,
+          "w": 16,
+          "h": 16
+        },
+        {
+          "name": "even_chroma_v",
+          "x": 6,
+          "y": 5,
+          "w": 40,
+          "h": 16
+        },
+        {
+          "name": "even_chroma_h",
+          "x": 6,
+          "y": 22,
+          "w": 40,
+          "h": 12
+        },
+        {
+          "name": "even_vshift_0",
+          "x": 6,
+          "y": 6,
+          "w": 12,
+          "h": 12
+        },
+        {
+          "name": "even_vshift_1",
+          "x": 7,
+          "y": 6,
+          "w": 12,
+          "h": 12
+        }
+      ],
+      "lines": [
+        {
+          "name": "even_line_v_red",
+          "box": "even_vshift_0",
+          "orient": "v",
+          "at": 2
+        },
+        {
+          "name": "even_line_h_first",
+          "box": "even_chroma_h",
+          "orient": "h",
+          "at": 1
+        }
+      ]
+    },
+    {
+      "name": "broken_corrupt_png",
+      "path": "broken_not_a_png.png",
+      "description": "损坏的 PNG(文本字节), 应在清单中标为失败",
+      "boxes": []
+    },
+    {
+      "name": "missing_image",
+      "path": "this_file_does_not_exist.png",
+      "description": "缺失文件, 应在清单中标为失败",
+      "boxes": []
+    }
+  ]
+}
