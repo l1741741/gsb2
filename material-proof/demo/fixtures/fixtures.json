@@ -1,0 +1,21 @@
+{
+  "format": "material-proof-fixtures-v1",
+  "width": 33,
+  "height": 17,
+  "files": {
+    "testchart": [
+      "testchart_normal.png",
+      "testchart_roughness.png"
+    ],
+    "flat": [
+      "flat_normal.png",
+      "flat_roughness.png"
+    ],
+    "interleaved": [
+      "interleaved_normal.png",
+      "interleaved_roughness.png"
+    ]
+  },
+  "normalConvention": "RGB = local-space x,y,z; byte = round(255*(0.5+0.5*n))",
+  "roughnessConvention": "grayscale byte = round(255*r)"
+}

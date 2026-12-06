@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>金属拉丝法线 · 离线材质校样</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>金属拉丝法线材质校样</h1>
+    <p class="subtitle">同视角比较普通 RGB 缩图与法线感知（Toksvig 粗糙度传播）贴图层级</p>
+  </header>
+
+  <section class="controls">
+    <fieldset>
+      <legend>输入</legend>
+      <div class="row">
+        <label>法线 PNG（RGB = 局部 x,y,z）
+          <input type="file" id="normalFile" accept="image/png">
+        </label>
+        <label>粗糙度 PNG（灰度）
+          <input type="file" id="roughnessFile" accept="image/png">
+        </label>
+      </div>
+      <div class="row">
+        <button id="loadGenerated" type="button">载入内置生成图</button>
+        <button id="loadChart" type="button">奇数宽测试图（33×17）</button>
+        <button id="loadFlat" type="button">纯平坦对照图</button>
+        <button id="loadInterleaved" type="button">全幅交错斜面图</button>
+        <span id="sourceInfo" class="source-info">未载入</span>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>共享机位与材质</legend>
+      <div class="row">
+        <label>缩放 <input type="range" id="zoom" min="0.02" max="2" step="0.01" value="1"><span id="zoomValue">1.00×</span></label>
+        <label>光源方位 <input type="range" id="lightAzimuth" min="0" max="360" step="1" value="35"><span id="lightAzimuthValue">35°</span></label>
+        <label>光源仰角 <input type="range" id="lightElevation" min="5" max="85" step="1" value="45"><span id="lightElevationValue">45°</span></label>
+      </div>
+      <div class="row">
+        <label>基础反射率 <input type="range" id="reflectivity" min="0.5" max="1" step="0.01" value="0.95"><span id="reflectivityValue">0.95</span></label>
+        <label>曝光 <input type="range" id="exposure" min="0.5" max="3" step="0.05" value="1.4"><span id="exposureValue">1.40</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>层级查看</legend>
+      <div class="row">
+        <label><input type="radio" name="lodMode" value="auto" checked> 自动选层</label>
+        <label><input type="radio" name="lodMode" value="fixed"> 固定层级</label>
+        <select id="levelSelect" disabled></select>
+        <span id="levelInfo" class="source-info"></span>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>导出当前固定层级</legend>
+      <div class="row">
+        <button id="exportNormal" type="button" disabled>导出法线 PNG</button>
+        <button id="exportRoughness" type="button" disabled>导出粗糙度 PNG</button>
+        <button id="exportManifest" type="button" disabled>导出清单 JSON</button>
+        <label class="inline">重导入验证
+          <input type="file" id="reimportNormal" accept="image/png">
+          <input type="file" id="reimportRoughness" accept="image/png">
+        </label>
+      </div>
+    </fieldset>
+  </section>
+
+  <section class="panels">
+    <figure>
+      <figcaption>普通 RGB 缩图（法线不重整，粗糙度仅盒式平均）</figcaption>
+      <canvas id="naiveCanvas" width="520" height="320"></canvas>
+    </figure>
+    <figure>
+      <figcaption>法线感知层级（重整法线 + Toksvig 粗糙度传播）</figcaption>
+      <canvas id="awareCanvas" width="520" height="320"></canvas>
+    </figure>
+  </section>
+
+  <section class="panels">
+    <figure class="wide">
+      <figcaption>两样板像素差异（放大 4×，越亮差异越大）</figcaption>
+      <canvas id="diffCanvas" width="1040" height="320"></canvas>
+    </figure>
+  </section>
+
+  <section class="data">
+    <h2>各级尺寸与边缘参与</h2>
+    <div class="table-wrap">
+      <table id="levelTable">
+        <thead>
+          <tr><th>层级</th><th>尺寸</th><th>边缘纹素</th><th>部分覆盖纹素</th><th>最小覆盖率</th><th>感知链 q 最小</th><th>粗糙度范围（感知）</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p id="status" class="source-info"></p>
+  </section>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
