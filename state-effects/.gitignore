@@ -1,0 +1,4 @@
+# State-effect simulator: runtime output directories
+out/
+exports/
+*.tsbuildinfo

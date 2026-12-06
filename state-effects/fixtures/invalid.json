@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "description": "Intentionally broken sample used by tests/cli.test.ts to exercise diagnostics.",
+  "baseAttributes": { "moveSpeed": 100 },
+  "groups": [{ "id": "speed", "mode": "independent" }],
+  "effects": [
+    {
+      "id": "ok",
+      "groupId": "speed",
+      "source": "ok",
+      "durationMs": 100,
+      "modifiers": [{ "attribute": "moveSpeed", "op": "add", "value": 1 }]
+    },
+    {
+      "id": "negative",
+      "groupId": "speed",
+      "source": "negative",
+      "durationMs": -400,
+      "modifiers": []
+    }
+  ],
+  "events": [
+    { "kind": "apply", "at": 0, "effectId": "ok" },
+    { "kind": "remove", "at": 10, "effectId": "ok", "source": "ok" },
+    { "kind": "apply", "at": 20, "effectId": "missing" }
+  ]
+}

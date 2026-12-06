@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "description": "Shipped demo: potion refresh, stack caps, aura expiry and a periodic burn in one run.",
+  "baseAttributes": {
+    "moveSpeed": 100,
+    "attackPower": 50,
+    "armor": 0
+  },
+  "groups": [
+    { "id": "movement", "mode": "independent" },
+    { "id": "attackBuff", "mode": "strongest" },
+    { "id": "shieldSlot", "mode": "single" }
+  ],
+  "effects": [
+    {
+      "id": "potion",
+      "label": "移速药",
+      "groupId": "movement",
+      "source": "potion",
+      "durationMs": 1200,
+      "maxStacks": 2,
+      "modifiers": [{ "attribute": "moveSpeed", "op": "add", "value": 15 }]
+    },
+    {
+      "id": "boots",
+      "label": "疾行靴",
+      "groupId": "movement",
+      "source": "boots",
+      "durationMs": 900,
+      "modifiers": [{ "attribute": "moveSpeed", "op": "mul", "value": 1.1 }],
+      "tick": { "intervalMs": 300, "modifiers": [{ "attribute": "moveSpeed", "op": "add", "value": 1 }] }
+    },
+    {
+      "id": "burn",
+      "label": "灼烧",
+      "groupId": "movement",
+      "source": "burn",
+      "durationMs": 1000,
+      "modifiers": [],
+      "tick": { "intervalMs": 250, "modifiers": [{ "attribute": "armor", "op": "add", "value": -1 }] }
+    },
+    {
+      "id": "elixir",
+      "label": "强效攻击药",
+      "groupId": "attackBuff",
+      "source": "elixir",
+      "durationMs": 1000,
+      "rank": 2,
+      "modifiers": [{ "attribute": "attackPower", "op": "add", "value": 30 }]
+    },
+    {
+      "id": "scroll",
+      "label": "攻击卷轴",
+      "groupId": "attackBuff",
+      "source": "scroll",
+      "durationMs": 2000,
+      "rank": 1,
+      "modifiers": [{ "attribute": "attackPower", "op": "add", "value": 11 }]
+    },
+    {
+      "id": "ward",
+      "label": "护盾",
+      "groupId": "shieldSlot",
+      "source": "ward",
+      "durationMs": 800,
+      "modifiers": [{ "attribute": "armor", "op": "add", "value": 25 }]
+    },
+    {
+      "id": "extraWard",
+      "label": "备用护盾",
+      "groupId": "shieldSlot",
+      "source": "scroll-ward",
+      "durationMs": 600,
+      "modifiers": [{ "attribute": "armor", "op": "add", "value": 10 }]
+    }
+  ],
+  "events": [
+    { "kind": "apply", "at": 0, "effectId": "potion", "note": "第一层药" },
+    { "kind": "apply", "at": 100, "effectId": "potion", "note": "第二层药" },
+    { "kind": "apply", "at": 200, "effectId": "potion", "note": "超过 maxStacks，刷新最旧层" },
+    { "kind": "apply", "at": 0, "effectId": "boots" },
+    { "kind": "apply", "at": 0, "effectId": "burn" },
+    { "kind": "apply", "at": 0, "effectId": "elixir" },
+    { "kind": "apply", "at": 0, "effectId": "scroll" },
+    { "kind": "apply", "at": 0, "effectId": "ward" },
+    { "kind": "apply", "at": 500, "effectId": "extraWard", "note": "single 组被新护盾顶替" },
+    { "kind": "remove", "at": 900, "effectId": "potion", "source": "potion", "note": "移除药来源的全部层" }
+  ]
+}

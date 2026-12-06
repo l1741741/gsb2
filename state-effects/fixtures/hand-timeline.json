@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "description": "Three hand-computed cases for the planner reconciliation sheet. See docs/hand-timeline.md.",
+  "baseAttributes": {
+    "moveSpeed": 100,
+    "attack": 50,
+    "armor": 0
+  },
+  "groups": [
+    { "id": "speed", "mode": "independent" },
+    { "id": "attack", "mode": "strongest" },
+    { "id": "haste", "mode": "independent" }
+  ],
+  "effects": [
+    {
+      "id": "cloak",
+      "label": "披风",
+      "groupId": "speed",
+      "source": "cloak",
+      "durationMs": 1500,
+      "modifiers": [{ "attribute": "moveSpeed", "op": "add", "value": 10 }],
+      "tick": { "intervalMs": 500, "modifiers": [{ "attribute": "moveSpeed", "op": "add", "value": 2 }] }
+    },
+    {
+      "id": "regen",
+      "label": "再生",
+      "groupId": "speed",
+      "source": "regen",
+      "durationMs": 2000,
+      "modifiers": [],
+      "tick": {
+        "intervalMs": 750,
+        "modifiers": [{ "attribute": "moveSpeed", "op": "add", "value": 5 }]
+      }
+    },
+    {
+      "id": "potion",
+      "label": "移速药",
+      "groupId": "speed",
+      "source": "potion",
+      "durationMs": 1200,
+      "modifiers": [{ "attribute": "moveSpeed", "op": "add", "value": 15 }]
+    },
+    {
+      "id": "major",
+      "label": "强效攻击药",
+      "groupId": "attack",
+      "source": "elixir",
+      "durationMs": 1000,
+      "rank": 2,
+      "modifiers": [{ "attribute": "attack", "op": "add", "value": 30 }]
+    },
+    {
+      "id": "minor",
+      "label": "攻击卷轴",
+      "groupId": "attack",
+      "source": "scroll",
+      "durationMs": 2500,
+      "rank": 1,
+      "modifiers": [{ "attribute": "attack", "op": "add", "value": 11 }]
+    },
+    {
+      "id": "haste",
+      "label": "疾行",
+      "groupId": "haste",
+      "source": "boots",
+      "durationMs": 1000,
+      "modifiers": [{ "attribute": "armor", "op": "add", "value": 20 }],
+      "tick": { "intervalMs": 300, "modifiers": [{ "attribute": "armor", "op": "add", "value": 3 }] }
+    }
+  ],
+  "events": [
+    { "kind": "apply", "at": 0, "effectId": "cloak", "note": "披风起效" },
+    { "kind": "apply", "at": 0, "effectId": "regen", "note": "再生起效" },
+    { "kind": "apply", "at": 0, "effectId": "major", "note": "强效攻击药起效" },
+    { "kind": "apply", "at": 0, "effectId": "minor", "note": "攻击卷轴起效" },
+    { "kind": "apply", "at": 0, "effectId": "haste", "note": "疾行起效" },
+    { "kind": "clear", "at": 450, "effectId": "haste", "note": "在 300ms 与 600ms 两个周期之间清除" },
+    { "kind": "apply", "at": 1500, "effectId": "potion", "note": "披风过期同一毫秒补上新来源" }
+  ]
+}
