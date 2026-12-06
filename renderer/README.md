@@ -19,6 +19,10 @@ npm run demo
 
 Open `http://localhost:4173/demo/` to inspect the static scene. The server runs from the renderer directory so it can serve both `demo/` and `src/` modules. The demo uses only local JavaScript and Canvas primitives.
 
+## Photometry proof (配光校样)
+
+`photometry/` is an offline cabinet-lighting proof: import an angle/candela table and lamp poses, sample a flat or tilted surface in metres, and read lux per cell. Open `http://localhost:4173/photometry/index.html` after `npm run demo`. See `photometry/README.md` for the input schema, the illuminance formula, sample scenes and a hand-recomputable centre point.
+
 ## Current API
 
 `src/scene.js` exports `group`, `rectangle`, `circle`, and `sprite` factories. Nodes can have local position, rotation, scale, opacity, visibility, and z-index. Groups draw children in ascending z-index order; equal z-index values retain insertion order.

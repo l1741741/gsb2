@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>展柜配光校样 · 离线台面照度</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        --bg: #0c141b;
+        --panel: #121e28;
+        --panel-line: #243746;
+        --ink: #e7eef4;
+        --muted: #93a8b9;
+        --accent: #7cc0ff;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font-size: 13px; }
+      header { padding: 18px 20px 12px; border-bottom: 1px solid var(--panel-line); }
+      header h1 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
+      header p { margin: 0; color: var(--muted); max-width: 920px; line-height: 1.55; }
+      .layout { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 16px; padding: 16px 20px 28px; align-items: start; }
+      .stage { min-width: 0; }
+      .panel { background: var(--panel); border: 1px solid var(--panel-line); border-radius: 10px; }
+      .toolbar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--panel-line); }
+      .toolbar label { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
+      select, input[type="number"], input[type="file"] { background: #0b1620; color: var(--ink); border: 1px solid #2c4457; border-radius: 6px; padding: 4px 6px; font: inherit; }
+      input[type="number"] { width: 88px; }
+      input[type="file"] { max-width: 220px; font-size: 12px; }
+      button { background: #1d3143; color: var(--ink); border: 1px solid #31536d; border-radius: 6px; padding: 5px 10px; font: inherit; cursor: pointer; }
+      button:hover { background: #254056; }
+      button.active { background: #2d628f; border-color: #4f92c6; }
+      .plots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 10px; }
+      .plots.compare { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .plot { position: relative; }
+      .plot h3 { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+      canvas { display: block; width: 100%; height: auto; border-radius: 6px; background: #08131c; cursor: crosshair; }
+      canvas[data-role="b"] { cursor: default; }
+      .hint { padding: 0 12px 12px; color: var(--muted); line-height: 1.6; }
+      .legend { display: flex; align-items: center; gap: 8px; padding: 6px 12px 12px; color: var(--muted); }
+      .legend .bar { height: 12px; flex: 1; border-radius: 6px; }
+      .legend span { white-space: nowrap; }
+      .cards { display: grid; gap: 12px; }
+      .card { padding: 12px; }
+      .card h2 { margin: 0 0 8px; font-size: 13px; font-weight: 600; }
+      .kv { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; color: var(--muted); }
+      .kv strong { color: var(--ink); font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+      .message { border-left: 3px solid #d9a441; padding: 6px 8px; margin: 6px 0 0; color: #e9cf9d; background: #221c11; border-radius: 4px; line-height: 1.55; }
+      .message.error { border-color: #d15b5b; color: #f0b1b1; background: #2a1414; }
+      .messages { max-height: 190px; overflow: auto; }
+      .tables { display: grid; gap: 4px; color: var(--muted); }
+      .tables strong { color: var(--ink); font-weight: 500; }
+      .tables span { margin-left: 4px; }
+      .components { display: grid; gap: 8px; margin-top: 8px; }
+      .component { border: 1px solid var(--panel-line); border-radius: 8px; padding: 8px; background: #0d1822; }
+      .component .title { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+      .component .title strong { color: var(--ink); font-weight: 600; }
+      .component .title span { color: var(--accent); font-variant-numeric: tabular-nums; }
+      .swatch { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
+      .empty { color: var(--muted); padding: 8px 0; }
+      .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+      footer { padding: 0 20px 40px; color: #6f8394; line-height: 1.7; max-width: 1000px; }
+      code { color: #a9c7dd; }
+      @media (max-width: 1000px) {
+        .layout { grid-template-columns: minmax(0, 1fr); }
+        .plots.compare { grid-template-columns: minmax(0, 1fr); }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>展柜配光校样</h1>
+      <p>由水平角/竖直角排列的光强表估算平整台面上的照度（勒克斯）。竖直角从灯具局部下轴量起，水平角绕这根轴一周；平面图上的箭头标出每盏灯的水平零方向。可切换单灯与叠加，点选采样格查看各灯分量；导出 CSV 与预览、悬停共用同一份数值。</p>
+    </header>
+
+    <div class="layout">
+      <div class="stage panel">
+        <div class="toolbar">
+          <label>台面 <select id="surface-select"></select></label>
+          <label>视图 <select id="view-select"></select></label>
+          <label><input id="lock-max" type="checkbox"> 锁定色标上限 <input id="lock-max-value" type="number" min="0" step="10" placeholder="lux"></label>
+          <button id="export-csv" type="button">导出当前台面 CSV</button>
+        </div>
+        <div class="plots" id="plots">
+          <div class="plot">
+            <h3 id="plot-a-title">方案 A</h3>
+            <canvas id="plan-a" width="1240" height="760" aria-label="方案 A 的台面平面照度图"></canvas>
+          </div>
+          <div class="plot" id="plot-b" hidden>
+            <h3 id="plot-b-title">方案 B（同一色标）</h3>
+            <canvas id="plan-b" data-role="b" width="880" height="760" aria-label="方案 B 的台面平面照度图"></canvas>
+          </div>
+        </div>
+        <div class="legend">
+          <span id="legend-min">0 lx</span>
+          <div class="bar" id="legend-bar"></div>
+          <span id="legend-max">—</span>
+        </div>
+        <div class="hint" id="view-hint"></div>
+      </div>
+
+      <div class="cards">
+        <div class="card panel">
+          <h2>输入</h2>
+          <div class="row">
+            <button id="load-sample" type="button">方案 A：内置小样</button>
+            <button id="load-sample-b" type="button">方案 B：内置对比灯位</button>
+            <button id="clear-b" type="button">清除 B</button>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <label>载入 A <input id="scene-file" type="file" accept="application/json,.json"></label>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <label>载入 B <input id="scene-b-file" type="file" accept="application/json,.json"></label>
+          </div>
+          <div class="messages" id="messages" style="margin-top:8px"></div>
+        </div>
+
+        <div class="card panel">
+          <h2>配光表</h2>
+          <div class="tables" id="tables"></div>
+        </div>
+
+        <div class="card panel">
+          <h2>悬停采样格</h2>
+          <div id="hover-panel"><div class="empty">悬停平面图可在此预览采样值。</div></div>
+        </div>
+
+        <div class="card panel">
+          <h2>选中采样格</h2>
+          <div id="cell-panel"><div class="empty">在平面图上点选一个采样格。</div></div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      单位为米与勒克斯；入射方向与台面法向的余弦为负时不计入。竖向角度超出光强表有限支持范围的方向会单独标记，不以 0 代替。方案 B 与 A 使用同一台面、同一采样网格和同一色标。CSV 为 UTF-8，列为
+      <code>surface_id, surface_label, column, row, u_m, v_m, world_x_m, world_y_m, world_z_m, total_lux, unsupported_lamps, lamp_ids_cd, lamp_values_lux, lamp_distances_m, lamp_vertical_deg, lamp_horizontal_deg, lamp_incidence_deg</code>，多灯列以分号分隔。
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
