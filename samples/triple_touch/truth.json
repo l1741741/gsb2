@@ -1,0 +1,38 @@
+{
+  "scenario": "triple_touch",
+  "title": "三粒相接（链式）",
+  "description": "三个半径 60 的颗粒呈链状相接，相邻中心距约 114。",
+  "width": 480,
+  "height": 360,
+  "expected_particles": 3,
+  "notes": [
+    "三个峰簇对应三个种子；中间粒与两侧各有一个鞍部。"
+  ],
+  "shapes": [
+    {
+      "cx": 150,
+      "cy": 215,
+      "r": 60,
+      "gray": 150,
+      "hole_r": 0.0,
+      "name": "left"
+    },
+    {
+      "cx": 240,
+      "cy": 145,
+      "r": 60,
+      "gray": 140,
+      "hole_r": 0.0,
+      "name": "middle"
+    },
+    {
+      "cx": 330,
+      "cy": 215,
+      "r": 60,
+      "gray": 158,
+      "hole_r": 0.0,
+      "name": "right"
+    }
+  ],
+  "mask_foreground_px_approx": 33929
+}

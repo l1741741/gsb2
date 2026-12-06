@@ -1,0 +1,22 @@
+{
+  "scenario": "holed_ring",
+  "title": "单个带孔正常样本",
+  "description": "外半径 72、内孔半径 26 的环形颗粒；孔洞是背景，不得计入前景面积。",
+  "width": 480,
+  "height": 360,
+  "expected_particles": 1,
+  "notes": [
+    "遮罩面积应为 π(72²-26²)；标签图中孔洞保持 0；自动种子应只产一个。"
+  ],
+  "shapes": [
+    {
+      "cx": 240,
+      "cy": 180,
+      "r": 72,
+      "gray": 150,
+      "hole_r": 26,
+      "name": "ring"
+    }
+  ],
+  "mask_foreground_px_approx": 14162
+}

@@ -1,0 +1,7 @@
+# grainmeter 运行时只使用 Python 3.9+ 标准库，无需安装任何第三方包。
+#
+# 可选：开发期算法独立对照脚本 tests/oracle_check.py 需要：
+#   numpy
+#   scipy
+#   scikit-image
+#   Pillow

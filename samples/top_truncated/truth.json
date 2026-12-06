@@ -1,0 +1,46 @@
+{
+  "scenario": "top_truncated",
+  "title": "顶部截断 + 正常粒",
+  "description": "半径 82 的颗粒中心位于 y=22，顶部被图像边截断并与下方半径 52 的颗粒相接；另有两个独立正常粒。",
+  "width": 480,
+  "height": 360,
+  "expected_particles": 4,
+  "notes": [
+    "顶部截断颗粒的区域 touches_border=true / truncated=true，需在报告中单独提示。"
+  ],
+  "shapes": [
+    {
+      "cx": 250,
+      "cy": 22,
+      "r": 82,
+      "gray": 150,
+      "hole_r": 0.0,
+      "name": "truncated_top"
+    },
+    {
+      "cx": 250,
+      "cy": 154,
+      "r": 52,
+      "gray": 145,
+      "hole_r": 0.0,
+      "name": "lower_companion"
+    },
+    {
+      "cx": 110,
+      "cy": 250,
+      "r": 46,
+      "gray": 155,
+      "hole_r": 0.0,
+      "name": "normal_left"
+    },
+    {
+      "cx": 385,
+      "cy": 260,
+      "r": 40,
+      "gray": 160,
+      "hole_r": 0.0,
+      "name": "normal_right"
+    }
+  ],
+  "mask_foreground_px_approx": 41293
+}

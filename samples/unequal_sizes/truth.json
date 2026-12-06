@@ -1,0 +1,30 @@
+{
+  "scenario": "unequal_sizes",
+  "title": "不等大小双粒相接",
+  "description": "半径 62 的大粒与半径 42 的小粒相接，面积/等效直径差异明显。",
+  "width": 480,
+  "height": 360,
+  "expected_particles": 2,
+  "notes": [
+    "CSV 中两行面积与等效直径应显著不同。"
+  ],
+  "shapes": [
+    {
+      "cx": 158,
+      "cy": 185,
+      "r": 62,
+      "gray": 148,
+      "hole_r": 0.0,
+      "name": "big"
+    },
+    {
+      "cx": 258,
+      "cy": 185,
+      "r": 42,
+      "gray": 162,
+      "hole_r": 0.0,
+      "name": "small"
+    }
+  ],
+  "mask_foreground_px_approx": 17618
+}

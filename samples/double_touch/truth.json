@@ -1,0 +1,30 @@
+{
+  "scenario": "double_touch",
+  "title": "双粒相接（等大）",
+  "description": "两个半径 60 的等大颗粒中心距 110，重叠约 10px，常被误算为一个。",
+  "width": 480,
+  "height": 360,
+  "expected_particles": 2,
+  "notes": [
+    "两圆重叠形成单一连通区，需要两个种子分水。"
+  ],
+  "shapes": [
+    {
+      "cx": 185,
+      "cy": 180,
+      "r": 60,
+      "gray": 150,
+      "hole_r": 0.0,
+      "name": "left"
+    },
+    {
+      "cx": 295,
+      "cy": 180,
+      "r": 60,
+      "gray": 142,
+      "hole_r": 0.0,
+      "name": "right"
+    }
+  ],
+  "mask_foreground_px_approx": 22619
+}

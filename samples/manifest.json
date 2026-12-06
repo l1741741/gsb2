@@ -1,0 +1,35 @@
+{
+  "format": "grainmeter-samples/1",
+  "scenarios": [
+    {
+      "id": "double_touch",
+      "title": "双粒相接（等大）",
+      "dir": "double_touch",
+      "expected_particles": 2
+    },
+    {
+      "id": "triple_touch",
+      "title": "三粒相接（链式）",
+      "dir": "triple_touch",
+      "expected_particles": 3
+    },
+    {
+      "id": "unequal_sizes",
+      "title": "不等大小双粒相接",
+      "dir": "unequal_sizes",
+      "expected_particles": 2
+    },
+    {
+      "id": "top_truncated",
+      "title": "顶部截断 + 正常粒",
+      "dir": "top_truncated",
+      "expected_particles": 4
+    },
+    {
+      "id": "holed_ring",
+      "title": "单个带孔正常样本",
+      "dir": "holed_ring",
+      "expected_particles": 1
+    }
+  ]
+}

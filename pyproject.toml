@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grainmeter"
+version = "0.1.0"
+description = "本地染色试片分粒计量工具：种子分水、局部修正、面积/等效直径与前景对账"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "grainmeter" }]
+dependencies = []
+
+[project.scripts]
+grainmeter = "grainmeter.cli:main"
+
+[tool.setuptools]
+packages = ["grainmeter"]
