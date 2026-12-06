@@ -1,0 +1,31 @@
+{
+  "expected_near_sign": "-",
+  "regions": [
+    {
+      "name": "near_block",
+      "depth": "near",
+      "x": 28,
+      "y": 120,
+      "w": 100,
+      "h": 80
+    },
+    {
+      "name": "far_wall",
+      "depth": "far",
+      "x": 170,
+      "y": 24,
+      "w": 126,
+      "h": 60
+    }
+  ],
+  "points": [
+    {
+      "x": 68,
+      "y": 160
+    },
+    {
+      "x": 220,
+      "y": 54
+    }
+  ]
+}
