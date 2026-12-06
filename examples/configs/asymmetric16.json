@@ -1,0 +1,33 @@
+{
+  "name": "asymmetric16_full",
+  "image": "../../samples/asymmetric/observed_16.png",
+  "psf": "../../samples/asymmetric/psf_16.png",
+  "origin": [4, 10],
+  "truth": "../../samples/asymmetric/truth_16.png",
+  "boundary": "mirror",
+  "pad": null,
+  "psf_normalization": "sum",
+  "strengths": [1e-3, 3e-3, 1e-2, 3e-2, 1e-1],
+  "labels": ["弱 λ=1e-3(细节锐/噪点放大)", "中弱 λ=3e-3", "中 λ=1e-2(折中)", "中强 λ=3e-2(干净)", "强 λ=1e-1(平滑)"],
+  "display_range": [0.10, 0.85],
+  "residual_scale": null,
+  "amplification_scale": null,
+  "roi": null,
+  "roi_halo": 48,
+  "noise_regions": [
+    {"name": "高噪平坦底(右上)", "box": [40, 330, 170, 600]},
+    {"name": "低噪干净底(长刻线上方)", "box": [250, 80, 292, 560]}
+  ],
+  "position_checks": [
+    {"name": "靠边竖向亮刻线", "axis": "x", "band": [150, 330], "search": [4, 24],
+     "centroid_halfwidth": 7, "polarity": "bright", "expected": 10.5},
+    {"name": "低噪水平长刻线(暗槽)", "axis": "y", "band": [70, 560], "search": [288, 314],
+     "centroid_halfwidth": 8, "polarity": "dark", "expected": 300.5}
+  ],
+  "crops": [
+    {"name": "左缘亮物与靠边刻线", "box": [135, 0, 345, 56], "zoom": 3, "cols": 7},
+    {"name": "高噪平坦底", "box": [40, 330, 170, 600], "zoom": 2, "cols": 4},
+    {"name": "低噪长刻线", "box": [288, 60, 314, 570], "zoom": 2, "cols": 4}
+  ],
+  "output_dir": "../../output/demo16"
+}

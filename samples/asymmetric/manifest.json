@@ -1,0 +1,120 @@
+{
+  "description": "不对称方向性拖影合成样例: 靠边亮刻线 + 左边界亮物 + 低噪长条 + 高噪平坦底",
+  "seed": 42,
+  "size_hw": [
+    480,
+    640
+  ],
+  "bit_depths": [
+    8,
+    16
+  ],
+  "files": {
+    "truth_16": "truth_16.png",
+    "observed_16": "observed_16.png",
+    "psf_16": "psf_16.png",
+    "truth_8": "truth_8.png",
+    "observed_8": "observed_8.png",
+    "psf_8": "psf_8.png"
+  },
+  "psf": {
+    "shape_hw": [
+      9,
+      35
+    ],
+    "origin_oy_ox": [
+      4,
+      10
+    ],
+    "construction": "垂直小抖动高斯(sigma=1.7); 水平锚点左侧短反向尾(0.55*exp(d/2.6)), 右侧单向长拖尾(exp(-d/7.5) 带轻微调制); 已 sum 归一",
+    "reach": {
+      "top": 4,
+      "bottom": 4,
+      "left": 24,
+      "right": 10
+    }
+  },
+  "elements": {
+    "left_bright_edge": {
+      "box_yx": [
+        0,
+        0,
+        480,
+        2
+      ],
+      "value": 0.97,
+      "note": "左边界全高亮物; wrap 循环边界下其左侧负偏移能量会卷绕到右缘"
+    },
+    "near_edge_tick": {
+      "x0": 10,
+      "x1": 12,
+      "y0": 150,
+      "y1": 330,
+      "value": 0.95,
+      "expected_center_x": 10.5,
+      "note": "靠边竖向亮刻线; 用正确原点复原后质心应≈11.0"
+    },
+    "long_bar": {
+      "y_dark": [
+        300,
+        302
+      ],
+      "x0": 70,
+      "x1": 560,
+      "dark_value": 0.16,
+      "rim_y": 298,
+      "rim_value": 0.88,
+      "expected_center_y": 301.0,
+      "tick_x": [
+        150,
+        250,
+        350,
+        450
+      ],
+      "note": "低噪区水平长刻线(暗槽 y=300-301, 亮棱 y=298)"
+    },
+    "high_noise_flat_patch": {
+      "box_yx": [
+        40,
+        330,
+        170,
+        600
+      ],
+      "sigma_added": 0.035
+    }
+  },
+  "noise": {
+    "noise_clipped_pixels": 0,
+    "sigma_global_norm": 0.004,
+    "sigma_patch_norm": 0.035
+  },
+  "expected_position_checks": [
+    {
+      "name": "靠边亮刻线(正确原点)",
+      "axis": "x",
+      "band": [
+        150,
+        330
+      ],
+      "search": [
+        0,
+        40
+      ],
+      "expected_center": 10.5
+    },
+    {
+      "name": "低噪长刻线",
+      "axis": "y",
+      "band": [
+        70,
+        560
+      ],
+      "search": [
+        288,
+        314
+      ],
+      "polarity": "dark",
+      "expected_center": 301.0
+    }
+  ]
+}

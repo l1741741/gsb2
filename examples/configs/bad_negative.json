@@ -1,0 +1,8 @@
+{
+  "name": "bad_negative_psf_demo",
+  "image": "../../samples/asymmetric/observed_16.png",
+  "psf": "../bad_inputs/negative_psf.csv",
+  "origin": [2, 3],
+  "strengths": [1e-2, 3e-2, 1e-1],
+  "output_dir": "../../output/bad_negative"
+}

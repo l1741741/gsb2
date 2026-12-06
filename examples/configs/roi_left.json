@@ -1,0 +1,19 @@
+{
+  "name": "asymmetric16_roi_left",
+  "image": "../../samples/asymmetric/observed_16.png",
+  "psf": "../../samples/asymmetric/psf_16.png",
+  "origin": [4, 10],
+  "truth": "../../samples/asymmetric/truth_16.png",
+  "boundary": "mirror",
+  "pad": null,
+  "strengths": [3e-3, 1e-2, 3e-2],
+  "labels": ["弱 λ=3e-3", "中 λ=1e-2", "强 λ=3e-2"],
+  "display_range": [0.10, 0.85],
+  "roi": [120, 0, 380, 250],
+  "roi_halo": 48,
+  "position_checks": [
+    {"name": "ROI内靠边亮刻线", "axis": "x", "band": [150, 330], "search": [4, 24],
+     "centroid_halfwidth": 7, "polarity": "bright", "expected": 10.5}
+  ],
+  "output_dir": "../../output/demo_roi"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "bad_origin_demo",
+  "image": "../../samples/asymmetric/observed_16.png",
+  "psf": "../../samples/asymmetric/psf_16.png",
+  "origin": [99, 5],
+  "strengths": [1e-2, 3e-2, 1e-1],
+  "output_dir": "../../output/bad_origin"
+}
