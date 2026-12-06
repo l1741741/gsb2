@@ -1,0 +1,18 @@
+# 跨分块的直墙: z=0 平面上一排 10 个石块, 分三个 CHUNK 提供。
+# 合并后应跨分块接成整条面, 而不是每个 CHUNK 一段。
+CHUNK 0, 0, 0
+0,0,0,stone
+1,0,0,stone
+2,0,0,stone
+3,0,0,stone
+ENDCHUNK
+CHUNK 4, 0, 0
+0,0,0,stone
+1,0,0,stone
+2,0,0,stone
+ENDCHUNK
+CHUNK 7, 0, 0
+0,0,0,stone
+1,0,0,stone
+2,0,0,stone
+ENDCHUNK

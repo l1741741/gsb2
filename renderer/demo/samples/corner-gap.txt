@@ -1,0 +1,31 @@
+# 角点相邻的空格不算连通:
+# 3x3x3 方块掏空中心 (1,1,1), 再挖掉角块 (0,0,0)。
+# 中心腔与外部空格只在角点相接, 六邻接洪泛到不了,
+# 因此关闭“保留空腔内壁”时中心 6 面仍应被移除。
+CHUNK 0, 0, 0
+0,1,0,stone
+1,0,0,stone
+2,0,0,stone
+0,2,0,stone
+1,1,0,stone
+2,1,0,stone
+1,2,0,stone
+2,2,0,stone
+0,0,1,stone
+0,1,1,stone
+1,0,1,stone
+2,0,1,stone
+0,2,1,stone
+2,1,1,stone
+1,2,1,stone
+2,2,1,stone
+0,0,2,stone
+1,0,2,stone
+2,0,2,stone
+0,1,2,stone
+1,1,2,stone
+2,1,2,stone
+0,2,2,stone
+1,2,2,stone
+2,2,2,stone
+ENDCHUNK

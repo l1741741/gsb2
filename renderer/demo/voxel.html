@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>体素外壳预览 / OBJ 导出</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        --panel: #16212c;
+        --panel-2: #1c2a37;
+        --line: #2e4050;
+        --text: #e6edf3;
+        --muted: #9fb0bf;
+        --accent: #6fb3e0;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #0b1218; color: var(--text); }
+      .app { display: grid; grid-template-columns: minmax(0, 1fr) 380px; height: 100vh; }
+      .stage { position: relative; min-width: 0; display: grid; }
+      canvas#view { display: block; width: 100%; height: 100%; cursor: grab; }
+      canvas#view:active { cursor: grabbing; }
+
+      .toolbar {
+        position: absolute; top: 12px; left: 12px; display: flex; flex-wrap: wrap; gap: 8px;
+        padding: 8px; background: rgba(12, 19, 26, .78); border: 1px solid var(--line); border-radius: 10px;
+      }
+      .toolbar button, .toolbar select {
+        font: inherit; font-size: 13px; color: var(--text); background: var(--panel-2);
+        border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer;
+      }
+      .toolbar button[aria-pressed="true"] { background: #24557a; border-color: var(--accent); }
+      .toolbar .hint { align-self: center; color: var(--muted); font-size: 12px; }
+
+      .readout {
+        position: absolute; bottom: 12px; left: 12px; right: 12px;
+        display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+        padding: 8px 12px; background: rgba(12, 19, 26, .78); border: 1px solid var(--line);
+        border-radius: 10px; font-size: 13px; color: var(--muted);
+      }
+      .readout strong { color: var(--text); font-weight: 600; }
+
+      .panel { border-left: 1px solid var(--line); background: var(--panel); overflow-y: auto; padding: 16px; }
+      .panel h1 { font-size: 16px; margin: 0 0 4px; }
+      .panel p { margin: 0 0 14px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+      .panel h2 { font-size: 13px; margin: 18px 0 8px; color: var(--accent); font-weight: 600; }
+      fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; }
+      legend { padding: 0 6px; color: var(--muted); font-size: 12px; }
+      label.row { display: flex; align-items: center; gap: 8px; font-size: 13px; margin: 6px 0; cursor: pointer; }
+      select, input[type="file"], textarea {
+        font: inherit; font-size: 12px; color: var(--text); background: var(--panel-2);
+        border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; width: 100%;
+      }
+      textarea { min-height: 120px; resize: vertical; font-family: ui-monospace, monospace; line-height: 1.4; }
+      .filters { display: flex; flex-direction: column; gap: 4px; }
+      .filter-row { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+      .swatch { width: 14px; height: 14px; border-radius: 3px; border: 1px solid #0006; }
+      table { width: 100%; border-collapse: collapse; font-size: 12px; }
+      th, td { text-align: left; padding: 5px 4px; border-bottom: 1px solid var(--line); }
+      th { color: var(--muted); font-weight: 500; }
+      td.num { text-align: right; font-variant-numeric: tabular-nums; }
+      .actions { display: flex; gap: 8px; margin-top: 8px; }
+      .actions button {
+        flex: 1; font: inherit; font-size: 12px; color: var(--text); background: var(--panel-2);
+        border: 1px solid var(--line); border-radius: 8px; padding: 8px; cursor: pointer;
+      }
+      .note { color: var(--muted); font-size: 12px; margin-top: 6px; line-height: 1.5; }
+      .ok { color: #7bc98a; } .warn { color: #e5c06a; } .bad { color: #e08a7d; }
+      @media (max-width: 900px) { .app { grid-template-columns: 1fr; grid-template-rows: 60vh auto; height: auto; } .panel { border-left: 0; border-top: 1px solid var(--line); } }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <section class="stage" id="stage">
+        <canvas id="view" width="1280" height="800" aria-label="体素外壳预览"></canvas>
+        <div class="toolbar">
+          <select id="sample" aria-label="示例输入">
+          </select>
+          <button id="mode-raw" aria-pressed="false">原始面</button>
+          <button id="mode-merged" aria-pressed="true">合并后</button>
+          <button id="cull" aria-pressed="true">背面裁剪</button>
+          <button id="cavity" aria-pressed="true">空腔内壁</button>
+          <span class="hint">拖动旋转 · 滚轮缩放 · 点击选面</span>
+          <button id="reset-view">复位视角</button>
+        </div>
+        <div class="readout">
+          <span id="readout-mode">合并后</span>
+          <span id="readout-faces">面数 —</span>
+          <span id="readout-area">面积 —</span>
+          <span id="readout-picked">未选中面</span>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <h1>体素外壳预览 / OBJ 导出</h1>
+        <p>读取整数坐标体素，只输出实心与空处相接的表面，按材质合并同平面同朝向的连续小面。预览可在原始面与合并面之间切换，并定位到对应体素。</p>
+
+        <fieldset>
+          <legend>输入</legend>
+          <label class="row">示例
+            <select id="sample-copy" aria-label="示例输入（面板）"></select>
+          </label>
+          <textarea id="source" spellcheck="false" aria-label="体素输入文本"></textarea>
+          <div class="actions"><button id="apply">重新读取输入</button></div>
+          <p class="note">格式：<code>x, y, z, material</code>；<code>CHUNK x, y, z</code> / <code>ENDCHUNK</code> 分块；<code>#</code> 注释。同坐标同材质记重复，不同材质记冲突。</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>显示</legend>
+          <label class="row"><input type="checkbox" id="opt-edges"> 显示面边界</label>
+          <label class="row"><input type="checkbox" id="opt-cull" checked> 背面裁剪</label>
+          <label class="row"><input type="checkbox" id="opt-cavity" checked> 保留封闭空腔内壁</label>
+          <div class="note">关闭空腔内壁时，经六邻接连通的凹槽与穿孔仍显示；仅角点相邻的空格按不通处理。</div>
+          <h2>材质过滤</h2>
+          <div class="filters" id="filters"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>统计（按材质）</legend>
+          <table>
+            <thead><tr><th>材质</th><th class="num">面积</th><th class="num">面数</th><th>包围盒</th></tr></thead>
+            <tbody id="stats"></tbody>
+          </table>
+          <p class="note" id="diagnostics"></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>导出 / 独立加载</legend>
+          <div class="actions">
+            <button id="download-obj">下载 OBJ</button>
+            <button id="download-mtl">下载 MTL</button>
+          </div>
+          <label class="row">加载 OBJ<input type="file" id="file-obj" accept=".obj,text/plain"></label>
+          <label class="row">加载 MTL<input type="file" id="file-mtl" accept=".mtl,text/plain"></label>
+          <p class="note">加载后单独解析 OBJ/MTL，按文件中的几何重新统计各材质面积、面数与包围盒；与导出前的统计对照即可验证是否一致。</p>
+          <p class="note" id="import-check"></p>
+        </fieldset>
+      </aside>
+    </div>
+    <a href="./index.html" style="position:fixed;top:12px;right:12px;z-index:2;color:#9fd0f0;font-size:12px;text-decoration:none">← 2D 场景预览</a>
+    <script type="module" src="./voxel.js"></script>
+  </body>
+</html>

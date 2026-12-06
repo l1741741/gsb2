@@ -1,0 +1,32 @@
+# 3x3x3 实心块, 但中心 (1,1,1) 为空: 一处完全封闭的空腔。
+# 打开“保留空腔内壁”时面积多 6; 关闭时这 6 面消失。
+CHUNK 0, 0, 0
+0,0,0,stone
+1,0,0,stone
+2,0,0,stone
+0,1,0,stone
+1,1,0,stone
+2,1,0,stone
+0,2,0,stone
+1,2,0,stone
+2,2,0,stone
+0,0,1,stone
+1,0,1,stone
+2,0,1,stone
+0,1,1,stone
+2,1,1,stone
+0,2,1,stone
+1,2,1,stone
+2,2,1,stone
+ENDCHUNK
+CHUNK 0, 0, 2
+0,0,0,stone
+1,0,0,stone
+2,0,0,stone
+0,1,0,stone
+1,1,0,stone
+2,1,0,stone
+0,2,0,stone
+1,2,0,stone
+2,2,0,stone
+ENDCHUNK
