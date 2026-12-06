@@ -1,0 +1,2 @@
+# snaremark 运行依赖（仅需 numpy；WAV 读写使用 Python 标准库 wave）
+numpy>=1.24

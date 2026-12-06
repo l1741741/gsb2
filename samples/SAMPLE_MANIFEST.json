@@ -1,0 +1,92 @@
+{
+  "tool": "snaremark.synthesize",
+  "takes": [
+    {
+      "stem": "takeA_ghost_44k",
+      "wav": "takeA_ghost_44k.wav",
+      "truth_csv": "takeA_ghost_44k.truth.csv",
+      "sample_rate": 44100,
+      "duration_s": 12.0,
+      "peak_float": 0.5311789513849982,
+      "hard_clipped_samples": 0,
+      "n_events": 37,
+      "suggested": {
+        "start_s": 0.4,
+        "end_s": 11.5,
+        "threshold": 0.58,
+        "min_gap_s": 0.12,
+        "compare_low": 0.45,
+        "compare_high": 0.7,
+        "positive_refs": [
+          "refs/snare_ref_44100_a.wav",
+          "refs/snare_ref_44100_b.wav",
+          "refs/snare_ref_44100_c.wav"
+        ],
+        "negative_ref": "refs/hat_ref_44100.wav"
+      }
+    },
+    {
+      "stem": "takeB_closepair_48k",
+      "wav": "takeB_closepair_48k.wav",
+      "truth_csv": "takeB_closepair_48k.truth.csv",
+      "sample_rate": 48000,
+      "duration_s": 10.5,
+      "peak_float": 0.5815170820532498,
+      "hard_clipped_samples": 0,
+      "n_events": 29,
+      "suggested": {
+        "start_s": 0.8,
+        "end_s": 10.2,
+        "threshold": 0.6,
+        "min_gap_s": 0.05,
+        "compare_low": 0.42,
+        "compare_high": 0.7,
+        "positive_refs": [
+          "refs/snare_ref_48000_a.wav",
+          "refs/snare_ref_48000_b.wav",
+          "refs/snare_ref_48000_c.wav"
+        ],
+        "negative_ref": "refs/hat_ref_48000.wav"
+      }
+    },
+    {
+      "stem": "takeC_loudhat_44k",
+      "wav": "takeC_loudhat_44k.wav",
+      "truth_csv": "takeC_loudhat_44k.truth.csv",
+      "sample_rate": 44100,
+      "duration_s": 11.5,
+      "peak_float": 1.2632658266617467,
+      "hard_clipped_samples": 9,
+      "n_events": 71,
+      "suggested": {
+        "start_s": 0.6,
+        "end_s": 11.0,
+        "threshold": 0.55,
+        "min_gap_s": 0.08,
+        "compare_low": 0.45,
+        "compare_high": 0.62,
+        "positive_refs": [
+          "refs/snare_ref_44100_a.wav",
+          "refs/snare_ref_44100_b.wav",
+          "refs/snare_ref_44100_c.wav"
+        ],
+        "negative_ref": "refs/hat_ref_44100.wav"
+      }
+    }
+  ],
+  "references": {
+    "positive": [
+      "refs/snare_ref_44100_a.wav",
+      "refs/snare_ref_44100_b.wav",
+      "refs/snare_ref_44100_c.wav",
+      "refs/snare_ref_48000_a.wav",
+      "refs/snare_ref_48000_b.wav",
+      "refs/snare_ref_48000_c.wav"
+    ],
+    "negative": [
+      "refs/hat_ref_44100.wav",
+      "refs/hat_ref_48000.wav"
+    ]
+  },
+  "note": "三种节奏小样；truth CSV 为合成事件真值"
+}
