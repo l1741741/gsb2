@@ -1,0 +1,913 @@
+{
+  "tool": "dither16",
+  "version": "1.0.0",
+  "description": "24 位 PCM WAV → 16 位 PCM 试听版：量化/抖动/误差分析报告",
+  "input": {
+    "path": "/Users/lichao/works/gsb2/tasks/48605/repo/samples/fixture_24bit_stereo_48k.wav",
+    "basename": "fixture_24bit_stereo_48k.wav",
+    "sample_rate": 48000,
+    "channels": 2,
+    "sampwidth_bits": 24,
+    "frames": 220800,
+    "duration_sec": 4.6,
+    "channel_order": [
+      "left",
+      "right"
+    ]
+  },
+  "parameters": {
+    "modes": [
+      "trunc",
+      "round",
+      "tpdf",
+      "efb"
+    ],
+    "seed": 20261207,
+    "gain_db": 0.0,
+    "gain_linear": 1.0,
+    "block_size": 4096,
+    "analysis_window": {
+      "start_frame": 0,
+      "end_frame": 220800,
+      "start_sec": 0.0,
+      "end_sec": 4.6
+    },
+    "dither_stream": "splitmix64(seed, channel, global_frame, lane) 纯函数流",
+    "round_rule": "round half away from zero",
+    "error_definition": "e = y16_code - (x24/256 * gain_linear)，含削顶误差"
+  },
+  "versions": [
+    {
+      "mode": "trunc",
+      "input_path": "samples/fixture_24bit_stereo_48k.wav",
+      "sample_rate": 48000,
+      "channels": 2,
+      "frames": 220800,
+      "duration_sec": 4.6,
+      "seed": 20261207,
+      "gain_db": 0.0,
+      "gain_linear": 1.0,
+      "block_size": 4096,
+      "window": {
+        "start_frame": 0,
+        "end_frame": 220800,
+        "start_sec": 0.0,
+        "end_sec": 4.6,
+        "samples_per_channel": 220800
+      },
+      "channels_report": [
+        {
+          "samples": 220800,
+          "mean_code": -0.2164464447463768,
+          "peak_code": 0.99609375,
+          "peak_dbfs": -90.34299439675225,
+          "rms_code": 0.3766124185968356,
+          "rms_dbfs": -98.79110596820722,
+          "rms_db_vs_1lsb": -8.482107269012857,
+          "channel": 0,
+          "clipped_samples": 0,
+          "clipped_in_window": 0,
+          "bands": [
+            {
+              "label": "0–100 Hz",
+              "lo_hz": 0.0,
+              "hi_hz": 100.0,
+              "power_code2": 0.10937677343067566,
+              "rms_code": 0.3307215950473686,
+              "rms_dbfs": -99.91974762198437,
+              "energy_share": 0.7602423424996316,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "100–500 Hz",
+              "lo_hz": 100.0,
+              "hi_hz": 500.0,
+              "power_code2": 0.003494150739606722,
+              "rms_code": 0.05911134188636494,
+              "rms_dbfs": -114.87558233162828,
+              "energy_share": 0.024286704206072547,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "500–1k Hz",
+              "lo_hz": 500.0,
+              "hi_hz": 1000.0,
+              "power_code2": 0.00010588374046700801,
+              "rms_code": 0.010289982529966123,
+              "rms_dbfs": -130.0607059505847,
+              "energy_share": 0.0007359634075901991,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "1k–4k Hz",
+              "lo_hz": 1000.0,
+              "hi_hz": 4000.0,
+              "power_code2": 0.013478402288378955,
+              "rms_code": 0.11609652143100134,
+              "rms_dbfs": -109.01261455351047,
+              "energy_share": 0.09368398616516324,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "4k–8k Hz",
+              "lo_hz": 4000.0,
+              "hi_hz": 8000.0,
+              "power_code2": 0.006202936835747691,
+              "rms_code": 0.07875872545786715,
+              "rms_dbfs": -112.38302511134916,
+              "energy_share": 0.0431145944652954,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "8k–16k Hz",
+              "lo_hz": 8000.0,
+              "hi_hz": 16000.0,
+              "power_code2": 0.0072715664541368906,
+              "rms_code": 0.08527348036838235,
+              "rms_dbfs": -111.69271892470776,
+              "energy_share": 0.050542291030724,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "16000–24000 Hz",
+              "lo_hz": 16000.0,
+              "hi_hz": 24000.0,
+              "power_code2": 0.003941217286891164,
+              "rms_code": 0.06277911505342493,
+              "rms_dbfs": -114.35269490903497,
+              "energy_share": 0.027394118225523085,
+              "fft_frames": 53,
+              "fft_size": 4096
+            }
+          ],
+          "fft_size": 4096
+        },
+        {
+          "samples": 220800,
+          "mean_code": -0.4297598930027174,
+          "peak_code": 0.99609375,
+          "peak_dbfs": -90.34299439675225,
+          "rms_code": 0.535859343150927,
+          "rms_dbfs": -95.72798255123224,
+          "rms_db_vs_1lsb": -5.41898385203789,
+          "channel": 1,
+          "clipped_samples": 0,
+          "clipped_in_window": 0,
+          "bands": [
+            {
+              "label": "0–100 Hz",
+              "lo_hz": 0.0,
+              "hi_hz": 100.0,
+              "power_code2": 0.21216611135467414,
+              "rms_code": 0.4606149274119046,
+              "rms_dbfs": -97.04223853346593,
+              "energy_share": 0.7408869589913708,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "100–500 Hz",
+              "lo_hz": 100.0,
+              "hi_hz": 500.0,
+              "power_code2": 0.004336157275806544,
+              "rms_code": 0.06584950474989576,
+              "rms_dbfs": -113.93794843903822,
+              "energy_share": 0.015141920438039086,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "500–1k Hz",
+              "lo_hz": 500.0,
+              "hi_hz": 1000.0,
+              "power_code2": 0.0015535123896483125,
+              "rms_code": 0.03941462152105881,
+              "rms_dbfs": -118.39585148707948,
+              "energy_share": 0.005424886485277985,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "1k–4k Hz",
+              "lo_hz": 1000.0,
+              "hi_hz": 4000.0,
+              "power_code2": 0.017170878744229488,
+              "rms_code": 0.13103769970596052,
+              "rms_dbfs": -107.96107348549761,
+              "energy_share": 0.059960943125149505,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "4k–8k Hz",
+              "lo_hz": 4000.0,
+              "hi_hz": 8000.0,
+              "power_code2": 0.016169715247349604,
+              "rms_code": 0.12716019521591496,
+              "rms_dbfs": -108.22197497978011,
+              "energy_share": 0.05646486651837918,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "8k–16k Hz",
+              "lo_hz": 8000.0,
+              "hi_hz": 16000.0,
+              "power_code2": 0.02149476575009831,
+              "rms_code": 0.14661093325566926,
+              "rms_dbfs": -106.98567153380765,
+              "energy_share": 0.07506001561295697,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "16000–24000 Hz",
+              "lo_hz": 16000.0,
+              "hi_hz": 24000.0,
+              "power_code2": 0.013476582113911397,
+              "rms_code": 0.11608868210946059,
+              "rms_dbfs": -109.01320108082339,
+              "energy_share": 0.047060408828826596,
+              "fft_frames": 53,
+              "fft_size": 4096
+            }
+          ],
+          "fft_size": 4096
+        }
+      ],
+      "error_correlation": 0.49485363089243767,
+      "output_wav": "samples/out_0db/fixture_24bit_stereo_48k.trunc.gp0.00db.wav",
+      "error_audition": {
+        "path": "samples/out_0db/fixture_24bit_stereo_48k.trunc.error.gp89.34db.wav",
+        "window_start_frame": 0,
+        "window_end_frame": 220800,
+        "frames": 220800,
+        "gain_db": 89.34272932039187,
+        "gain_linear": 29318.14348782777,
+        "gain_auto": true,
+        "note": "误差信号已乘校听增益后写为 16 位 WAV；在 DAW/播放器中按报告增益复核，勿再叠加额外增益以免削顶",
+        "audition_clipped_samples": 0
+      }
+    },
+    {
+      "mode": "round",
+      "input_path": "samples/fixture_24bit_stereo_48k.wav",
+      "sample_rate": 48000,
+      "channels": 2,
+      "frames": 220800,
+      "duration_sec": 4.6,
+      "seed": 20261207,
+      "gain_db": 0.0,
+      "gain_linear": 1.0,
+      "block_size": 4096,
+      "window": {
+        "start_frame": 0,
+        "end_frame": 220800,
+        "start_sec": 0.0,
+        "end_sec": 4.6,
+        "samples_per_channel": 220800
+      },
+      "channels_report": [
+        {
+          "samples": 220800,
+          "mean_code": -6.057518115942029e-05,
+          "peak_code": 0.5,
+          "peak_dbfs": -96.32959861247399,
+          "rms_code": 0.19672321991671854,
+          "rms_dbfs": -104.43188621493711,
+          "rms_db_vs_1lsb": -14.12288751574275,
+          "channel": 0,
+          "clipped_samples": 0,
+          "clipped_in_window": 0,
+          "bands": [
+            {
+              "label": "0–100 Hz",
+              "lo_hz": 0.0,
+              "hi_hz": 100.0,
+              "power_code2": 3.859067957300695e-05,
+              "rms_code": 0.006212139693616601,
+              "rms_dbfs": -134.44417443454586,
+              "energy_share": 0.0009778073496989343,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "100–500 Hz",
+              "lo_hz": 100.0,
+              "hi_hz": 500.0,
+              "power_code2": 0.00589991397995563,
+              "rms_code": 0.07681089753385018,
+              "rms_dbfs": -112.60054190193044,
+              "energy_share": 0.14949151753801554,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "500–1k Hz",
+              "lo_hz": 500.0,
+              "hi_hz": 1000.0,
+              "power_code2": 0.00012191364223720108,
+              "rms_code": 0.011041451092913516,
+              "rms_dbfs": -129.4484756367076,
+              "energy_share": 0.0030890374755536613,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "1k–4k Hz",
+              "lo_hz": 1000.0,
+              "hi_hz": 4000.0,
+              "power_code2": 0.015308466326355567,
+              "rms_code": 0.12372738713136865,
+              "rms_dbfs": -108.45968186691097,
+              "energy_share": 0.38788461494208326,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "4k–8k Hz",
+              "lo_hz": 4000.0,
+              "hi_hz": 8000.0,
+              "power_code2": 0.006713312122133344,
+              "rms_code": 0.08193480409528874,
+              "rms_dbfs": -112.03963030604469,
+              "energy_share": 0.17010133033356808,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "8k–16k Hz",
+              "lo_hz": 8000.0,
+              "hi_hz": 16000.0,
+              "power_code2": 0.007432496023627892,
+              "rms_code": 0.08621192506624528,
+              "rms_dbfs": -111.59765184389171,
+              "energy_share": 0.1883239507291521,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "16000–24000 Hz",
+              "lo_hz": 16000.0,
+              "hi_hz": 24000.0,
+              "power_code2": 0.003951854071862561,
+              "rms_code": 0.0628637739231631,
+              "rms_dbfs": -114.34098970682729,
+              "energy_share": 0.1001317416319285,
+              "fft_frames": 53,
+              "fft_size": 4096
+            }
+          ],
+          "fft_size": 4096
+        },
+        {
+          "samples": 220800,
+          "mean_code": -0.0005117045969202899,
+          "peak_code": 0.99609375,
+          "peak_dbfs": -90.34299439675225,
+          "rms_code": 0.27026121732093766,
+          "rms_dbfs": -101.67332412720661,
+          "rms_db_vs_1lsb": -11.364325428012256,
+          "channel": 1,
+          "clipped_samples": 100,
+          "clipped_in_window": 100,
+          "bands": [
+            {
+              "label": "0–100 Hz",
+              "lo_hz": 0.0,
+              "hi_hz": 100.0,
+              "power_code2": 0.00010000175677627892,
+              "rms_code": 0.010000087838428167,
+              "rms_dbfs": -130.30892240404012,
+              "energy_share": 0.0013675563358003448,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "100–500 Hz",
+              "lo_hz": 100.0,
+              "hi_hz": 500.0,
+              "power_code2": 0.006636213340603082,
+              "rms_code": 0.0814629568614047,
+              "rms_dbfs": -112.08979530668773,
+              "energy_share": 0.0907523616806826,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "500–1k Hz",
+              "lo_hz": 500.0,
+              "hi_hz": 1000.0,
+              "power_code2": 0.002000395966492748,
+              "rms_code": 0.04472578637087053,
+              "rms_dbfs": -117.29783899734521,
+              "energy_share": 0.027356061196072177,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "1k–4k Hz",
+              "lo_hz": 1000.0,
+              "hi_hz": 4000.0,
+              "power_code2": 0.018726834104217722,
+              "rms_code": 0.13684602334089846,
+              "rms_dbfs": -107.58435506707711,
+              "energy_share": 0.2560955072619262,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "4k–8k Hz",
+              "lo_hz": 4000.0,
+              "hi_hz": 8000.0,
+              "power_code2": 0.01250959377442534,
+              "rms_code": 0.11184629530934558,
+              "rms_dbfs": -109.33656662895075,
+              "energy_share": 0.171072736879778,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "8k–16k Hz",
+              "lo_hz": 8000.0,
+              "hi_hz": 16000.0,
+              "power_code2": 0.019944033911137683,
+              "rms_code": 0.14122334761340874,
+              "rms_dbfs": -107.31086865985719,
+              "energy_share": 0.27274110791484596,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "16000–24000 Hz",
+              "lo_hz": 16000.0,
+              "hi_hz": 24000.0,
+              "power_code2": 0.013207341957203321,
+              "rms_code": 0.11492320025653359,
+              "rms_dbfs": -109.1008444742021,
+              "energy_share": 0.18061466873089474,
+              "fft_frames": 53,
+              "fft_size": 4096
+            }
+          ],
+          "fft_size": 4096
+        }
+      ],
+      "error_correlation": 0.7279010515860374,
+      "output_wav": "samples/out_0db/fixture_24bit_stereo_48k.round.gp0.00db.wav",
+      "error_audition": {
+        "path": "samples/out_0db/fixture_24bit_stereo_48k.round.error.gp89.34db.wav",
+        "window_start_frame": 0,
+        "window_end_frame": 220800,
+        "frames": 220800,
+        "gain_db": 89.34272932039187,
+        "gain_linear": 29318.14348782777,
+        "gain_auto": true,
+        "note": "误差信号已乘校听增益后写为 16 位 WAV；在 DAW/播放器中按报告增益复核，勿再叠加额外增益以免削顶",
+        "audition_clipped_samples": 0
+      }
+    },
+    {
+      "mode": "tpdf",
+      "input_path": "samples/fixture_24bit_stereo_48k.wav",
+      "sample_rate": 48000,
+      "channels": 2,
+      "frames": 220800,
+      "duration_sec": 4.6,
+      "seed": 20261207,
+      "gain_db": 0.0,
+      "gain_linear": 1.0,
+      "block_size": 4096,
+      "window": {
+        "start_frame": 0,
+        "end_frame": 220800,
+        "start_sec": 0.0,
+        "end_sec": 4.6,
+        "samples_per_channel": 220800
+      },
+      "channels_report": [
+        {
+          "samples": 220800,
+          "mean_code": 0.0008406929347826087,
+          "peak_code": 1.4921875,
+          "peak_dbfs": -86.83253074719717,
+          "rms_code": 0.4994609226595335,
+          "rms_dbfs": -96.33896839699197,
+          "rms_db_vs_1lsb": -6.029969697797613,
+          "channel": 0,
+          "clipped_samples": 0,
+          "clipped_in_window": 0,
+          "bands": [
+            {
+              "label": "0–100 Hz",
+              "lo_hz": 0.0,
+              "hi_hz": 100.0,
+              "power_code2": 0.0010232606805819333,
+              "rms_code": 0.031988446048252066,
+              "rms_dbfs": -120.2091358350309,
+              "energy_share": 0.00409957693162378,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "100–500 Hz",
+              "lo_hz": 100.0,
+              "hi_hz": 500.0,
+              "power_code2": 0.004188877985646121,
+              "rms_code": 0.06472154189793473,
+              "rms_dbfs": -114.08802159577874,
+              "energy_share": 0.01678226075253411,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "500–1k Hz",
+              "lo_hz": 500.0,
+              "hi_hz": 1000.0,
+              "power_code2": 0.005594094772901614,
+              "rms_code": 0.07479368137016398,
+              "rms_dbfs": -112.83170050179324,
+              "energy_share": 0.022412101158096172,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "1k–4k Hz",
+              "lo_hz": 1000.0,
+              "hi_hz": 4000.0,
+              "power_code2": 0.030928391684052977,
+              "rms_code": 0.17586469709425193,
+              "rms_dbfs": -105.40542533197913,
+              "energy_share": 0.12391106536807449,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "4k–8k Hz",
+              "lo_hz": 4000.0,
+              "hi_hz": 8000.0,
+              "power_code2": 0.04072921766446766,
+              "rms_code": 0.20181481031992587,
+              "rms_dbfs": -104.20993801774705,
+              "energy_share": 0.1631769541710303,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "8k–16k Hz",
+              "lo_hz": 8000.0,
+              "hi_hz": 16000.0,
+              "power_code2": 0.08319787004699936,
+              "rms_code": 0.2884404098717781,
+              "rms_dbfs": -101.10787661882026,
+              "energy_share": 0.3333227546776643,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "16000–24000 Hz",
+              "lo_hz": 16000.0,
+              "hi_hz": 24000.0,
+              "power_code2": 0.08393981865231658,
+              "rms_code": 0.289723693632945,
+              "rms_dbfs": -101.06931843313959,
+              "energy_share": 0.3362952869409768,
+              "fft_frames": 53,
+              "fft_size": 4096
+            }
+          ],
+          "fft_size": 4096
+        },
+        {
+          "samples": 220800,
+          "mean_code": -0.0010597118432971015,
+          "peak_code": 1.48046875,
+          "peak_dbfs": -86.9010138060699,
+          "rms_code": 0.5000738915838978,
+          "rms_dbfs": -96.32831507902813,
+          "rms_db_vs_1lsb": -6.019316379833771,
+          "channel": 1,
+          "clipped_samples": 163,
+          "clipped_in_window": 163,
+          "bands": [
+            {
+              "label": "0–100 Hz",
+              "lo_hz": 0.0,
+              "hi_hz": 100.0,
+              "power_code2": 0.0010869594876172222,
+              "rms_code": 0.03296906864952697,
+              "rms_dbfs": -119.94686512247277,
+              "energy_share": 0.004325111178996067,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "100–500 Hz",
+              "lo_hz": 100.0,
+              "hi_hz": 500.0,
+              "power_code2": 0.0042634349100280486,
+              "rms_code": 0.06529498380448569,
+              "rms_dbfs": -114.01140232934685,
+              "energy_share": 0.016964597301328377,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "500–1k Hz",
+              "lo_hz": 500.0,
+              "hi_hz": 1000.0,
+              "power_code2": 0.005159725732477178,
+              "rms_code": 0.07183123089908162,
+              "rms_dbfs": -113.182732527956,
+              "energy_share": 0.020531020429300058,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "1k–4k Hz",
+              "lo_hz": 1000.0,
+              "hi_hz": 4000.0,
+              "power_code2": 0.03152163372990993,
+              "rms_code": 0.17754332916195395,
+              "rms_dbfs": -105.32291151536637,
+              "energy_share": 0.12542746254905848,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "4k–8k Hz",
+              "lo_hz": 4000.0,
+              "hi_hz": 8000.0,
+              "power_code2": 0.042122687866103056,
+              "rms_code": 0.20523812478704598,
+              "rms_dbfs": -104.06383794011587,
+              "energy_share": 0.16761002618268853,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "8k–16k Hz",
+              "lo_hz": 8000.0,
+              "hi_hz": 16000.0,
+              "power_code2": 0.08333943070401709,
+              "rms_code": 0.2886856953574546,
+              "rms_dbfs": -101.10049340476223,
+              "energy_share": 0.33161521427010837,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "16000–24000 Hz",
+              "lo_hz": 16000.0,
+              "hi_hz": 24000.0,
+              "power_code2": 0.08381978001323376,
+              "rms_code": 0.28951645896776534,
+              "rms_dbfs": -101.07553353235069,
+              "energy_share": 0.33352656808852016,
+              "fft_frames": 53,
+              "fft_size": 4096
+            }
+          ],
+          "fft_size": 4096
+        }
+      ],
+      "error_correlation": 0.003236262143589872,
+      "output_wav": "samples/out_0db/fixture_24bit_stereo_48k.tpdf.s20261207.gp0.00db.wav",
+      "error_audition": {
+        "path": "samples/out_0db/fixture_24bit_stereo_48k.tpdf.error.gp85.83db.wav",
+        "window_start_frame": 0,
+        "window_end_frame": 220800,
+        "frames": 220800,
+        "gain_db": 85.83226567083679,
+        "gain_linear": 19571.012014125867,
+        "gain_auto": true,
+        "note": "误差信号已乘校听增益后写为 16 位 WAV；在 DAW/播放器中按报告增益复核，勿再叠加额外增益以免削顶",
+        "audition_clipped_samples": 0
+      }
+    },
+    {
+      "mode": "efb",
+      "input_path": "samples/fixture_24bit_stereo_48k.wav",
+      "sample_rate": 48000,
+      "channels": 2,
+      "frames": 220800,
+      "duration_sec": 4.6,
+      "seed": 20261207,
+      "gain_db": 0.0,
+      "gain_linear": 1.0,
+      "block_size": 4096,
+      "window": {
+        "start_frame": 0,
+        "end_frame": 220800,
+        "start_sec": 0.0,
+        "end_sec": 4.6,
+        "samples_per_channel": 220800
+      },
+      "channels_report": [
+        {
+          "samples": 220800,
+          "mean_code": 0.0005508378623188406,
+          "peak_code": 1.87890625,
+          "peak_dbfs": -84.83089647795472,
+          "rms_code": 0.5773778954496424,
+          "rms_dbfs": -95.07979563576848,
+          "rms_db_vs_1lsb": -4.770796936574124,
+          "channel": 0,
+          "clipped_samples": 0,
+          "clipped_in_window": 0,
+          "bands": [
+            {
+              "label": "0–100 Hz",
+              "lo_hz": 0.0,
+              "hi_hz": 100.0,
+              "power_code2": 0.0007233619413821215,
+              "rms_code": 0.026895388849803258,
+              "rms_dbfs": -121.71544214654106,
+              "energy_share": 0.0021603978841308624,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "100–500 Hz",
+              "lo_hz": 100.0,
+              "hi_hz": 500.0,
+              "power_code2": 0.0028664901538181732,
+              "rms_code": 0.05353961294049643,
+              "rms_dbfs": -115.73549415575627,
+              "energy_share": 0.008561079742954515,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "500–1k Hz",
+              "lo_hz": 500.0,
+              "hi_hz": 1000.0,
+              "power_code2": 0.003754170808303508,
+              "rms_code": 0.061271288613048674,
+              "rms_dbfs": -114.56385841533923,
+              "energy_share": 0.0112122330564255,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "1k–4k Hz",
+              "lo_hz": 1000.0,
+              "hi_hz": 4000.0,
+              "power_code2": 0.021948584370988053,
+              "rms_code": 0.14815054630674857,
+              "rms_dbfs": -106.89493355350153,
+              "energy_share": 0.06555179713235915,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "4k–8k Hz",
+              "lo_hz": 4000.0,
+              "hi_hz": 8000.0,
+              "power_code2": 0.03563578836253429,
+              "rms_code": 0.18877443778895037,
+              "rms_dbfs": -104.79013498881001,
+              "energy_share": 0.10643009726314182,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "8k–16k Hz",
+              "lo_hz": 8000.0,
+              "hi_hz": 16000.0,
+              "power_code2": 0.11232359188754684,
+              "rms_code": 0.33514711976615114,
+              "rms_dbfs": -99.80428887028302,
+              "energy_share": 0.3354664330116391,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "16000–24000 Hz",
+              "lo_hz": 16000.0,
+              "hi_hz": 24000.0,
+              "power_code2": 0.15757612293394713,
+              "rms_code": 0.39695859095621944,
+              "rms_dbfs": -98.33409459200132,
+              "energy_share": 0.470617961909349,
+              "fft_frames": 53,
+              "fft_size": 4096
+            }
+          ],
+          "fft_size": 4096
+        },
+        {
+          "samples": 220800,
+          "mean_code": -0.0016258350317028985,
+          "peak_code": 1.953125,
+          "peak_dbfs": -84.49439791871097,
+          "rms_code": 0.577299079170079,
+          "rms_dbfs": -95.08098140377473,
+          "rms_db_vs_1lsb": -4.771982704580381,
+          "channel": 1,
+          "clipped_samples": 166,
+          "clipped_in_window": 166,
+          "bands": [
+            {
+              "label": "0–100 Hz",
+              "lo_hz": 0.0,
+              "hi_hz": 100.0,
+              "power_code2": 0.0006990322171269682,
+              "rms_code": 0.026439217407611904,
+              "rms_dbfs": -121.86402677867555,
+              "energy_share": 0.002085063892651515,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "100–500 Hz",
+              "lo_hz": 100.0,
+              "hi_hz": 500.0,
+              "power_code2": 0.0029758885873047308,
+              "rms_code": 0.054551705631489936,
+              "rms_dbfs": -115.57283202059205,
+              "energy_share": 0.008876440441393553,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "500–1k Hz",
+              "lo_hz": 500.0,
+              "hi_hz": 1000.0,
+              "power_code2": 0.003317064740873647,
+              "rms_code": 0.05759396444831391,
+              "rms_dbfs": -115.10145921966492,
+              "energy_share": 0.009894096082165064,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "1k–4k Hz",
+              "lo_hz": 1000.0,
+              "hi_hz": 4000.0,
+              "power_code2": 0.022404034886346052,
+              "rms_code": 0.14967977447319344,
+              "rms_dbfs": -106.80573629662432,
+              "energy_share": 0.06682645384102548,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "4k–8k Hz",
+              "lo_hz": 4000.0,
+              "hi_hz": 8000.0,
+              "power_code2": 0.036446408563653686,
+              "rms_code": 0.19090942502572703,
+              "rms_dbfs": -104.69245130621638,
+              "energy_share": 0.1087118571233124,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "8k–16k Hz",
+              "lo_hz": 8000.0,
+              "hi_hz": 16000.0,
+              "power_code2": 0.11147671177413854,
+              "rms_code": 0.333881283953052,
+              "rms_dbfs": -99.83715720063032,
+              "energy_share": 0.33251123610166583,
+              "fft_frames": 53,
+              "fft_size": 4096
+            },
+            {
+              "label": "16000–24000 Hz",
+              "lo_hz": 16000.0,
+              "hi_hz": 24000.0,
+              "power_code2": 0.15793783605059492,
+              "rms_code": 0.3974139354006033,
+              "rms_dbfs": -98.32413686588878,
+              "energy_share": 0.4710948525177862,
+              "fft_frames": 53,
+              "fft_size": 4096
+            }
+          ],
+          "fft_size": 4096
+        }
+      ],
+      "error_correlation": -8.509166045700288e-05,
+      "output_wav": "samples/out_0db/fixture_24bit_stereo_48k.efb.s20261207.gp0.00db.wav",
+      "error_audition": {
+        "path": "samples/out_0db/fixture_24bit_stereo_48k.efb.error.gp83.49db.wav",
+        "window_start_frame": 0,
+        "window_end_frame": 220800,
+        "frames": 220800,
+        "gain_db": 83.49413284235058,
+        "gain_linear": 14952.253178792162,
+        "gain_auto": true,
+        "note": "误差信号已乘校听增益后写为 16 位 WAV；在 DAW/播放器中按报告增益复核，勿再叠加额外增益以免削顶",
+        "audition_clipped_samples": 0
+      }
+    }
+  ]
+}

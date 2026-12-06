@@ -1,0 +1,40 @@
+{
+  "tool": "dither16.make-fixture",
+  "wav": "fixture_24bit_stereo_48k.wav",
+  "sample_rate": 48000,
+  "channels": 2,
+  "sampwidth": 3,
+  "channel_order": [
+    "left",
+    "right"
+  ],
+  "sections": {
+    "tail": {
+      "start_frame": 0,
+      "end_frame": 96000,
+      "start_sec": 0.0,
+      "end_sec": 2.0,
+      "description": "440Hz 衰减正弦，左右相同，振幅 8→约0.4 个 16 位 LSB"
+    },
+    "silence": {
+      "start_frame": 96000,
+      "end_frame": 124800,
+      "start_sec": 2.0,
+      "end_sec": 2.6,
+      "description": "双声道精确静音"
+    },
+    "right_full": {
+      "start_frame": 124800,
+      "end_frame": 220800,
+      "start_sec": 2.6,
+      "end_sec": 4.6,
+      "description": "仅右声道 50Hz 近满幅正弦，左声道静音"
+    },
+    "total_frames": 220800
+  },
+  "checks": {
+    "cross_block": "对该 WAV 用 convert --block-size 1/7/4096 转换，输出应逐样本一致",
+    "lr_correlation": "在 tail 窗(0:tail.end)内，round 误差左右相关≈1；tpdf/efb 独立种子序列相关≈0",
+    "clip_counts": "全片 round 0dB 时左声道削顶=0，右声道>0；--gain-db +12 右声道削顶显著增多"
+  }
+}
