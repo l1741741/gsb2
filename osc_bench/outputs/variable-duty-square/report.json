@@ -1,0 +1,790 @@
+{
+  "config": {
+    "name": "variable-duty-square",
+    "description": "变化脉宽方波：0.5 保持段 + 近低端 0.02 + 扫过中点 + 近高端 0.995",
+    "sample_rate": 48000,
+    "duration_samples": 144000,
+    "duration_seconds": 3.0,
+    "waveform": "square",
+    "initial_phase_cycles": 0.0,
+    "segment": {
+      "start": 0,
+      "length": 144000,
+      "end": 144000
+    },
+    "controls": {
+      "frequency": [
+        {
+          "t": 0,
+          "time_s": 0.0,
+          "v": 440.0,
+          "shape": "hold"
+        },
+        {
+          "t": 144000,
+          "time_s": 3.0,
+          "v": 440.0,
+          "shape": "linear"
+        }
+      ],
+      "amplitude": [
+        {
+          "t": 0,
+          "time_s": 0.0,
+          "v": 0.0,
+          "shape": "linear"
+        },
+        {
+          "t": 1200,
+          "time_s": 0.025,
+          "v": 0.8,
+          "shape": "hold"
+        },
+        {
+          "t": 142500,
+          "time_s": 2.96875,
+          "v": 0.8,
+          "shape": "linear"
+        },
+        {
+          "t": 144000,
+          "time_s": 3.0,
+          "v": 0.0,
+          "shape": "linear"
+        }
+      ],
+      "duty": [
+        {
+          "t": 0,
+          "time_s": 0.0,
+          "v": 0.5,
+          "shape": "hold"
+        },
+        {
+          "t": 24000,
+          "time_s": 0.5,
+          "v": 0.5,
+          "shape": "linear"
+        },
+        {
+          "t": 72000,
+          "time_s": 1.5,
+          "v": 0.02,
+          "shape": "hold"
+        },
+        {
+          "t": 84000,
+          "time_s": 1.75,
+          "v": 0.02,
+          "shape": "linear"
+        },
+        {
+          "t": 120000,
+          "time_s": 2.5,
+          "v": 0.98,
+          "shape": "hold"
+        },
+        {
+          "t": 132000,
+          "time_s": 2.75,
+          "v": 0.98,
+          "shape": "linear"
+        },
+        {
+          "t": 144000,
+          "time_s": 3.0,
+          "v": 0.995,
+          "shape": "linear"
+        }
+      ]
+    }
+  },
+  "analysis": {
+    "summary": {
+      "window": {
+        "start_sample": 3808,
+        "length": 16384,
+        "center_sample": 12000,
+        "bin_hz": 2.9297
+      },
+      "fundamental_hz": 440.0,
+      "duty_at_center": 0.5,
+      "alias_comparison": true,
+      "snapshot_note": "",
+      "watchlist_count": 32,
+      "median_alias_attenuation_db": 44.4,
+      "max_alias_attenuation_db": 63.6,
+      "naive_strong_alias_count": 32,
+      "blep_strong_alias_count": 0
+    },
+    "true_harmonics": [
+      {
+        "h": 1,
+        "frequency_hz": 440.0,
+        "coefficient": 1.27324,
+        "naive_freq_hz": 439.88,
+        "naive_db": 0.1,
+        "blep_freq_hz": 439.88,
+        "blep_db": 0.1,
+        "freq_error_hz": 0.12
+      },
+      {
+        "h": 3,
+        "frequency_hz": 1320.0,
+        "coefficient": 0.42441,
+        "naive_freq_hz": 1320.09,
+        "naive_db": -9.9,
+        "blep_freq_hz": 1320.09,
+        "blep_db": -9.9,
+        "freq_error_hz": 0.09
+      },
+      {
+        "h": 5,
+        "frequency_hz": 2200.0,
+        "coefficient": 0.25465,
+        "naive_freq_hz": 2200.05,
+        "naive_db": -13.8,
+        "blep_freq_hz": 2200.05,
+        "blep_db": -13.8,
+        "freq_error_hz": 0.05
+      },
+      {
+        "h": 7,
+        "frequency_hz": 3080.0,
+        "coefficient": 0.18189,
+        "naive_freq_hz": 3079.85,
+        "naive_db": -17.0,
+        "blep_freq_hz": 3079.85,
+        "blep_db": -17.0,
+        "freq_error_hz": 0.15
+      },
+      {
+        "h": 9,
+        "frequency_hz": 3960.0,
+        "coefficient": 0.14147,
+        "naive_freq_hz": 3960.15,
+        "naive_db": -19.2,
+        "blep_freq_hz": 3960.15,
+        "blep_db": -19.2,
+        "freq_error_hz": 0.15
+      },
+      {
+        "h": 11,
+        "frequency_hz": 4840.0,
+        "coefficient": 0.11575,
+        "naive_freq_hz": 4839.96,
+        "naive_db": -20.7,
+        "blep_freq_hz": 4839.96,
+        "blep_db": -20.7,
+        "freq_error_hz": 0.04
+      },
+      {
+        "h": 13,
+        "frequency_hz": 5720.0,
+        "coefficient": 0.09794,
+        "naive_freq_hz": 5719.9,
+        "naive_db": -22.6,
+        "blep_freq_hz": 5719.9,
+        "blep_db": -22.6,
+        "freq_error_hz": 0.1
+      },
+      {
+        "h": 15,
+        "frequency_hz": 6600.0,
+        "coefficient": 0.08488,
+        "naive_freq_hz": 6600.13,
+        "naive_db": -23.5,
+        "blep_freq_hz": 6600.13,
+        "blep_db": -23.5,
+        "freq_error_hz": 0.13
+      },
+      {
+        "h": 17,
+        "frequency_hz": 7480.0,
+        "coefficient": 0.0749,
+        "naive_freq_hz": 7479.88,
+        "naive_db": -24.5,
+        "blep_freq_hz": 7479.88,
+        "blep_db": -24.5,
+        "freq_error_hz": 0.12
+      },
+      {
+        "h": 19,
+        "frequency_hz": 8360.0,
+        "coefficient": 0.06701,
+        "naive_freq_hz": 8360.07,
+        "naive_db": -25.9,
+        "blep_freq_hz": 8360.07,
+        "blep_db": -25.9,
+        "freq_error_hz": 0.07
+      },
+      {
+        "h": 21,
+        "frequency_hz": 9240.0,
+        "coefficient": 0.06063,
+        "naive_freq_hz": 9240.06,
+        "naive_db": -26.3,
+        "blep_freq_hz": 9240.06,
+        "blep_db": -26.3,
+        "freq_error_hz": 0.06
+      },
+      {
+        "h": 23,
+        "frequency_hz": 10120.0,
+        "coefficient": 0.05536,
+        "naive_freq_hz": 10119.85,
+        "naive_db": -27.3,
+        "blep_freq_hz": 10119.85,
+        "blep_db": -27.3,
+        "freq_error_hz": 0.15
+      },
+      {
+        "h": 25,
+        "frequency_hz": 11000.0,
+        "coefficient": 0.05093,
+        "naive_freq_hz": 11000.15,
+        "naive_db": -28.1,
+        "blep_freq_hz": 11000.15,
+        "blep_db": -28.1,
+        "freq_error_hz": 0.15
+      },
+      {
+        "h": 27,
+        "frequency_hz": 11880.0,
+        "coefficient": 0.04716,
+        "naive_freq_hz": 11879.97,
+        "naive_db": -28.5,
+        "blep_freq_hz": 11879.97,
+        "blep_db": -28.5,
+        "freq_error_hz": 0.03
+      },
+      {
+        "h": 29,
+        "frequency_hz": 12760.0,
+        "coefficient": 0.0439,
+        "naive_freq_hz": 12759.88,
+        "naive_db": -29.5,
+        "blep_freq_hz": 12759.88,
+        "blep_db": -29.5,
+        "freq_error_hz": 0.12
+      },
+      {
+        "h": 31,
+        "frequency_hz": 13640.0,
+        "coefficient": 0.04107,
+        "naive_freq_hz": 13640.13,
+        "naive_db": -29.8,
+        "blep_freq_hz": 13640.13,
+        "blep_db": -29.8,
+        "freq_error_hz": 0.13
+      },
+      {
+        "h": 33,
+        "frequency_hz": 14520.0,
+        "coefficient": 0.03858,
+        "naive_freq_hz": 14519.89,
+        "naive_db": -30.3,
+        "blep_freq_hz": 14519.89,
+        "blep_db": -30.3,
+        "freq_error_hz": 0.11
+      },
+      {
+        "h": 35,
+        "frequency_hz": 15400.0,
+        "coefficient": 0.03638,
+        "naive_freq_hz": 15400.06,
+        "naive_db": -31.3,
+        "blep_freq_hz": 15400.06,
+        "blep_db": -31.3,
+        "freq_error_hz": 0.06
+      },
+      {
+        "h": 37,
+        "frequency_hz": 16280.0,
+        "coefficient": 0.03441,
+        "naive_freq_hz": 16280.07,
+        "naive_db": -31.2,
+        "blep_freq_hz": 16280.07,
+        "blep_db": -31.2,
+        "freq_error_hz": 0.07
+      },
+      {
+        "h": 39,
+        "frequency_hz": 17160.0,
+        "coefficient": 0.03265,
+        "naive_freq_hz": 17159.85,
+        "naive_db": -31.9,
+        "blep_freq_hz": 17159.85,
+        "blep_db": -31.9,
+        "freq_error_hz": 0.15
+      },
+      {
+        "h": 41,
+        "frequency_hz": 18040.0,
+        "coefficient": 0.03105,
+        "naive_freq_hz": 18040.15,
+        "naive_db": -32.4,
+        "blep_freq_hz": 18040.15,
+        "blep_db": -32.5,
+        "freq_error_hz": 0.15
+      },
+      {
+        "h": 43,
+        "frequency_hz": 18920.0,
+        "coefficient": 0.02961,
+        "naive_freq_hz": 18919.98,
+        "naive_db": -32.5,
+        "blep_freq_hz": 18919.98,
+        "blep_db": -32.4,
+        "freq_error_hz": 0.02
+      },
+      {
+        "h": 45,
+        "frequency_hz": 19800.0,
+        "coefficient": 0.02829,
+        "naive_freq_hz": 19799.87,
+        "naive_db": -33.3,
+        "blep_freq_hz": 19799.87,
+        "blep_db": -33.4,
+        "freq_error_hz": 0.13
+      },
+      {
+        "h": 47,
+        "frequency_hz": 20680.0,
+        "coefficient": 0.02709,
+        "naive_freq_hz": 20680.14,
+        "naive_db": -33.4,
+        "blep_freq_hz": 20680.14,
+        "blep_db": -33.4,
+        "freq_error_hz": 0.14
+      },
+      {
+        "h": 49,
+        "frequency_hz": 21560.0,
+        "coefficient": 0.02598,
+        "naive_freq_hz": 21559.9,
+        "naive_db": -33.7,
+        "blep_freq_hz": 21559.9,
+        "blep_db": -33.6,
+        "freq_error_hz": 0.1
+      },
+      {
+        "h": 51,
+        "frequency_hz": 22440.0,
+        "coefficient": 0.02497,
+        "naive_freq_hz": 22440.04,
+        "naive_db": -34.5,
+        "blep_freq_hz": 22440.04,
+        "blep_db": -34.9,
+        "freq_error_hz": 0.04
+      },
+      {
+        "h": 53,
+        "frequency_hz": 23320.0,
+        "coefficient": 0.02402,
+        "naive_freq_hz": 23320.08,
+        "naive_db": -34.3,
+        "blep_freq_hz": 23320.08,
+        "blep_db": -33.7,
+        "freq_error_hz": 0.08
+      }
+    ],
+    "alias_watchlist": [
+      {
+        "h": 65,
+        "harmonic_hz": 28600.0,
+        "folded_hz": 19400.0,
+        "relation": "65×440=28600 − 1×48000 = -19400.0 Hz",
+        "theory_coeff": 0.01959,
+        "naive_db": -36.16,
+        "blep_db": -75.07,
+        "attenuation_db": 38.9,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 69,
+        "harmonic_hz": 30360.0,
+        "folded_hz": 17640.0,
+        "relation": "69×440=30360 − 1×48000 = -17640.0 Hz",
+        "theory_coeff": 0.01845,
+        "naive_db": -36.65,
+        "blep_db": -75.76,
+        "attenuation_db": 39.1,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 71,
+        "harmonic_hz": 31240.0,
+        "folded_hz": 16760.0,
+        "relation": "71×440=31240 − 1×48000 = -16760.0 Hz",
+        "theory_coeff": 0.01793,
+        "naive_db": -37.18,
+        "blep_db": -73.97,
+        "attenuation_db": 36.8,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 75,
+        "harmonic_hz": 33000.0,
+        "folded_hz": 15000.0,
+        "relation": "75×440=33000 − 1×48000 = -15000.0 Hz",
+        "theory_coeff": 0.01698,
+        "naive_db": -37.29,
+        "blep_db": -83.24,
+        "attenuation_db": 46.0,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 67,
+        "harmonic_hz": 29480.0,
+        "folded_hz": 18520.0,
+        "relation": "67×440=29480 − 1×48000 = -18520.0 Hz",
+        "theory_coeff": 0.019,
+        "naive_db": -37.7,
+        "blep_db": -94.78,
+        "attenuation_db": 57.1,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 73,
+        "harmonic_hz": 32120.0,
+        "folded_hz": 15880.0,
+        "relation": "73×440=32120 − 1×48000 = -15880.0 Hz",
+        "theory_coeff": 0.01744,
+        "naive_db": -37.84,
+        "blep_db": -76.05,
+        "attenuation_db": 38.2,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 81,
+        "harmonic_hz": 35640.0,
+        "folded_hz": 12360.0,
+        "relation": "81×440=35640 − 1×48000 = -12360.0 Hz",
+        "theory_coeff": 0.01572,
+        "naive_db": -38.03,
+        "blep_db": -77.18,
+        "attenuation_db": 39.2,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 79,
+        "harmonic_hz": 34760.0,
+        "folded_hz": 13240.0,
+        "relation": "79×440=34760 − 1×48000 = -13240.0 Hz",
+        "theory_coeff": 0.01612,
+        "naive_db": -38.09,
+        "blep_db": -78.69,
+        "attenuation_db": 40.6,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 77,
+        "harmonic_hz": 33880.0,
+        "folded_hz": 14120.0,
+        "relation": "77×440=33880 − 1×48000 = -14120.0 Hz",
+        "theory_coeff": 0.01654,
+        "naive_db": -38.3,
+        "blep_db": -88.9,
+        "attenuation_db": 50.6,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 85,
+        "harmonic_hz": 37400.0,
+        "folded_hz": 10600.0,
+        "relation": "85×440=37400 − 1×48000 = -10600.0 Hz",
+        "theory_coeff": 0.01498,
+        "naive_db": -38.46,
+        "blep_db": -90.41,
+        "attenuation_db": 52.0,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 87,
+        "harmonic_hz": 38280.0,
+        "folded_hz": 9720.0,
+        "relation": "87×440=38280 − 1×48000 = -9720.0 Hz",
+        "theory_coeff": 0.01463,
+        "naive_db": -38.88,
+        "blep_db": -86.75,
+        "attenuation_db": 47.9,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 91,
+        "harmonic_hz": 40040.0,
+        "folded_hz": 7960.0,
+        "relation": "91×440=40040 − 1×48000 = -7960.0 Hz",
+        "theory_coeff": 0.01399,
+        "naive_db": -38.94,
+        "blep_db": -79.48,
+        "attenuation_db": 40.5,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 83,
+        "harmonic_hz": 36520.0,
+        "folded_hz": 11480.0,
+        "relation": "83×440=36520 − 1×48000 = -11480.0 Hz",
+        "theory_coeff": 0.01534,
+        "naive_db": -39.54,
+        "blep_db": -80.95,
+        "attenuation_db": 41.4,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 97,
+        "harmonic_hz": 42680.0,
+        "folded_hz": 5320.0,
+        "relation": "97×440=42680 − 1×48000 = -5320.0 Hz",
+        "theory_coeff": 0.01313,
+        "naive_db": -39.55,
+        "blep_db": -85.82,
+        "attenuation_db": 46.3,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 89,
+        "harmonic_hz": 39160.0,
+        "folded_hz": 8840.0,
+        "relation": "89×440=39160 − 1×48000 = -8840.0 Hz",
+        "theory_coeff": 0.01431,
+        "naive_db": -39.59,
+        "blep_db": -80.86,
+        "attenuation_db": 41.3,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 95,
+        "harmonic_hz": 41800.0,
+        "folded_hz": 6200.0,
+        "relation": "95×440=41800 − 1×48000 = -6200.0 Hz",
+        "theory_coeff": 0.0134,
+        "naive_db": -39.7,
+        "blep_db": -101.2,
+        "attenuation_db": 61.5,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 93,
+        "harmonic_hz": 40920.0,
+        "folded_hz": 7080.0,
+        "relation": "93×440=40920 − 1×48000 = -7080.0 Hz",
+        "theory_coeff": 0.01369,
+        "naive_db": -39.86,
+        "blep_db": -84.24,
+        "attenuation_db": 44.4,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 101,
+        "harmonic_hz": 44440.0,
+        "folded_hz": 3560.0,
+        "relation": "101×440=44440 − 1×48000 = -3560.0 Hz",
+        "theory_coeff": 0.01261,
+        "naive_db": -39.95,
+        "blep_db": -81.7,
+        "attenuation_db": 41.8,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 103,
+        "harmonic_hz": 45320.0,
+        "folded_hz": 2680.0,
+        "relation": "103×440=45320 − 1×48000 = -2680.0 Hz",
+        "theory_coeff": 0.01236,
+        "naive_db": -40.28,
+        "blep_db": -87.13,
+        "attenuation_db": 46.9,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 107,
+        "harmonic_hz": 47080.0,
+        "folded_hz": 920.0,
+        "relation": "107×440=47080 − 1×48000 = -920.0 Hz",
+        "theory_coeff": 0.0119,
+        "naive_db": -40.32,
+        "blep_db": -85.63,
+        "attenuation_db": 45.3,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 113,
+        "harmonic_hz": 49720.0,
+        "folded_hz": 1720.0,
+        "relation": "113×440=49720 − 1×48000 = +1720.0 Hz",
+        "theory_coeff": 0.01127,
+        "naive_db": -40.82,
+        "blep_db": -90.44,
+        "attenuation_db": 49.6,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 99,
+        "harmonic_hz": 43560.0,
+        "folded_hz": 4440.0,
+        "relation": "99×440=43560 − 1×48000 = -4440.0 Hz",
+        "theory_coeff": 0.01286,
+        "naive_db": -40.97,
+        "blep_db": -82.69,
+        "attenuation_db": 41.7,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 105,
+        "harmonic_hz": 46200.0,
+        "folded_hz": 1800.0,
+        "relation": "105×440=46200 − 1×48000 = -1800.0 Hz",
+        "theory_coeff": 0.01213,
+        "naive_db": -41.06,
+        "blep_db": -104.63,
+        "attenuation_db": 63.6,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 111,
+        "harmonic_hz": 48840.0,
+        "folded_hz": 840.0,
+        "relation": "111×440=48840 − 1×48000 = +840.0 Hz",
+        "theory_coeff": 0.01147,
+        "naive_db": -41.07,
+        "blep_db": -84.06,
+        "attenuation_db": 43.0,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 109,
+        "harmonic_hz": 47960.0,
+        "folded_hz": 40.0,
+        "relation": "109×440=47960 − 1×48000 = -40.0 Hz",
+        "theory_coeff": 0.01168,
+        "naive_db": -41.15,
+        "blep_db": -83.34,
+        "attenuation_db": 42.2,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 117,
+        "harmonic_hz": 51480.0,
+        "folded_hz": 3480.0,
+        "relation": "117×440=51480 − 1×48000 = +3480.0 Hz",
+        "theory_coeff": 0.01088,
+        "naive_db": -41.21,
+        "blep_db": -85.69,
+        "attenuation_db": 44.5,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 119,
+        "harmonic_hz": 52360.0,
+        "folded_hz": 4360.0,
+        "relation": "119×440=52360 − 1×48000 = +4360.0 Hz",
+        "theory_coeff": 0.0107,
+        "naive_db": -41.47,
+        "blep_db": -83.94,
+        "attenuation_db": 42.5,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 123,
+        "harmonic_hz": 54120.0,
+        "folded_hz": 6120.0,
+        "relation": "123×440=54120 − 1×48000 = +6120.0 Hz",
+        "theory_coeff": 0.01035,
+        "naive_db": -41.5,
+        "blep_db": -95.45,
+        "attenuation_db": 54.0,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 115,
+        "harmonic_hz": 50600.0,
+        "folded_hz": 2600.0,
+        "relation": "115×440=50600 − 1×48000 = +2600.0 Hz",
+        "theory_coeff": 0.01107,
+        "naive_db": -42.16,
+        "blep_db": -96.68,
+        "attenuation_db": 54.5,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 127,
+        "harmonic_hz": 55880.0,
+        "folded_hz": 7880.0,
+        "relation": "127×440=55880 − 1×48000 = +7880.0 Hz",
+        "theory_coeff": 0.01003,
+        "naive_db": -42.24,
+        "blep_db": -85.88,
+        "attenuation_db": 43.6,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 125,
+        "harmonic_hz": 55000.0,
+        "folded_hz": 7000.0,
+        "relation": "125×440=55000 − 1×48000 = +7000.0 Hz",
+        "theory_coeff": 0.01019,
+        "naive_db": -42.25,
+        "blep_db": -93.5,
+        "attenuation_db": 51.3,
+        "naive_present": true,
+        "blep_present": false
+      },
+      {
+        "h": 121,
+        "harmonic_hz": 53240.0,
+        "folded_hz": 5240.0,
+        "relation": "121×440=53240 − 1×48000 = +5240.0 Hz",
+        "theory_coeff": 0.01052,
+        "naive_db": -42.32,
+        "blep_db": -86.46,
+        "attenuation_db": 44.1,
+        "naive_present": true,
+        "blep_present": false
+      }
+    ],
+    "boundaries": []
+  },
+  "consistency": {
+    "chunk": 4096,
+    "naive_frames": 144000,
+    "blep_frames": 144000,
+    "naive_stream_max_abs_err": 0.0,
+    "blep_stream_max_abs_err": 2.220446049250313e-16,
+    "naive_stream_match": "逐样本一致",
+    "blep_stream_match": "最大误差 2.22e-16（求和顺序差异）",
+    "segment_match": "未执行段导出"
+  }
+}

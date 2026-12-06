@@ -1,0 +1,83 @@
+{
+  "schema": "oscbench-control/1",
+  "name": "variable-duty-square",
+  "description": "变化脉宽方波：0.5 保持段 + 近低端 0.02 + 扫过中点 + 近高端 0.995",
+  "sample_rate": 48000,
+  "duration_samples": 144000,
+  "initial_phase_cycles": 0.0,
+  "waveform": "square",
+  "controls": {
+    "frequency": [
+      {
+        "t": 0,
+        "v": 440.0,
+        "shape": "hold"
+      },
+      {
+        "t": 144000,
+        "v": 440.0
+      }
+    ],
+    "amplitude": [
+      {
+        "t": 0,
+        "v": 0.0,
+        "shape": "linear"
+      },
+      {
+        "t": 1200,
+        "v": 0.8,
+        "shape": "hold"
+      },
+      {
+        "t": 142500,
+        "v": 0.8,
+        "shape": "linear"
+      },
+      {
+        "t": 144000,
+        "v": 0.0
+      }
+    ],
+    "duty": [
+      {
+        "t": 0,
+        "v": 0.5,
+        "shape": "hold"
+      },
+      {
+        "t": 24000,
+        "v": 0.5,
+        "shape": "linear"
+      },
+      {
+        "t": 72000,
+        "v": 0.02,
+        "shape": "hold"
+      },
+      {
+        "t": 84000,
+        "v": 0.02,
+        "shape": "linear"
+      },
+      {
+        "t": 120000,
+        "v": 0.98,
+        "shape": "hold"
+      },
+      {
+        "t": 132000,
+        "v": 0.98,
+        "shape": "linear"
+      },
+      {
+        "t": 144000,
+        "v": 0.995
+      }
+    ]
+  },
+  "analysis": {
+    "window_samples": 16384,
+    "center_sample": 12000
+  }
+}

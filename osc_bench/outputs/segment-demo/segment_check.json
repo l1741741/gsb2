@@ -1,0 +1,16 @@
+{
+  "start": 48000,
+  "length": 24000,
+  "naive": {
+    "file": "segment_naive.wav",
+    "exact_match": true,
+    "max_abs_err": 0.0,
+    "frames": 24000
+  },
+  "blep": {
+    "file": "segment_blep.wav",
+    "exact_match": true,
+    "max_abs_err": 0.0,
+    "frames": 24000
+  }
+}

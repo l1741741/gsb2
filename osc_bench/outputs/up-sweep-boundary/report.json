@@ -1,0 +1,704 @@
+{
+  "config": {
+    "name": "up-sweep-boundary",
+    "description": "上扫跨过谐波可保留频率边界：220Hz→8000Hz 保持→12500Hz",
+    "sample_rate": 48000,
+    "duration_samples": 192000,
+    "duration_seconds": 4.0,
+    "waveform": "saw",
+    "initial_phase_cycles": 0.0,
+    "segment": {
+      "start": 0,
+      "length": 192000,
+      "end": 192000
+    },
+    "controls": {
+      "frequency": [
+        {
+          "t": 0,
+          "time_s": 0.0,
+          "v": 220.0,
+          "shape": "linear"
+        },
+        {
+          "t": 96000,
+          "time_s": 2.0,
+          "v": 8000.0,
+          "shape": "hold"
+        },
+        {
+          "t": 110400,
+          "time_s": 2.3,
+          "v": 8000.0,
+          "shape": "linear"
+        },
+        {
+          "t": 192000,
+          "time_s": 4.0,
+          "v": 12500.0,
+          "shape": "linear"
+        }
+      ],
+      "amplitude": [
+        {
+          "t": 0,
+          "time_s": 0.0,
+          "v": 0.0,
+          "shape": "linear"
+        },
+        {
+          "t": 1200,
+          "time_s": 0.025,
+          "v": 0.85,
+          "shape": "hold"
+        },
+        {
+          "t": 189600,
+          "time_s": 3.95,
+          "v": 0.85,
+          "shape": "linear"
+        },
+        {
+          "t": 192000,
+          "time_s": 4.0,
+          "v": 0.0,
+          "shape": "linear"
+        }
+      ],
+      "duty": null
+    }
+  },
+  "analysis": {
+    "summary": {
+      "window": {
+        "start_sample": 99104,
+        "length": 8192,
+        "center_sample": 103200,
+        "bin_hz": 5.8594
+      },
+      "fundamental_hz": 8000.0,
+      "duty_at_center": null,
+      "alias_comparison": false,
+      "snapshot_note": "该窗口位于 8000Hz 保持段，而 8000=48000/6 与采样率整比，高次谐波的折叠位置与 8k/16k 真谐波同 bin，单音衰减对照会退化；扫频全程的异常位置以 preset.svg / peak_tracks.csv / 第 3 节边界表为准，定量折叠衰减对照见 01 固定高音预设（44.1kHz 非整比）。",
+      "watchlist_count": 40,
+      "median_alias_attenuation_db": 1.6,
+      "max_alias_attenuation_db": 1.6,
+      "naive_strong_alias_count": 40,
+      "blep_strong_alias_count": 40
+    },
+    "true_harmonics": [
+      {
+        "h": 1,
+        "frequency_hz": 8000.0,
+        "coefficient": 0.63662,
+        "naive_freq_hz": 7999.69,
+        "naive_db": -5.3,
+        "blep_freq_hz": 7999.69,
+        "blep_db": -5.7,
+        "freq_error_hz": 0.31
+      },
+      {
+        "h": 2,
+        "frequency_hz": 16000.0,
+        "coefficient": 0.31831,
+        "naive_freq_hz": 16000.31,
+        "naive_db": -10.0,
+        "blep_freq_hz": 16000.31,
+        "blep_db": -11.6,
+        "freq_error_hz": 0.31
+      },
+      {
+        "h": 3,
+        "frequency_hz": 24000.0,
+        "coefficient": 0.21221,
+        "naive_freq_hz": null,
+        "naive_db": -17.0,
+        "blep_freq_hz": 23997.07,
+        "blep_db": -60.2,
+        "freq_error_hz": 2.93
+      }
+    ],
+    "alias_watchlist": [
+      {
+        "h": 5,
+        "harmonic_hz": 40000.0,
+        "folded_hz": 8000.0,
+        "relation": "5×8000=40000 − 1×48000 = -8000.0 Hz",
+        "theory_coeff": 0.12732,
+        "naive_db": -5.56,
+        "blep_db": -5.98,
+        "attenuation_db": 0.4,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 7,
+        "harmonic_hz": 56000.0,
+        "folded_hz": 8000.0,
+        "relation": "7×8000=56000 − 1×48000 = +8000.0 Hz",
+        "theory_coeff": 0.09095,
+        "naive_db": -5.56,
+        "blep_db": -5.98,
+        "attenuation_db": 0.4,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 11,
+        "harmonic_hz": 88000.0,
+        "folded_hz": 8000.0,
+        "relation": "11×8000=88000 − 2×48000 = -8000.0 Hz",
+        "theory_coeff": 0.05787,
+        "naive_db": -5.56,
+        "blep_db": -5.98,
+        "attenuation_db": 0.4,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 13,
+        "harmonic_hz": 104000.0,
+        "folded_hz": 8000.0,
+        "relation": "13×8000=104000 − 2×48000 = +8000.0 Hz",
+        "theory_coeff": 0.04897,
+        "naive_db": -5.56,
+        "blep_db": -5.98,
+        "attenuation_db": 0.4,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 17,
+        "harmonic_hz": 136000.0,
+        "folded_hz": 8000.0,
+        "relation": "17×8000=136000 − 3×48000 = -8000.0 Hz",
+        "theory_coeff": 0.03745,
+        "naive_db": -5.56,
+        "blep_db": -5.98,
+        "attenuation_db": 0.4,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 19,
+        "harmonic_hz": 152000.0,
+        "folded_hz": 8000.0,
+        "relation": "19×8000=152000 − 3×48000 = +8000.0 Hz",
+        "theory_coeff": 0.03351,
+        "naive_db": -5.56,
+        "blep_db": -5.98,
+        "attenuation_db": 0.4,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 23,
+        "harmonic_hz": 184000.0,
+        "folded_hz": 8000.0,
+        "relation": "23×8000=184000 − 4×48000 = -8000.0 Hz",
+        "theory_coeff": 0.02768,
+        "naive_db": -5.56,
+        "blep_db": -5.98,
+        "attenuation_db": 0.4,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 25,
+        "harmonic_hz": 200000.0,
+        "folded_hz": 8000.0,
+        "relation": "25×8000=200000 − 4×48000 = +8000.0 Hz",
+        "theory_coeff": 0.02546,
+        "naive_db": -5.56,
+        "blep_db": -5.98,
+        "attenuation_db": 0.4,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 29,
+        "harmonic_hz": 232000.0,
+        "folded_hz": 8000.0,
+        "relation": "29×8000=232000 − 5×48000 = -8000.0 Hz",
+        "theory_coeff": 0.02195,
+        "naive_db": -5.56,
+        "blep_db": -5.98,
+        "attenuation_db": 0.4,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 31,
+        "harmonic_hz": 248000.0,
+        "folded_hz": 8000.0,
+        "relation": "31×8000=248000 − 5×48000 = +8000.0 Hz",
+        "theory_coeff": 0.02054,
+        "naive_db": -5.56,
+        "blep_db": -5.98,
+        "attenuation_db": 0.4,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 35,
+        "harmonic_hz": 280000.0,
+        "folded_hz": 8000.0,
+        "relation": "35×8000=280000 − 6×48000 = -8000.0 Hz",
+        "theory_coeff": 0.01819,
+        "naive_db": -5.56,
+        "blep_db": -5.98,
+        "attenuation_db": 0.4,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 37,
+        "harmonic_hz": 296000.0,
+        "folded_hz": 8000.0,
+        "relation": "37×8000=296000 − 6×48000 = +8000.0 Hz",
+        "theory_coeff": 0.01721,
+        "naive_db": -5.56,
+        "blep_db": -5.98,
+        "attenuation_db": 0.4,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 41,
+        "harmonic_hz": 328000.0,
+        "folded_hz": 8000.0,
+        "relation": "41×8000=328000 − 7×48000 = -8000.0 Hz",
+        "theory_coeff": 0.01553,
+        "naive_db": -5.56,
+        "blep_db": -5.98,
+        "attenuation_db": 0.4,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 43,
+        "harmonic_hz": 344000.0,
+        "folded_hz": 8000.0,
+        "relation": "43×8000=344000 − 7×48000 = +8000.0 Hz",
+        "theory_coeff": 0.01481,
+        "naive_db": -5.56,
+        "blep_db": -5.98,
+        "attenuation_db": 0.4,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 47,
+        "harmonic_hz": 376000.0,
+        "folded_hz": 8000.0,
+        "relation": "47×8000=376000 − 8×48000 = -8000.0 Hz",
+        "theory_coeff": 0.01355,
+        "naive_db": -5.56,
+        "blep_db": -5.98,
+        "attenuation_db": 0.4,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 49,
+        "harmonic_hz": 392000.0,
+        "folded_hz": 8000.0,
+        "relation": "49×8000=392000 − 8×48000 = +8000.0 Hz",
+        "theory_coeff": 0.01299,
+        "naive_db": -5.56,
+        "blep_db": -5.98,
+        "attenuation_db": 0.4,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 53,
+        "harmonic_hz": 424000.0,
+        "folded_hz": 8000.0,
+        "relation": "53×8000=424000 − 9×48000 = -8000.0 Hz",
+        "theory_coeff": 0.01201,
+        "naive_db": -5.56,
+        "blep_db": -5.98,
+        "attenuation_db": 0.4,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 55,
+        "harmonic_hz": 440000.0,
+        "folded_hz": 8000.0,
+        "relation": "55×8000=440000 − 9×48000 = +8000.0 Hz",
+        "theory_coeff": 0.01157,
+        "naive_db": -5.56,
+        "blep_db": -5.98,
+        "attenuation_db": 0.4,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 59,
+        "harmonic_hz": 472000.0,
+        "folded_hz": 8000.0,
+        "relation": "59×8000=472000 − 10×48000 = -8000.0 Hz",
+        "theory_coeff": 0.01079,
+        "naive_db": -5.56,
+        "blep_db": -5.98,
+        "attenuation_db": 0.4,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 61,
+        "harmonic_hz": 488000.0,
+        "folded_hz": 8000.0,
+        "relation": "61×8000=488000 − 10×48000 = +8000.0 Hz",
+        "theory_coeff": 0.01044,
+        "naive_db": -5.56,
+        "blep_db": -5.98,
+        "attenuation_db": 0.4,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 4,
+        "harmonic_hz": 32000.0,
+        "folded_hz": 16000.0,
+        "relation": "4×8000=32000 − 1×48000 = -16000.0 Hz",
+        "theory_coeff": 0.15915,
+        "naive_db": -10.33,
+        "blep_db": -11.89,
+        "attenuation_db": 1.6,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 8,
+        "harmonic_hz": 64000.0,
+        "folded_hz": 16000.0,
+        "relation": "8×8000=64000 − 1×48000 = +16000.0 Hz",
+        "theory_coeff": 0.07958,
+        "naive_db": -10.33,
+        "blep_db": -11.89,
+        "attenuation_db": 1.6,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 10,
+        "harmonic_hz": 80000.0,
+        "folded_hz": 16000.0,
+        "relation": "10×8000=80000 − 2×48000 = -16000.0 Hz",
+        "theory_coeff": 0.06366,
+        "naive_db": -10.33,
+        "blep_db": -11.89,
+        "attenuation_db": 1.6,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 14,
+        "harmonic_hz": 112000.0,
+        "folded_hz": 16000.0,
+        "relation": "14×8000=112000 − 2×48000 = +16000.0 Hz",
+        "theory_coeff": 0.04547,
+        "naive_db": -10.33,
+        "blep_db": -11.89,
+        "attenuation_db": 1.6,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 16,
+        "harmonic_hz": 128000.0,
+        "folded_hz": 16000.0,
+        "relation": "16×8000=128000 − 3×48000 = -16000.0 Hz",
+        "theory_coeff": 0.03979,
+        "naive_db": -10.33,
+        "blep_db": -11.89,
+        "attenuation_db": 1.6,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 20,
+        "harmonic_hz": 160000.0,
+        "folded_hz": 16000.0,
+        "relation": "20×8000=160000 − 3×48000 = +16000.0 Hz",
+        "theory_coeff": 0.03183,
+        "naive_db": -10.33,
+        "blep_db": -11.89,
+        "attenuation_db": 1.6,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 22,
+        "harmonic_hz": 176000.0,
+        "folded_hz": 16000.0,
+        "relation": "22×8000=176000 − 4×48000 = -16000.0 Hz",
+        "theory_coeff": 0.02894,
+        "naive_db": -10.33,
+        "blep_db": -11.89,
+        "attenuation_db": 1.6,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 26,
+        "harmonic_hz": 208000.0,
+        "folded_hz": 16000.0,
+        "relation": "26×8000=208000 − 4×48000 = +16000.0 Hz",
+        "theory_coeff": 0.02449,
+        "naive_db": -10.33,
+        "blep_db": -11.89,
+        "attenuation_db": 1.6,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 28,
+        "harmonic_hz": 224000.0,
+        "folded_hz": 16000.0,
+        "relation": "28×8000=224000 − 5×48000 = -16000.0 Hz",
+        "theory_coeff": 0.02274,
+        "naive_db": -10.33,
+        "blep_db": -11.89,
+        "attenuation_db": 1.6,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 32,
+        "harmonic_hz": 256000.0,
+        "folded_hz": 16000.0,
+        "relation": "32×8000=256000 − 5×48000 = +16000.0 Hz",
+        "theory_coeff": 0.01989,
+        "naive_db": -10.33,
+        "blep_db": -11.89,
+        "attenuation_db": 1.6,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 34,
+        "harmonic_hz": 272000.0,
+        "folded_hz": 16000.0,
+        "relation": "34×8000=272000 − 6×48000 = -16000.0 Hz",
+        "theory_coeff": 0.01872,
+        "naive_db": -10.33,
+        "blep_db": -11.89,
+        "attenuation_db": 1.6,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 38,
+        "harmonic_hz": 304000.0,
+        "folded_hz": 16000.0,
+        "relation": "38×8000=304000 − 6×48000 = +16000.0 Hz",
+        "theory_coeff": 0.01675,
+        "naive_db": -10.33,
+        "blep_db": -11.89,
+        "attenuation_db": 1.6,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 40,
+        "harmonic_hz": 320000.0,
+        "folded_hz": 16000.0,
+        "relation": "40×8000=320000 − 7×48000 = -16000.0 Hz",
+        "theory_coeff": 0.01592,
+        "naive_db": -10.33,
+        "blep_db": -11.89,
+        "attenuation_db": 1.6,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 44,
+        "harmonic_hz": 352000.0,
+        "folded_hz": 16000.0,
+        "relation": "44×8000=352000 − 7×48000 = +16000.0 Hz",
+        "theory_coeff": 0.01447,
+        "naive_db": -10.33,
+        "blep_db": -11.89,
+        "attenuation_db": 1.6,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 46,
+        "harmonic_hz": 368000.0,
+        "folded_hz": 16000.0,
+        "relation": "46×8000=368000 − 8×48000 = -16000.0 Hz",
+        "theory_coeff": 0.01384,
+        "naive_db": -10.33,
+        "blep_db": -11.89,
+        "attenuation_db": 1.6,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 50,
+        "harmonic_hz": 400000.0,
+        "folded_hz": 16000.0,
+        "relation": "50×8000=400000 − 8×48000 = +16000.0 Hz",
+        "theory_coeff": 0.01273,
+        "naive_db": -10.33,
+        "blep_db": -11.89,
+        "attenuation_db": 1.6,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 52,
+        "harmonic_hz": 416000.0,
+        "folded_hz": 16000.0,
+        "relation": "52×8000=416000 − 9×48000 = -16000.0 Hz",
+        "theory_coeff": 0.01224,
+        "naive_db": -10.33,
+        "blep_db": -11.89,
+        "attenuation_db": 1.6,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 56,
+        "harmonic_hz": 448000.0,
+        "folded_hz": 16000.0,
+        "relation": "56×8000=448000 − 9×48000 = +16000.0 Hz",
+        "theory_coeff": 0.01137,
+        "naive_db": -10.33,
+        "blep_db": -11.89,
+        "attenuation_db": 1.6,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 58,
+        "harmonic_hz": 464000.0,
+        "folded_hz": 16000.0,
+        "relation": "58×8000=464000 − 10×48000 = -16000.0 Hz",
+        "theory_coeff": 0.01098,
+        "naive_db": -10.33,
+        "blep_db": -11.89,
+        "attenuation_db": 1.6,
+        "naive_present": true,
+        "blep_present": true
+      },
+      {
+        "h": 62,
+        "harmonic_hz": 496000.0,
+        "folded_hz": 16000.0,
+        "relation": "62×8000=496000 − 10×48000 = +16000.0 Hz",
+        "theory_coeff": 0.01027,
+        "naive_db": -10.33,
+        "blep_db": -11.89,
+        "attenuation_db": 1.6,
+        "naive_present": true,
+        "blep_present": true
+      }
+    ],
+    "boundaries": [
+      {
+        "h": 12,
+        "boundary_f0_hz": 2000.0,
+        "cross_sample": 21964,
+        "cross_time_s": 0.45758333333333334,
+        "segment": "线性段 t=0(220) -> t=96000(8000)",
+        "note": "第 12 次谐波 12×f0 在此越过 Nyquist 24000 Hz"
+      },
+      {
+        "h": 11,
+        "boundary_f0_hz": 2181.818181818182,
+        "cross_sample": 24208,
+        "cross_time_s": 0.5043333333333333,
+        "segment": "线性段 t=0(220) -> t=96000(8000)",
+        "note": "第 11 次谐波 11×f0 在此越过 Nyquist 24000 Hz"
+      },
+      {
+        "h": 10,
+        "boundary_f0_hz": 2400.0,
+        "cross_sample": 26900,
+        "cross_time_s": 0.5604166666666667,
+        "segment": "线性段 t=0(220) -> t=96000(8000)",
+        "note": "第 10 次谐波 10×f0 在此越过 Nyquist 24000 Hz"
+      },
+      {
+        "h": 9,
+        "boundary_f0_hz": 2666.6666666666665,
+        "cross_sample": 30190,
+        "cross_time_s": 0.6289583333333333,
+        "segment": "线性段 t=0(220) -> t=96000(8000)",
+        "note": "第 9 次谐波 9×f0 在此越过 Nyquist 24000 Hz"
+      },
+      {
+        "h": 8,
+        "boundary_f0_hz": 3000.0,
+        "cross_sample": 34303,
+        "cross_time_s": 0.7146458333333333,
+        "segment": "线性段 t=0(220) -> t=96000(8000)",
+        "note": "第 8 次谐波 8×f0 在此越过 Nyquist 24000 Hz"
+      },
+      {
+        "h": 7,
+        "boundary_f0_hz": 3428.5714285714284,
+        "cross_sample": 39592,
+        "cross_time_s": 0.8248333333333333,
+        "segment": "线性段 t=0(220) -> t=96000(8000)",
+        "note": "第 7 次谐波 7×f0 在此越过 Nyquist 24000 Hz"
+      },
+      {
+        "h": 6,
+        "boundary_f0_hz": 4000.0,
+        "cross_sample": 46643,
+        "cross_time_s": 0.9717291666666666,
+        "segment": "线性段 t=0(220) -> t=96000(8000)",
+        "note": "第 6 次谐波 6×f0 在此越过 Nyquist 24000 Hz"
+      },
+      {
+        "h": 5,
+        "boundary_f0_hz": 4800.0,
+        "cross_sample": 56514,
+        "cross_time_s": 1.177375,
+        "segment": "线性段 t=0(220) -> t=96000(8000)",
+        "note": "第 5 次谐波 5×f0 在此越过 Nyquist 24000 Hz"
+      },
+      {
+        "h": 4,
+        "boundary_f0_hz": 6000.0,
+        "cross_sample": 71321,
+        "cross_time_s": 1.4858541666666667,
+        "segment": "线性段 t=0(220) -> t=96000(8000)",
+        "note": "第 4 次谐波 4×f0 在此越过 Nyquist 24000 Hz"
+      },
+      {
+        "h": 3,
+        "boundary_f0_hz": 8000.0,
+        "cross_sample": 96000,
+        "cross_time_s": 2.0,
+        "segment": "线性段 t=0(220) -> t=96000(8000)",
+        "note": "第 3 次谐波 3×f0 在此越过 Nyquist 24000 Hz"
+      },
+      {
+        "h": 2,
+        "boundary_f0_hz": 12000.0,
+        "cross_sample": 182933,
+        "cross_time_s": 3.8111041666666665,
+        "segment": "线性段 t=110400(8000) -> t=192000(12500)",
+        "note": "第 2 次谐波 2×f0 在此越过 Nyquist 24000 Hz"
+      }
+    ]
+  },
+  "consistency": {
+    "chunk": 4096,
+    "naive_frames": 192000,
+    "blep_frames": 192000,
+    "naive_stream_max_abs_err": 0.0,
+    "blep_stream_max_abs_err": 3.885780586188048e-16,
+    "naive_stream_match": "逐样本一致",
+    "blep_stream_match": "最大误差 3.89e-16（求和顺序差异）",
+    "segment_match": "未执行段导出"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "oscbench-control/1",
+  "name": "fixed-high-saw-8k",
+  "description": "固定高音锯齿：8000 Hz，44.1 kHz，2 秒，用于核对折叠回带内的谐波",
+  "sample_rate": 44100,
+  "duration_samples": 88200,
+  "initial_phase_cycles": 0.0,
+  "waveform": "saw",
+  "controls": {
+    "frequency": [
+      {
+        "t": 0,
+        "v": 8000.0,
+        "shape": "hold"
+      },
+      {
+        "t": 88200,
+        "v": 8000.0
+      }
+    ],
+    "amplitude": [
+      {
+        "t": 0,
+        "v": 0.0,
+        "shape": "linear"
+      },
+      {
+        "t": 2205,
+        "v": 0.8,
+        "shape": "hold"
+      },
+      {
+        "t": 85995,
+        "v": 0.8,
+        "shape": "linear"
+      },
+      {
+        "t": 88200,
+        "v": 0.0
+      }
+    ]
+  },
+  "analysis": {
+    "window_samples": 32768,
+    "center_sample": 44100
+  }
+}

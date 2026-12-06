@@ -1,0 +1,59 @@
+{
+  "schema": "oscbench-control/1",
+  "name": "up-sweep-boundary",
+  "description": "上扫跨过谐波可保留频率边界：220Hz→8000Hz 保持→12500Hz",
+  "sample_rate": 48000,
+  "duration_samples": 192000,
+  "initial_phase_cycles": 0.0,
+  "waveform": "saw",
+  "controls": {
+    "frequency": [
+      {
+        "t": 0,
+        "v": 220.0,
+        "shape": "linear"
+      },
+      {
+        "t": 96000,
+        "v": 8000.0,
+        "shape": "hold"
+      },
+      {
+        "t": 110400,
+        "v": 8000.0,
+        "shape": "linear"
+      },
+      {
+        "t": 192000,
+        "v": 12500.0
+      }
+    ],
+    "amplitude": [
+      {
+        "t": 0,
+        "v": 0.0,
+        "shape": "linear"
+      },
+      {
+        "t": 1200,
+        "v": 0.85,
+        "shape": "hold"
+      },
+      {
+        "t": 189600,
+        "v": 0.85,
+        "shape": "linear"
+      },
+      {
+        "t": 192000,
+        "v": 0.0
+      }
+    ]
+  },
+  "analysis": {
+    "window_samples": 8192,
+    "center_sample": 103200,
+    "alias_comparison": false,
+    "snapshot_note": "该窗口位于 8000Hz 保持段，而 8000=48000/6 与采样率整比，高次谐波的折叠位置与 8k/16k 真谐波同 bin，单音衰减对照会退化；扫频全程的异常位置以 preset.svg / peak_tracks.csv / 第 3 节边界表为准，定量折叠衰减对照见 01 固定高音预设（44.1kHz 非整比）。"
+  }
+}
