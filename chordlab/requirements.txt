@@ -1,0 +1,6 @@
+# ChordLab 仅使用 Python 标准库（wave / array / math / json / csv / argparse /
+# unittest / subprocess 等），Python 3.9+ 即可运行，无需 pip 安装任何依赖，
+# 分析过程不发起任何网络请求。
+#
+# 可选：仅当你想运行 Node 侧 JS 同构分段器的 parity 校验时需要 Node.js 18+
+# （`python3 -m chordlab verify` 会在检测到 node 时自动执行；缺失则跳过）。

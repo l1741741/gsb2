@@ -1,0 +1,7 @@
+{
+  "name": "chordlab-web-assets",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ChordLab 报告内联的浏览器端分段器与交互脚本（无第三方依赖）"
+}
