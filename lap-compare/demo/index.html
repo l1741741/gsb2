@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圈速对照 — 本地轨迹分析</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0a1218;
+    --panel: #101c25;
+    --panel-2: #14232e;
+    --line: #24394a;
+    --text: #e8f1f7;
+    --muted: #93a7b5;
+    --ref: #4ea8ff;
+    --cmp: #ff9d45;
+    --bad: #ff6f7a;
+    --good: #58d68d;
+    --warn: #f0c95c;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+    flex-wrap: wrap;
+  }
+  header h1 { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: .02em; }
+  header .sub { color: var(--muted); font-size: 12px; }
+  header .spacer { flex: 1; }
+  button, label.file {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 6px 11px;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  button:hover, label.file:hover { border-color: #3b5c72; background: #172b38; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.active { border-color: var(--ref); box-shadow: inset 0 0 0 1px var(--ref); }
+  input[type=file] { display: none; }
+  main {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+  .stage-wrap { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+  .stage-canvas { position: relative; flex: 1; min-height: 0; }
+  #scene { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+  .stage-overlay {
+    position: absolute;
+    left: 12px; bottom: 12px;
+    display: flex; flex-direction: column; gap: 6px;
+    pointer-events: none;
+  }
+  .readout {
+    background: rgba(10, 18, 26, .86);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--muted);
+    pointer-events: none;
+    min-width: 240px;
+  }
+  .readout strong { color: var(--text); font-weight: 600; }
+  .controls {
+    border-top: 1px solid var(--line);
+    background: var(--panel);
+    padding: 10px 16px 14px;
+    display: grid;
+    gap: 10px;
+  }
+  .controls-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; padding: 6px 12px; background: transparent; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button.on { background: #16344a; color: #fff; }
+  .slider-row { display: flex; align-items: center; gap: 12px; }
+  .slider-row input[type=range] { flex: 1; accent-color: var(--ref); }
+  .slider-row .value {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    min-width: 118px;
+    text-align: right;
+  }
+  .strip { padding: 0 16px 4px; background: var(--panel); }
+  aside {
+    border-left: 1px solid var(--line);
+    background: var(--panel);
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid var(--line);
+  }
+  .tabs button {
+    flex: 1;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: 9px 6px;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+  }
+  .tabs button.on { color: var(--text); border-bottom-color: var(--ref); background: #122430; }
+  .panel { padding: 12px 14px; overflow: auto; flex: 1; min-height: 0; font-size: 12.5px; line-height: 1.55; }
+  .panel[hidden] { display: none; }
+  .group { margin-bottom: 16px; }
+  .group h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; }
+  .lap-row {
+    display: grid;
+    grid-template-columns: 14px 1fr auto;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-bottom: 6px;
+    background: var(--panel-2);
+  }
+  .lap-row.invalid { opacity: .92; }
+  .lap-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .lap-row .name { font-weight: 600; font-size: 12.5px; }
+  .lap-row .meta { color: var(--muted); font-size: 11px; }
+  .lap-row .tag {
+    font-size: 10.5px;
+    border-radius: 999px;
+    padding: 2px 8px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .tag.valid { color: var(--good); border-color: #2b6b45; background: #0f2a1d; }
+  .tag.suspect { color: var(--bad); border-color: #703038; background: #2a1217; }
+  .lap-row select { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; font: inherit; font-size: 11px; }
+  .lap-row .controls-col { display: flex; flex-direction: column; gap: 5px; align-items: flex-end; }
+  .reasons, .notes { margin: 4px 0 0; padding-left: 0; list-style: none; }
+  .reasons li, .notes li { color: var(--muted); font-size: 11.5px; padding: 2px 0; display: flex; gap: 6px; }
+  .reasons li::before { content: "!"; color: var(--bad); font-weight: 700; }
+  .notes li::before { content: "·"; color: var(--warn); font-weight: 700; }
+  .kv { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; font-family: var(--mono); font-size: 11.5px; }
+  .kv .k { color: var(--muted); }
+  .kv .v { text-align: right; }
+  .delta-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 11px; }
+  .delta-table th, .delta-table td { padding: 4px 5px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  .delta-table th { color: var(--muted); font-weight: 500; text-align: right; position: sticky; top: 0; background: var(--panel); }
+  .delta-table th:first-child, .delta-table td:first-child { text-align: left; }
+  .delta-table tr.hl td { background: #16304a; }
+  .up { color: var(--bad); }
+  .down { color: var(--good); }
+  .flat { color: var(--muted); }
+  .banner {
+    border: 1px solid #5c3b1c;
+    background: #2a1c0d;
+    color: #ffcf8f;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+  .banner.ok { border-color: #235f3f; background: #0f2419; color: #a8f0c7; }
+  .banner small { display: block; color: var(--muted); margin-top: 4px; }
+  .guard {
+    font-size: 11.5px; color: var(--muted); border: 1px dashed var(--line);
+    border-radius: 8px; padding: 8px 10px; margin-bottom: 12px;
+  }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; }
+  .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .muted { color: var(--muted); }
+  .mono { font-family: var(--mono); }
+  footer { padding: 8px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; background: var(--panel); }
+  dialog { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); max-width: 760px; width: calc(100vw - 48px); padding: 0; }
+  dialog::backdrop { background: rgba(4, 8, 12, .68); }
+  .dlg-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .dlg-body { padding: 14px 16px 18px; font-size: 12.5px; line-height: 1.7; color: var(--muted); overflow: auto; max-height: min(70vh, 560px); }
+  .dlg-body h3 { color: var(--text); font-size: 13px; margin: 14px 0 4px; }
+  .dlg-body code { color: #cfe6f5; background: #12232f; padding: 1px 5px; border-radius: 4px; }
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; grid-template-rows: 62vh 1fr; }
+    aside { border-left: 0; border-top: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>圈速对照</h1>
+  <span class="sub" id="trackName">本地赛道</span>
+  <span class="spacer"></span>
+  <label class="file">载入会话 JSON<input type="file" id="fileInput" accept="application/json,.json"></label>
+  <button id="builtinBtn" title="重新载入内置赛道">内置赛道</button>
+  <button id="exportPass">导出赛段 CSV</button>
+  <button id="exportDelta">导出差值 CSV</button>
+  <button id="helpBtn">说明</button>
+</header>
+
+<main>
+  <div class="stage-wrap">
+    <div class="stage-canvas">
+      <canvas id="scene" aria-label="赛道与轨迹画布"></canvas>
+      <div class="stage-overlay">
+        <div class="readout" id="readout">把指针移到赛道上核对坐标与进度</div>
+      </div>
+    </div>
+    <div class="strip"><canvas id="strip" height="22"></canvas></div>
+  </div>
+  <aside>
+    <div class="tabs">
+      <button data-tab="laps" class="on">圈</button>
+      <button data-tab="compare">对照</button>
+      <button data-tab="check">核对</button>
+    </div>
+    <div class="panel" id="panel-laps"></div>
+    <div class="panel" id="panel-compare" hidden></div>
+    <div class="panel" id="panel-check" hidden></div>
+  </aside>
+</main>
+
+<section class="controls">
+  <div class="controls-row">
+    <div class="seg" id="modeSeg">
+      <button data-mode="time" class="on">跟随时间</button>
+      <button data-mode="progress">跟随路程</button>
+    </div>
+    <div class="seg" id="lapSeg">
+      <button data-laps="ref" class="on">基准圈</button>
+      <button data-laps="cmp">对比圈</button>
+    </div>
+    <span class="muted" id="modeHint">两车按同一时间轴并排跑，差值是“此刻谁在前面”。</span>
+  </div>
+  <div class="slider-row">
+    <button id="playBtn">▶</button>
+    <input type="range" id="scrub" min="0" max="1000" value="0" step="1" aria-label="时间与路程滑块">
+    <span class="value" id="scrubValue">0.0 s</span>
+  </div>
+</section>
+
+<footer id="footer">坐标与进度以数据原值显示；画面只做等比缩放，不做任何自动修正。</footer>
+
+<dialog id="helpDlg">
+  <div class="dlg-head"><strong>这个页面在做什么</strong><button id="helpClose">关闭</button></div>
+  <div class="dlg-body">
+    <p>把两圈练习记录叠在同一张赛道图上，按<strong>连续进度</strong>而不是按画面距离匹配，回答“哪一段弯开始丢时间”。</p>
+    <h3>匹配</h3>
+    <p>每个车点只在“上一采样点附近、且移动速度说得通”的进度窗口里匹配。赛道有近距离平行段、回头弯或交叉时，不会把没经过中间赛段的点算到另一段。窗口内找不到的点、离中心线太远的点都标为疑点。</p>
+    <h3>计时</h3>
+    <p>赛段时刻由原始车点连线与赛段线求交，再在采样间按时间线性补出，精确到毫秒。第一次有效向前穿过计分；短时倒行、起终线来回晃动不会改写计分时刻。</p>
+    <h3>可疑圈</h3>
+    <p>缺段、顺序错误、绕开赛段线、记录断裂或起终线晃动会写明原因。轨迹照常保留、可以查看，但不参与圈间差值。</p>
+    <h3>自定义数据</h3>
+    <p>用“载入会话 JSON”替换数据。字段：<code>track.centreLine</code>（闭合中心线，首尾同点）、<code>track.startFinish</code> 与 <code>track.sectors[]</code>（各为 <code>{from,to}</code> 线段，赛段按顺序）、<code>laps[].samples[]</code>（<code>{t,x,y}</code>，t 为毫秒且严格递增）。<code>track.unit</code> 可写显示单位。</p>
+    <h3>内置演示</h3>
+    <p>原创“回程夹道测试场”：出站直道与回程直道相距 24 米，1 号弯是半径 12 米的回头弯。含快圈、慢圈（中段慢）、误入维修区、起终线倒车四种记录。数据由 <code>tools/generate-data.mjs</code> 确定性生成。</p>
+  </div>
+</dialog>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>
