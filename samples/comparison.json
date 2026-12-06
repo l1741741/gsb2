@@ -1,0 +1,111 @@
+{
+  "sample": {
+    "base": "samples/base.png",
+    "patch": "samples/patch.png",
+    "mask": "samples/mask.png",
+    "offset": [
+      -24,
+      16
+    ]
+  },
+  "canvas": {
+    "width": 160,
+    "height": 100
+  },
+  "overlay": {
+    "output": "samples/comparison_overlay.png",
+    "seam_error": {
+      "edges": 210,
+      "mean_abs": 38.82380952380952,
+      "max_abs": 132.0,
+      "rms": 46.26039136803546
+    },
+    "coverage": {
+      "patch_pixels": 8960,
+      "patch_pixels_inside_canvas": 7040,
+      "patch_pixels_outside_canvas": 1920,
+      "selected_pixels_total": 2315,
+      "selected_pixels_inside_canvas": 1643,
+      "selected_pixels_outside_canvas": 672
+    },
+    "regions": 2,
+    "holes": 1,
+    "outside_selection": {
+      "pixels_compared": 14357,
+      "pixels_identical": 14357,
+      "pixels_changed": 0,
+      "max_channel_delta": 0
+    },
+    "inside_selection": {
+      "mode": "overlay",
+      "texture_gradient_excess_over_base": 15.99250936329588,
+      "mean_abs_delta_from_base": 41.80762023735166,
+      "crossing_line_contrast": 65.75,
+      "line_contrast_samples": 28
+    }
+  },
+  "illumination": {
+    "output": "samples/comparison_illumination.png",
+    "seam_error": {
+      "edges": 210,
+      "mean_abs": 10.452380952380953,
+      "max_abs": 93.0,
+      "rms": 18.056129417009878
+    },
+    "coverage": {
+      "patch_pixels": 8960,
+      "patch_pixels_inside_canvas": 7040,
+      "patch_pixels_outside_canvas": 1920,
+      "selected_pixels_total": 2315,
+      "selected_pixels_inside_canvas": 1643,
+      "selected_pixels_outside_canvas": 672
+    },
+    "regions": 2,
+    "holes": 1,
+    "outside_selection": {
+      "pixels_compared": 14357,
+      "pixels_identical": 14357,
+      "pixels_changed": 0,
+      "max_channel_delta": 0
+    },
+    "inside_selection": {
+      "mode": "illumination",
+      "texture_gradient_excess_over_base": 14.284644194756554,
+      "mean_abs_delta_from_base": 13.01998750780762,
+      "crossing_line_contrast": 31.785714285714285,
+      "line_contrast_samples": 28
+    }
+  },
+  "edge": {
+    "output": "samples/comparison_edge.png",
+    "seam_error": {
+      "edges": 210,
+      "mean_abs": 10.333333333333334,
+      "max_abs": 93.0,
+      "rms": 17.984119979264246
+    },
+    "coverage": {
+      "patch_pixels": 8960,
+      "patch_pixels_inside_canvas": 7040,
+      "patch_pixels_outside_canvas": 1920,
+      "selected_pixels_total": 2315,
+      "selected_pixels_inside_canvas": 1643,
+      "selected_pixels_outside_canvas": 672
+    },
+    "regions": 2,
+    "holes": 1,
+    "outside_selection": {
+      "pixels_compared": 14357,
+      "pixels_identical": 14357,
+      "pixels_changed": 0,
+      "max_channel_delta": 0
+    },
+    "inside_selection": {
+      "mode": "edge",
+      "texture_gradient_excess_over_base": 14.322097378277153,
+      "mean_abs_delta_from_base": 11.101811367895065,
+      "crossing_line_contrast": 171.78571428571428,
+      "line_contrast_samples": 28
+    }
+  }
+}
