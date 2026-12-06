@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sfrtool"
+version = "1.0.0"
+description = "斜边清晰度 (SFR/MTF) 测量命令行工具: 线性灰度 PNG + 人工斜边选框"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pillow>=10",
+]
+
+[project.scripts]
+sfrtool = "sfrtool.cli:main"
+
+[tool.setuptools]
+packages = ["sfrtool"]
