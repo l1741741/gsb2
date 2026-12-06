@@ -1,0 +1,741 @@
+{
+  "timescale": 30000,
+  "frame_duration_ticks": 1000,
+  "sample_count": 12,
+  "key_samples": [
+    1,
+    7
+  ],
+  "scenarios": {
+    "case_order": {
+      "file": "case_order.mp4",
+      "ftyp_len": 28,
+      "moov_len": 875,
+      "mdat_offset": 903,
+      "mdat_payload_offset": 911,
+      "mdat_total_len": 7922,
+      "sample_payload_len": 7914,
+      "chunk_offset": 911,
+      "chunk_offsets": [
+        911
+      ],
+      "n_chunks": 1,
+      "samples_per_chunk": 12,
+      "wide_offsets": false,
+      "with_elst": true,
+      "chunk_mode": "single",
+      "expect_exit": 0,
+      "ctts_version": 1,
+      "ctts_offset_ticks": [
+        0,
+        2000,
+        -1000,
+        -1000,
+        1000,
+        -1000,
+        0,
+        2000,
+        -1000,
+        -1000,
+        1000,
+        -1000
+      ],
+      "pts_ticks": [
+        0,
+        3000,
+        1000,
+        2000,
+        5000,
+        4000,
+        6000,
+        9000,
+        7000,
+        8000,
+        11000,
+        10000
+      ],
+      "present_order_1based": [
+        1,
+        3,
+        4,
+        2,
+        6,
+        5,
+        7,
+        9,
+        10,
+        8,
+        12,
+        11
+      ],
+      "edits": [
+        {
+          "index": 0,
+          "empty": false,
+          "m0": 0,
+          "m1": 12000,
+          "media_time": 0,
+          "rate_raw_hex": "0x00010000"
+        }
+      ],
+      "queries": [
+        {
+          "spec": "0:12000",
+          "expect_hits": 12,
+          "note": "整段, 显示次序输出"
+        }
+      ]
+    },
+    "case_intro_gap": {
+      "file": "case_intro_gap.mp4",
+      "ftyp_len": 28,
+      "moov_len": 775,
+      "mdat_offset": 803,
+      "mdat_payload_offset": 811,
+      "mdat_total_len": 7922,
+      "sample_payload_len": 7914,
+      "chunk_offset": 811,
+      "chunk_offsets": [
+        811
+      ],
+      "n_chunks": 1,
+      "samples_per_chunk": 12,
+      "wide_offsets": false,
+      "with_elst": true,
+      "chunk_mode": "single",
+      "expect_exit": 0,
+      "ctts_version": null,
+      "ctts_offset_ticks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pts_ticks": [
+        0,
+        1000,
+        2000,
+        3000,
+        4000,
+        5000,
+        6000,
+        7000,
+        8000,
+        9000,
+        10000,
+        11000
+      ],
+      "present_order_1based": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "edits": [
+        {
+          "index": 0,
+          "empty": true,
+          "m0": 0,
+          "m1": 3000,
+          "media_time": -1,
+          "rate_raw_hex": "0x00010000"
+        },
+        {
+          "index": 1,
+          "empty": false,
+          "m0": 3000,
+          "m1": 13000,
+          "media_time": 2000,
+          "rate_raw_hex": "0x00010000"
+        }
+      ],
+      "unused_samples": [
+        1,
+        2
+      ],
+      "mapping": {
+        "sample_k_1based": "k>=3 -> movie [k*1000, (k+1)*1000)"
+      },
+      "queries": [
+        {
+          "spec": "0:3000",
+          "expect_hits": 0,
+          "note": "右端开: 样本#3 恰在 3000 开始, 排除"
+        },
+        {
+          "spec": "0:4000",
+          "expect_hits": 1,
+          "note": "只命中样本#3 完整段 [3000,4000)"
+        },
+        {
+          "spec": "2500:3500",
+          "expect_hits": 1,
+          "note": "查询把样本#3 截出 [3000,3500), 反算媒体 [2000,2500)"
+        }
+      ]
+    },
+    "case_midcut": {
+      "file": "case_midcut.mp4",
+      "ftyp_len": 28,
+      "moov_len": 775,
+      "mdat_offset": 803,
+      "mdat_payload_offset": 811,
+      "mdat_total_len": 7922,
+      "sample_payload_len": 7914,
+      "chunk_offset": 811,
+      "chunk_offsets": [
+        811
+      ],
+      "n_chunks": 1,
+      "samples_per_chunk": 12,
+      "wide_offsets": false,
+      "with_elst": true,
+      "chunk_mode": "single",
+      "expect_exit": 0,
+      "ctts_version": null,
+      "ctts_offset_ticks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pts_ticks": [
+        0,
+        1000,
+        2000,
+        3000,
+        4000,
+        5000,
+        6000,
+        7000,
+        8000,
+        9000,
+        10000,
+        11000
+      ],
+      "present_order_1based": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "edits": [
+        {
+          "index": 0,
+          "empty": false,
+          "m0": 0,
+          "m1": 4500,
+          "media_time": 2500,
+          "rate_raw_hex": "0x00010000",
+          "source_window_media": [
+            2500,
+            7000
+          ]
+        },
+        {
+          "index": 1,
+          "empty": false,
+          "m0": 4500,
+          "m1": 7500,
+          "media_time": 2000,
+          "rate_raw_hex": "0x00010000",
+          "source_window_media": [
+            2000,
+            5000
+          ]
+        }
+      ],
+      "unused_samples": [
+        1,
+        2,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "repeated_samples": {
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "midcut": {
+        "sample": 3,
+        "sample_media_range": [
+          2000,
+          3000
+        ],
+        "edit0_visible_media": [
+          2500,
+          3000
+        ],
+        "edit0_visible_movie": [
+          0,
+          500
+        ],
+        "edit1_visible_media": [
+          2000,
+          3000
+        ],
+        "edit1_visible_movie": [
+          4500,
+          5500
+        ]
+      },
+      "queries": [
+        {
+          "spec": "0:500",
+          "expect_hits": 1,
+          "note": "样本#3 在 e0 的半段恰好 [0,500)"
+        },
+        {
+          "spec": "0:1000",
+          "expect_hits": 2,
+          "note": "#3 半段 [0,500) + #4 被查询截 [500,1000)"
+        },
+        {
+          "spec": "4500:7500",
+          "expect_hits": 3,
+          "note": "e1 完整三段 #3/#4/#5, 右端 7500 开边界"
+        },
+        {
+          "spec": "7400:7500",
+          "expect_hits": 1,
+          "note": "#5 尾部 100 ticks, 反算媒体 [4900,5000)"
+        }
+      ]
+    },
+    "case_bad_offset": {
+      "file": "case_bad_offset.mp4",
+      "ftyp_len": 28,
+      "moov_len": 763,
+      "mdat_offset": 791,
+      "mdat_payload_offset": 799,
+      "mdat_total_len": 7922,
+      "sample_payload_len": 7914,
+      "chunk_offset": 863,
+      "chunk_offsets": [
+        863
+      ],
+      "n_chunks": 1,
+      "samples_per_chunk": 12,
+      "wide_offsets": false,
+      "with_elst": true,
+      "chunk_mode": "single",
+      "expect_exit": 4,
+      "ctts_version": null,
+      "ctts_offset_ticks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pts_ticks": [
+        0,
+        1000,
+        2000,
+        3000,
+        4000,
+        5000,
+        6000,
+        7000,
+        8000,
+        9000,
+        10000,
+        11000
+      ],
+      "present_order_1based": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "edits": [
+        {
+          "index": 0,
+          "empty": false,
+          "m0": 0,
+          "m1": 12000,
+          "media_time": 0,
+          "rate_raw_hex": "0x00010000"
+        }
+      ],
+      "expected_violations": [
+        12
+      ],
+      "note": "stco 偏移 +64 后仅最后一个样本 #12 的 [off,off+size) 超出 mdat 载荷末端 64 字节"
+    },
+    "case_native_ffmpeg": {
+      "file": "case_native_ffmpeg.mp4",
+      "expect_exit": 0,
+      "movie_timescale": 1000,
+      "media_timescale": 30000,
+      "movie_duration": 400,
+      "ctts_version": 0,
+      "ctts_offset_ticks": [
+        2000,
+        4000,
+        1000,
+        1000,
+        3000,
+        1000,
+        2000,
+        4000,
+        1000,
+        1000,
+        3000,
+        1000
+      ],
+      "pts_ticks": [
+        2000,
+        5000,
+        3000,
+        4000,
+        7000,
+        6000,
+        8000,
+        11000,
+        9000,
+        10000,
+        13000,
+        12000
+      ],
+      "present_order_1based": [
+        1,
+        3,
+        4,
+        2,
+        6,
+        5,
+        7,
+        9,
+        10,
+        8,
+        12,
+        11
+      ],
+      "key_samples": [
+        1,
+        7
+      ],
+      "edits": [
+        {
+          "index": 0,
+          "empty": false,
+          "m0": 0,
+          "m1": 400,
+          "media_time": 2000,
+          "rate_raw_hex": "0x00010000",
+          "source_window_media": [
+            2000,
+            14000
+          ]
+        }
+      ],
+      "note": "mvhd 刻度 1000 与 mdhd 刻度 30000 不同, 映射含分数刻度(每帧 100/3 movie ticks)"
+    },
+    "case_no_edit": {
+      "file": "case_no_edit.mp4",
+      "ftyp_len": 28,
+      "moov_len": 727,
+      "mdat_offset": 755,
+      "mdat_payload_offset": 763,
+      "mdat_total_len": 7922,
+      "sample_payload_len": 7914,
+      "chunk_offset": 763,
+      "chunk_offsets": [
+        763
+      ],
+      "n_chunks": 1,
+      "samples_per_chunk": 12,
+      "wide_offsets": false,
+      "with_elst": false,
+      "chunk_mode": "single",
+      "expect_exit": 0,
+      "implicit_edit": true,
+      "ctts_version": null,
+      "ctts_offset_ticks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pts_ticks": [
+        0,
+        1000,
+        2000,
+        3000,
+        4000,
+        5000,
+        6000,
+        7000,
+        8000,
+        9000,
+        10000,
+        11000
+      ],
+      "present_order_1based": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "edits": [
+        {
+          "index": -1,
+          "empty": false,
+          "m0": 0,
+          "m1": 12000,
+          "media_time": 0,
+          "rate_raw_hex": "0x00010000"
+        }
+      ],
+      "note": "文件没有 edts/elst, 查验器按规范生成隐式 identity 编辑"
+    },
+    "case_co64": {
+      "file": "case_co64.mp4",
+      "ftyp_len": 28,
+      "moov_len": 767,
+      "mdat_offset": 795,
+      "mdat_payload_offset": 803,
+      "mdat_total_len": 7922,
+      "sample_payload_len": 7914,
+      "chunk_offset": 803,
+      "chunk_offsets": [
+        803
+      ],
+      "n_chunks": 1,
+      "samples_per_chunk": 12,
+      "wide_offsets": true,
+      "with_elst": true,
+      "chunk_mode": "single",
+      "expect_exit": 0,
+      "ctts_version": null,
+      "ctts_offset_ticks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pts_ticks": [
+        0,
+        1000,
+        2000,
+        3000,
+        4000,
+        5000,
+        6000,
+        7000,
+        8000,
+        9000,
+        10000,
+        11000
+      ],
+      "present_order_1based": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "edits": [
+        {
+          "index": 0,
+          "empty": false,
+          "m0": 0,
+          "m1": 12000,
+          "media_time": 0,
+          "rate_raw_hex": "0x00010000"
+        }
+      ],
+      "note": "块偏移表为 co64(u64)"
+    },
+    "case_multichunk": {
+      "file": "case_multichunk.mp4",
+      "ftyp_len": 28,
+      "moov_len": 807,
+      "mdat_offset": 835,
+      "mdat_payload_offset": 843,
+      "mdat_total_len": 7922,
+      "sample_payload_len": 7914,
+      "chunk_offset": 843,
+      "chunk_offsets": [
+        843,
+        3207,
+        3789,
+        4098,
+        4323,
+        4876,
+        5109,
+        7140,
+        7607,
+        7848,
+        8063,
+        8509
+      ],
+      "n_chunks": 12,
+      "samples_per_chunk": 1,
+      "wide_offsets": false,
+      "with_elst": true,
+      "chunk_mode": "per_sample",
+      "expect_exit": 0,
+      "ctts_version": null,
+      "ctts_offset_ticks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pts_ticks": [
+        0,
+        1000,
+        2000,
+        3000,
+        4000,
+        5000,
+        6000,
+        7000,
+        8000,
+        9000,
+        10000,
+        11000
+      ],
+      "present_order_1based": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "edits": [
+        {
+          "index": 0,
+          "empty": false,
+          "m0": 0,
+          "m1": 12000,
+          "media_time": 0,
+          "rate_raw_hex": "0x00010000"
+        }
+      ],
+      "note": "12 个块、每块 1 个样本; 块偏移按 stsz 大小连续平铺"
+    }
+  },
+  "negative": {
+    "case_bad_rate": {
+      "file": "case_bad_rate.mp4",
+      "expect_exit": 2,
+      "code": "UNSUPPORTED_EDIT_RATE"
+    },
+    "case_fragmented": {
+      "file": "case_fragmented.mp4",
+      "expect_exit": 2,
+      "code": "FRAGMENTED_MP4"
+    },
+    "case_multi_video": {
+      "file": "case_multi_video.mp4",
+      "expect_exit": 2,
+      "code": "MULTIPLE_VIDEO_TRACKS"
+    },
+    "case_truncated": {
+      "file": "case_truncated.mp4",
+      "expect_exit": 3,
+      "code": "TRUNCATED_TABLE",
+      "cut_bytes": 160,
+      "source": "case_intro_gap.mp4"
+    }
+  }
+}

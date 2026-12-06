@@ -1,0 +1,15 @@
+# ffmpeg 生成的中间源与缓存
+fixtures/.cache/
+
+#  harness 在工作目录下生成的写入追踪目录
+fixtures/.claude/
+.claude/
+
+# 工具运行时在视频旁生成的 CSV 与临时文件
+fixtures/*.samples.csv
+*.samples.csv
+*.csv.tmp
+
+# Python
+__pycache__/
+*.pyc
