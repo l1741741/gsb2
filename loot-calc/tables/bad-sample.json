@@ -1,0 +1,16 @@
+{
+  "groups": [
+    { "id": "g1", "pity": 2, "priority": 1 },
+    { "id": "g2", "pity": 3, "priority": 1 }
+  ],
+  "boxes": [
+    {
+      "id": "badbox",
+      "rewards": [
+        { "id": 1, "name": "权重为零的剑", "kind": "equipment", "weight": 0, "group": "g1" },
+        { "id": 1, "name": "重复编号盾", "kind": "equipment", "weight": 2, "group": "ghost" },
+        { "id": 3, "name": "越界药水", "kind": "consumable", "weight": -1, "firstOnly": true }
+      ]
+    }
+  ]
+}

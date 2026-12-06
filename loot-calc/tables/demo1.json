@@ -1,0 +1,52 @@
+{
+  "groups": [
+    { "id": "rare", "name": "稀有组", "pity": 3, "priority": 1 },
+    { "id": "epic", "name": "史诗组", "pity": 4, "priority": 2 }
+  ],
+  "boxes": [
+    {
+      "id": "wood",
+      "name": "木箱",
+      "emptyWeight": 2,
+      "rewards": [
+        { "id": 1, "name": "猎人短弓", "kind": "equipment", "weight": 3, "group": "rare" },
+        { "id": 2, "name": "精灵披风", "kind": "equipment", "weight": 2, "group": "rare" },
+        { "id": 3, "name": "巨龙之鳞", "kind": "equipment", "weight": 1, "group": "epic" },
+        { "id": 4, "name": "面包", "kind": "consumable", "weight": 6 },
+        { "id": 5, "name": "金币袋", "kind": "consumable", "weight": 4 }
+      ]
+    },
+    {
+      "id": "gold",
+      "name": "金箱",
+      "emptyWeight": 1,
+      "rewards": [
+        { "id": 1, "name": "猎人短弓", "kind": "equipment", "weight": 2, "group": "rare" },
+        { "id": 2, "name": "精灵披风", "kind": "equipment", "weight": 3, "group": "rare" },
+        { "id": 3, "name": "巨龙之鳞", "kind": "equipment", "weight": 3, "group": "epic" },
+        { "id": 6, "name": "秘银戒指", "kind": "equipment", "weight": 2, "group": "epic", "firstOnly": true },
+        { "id": 5, "name": "金币袋", "kind": "consumable", "weight": 3 },
+        { "id": 7, "name": "能量药剂", "kind": "consumable", "weight": 2 }
+      ]
+    }
+  ],
+  "scenarios": {
+    "long": {
+      "initialEquipment": [2],
+      "initialCounters": { "rare": 1, "epic": 2 },
+      "boxes": ["wood", "wood", "gold", "wood", "gold"],
+      "pathTarget": 3
+    },
+    "crossbox": {
+      "initialCounters": { "rare": 0, "epic": 0 },
+      "boxes": ["wood", "gold", "wood"],
+      "pathTarget": 6
+    },
+    "emptycheck": {
+      "initialEquipment": [1, 2, 3],
+      "initialCounters": { "rare": 5, "epic": 5 },
+      "boxes": ["wood"],
+      "pathTarget": 4
+    }
+  }
+}

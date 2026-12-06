@@ -1,0 +1,20 @@
+{
+  "name": "gsb2-loot-calc",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地开箱奖励概率算表工具（保底组、首次限定装备、精确分数复核）",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "tsc && node --test \"dist/tests/*.test.js\"",
+    "demo": "tsc && node dist/src/cli.js tables/demo1.json --scenario long",
+    "demo:hand1": "tsc && node dist/src/cli.js tables/mini-pity.json --scenario hand1",
+    "demo:hand2": "tsc && node dist/src/cli.js tables/mini-pity.json --scenario hand2",
+    "demo:bad": "node dist/src/cli.js tables/bad-sample.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "5.7.3"
+  }
+}
