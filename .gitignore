@@ -42,3 +42,6 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- meshcheck 示例运行期产物 ----
+artifacts/
