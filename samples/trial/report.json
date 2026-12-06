@@ -1,0 +1,249 @@
+{
+  "schema": "showthrough-report/v1",
+  "inputs": {
+    "front": "/Users/lichao/works/gsb2/tasks/48589/repo/samples/front.png",
+    "back": "/Users/lichao/works/gsb2/tasks/48589/repo/samples/back.png",
+    "front_size": [
+      240,
+      180
+    ],
+    "back_size": [
+      240,
+      180
+    ],
+    "bit_depth": 8
+  },
+  "flip": "horizontal",
+  "fit": {
+    "method": "affine",
+    "transform": [
+      [
+        1.0012256002437763,
+        -0.006989986873333562,
+        5.999999999999996
+      ],
+      [
+        0.006989986873334023,
+        1.0012256002437765,
+        4.000000000000018
+      ]
+    ],
+    "inverse": [
+      [
+        0.9987272216782971,
+        0.006972544617189625,
+        -6.020253508538536
+      ],
+      [
+        -0.006972544617190085,
+        0.9987272216782969,
+        -3.953073619010065
+      ]
+    ],
+    "residual_transform": {
+      "rotation_deg": 0.4000000000000012,
+      "scale_x": 1.0012499999999998,
+      "scale_y": 1.00125,
+      "shear_deg": 2.842170943040401e-14,
+      "translation": [
+        5.999999999999996,
+        4.000000000000018
+      ]
+    },
+    "control_points": [
+      {
+        "front": [
+          35.85,
+          26.849999999999998
+        ],
+        "back_raw": [
+          209.02866978840004,
+          22.612786558525958
+        ],
+        "back_after_flip": [
+          29.971330211599962,
+          22.612786558525958
+        ],
+        "mapped_front": [
+          35.85,
+          26.850000000000012
+        ],
+        "residual": 1.4210854715202004e-14
+      },
+      {
+        "front": [
+          203.15,
+          26.849999999999998
+        ],
+        "back_raw": [
+          41.94160560162095,
+          21.44627984407006
+        ],
+        "back_after_flip": [
+          197.05839439837905,
+          21.44627984407006
+        ],
+        "mapped_front": [
+          203.14999999999998,
+          26.85000000000002
+        ],
+        "residual": 3.552713678800501e-14
+      },
+      {
+        "front": [
+          203.15,
+          152.15
+        ],
+        "back_raw": [
+          41.06794576108703,
+          146.58680072036066
+        ],
+        "back_after_flip": [
+          197.93205423891297,
+          146.58680072036066
+        ],
+        "mapped_front": [
+          203.15000000000003,
+          152.15
+        ],
+        "residual": 2.842170943040401e-14
+      },
+      {
+        "front": [
+          35.85,
+          152.15
+        ],
+        "back_raw": [
+          208.15500994786612,
+          147.75330743481655
+        ],
+        "back_after_flip": [
+          30.84499005213388,
+          147.75330743481655
+        ],
+        "mapped_front": [
+          35.85000000000006,
+          152.15
+        ],
+        "residual": 5.684341886080802e-14
+      }
+    ],
+    "max_residual": 5.684341886080802e-14,
+    "mean_residual": 3.375077994860476e-14
+  },
+  "overlap": {
+    "pixels": 40892,
+    "fraction": 0.9465740740740741,
+    "bbox": [
+      5,
+      5,
+      240,
+      180
+    ]
+  },
+  "levels": {
+    "paper_level": 246.0,
+    "show_level": 237.0,
+    "contrast": 9.0,
+    "back_paper_level": 244.0,
+    "back_paper_source": "back.paper",
+    "paper_samples": 1700,
+    "calibrate_samples": 2648
+  },
+  "gain": {
+    "gain": 0.21977074583179973,
+    "r2": 0.999341588538622,
+    "samples": 2583,
+    "max_depth": 200.0,
+    "residual_std": 0.5239311509741317
+  },
+  "strength": 1.0,
+  "thresholds": {
+    "dark_ink": 140.25,
+    "uncertain_floor": 237.075
+  },
+  "caps": [
+    {
+      "region": [
+        148,
+        9,
+        216,
+        25
+      ],
+      "max_delta": 18,
+      "pixels": 1088
+    },
+    {
+      "region": "全页",
+      "max_delta": 255,
+      "pixels": 43200
+    }
+  ],
+  "caps_note": "max_delta 以 8 位灰阶为单位；16 位输入时按比例换算",
+  "counts": {
+    "cleaned": 6272,
+    "held": 32034,
+    "uncovered": 2308,
+    "uncertain": 1024,
+    "unchanged": 2586
+  },
+  "calibrate_compare": {
+    "calibrate_before": {
+      "mean": 224.78134441087613,
+      "median": 237.0
+    },
+    "calibrate_after": {
+      "mean": 241.125,
+      "median": 246.0
+    },
+    "paper_before": 246.0864705882353,
+    "paper_after": 246.0864705882353
+  },
+  "calibrate_regions": [
+    {
+      "calibrate_before": {
+        "mean": 225.32435897435897,
+        "median": 240.5
+      },
+      "calibrate_after": {
+        "mean": 245.98782051282052,
+        "median": 246.0
+      },
+      "paper_before": 246.0864705882353,
+      "paper_after": 246.0864705882353,
+      "region": [
+        12.0,
+        158.0,
+        132.0,
+        171.0
+      ]
+    },
+    {
+      "calibrate_before": {
+        "mean": 224.0027573529412,
+        "median": 216.0
+      },
+      "calibrate_after": {
+        "mean": 234.15257352941177,
+        "median": 234.0
+      },
+      "paper_before": 246.0864705882353,
+      "paper_after": 246.0864705882353,
+      "region": [
+        148.0,
+        9.0,
+        216.0,
+        25.0
+      ]
+    }
+  ],
+  "outputs": {
+    "cleaned": "/Users/lichao/works/gsb2/tasks/48589/repo/samples/trial/cleaned.png",
+    "overlap": "/Users/lichao/works/gsb2/tasks/48589/repo/samples/trial/overlap.png",
+    "changes": "/Users/lichao/works/gsb2/tasks/48589/repo/samples/trial/changes.png",
+    "uncertain": "/Users/lichao/works/gsb2/tasks/48589/repo/samples/trial/uncertain.png",
+    "report": "/Users/lichao/works/gsb2/tasks/48589/repo/samples/trial/report.json"
+  },
+  "warnings": [],
+  "coordinate_note": "所有输出与正面输入同尺寸同位深；输出坐标即正面输入坐标。changes.png 的灰度值为该像素实际提亮的原始灰阶数，uncertain.png / overlap.png 为二值标记 (max=是)。"
+}
