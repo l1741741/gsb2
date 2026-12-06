@@ -1,0 +1,12 @@
+[project]
+name = "gsb2-xover"
+version = "1.0.0"
+description = "Two-way Linkwitz-Riley crossover preview tool for mono PCM WAV files"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+xover = "xover.cli:main"
+
+[tool.setuptools]
+packages = ["xover"]
