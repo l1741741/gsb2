@@ -1,0 +1,10 @@
+[
+  { "t": 0, "device": 0, "type": "connect" },
+  { "t": 5, "device": 1, "type": "connect" },
+  { "t": 10, "device": 0, "type": "button", "code": "LB", "pressed": true },
+  { "t": 20, "device": 0, "type": "axis", "axis": "leftY", "value": -0.75 },
+  { "t": 30, "device": 1, "type": "button", "code": "A", "pressed": true },
+  { "t": 40, "device": 1, "type": "disconnect" },
+  { "t": 50, "device": 0, "type": "axis", "axis": "leftY", "value": 0 },
+  { "t": 60, "device": 0, "type": "button", "code": "LB", "pressed": false }
+]
