@@ -1,0 +1,110 @@
+{
+  "name": "巡逻听觉核查主场景：近路重门 vs 远路轻门",
+  "rooms": [
+    { "id": "store",  "label": "储藏室",   "pos": { "x": 0, "y": 0 } },
+    { "id": "hall",   "label": "走廊拐角", "pos": { "x": 1, "y": 0 } },
+    { "id": "postA",  "label": "岗哨A",    "pos": { "x": 2, "y": 0 } },
+    { "id": "pantry", "label": "配餐间",   "pos": { "x": 1, "y": 1 } },
+    { "id": "lounge", "label": "休息室",   "pos": { "x": 2, "y": 1 } }
+  ],
+  "edges": [
+    {
+      "id": "dSH",
+      "a": "store",
+      "b": "hall",
+      "delay": 20,
+      "attenuation": { "low": 8, "high": 12 },
+      "label": "储藏室门"
+    },
+    {
+      "id": "dHP",
+      "a": "hall",
+      "b": "postA",
+      "delay": 20,
+      "attenuation": { "low": 6, "high": 10 },
+      "label": "岗哨门"
+    },
+    {
+      "id": "dHeavy",
+      "a": "hall",
+      "b": "pantry",
+      "delay": 20,
+      "attenuation": { "low": 35, "high": 45 },
+      "initiallyOpen": true,
+      "events": [
+        { "t": 1500, "open": false, "note": "边界时刻：重门关闭，踩在 knock 进入此门的同一毫秒" }
+      ],
+      "label": "近路重门"
+    },
+    {
+      "id": "dLight",
+      "a": "store",
+      "b": "lounge",
+      "delay": 60,
+      "attenuation": { "low": 10, "high": 15 },
+      "label": "远路轻门"
+    },
+    {
+      "id": "dPL",
+      "a": "pantry",
+      "b": "lounge",
+      "delay": 30,
+      "attenuation": { "low": 12, "high": 18 },
+      "label": "配餐间门"
+    }
+  ],
+  "listeners": [
+    {
+      "id": "guard",
+      "label": "巡逻员",
+      "thresholds": { "low": 12, "high": 10 },
+      "timeline": [
+        { "t": 0, "room": "lounge" },
+        { "t": 3000, "room": "pantry" },
+        { "t": 6000, "room": "lounge" }
+      ]
+    },
+    {
+      "id": "sentry",
+      "label": "岗哨监听员",
+      "thresholds": { "low": 10, "high": 10 },
+      "timeline": [
+        { "t": 0, "room": "postA" }
+      ]
+    }
+  ],
+  "sounds": [
+    {
+      "id": "box",
+      "label": "翻箱子",
+      "t": 1000,
+      "room": "store",
+      "level": { "low": 70, "high": 60 },
+      "echoWindow": 1000
+    },
+    {
+      "id": "knock",
+      "label": "边界敲击",
+      "t": 1500,
+      "room": "hall",
+      "level": { "low": 80, "high": 80 },
+      "echoWindow": 0
+    },
+    {
+      "id": "steps",
+      "label": "走廊拐角脚步",
+      "t": 2000,
+      "room": "hall",
+      "level": { "low": 25, "high": 20 },
+      "echoWindow": 500
+    },
+    {
+      "id": "clank",
+      "label": "金属掉落(回声窗演示)",
+      "t": 1200,
+      "room": "store",
+      "level": { "low": 90, "high": 90 },
+      "echoWindow": 1000
+    }
+  ]
+}

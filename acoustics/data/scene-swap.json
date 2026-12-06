@@ -1,0 +1,84 @@
+{
+  "name": "两人位置互换 + 单向通风口场景",
+  "rooms": [
+    { "id": "north", "label": "北房",   "pos": { "x": 0, "y": 0 } },
+    { "id": "corr",  "label": "走廊",   "pos": { "x": 1, "y": 0 } },
+    { "id": "south", "label": "南房",   "pos": { "x": 2, "y": 0 } },
+    { "id": "duct",  "label": "通风井", "pos": { "x": 1, "y": 1 } }
+  ],
+  "edges": [
+    {
+      "id": "dNC",
+      "a": "north",
+      "b": "corr",
+      "delay": 30,
+      "attenuation": { "low": 15, "high": 20 },
+      "label": "北门"
+    },
+    {
+      "id": "dCS",
+      "a": "corr",
+      "b": "south",
+      "delay": 30,
+      "attenuation": { "low": 15, "high": 20 },
+      "label": "南门"
+    },
+    {
+      "id": "dVent",
+      "a": "north",
+      "b": "duct",
+      "oneWay": { "from": "north", "to": "duct" },
+      "delay": 40,
+      "attenuation": { "low": 5, "high": 30 },
+      "label": "单向通风口(只能离开北房)"
+    }
+  ],
+  "listeners": [
+    {
+      "id": "p1",
+      "label": "监听员甲",
+      "thresholds": { "low": 20, "high": 20 },
+      "timeline": [
+        { "t": 0, "room": "north" },
+        { "t": 2000, "room": "corr" },
+        { "t": 4000, "room": "south" }
+      ]
+    },
+    {
+      "id": "p2",
+      "label": "监听员乙",
+      "thresholds": { "low": 20, "high": 20 },
+      "timeline": [
+        { "t": 0, "room": "south" },
+        { "t": 2000, "room": "corr" },
+        { "t": 4000, "room": "north" }
+      ]
+    }
+  ],
+  "sounds": [
+    {
+      "id": "early",
+      "label": "互换前北房响动",
+      "t": 1000,
+      "room": "north",
+      "level": { "low": 60, "high": 60 },
+      "echoWindow": 500
+    },
+    {
+      "id": "late",
+      "label": "互换后北房响动",
+      "t": 5000,
+      "room": "north",
+      "level": { "low": 60, "high": 60 },
+      "echoWindow": 500
+    },
+    {
+      "id": "breath",
+      "label": "通风口气流声",
+      "t": 1500,
+      "room": "north",
+      "level": { "low": 50, "high": 40 },
+      "echoWindow": 500
+    }
+  ]
+}
