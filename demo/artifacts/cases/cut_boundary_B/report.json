@@ -1,0 +1,52 @@
+{
+  "tool": "shutter_export",
+  "version": "1.0.0",
+  "config": {
+    "case": "cut_boundary_B",
+    "sample_time": "1/3",
+    "shutter": "1/12",
+    "cuts": [
+      "1/3"
+    ]
+  },
+  "frame_count_per_output": 1,
+  "frames": [
+    {
+      "out_frame": 0,
+      "out_file": "cut_boundary_B_0001.png",
+      "sample_time": "1/3",
+      "shutter": "1/12",
+      "anchor": "center",
+      "point_sample": false,
+      "shot": {
+        "id": 1,
+        "start": "1/3",
+        "end": "2/3"
+      },
+      "requested_window": [
+        "7/24",
+        "3/8"
+      ],
+      "clipped_window": [
+        "1/3",
+        "3/8"
+      ],
+      "covered_seconds": "1/24",
+      "contributions": [
+        {
+          "src_frame": 4,
+          "src_interval": [
+            "1/3",
+            "5/12"
+          ],
+          "use_interval": [
+            "1/3",
+            "3/8"
+          ],
+          "use_seconds": "1/24",
+          "weight": "1"
+        }
+      ]
+    }
+  ]
+}

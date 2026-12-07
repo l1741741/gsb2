@@ -1,0 +1,149 @@
+
+==============================================================================
+STEP 1  Generate synthetic high-frame-rate RGBA sequence
+==============================================================================
+  wrote 8 128x128 RGBA frames to /Users/lichao/works/gsb2/tasks/48960/repo/demo/artifacts/input
+  fps_in=12 (dt=1/12s), hard cut at 1/3s (between frame 0004 red and 0005 blue)
+  [PASS] input sequence discovered and all frames same size  (8 frames, size=(128, 128))
+  [PASS] fixture plants hidden poison color in transparent texels  (120704/120704 transparent texels carry magenta)
+
+==============================================================================
+CASE two_half: t=1/6s shutter=1/12s
+==============================================================================
+  out_frame=0 sample_t=1/6s shutter=1/12s anchor=center point_sample=False
+  requested window [1/8, 5/24)  shot 0 [0, 1/3)
+  clipped   window [1/8, 5/24)  covered=1/12s
+  contributions / weights:
+    - src 1 (frame_0002.png): interval [1/12,1/6) used [1/8,1/6) duration=1/24s weight=1/2 (0.5000)
+    - src 2 (frame_0003.png): interval [1/6,1/4) used [1/6,5/24) duration=1/24s weight=1/2 (0.5000)
+  [PASS] two_half: exact normalized weights  (expected {1: '1/2', 2: '1/2'}, got {1: '1/2', 2: '1/2'})
+  [PASS] two_half window is exactly one input frame, centered on boundary  (window [1/8, 5/24))
+  [PASS] two_half: written PNG matches independent reference compositor  (max channel diff=0)
+  [PASS] two_half: no poison magenta in export
+  [PASS] two_half: all fully-transparent pixels have RGB=0
+  [PASS] two_half: frame1-only edge is ~50% alpha with full red color  (at (46,22) rgba=(220, 64, 64, 128))
+  [PASS] two_half: frame2-only edge is ~50% alpha with full red color  (at (46,58) rgba=(220, 64, 64, 128))
+  [PASS] two_half: overlap core is fully opaque red  (at (46,32) rgba=(220, 64, 64, 255))
+  [PASS] two_half: uncovered pixel is clean transparent (hidden color absent)  (at (0,0) rgba=(0, 0, 0, 0))
+  [PASS] two_half: motion-blur semi-transparent edge exists and stays red  (720 soft-edge texels)
+
+==============================================================================
+CASE cut_truncate_A: t=7/24s shutter=1/8s
+==============================================================================
+  out_frame=0 sample_t=7/24s shutter=1/8s anchor=center point_sample=False
+  requested window [11/48, 17/48)  shot 0 [0, 1/3)
+  clipped   window [11/48, 1/3)  covered=5/48s
+  contributions / weights:
+    - src 2 (frame_0003.png): interval [1/6,1/4) used [11/48,1/4) duration=1/48s weight=1/5 (0.2000)
+    - src 3 (frame_0004.png): interval [1/4,1/3) used [1/4,1/3) duration=1/12s weight=4/5 (0.8000)
+  [PASS] cut_truncate_A: exact normalized weights  (expected {2: '1/5', 3: '4/5'}, got {2: '1/5', 3: '4/5'})
+  [PASS] cut_truncate_A: window clipped at the hard cut and covered time recorded  (clipped [11/48, 1/3) covered=5/48)
+  [PASS] cut_truncate_A: matches A-only reference compositor  (max channel diff=0)
+  [PASS] cut_truncate_A: NO blue (next-shot) pixels leak into shot A export  (blue-ish texels=0)
+  [PASS] cut_truncate_A: no poison / clean zero-alpha
+  [PASS] cut_truncate_A: truncation probe pixel is empty in clipped export  (export@64,83=(0, 0, 0, 0))
+  [PASS] cut_truncate_A: the unclipped naive window WOULD leak blue there  (naive@64,83=(56, 112, 224, 42))
+  [PASS] cut_truncate_A: clipped vs naive-unclipped outputs differ materially (test has teeth)  (max diff=224)
+  [PASS] cut_truncate_A: frame3-only region gets 4/5 coverage alpha  (alpha@(64,75)=204)
+  [PASS] cut_truncate_A: frame2-only region gets 1/5 coverage alpha  (alpha@(64,35)=51)
+
+==============================================================================
+CASE cut_boundary_B: t=1/3s shutter=1/12s
+==============================================================================
+  out_frame=0 sample_t=1/3s shutter=1/12s anchor=center point_sample=False
+  requested window [7/24, 3/8)  shot 1 [1/3, 2/3)
+  clipped   window [1/3, 3/8)  covered=1/24s
+  contributions / weights:
+    - src 4 (frame_0005.png): interval [1/3,5/12) used [1/3,3/8) duration=1/24s weight=1 (1.0000)
+  [PASS] cut_boundary_B: exact normalized weights  (expected {4: '1'}, got {4: '1'})
+  [PASS] cut_boundary_B: sample on cut is assigned to the new shot (half-open)  (shot=1 clipped=[1/3,3/8))
+  [PASS] cut_boundary_B: renormalized single-frame plan matches reference and keeps blue frame_0005 visible pixels (poison in transparent texels dropped)  (ref diff=0, visible rgb diff=0, blue texels=1296)
+
+==============================================================================
+CASE zero_frame: t=5/24s shutter=0s
+==============================================================================
+  out_frame=0 sample_t=5/24s shutter=0s anchor=center point_sample=True
+  requested window [5/24, 5/24)  shot 0 [0, 1/3)
+  clipped   window [5/24, 5/24)  covered=0s
+  contributions / weights:
+    - src 2 (frame_0003.png): interval [1/6,1/4) used [1/6,1/4) duration=1/12s weight=1 (1.0000)
+  [PASS] zero_frame: exact normalized weights  (expected {2: '1'}, got {2: '1'})
+  [PASS] zero_frame: plan is point sample of owning frame index 2
+  [PASS] zero_frame: exported PNG is byte-identical to original frame_0003  (shape=(128, 128, 4))
+  [PASS] zero_frame: case weight table records point_sample=1 / weight 1  ({'out_frame': '0', 'out_file': 'zero_frame_0001.png', 'sample_time_sec': '0.208333333333', 'shot_id': '0', 'point_sample': '1', 'src_frame': '2', 'src_file': 'frame_0003.png', 'src_start_sec': '0.166666666667', 'src_end_sec': '0.250000000000', 'use_start_sec': '0.166666666667', 'use_end_sec': '0.250000000000', 'use_seconds': '0.083333333333', 'weight_exact': '1', 'weight': '1.0000000000'})
+
+==============================================================================
+CASE tail_truncate: t=5/8s shutter=1/8s
+==============================================================================
+  out_frame=0 sample_t=5/8s shutter=1/8s anchor=center point_sample=False
+  requested window [9/16, 11/16)  shot 1 [1/3, 2/3)
+  clipped   window [9/16, 2/3)  covered=5/48s
+  contributions / weights:
+    - src 6 (frame_0007.png): interval [1/2,7/12) used [9/16,7/12) duration=1/48s weight=1/5 (0.2000)
+    - src 7 (frame_0008.png): interval [7/12,2/3) used [7/12,2/3) duration=1/12s weight=4/5 (0.8000)
+  [PASS] tail_truncate: exact normalized weights  (expected {6: '1/5', 7: '4/5'}, got {6: '1/5', 7: '4/5'})
+  [PASS] tail_truncate: window clipped at sequence end  (clipped end=2/3 total=2/3)
+  [PASS] tail_truncate: matches independent reference and stays blue  (max diff=0, blue texels=1656)
+  [PASS] tail_truncate: coverage probes 1/5 and 4/5  (alphas@(64,75)=51 @(64,112)=204)
+
+==============================================================================
+CASE head_clip: t=0s shutter=1/12s
+==============================================================================
+  out_frame=0 sample_t=0s shutter=1/12s anchor=center point_sample=False
+  requested window [-1/24, 1/24)  shot 0 [0, 1/3)
+  clipped   window [0, 1/24)  covered=1/24s
+  contributions / weights:
+    - src 0 (frame_0001.png): interval [0,1/12) used [0,1/24) duration=1/24s weight=1 (1.0000)
+  [PASS] head_clip: exact normalized weights  (expected {0: '1'}, got {0: '1'})
+  [PASS] head_clip: centered window at t=0 clipped to [0, dt/2)  (clipped=[0,1/24))
+  [PASS] head_clip: single normalized frame matches reference and keeps frame_0001 visible pixels  (ref diff=0, visible rgb diff=0)
+
+==============================================================================
+STEP 2  CLI end-to-end export (fps-in 12 -> fps-out 6, shutter 1/12, cut 1/3, checker preview)
+==============================================================================
+  [PASS] cli.main returns 0  (rc=0)
+  [PASS] CLI writes 4 transparent RGBA frames  (frame_0001.png, frame_0002.png, frame_0003.png, frame_0004.png)
+  [PASS] CLI writes 4 checker-overlay preview RGB frames
+  [PASS] CLI frame_0001.png is 128x128 RGBA with clean zero-alpha
+  [PASS] CLI frame_0002.png is 128x128 RGBA with clean zero-alpha
+  [PASS] CLI frame_0003.png is 128x128 RGBA with clean zero-alpha
+  [PASS] CLI frame_0004.png is 128x128 RGBA with clean zero-alpha
+  [PASS] CLI frame_0001.png is 128x128 RGB preview
+  [PASS] CLI frame_0002.png is 128x128 RGB preview
+  [PASS] CLI frame_0003.png is 128x128 RGB preview
+  [PASS] CLI frame_0004.png is 128x128 RGB preview
+  [PASS] weights.csv / frames.csv / report.json all exist
+  [PASS] weights.csv contains the exact expected intersection weights  (rows=[((0, 0), '1'), ((1, 1), '1/2'), ((1, 2), '1/2'), ((2, 4), '1'), ((3, 5), '1/2'), ((3, 6), '1/2')])
+  [PASS] weights.csv records actual covered intervals  (6 contribution rows)
+  [PASS] frames.csv has 4 per-output summaries with normalized weight sums  (out frames=['0', '1', '2', '3'])
+  [PASS] frames.csv records head clipping for output frame 1 (covered 1/24s instead of requested 1/12s window)  (covered=0.041666666667)
+  [PASS] report.json carries exact rational plan matching the CSV  (json=[((0, 0), '1'), ((1, 1), '1/2'), ((1, 2), '1/2'), ((2, 4), '1'), ((3, 5), '1/2'), ((3, 6), '1/2')])
+  [PASS] CLI frame_0001 equals head_clip case render
+  [PASS] CLI frame_0002 equals two_half case render (the two-half setting)
+  [PASS] CLI frame_0003 equals cut_boundary_B case render
+  [PASS] CLI frame_0004 matches independent 1/2+1/2 reference  (max diff=0)
+  [PASS] preview composites over checker backdrop in empty corner  (corner=(204, 204, 204))
+  [PASS] preview keeps square color where alpha=1  (core@(64, 45)=(220, 64, 64))
+
+==============================================================================
+STEP 3  Low-frame-rate trial matrix (different output rates/shutters)
+==============================================================================
+  [PASS] matrix fps6/shutter0 CLI rc=0
+  [PASS] matrix fps6/shutter0: every output is byte-array-exact to its owning frame  (frame_0001->src0:exact; frame_0002->src2:exact; frame_0003->src4:exact; frame_0004->src6:exact)
+  [PASS] matrix fps3/shutter1/6 CLI rc=0
+  [PASS] matrix fps3: head-clipped frame1 uses src0; cut-aligned frame2 uses src4 (shot B)  ([((0, 0), '1'), ((1, 4), '1')])
+  [PASS] matrix fps3: exactly 2 output frames (samples t=0 and t=1/3)
+
+==============================================================================
+SUMMARY
+==============================================================================
+  checks passed: 64
+  checks failed: 0
+  RESULT: ALL CHECKS PASSED
+
+Artifacts:
+  synthetic input sequence : /Users/lichao/works/gsb2/tasks/48960/repo/demo/artifacts/input
+  comparison case renders   : /Users/lichao/works/gsb2/tasks/48960/repo/demo/artifacts/cases/<case>/*.png + weights.csv
+  full CLI export           : /Users/lichao/works/gsb2/tasks/48960/repo/demo/artifacts/cli_export/
+  low-rate trial matrix     : /Users/lichao/works/gsb2/tasks/48960/repo/demo/artifacts/matrix/
+  this report               : /Users/lichao/works/gsb2/tasks/48960/repo/demo/artifacts/VERIFICATION_REPORT.txt

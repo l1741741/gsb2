@@ -1,0 +1,65 @@
+{
+  "tool": "shutter_export",
+  "version": "1.0.0",
+  "config": {
+    "case": "cut_truncate_A",
+    "sample_time": "7/24",
+    "shutter": "1/8",
+    "cuts": [
+      "1/3"
+    ]
+  },
+  "frame_count_per_output": 1,
+  "frames": [
+    {
+      "out_frame": 0,
+      "out_file": "cut_truncate_A_0001.png",
+      "sample_time": "7/24",
+      "shutter": "1/8",
+      "anchor": "center",
+      "point_sample": false,
+      "shot": {
+        "id": 0,
+        "start": "0",
+        "end": "1/3"
+      },
+      "requested_window": [
+        "11/48",
+        "17/48"
+      ],
+      "clipped_window": [
+        "11/48",
+        "1/3"
+      ],
+      "covered_seconds": "5/48",
+      "contributions": [
+        {
+          "src_frame": 2,
+          "src_interval": [
+            "1/6",
+            "1/4"
+          ],
+          "use_interval": [
+            "11/48",
+            "1/4"
+          ],
+          "use_seconds": "1/48",
+          "weight": "1/5"
+        },
+        {
+          "src_frame": 3,
+          "src_interval": [
+            "1/4",
+            "1/3"
+          ],
+          "use_interval": [
+            "1/4",
+            "1/3"
+          ],
+          "use_seconds": "1/12",
+          "weight": "4/5"
+        }
+      ]
+    }
+  ]
+}

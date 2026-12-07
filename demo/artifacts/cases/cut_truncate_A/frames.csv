@@ -1,0 +1,2 @@
+out_frame,out_file,sample_time_sec,shutter_sec,anchor,shot_id,shot_start_sec,shot_end_sec,window_start_sec,window_end_sec,clipped_start_sec,clipped_end_sec,covered_sec,point_sample,contribution_count,weight_sum
+0,cut_truncate_A_0001.png,0.291666666667,0.125000000000,center,0,0.000000000000,0.333333333333,0.229166666667,0.354166666667,0.229166666667,0.333333333333,0.104166666667,0,2,1

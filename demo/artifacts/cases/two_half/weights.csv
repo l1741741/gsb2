@@ -1,0 +1,3 @@
+out_frame,out_file,sample_time_sec,shot_id,point_sample,src_frame,src_file,src_start_sec,src_end_sec,use_start_sec,use_end_sec,use_seconds,weight_exact,weight
+0,two_half_0001.png,0.166666666667,0,0,1,frame_0002.png,0.083333333333,0.166666666667,0.125000000000,0.166666666667,0.041666666667,1/2,0.5000000000
+0,two_half_0001.png,0.166666666667,0,0,2,frame_0003.png,0.166666666667,0.250000000000,0.166666666667,0.208333333333,0.041666666667,1/2,0.5000000000

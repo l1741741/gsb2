@@ -1,0 +1,186 @@
+{
+  "tool": "shutter_export",
+  "version": "1.0.0",
+  "config": {
+    "input_dir": "/Users/lichao/works/gsb2/tasks/48960/repo/demo/artifacts/input",
+    "input_glob": "*.png",
+    "input_files": [
+      "frame_0001.png",
+      "frame_0002.png",
+      "frame_0003.png",
+      "frame_0004.png",
+      "frame_0005.png",
+      "frame_0006.png",
+      "frame_0007.png",
+      "frame_0008.png"
+    ],
+    "frame_size": {
+      "width": 128,
+      "height": 128
+    },
+    "fps_in": "12",
+    "fps_out": "6",
+    "shutter_seconds": "0",
+    "anchor": "center",
+    "cuts_seconds": [
+      "1/3"
+    ],
+    "frames_requested": null,
+    "output_prefix": "frame_",
+    "background": "none",
+    "preview_written": false,
+    "time_convention": "input frame i occupies [i/fps_in, (i+1)/fps_in); output sample k at k/fps_out; center window [t-shutter/2, t+shutter/2) or start [t, t+shutter); weights are intersection durations normalized after clipping to the sample's shot",
+    "compositing": "sRGB->linear, premultiply by alpha, time-weight accumulate, un-premultiply; zero-shutter output copies the owning frame"
+  },
+  "frame_count_per_output": 4,
+  "frames": [
+    {
+      "out_frame": 0,
+      "out_file": "frame_0001.png",
+      "sample_time": "0",
+      "shutter": "0",
+      "anchor": "center",
+      "point_sample": true,
+      "shot": {
+        "id": 0,
+        "start": "0",
+        "end": "1/3"
+      },
+      "requested_window": [
+        "0",
+        "0"
+      ],
+      "clipped_window": [
+        "0",
+        "0"
+      ],
+      "covered_seconds": "0",
+      "contributions": [
+        {
+          "src_frame": 0,
+          "src_interval": [
+            "0",
+            "1/12"
+          ],
+          "use_interval": [
+            "0",
+            "1/12"
+          ],
+          "use_seconds": "1/12",
+          "weight": "1"
+        }
+      ]
+    },
+    {
+      "out_frame": 1,
+      "out_file": "frame_0002.png",
+      "sample_time": "1/6",
+      "shutter": "0",
+      "anchor": "center",
+      "point_sample": true,
+      "shot": {
+        "id": 0,
+        "start": "0",
+        "end": "1/3"
+      },
+      "requested_window": [
+        "1/6",
+        "1/6"
+      ],
+      "clipped_window": [
+        "1/6",
+        "1/6"
+      ],
+      "covered_seconds": "0",
+      "contributions": [
+        {
+          "src_frame": 2,
+          "src_interval": [
+            "1/6",
+            "1/4"
+          ],
+          "use_interval": [
+            "1/6",
+            "1/4"
+          ],
+          "use_seconds": "1/12",
+          "weight": "1"
+        }
+      ]
+    },
+    {
+      "out_frame": 2,
+      "out_file": "frame_0003.png",
+      "sample_time": "1/3",
+      "shutter": "0",
+      "anchor": "center",
+      "point_sample": true,
+      "shot": {
+        "id": 1,
+        "start": "1/3",
+        "end": "2/3"
+      },
+      "requested_window": [
+        "1/3",
+        "1/3"
+      ],
+      "clipped_window": [
+        "1/3",
+        "1/3"
+      ],
+      "covered_seconds": "0",
+      "contributions": [
+        {
+          "src_frame": 4,
+          "src_interval": [
+            "1/3",
+            "5/12"
+          ],
+          "use_interval": [
+            "1/3",
+            "5/12"
+          ],
+          "use_seconds": "1/12",
+          "weight": "1"
+        }
+      ]
+    },
+    {
+      "out_frame": 3,
+      "out_file": "frame_0004.png",
+      "sample_time": "1/2",
+      "shutter": "0",
+      "anchor": "center",
+      "point_sample": true,
+      "shot": {
+        "id": 1,
+        "start": "1/3",
+        "end": "2/3"
+      },
+      "requested_window": [
+        "1/2",
+        "1/2"
+      ],
+      "clipped_window": [
+        "1/2",
+        "1/2"
+      ],
+      "covered_seconds": "0",
+      "contributions": [
+        {
+          "src_frame": 6,
+          "src_interval": [
+            "1/2",
+            "7/12"
+          ],
+          "use_interval": [
+            "1/2",
+            "7/12"
+          ],
+          "use_seconds": "1/12",
+          "weight": "1"
+        }
+      ]
+    }
+  ]
+}
