@@ -1,0 +1,11 @@
+{
+  "name": "normal-proof",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "离线角点法线校样工具：三角网格平滑角度比较、硬边断开与可重载导出",
+  "scripts": {
+    "test": "node --test",
+    "demo": "python3 -m http.server 4174"
+  }
+}
