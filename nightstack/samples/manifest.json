@@ -1,0 +1,50 @@
+[
+  {
+    "id": "f0",
+    "path": "frames/f0.png",
+    "bad_mask": "masks/f0.png",
+    "dx": 0,
+    "dy": 0,
+    "exposure": 1.0
+  },
+  {
+    "id": "f1",
+    "path": "frames/f1.png",
+    "bad_mask": "masks/f1.png",
+    "dx": 3,
+    "dy": 1,
+    "exposure": 0.8
+  },
+  {
+    "id": "f2",
+    "path": "frames/f2.png",
+    "bad_mask": "masks/f2.png",
+    "dx": -2,
+    "dy": 2,
+    "exposure": 1.2
+  },
+  {
+    "id": "f3",
+    "path": "frames/f3.png",
+    "bad_mask": "masks/f3.png",
+    "dx": 5,
+    "dy": -1,
+    "exposure": 0.9
+  },
+  {
+    "id": "f4",
+    "path": "frames/f4.png",
+    "bad_mask": "masks/f4.png",
+    "dx": -4,
+    "dy": -3,
+    "exposure": 1.1
+  },
+  {
+    "id": "f5",
+    "path": "frames/f5.png",
+    "bad_mask": "masks/f5.png",
+    "dx": 2,
+    "dy": 4,
+    "exposure": 1.0
+  }
+]
