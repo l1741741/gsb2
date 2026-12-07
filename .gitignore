@@ -42,3 +42,8 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- deess 压齿音工具运行产物（可用 demo.sh / synth 重建）----
+/deess_demo/
+/deess_output/
+/analysis.json
