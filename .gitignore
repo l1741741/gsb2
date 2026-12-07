@@ -42,3 +42,8 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- haptic_track 生成产物（代码与测试入库，试听/报告产物按需本地生成） ----
+/haptic_output/
+/haptic_demo_output/
+/haptic_track/demo_output/
