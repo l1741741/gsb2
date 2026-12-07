@@ -1,0 +1,21 @@
+{
+  "name": "gsb2-contour-tool",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Regular-grid elevation contour extractor with deterministic ids, open-end reasons, browser preview, SVG and coordinate-list export.",
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "build:preview": "node --disable-warning=ExperimentalWarning build-preview.mjs",
+    "preview": "npm run build:preview && python3 -m http.server 4174 --bind 127.0.0.1",
+    "cli": "node --disable-warning=ExperimentalWarning src/cli.ts"
+  },
+  "engines": {
+    "node": ">=22.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.7.2"
+  }
+}

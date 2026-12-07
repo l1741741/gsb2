@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>等高线检查器 — TypeScript 本地预览</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #24231f;
+        --muted: #6a6455;
+        --paper: #f7f4ec;
+        --panel: #fdfbf6;
+        --line: #d8d1c1;
+        --accent: #2f6f5e;
+        --warn: #a4541e;
+        font-family: ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #efeae0; color: var(--ink); }
+      header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 14px; padding: 14px 18px; background: var(--panel); border-bottom: 1px solid var(--line); }
+      header h1 { font-size: 17px; margin: 0; font-weight: 650; }
+      header .hint { color: var(--muted); font-size: 12.5px; }
+      main { display: grid; grid-template-columns: minmax(360px, 1fr) 380px; gap: 12px; padding: 12px; }
+      .map-pane { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+      .map-toolbar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 13px; color: var(--muted); }
+      .map-toolbar label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+      canvas#map { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); cursor: crosshair; background: var(--paper); }
+      .map-footer { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted); }
+      .side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+      .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+      .card h2 { font-size: 13.5px; margin: 0 0 8px; font-weight: 650; letter-spacing: .01em; }
+      .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+      .row + .row { margin-top: 8px; }
+      label.field { display: flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--muted); }
+      input[type=number], input[type=text] { width: 74px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 5px; font: inherit; font-size: 12.5px; background: #fff; }
+      input[type=text].wide { width: 100%; }
+      button { padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; font: inherit; font-size: 12.5px; cursor: pointer; }
+      button:hover { border-color: var(--accent); }
+      button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+      button:disabled { opacity: .45; cursor: default; }
+      .level-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 3px 7px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; background: #fff; }
+      .level-chip .swatch { width: 10px; height: 10px; border-radius: 50%; }
+      .level-chip .rm { border: 0; background: transparent; cursor: pointer; color: var(--muted); padding: 0 2px; font-size: 13px; line-height: 1; }
+      .level-chip.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(47,111,94,.15); }
+      .level-chip .count { color: var(--muted); font-size: 11px; }
+      .lines { max-height: 260px; overflow: auto; border-top: 1px solid var(--line); margin-top: 8px; }
+      .line-row { display: grid; grid-template-columns: 34px 44px 1fr; gap: 6px; align-items: baseline; padding: 5px 4px; border-bottom: 1px dashed #e5dfd1; font-size: 12px; cursor: pointer; }
+      .line-row:hover, .line-row.active { background: #f1ede3; }
+      .line-row .id { font-weight: 650; }
+      .line-row .badge { font-size: 11px; padding: 1px 6px; border-radius: 4px; background: #e9e4d7; color: var(--muted); justify-self: start; }
+      .line-row .badge.closed { background: #dcebdf; color: #2f6f3e; }
+      .line-row .badge.open { background: #f3e5d3; color: var(--warn); }
+      .line-row .badge.point { background: #e9e3ef; color: #6b4d86; }
+      .line-row .why { grid-column: 1 / -1; color: var(--muted); padding-left: 38px; }
+      .warnings { max-height: 130px; overflow: auto; font-size: 12px; color: var(--warn); padding-left: 18px; margin: 6px 0 0; }
+      .cellinfo { font-size: 12.5px; line-height: 1.55; }
+      .cellinfo .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .cellinfo .muted { color: var(--muted); }
+      .cellinfo .explain { margin-top: 6px; padding: 7px 8px; background: #f4f0e6; border-radius: 6px; }
+      dl.summary { margin: 6px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: 12px; }
+      dl.summary dt { color: var(--muted); }
+      dl.summary dd { margin: 0; }
+      .export-note { font-size: 11.5px; color: var(--muted); }
+      .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+      footer { padding: 8px 18px 22px; color: var(--muted); font-size: 12px; }
+      @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>等高线检查器</h1>
+      <span class="hint">同一地面坐标；点击格查看四角高度，Shift 点击可选中两个相邻格；点击等值标签可叠放对比。</span>
+    </header>
+    <main>
+      <section class="map-pane" aria-label="等高线图">
+        <div class="map-toolbar">
+          <label><input type="checkbox" id="showHeights" checked> 高程格</label>
+          <label><input type="checkbox" id="showGrid" checked> 格网</label>
+          <label><input type="checkbox" id="showCuts" checked> 边交点</label>
+          <label><input type="checkbox" id="showEnds" checked> 结束原因</label>
+          <label><input type="checkbox" id="showCrossings" checked> 交点标记</label>
+          <button id="fit" type="button">适应视图</button>
+        </div>
+        <canvas id="map" width="900" height="720" aria-label="高程格与等高线预览"></canvas>
+        <div class="map-footer">
+          <span id="hoverReadout">悬停查看格内四角高度</span>
+          <span id="extentReadout"></span>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="card" aria-labelledby="levelsTitle">
+          <h2 id="levelsTitle">等值高度</h2>
+          <div class="row" id="levelChips" role="list"></div>
+          <div class="row">
+            <label class="field">起点 <input id="levelStart" type="number" step="0.1" value="5"></label>
+            <label class="field">间距 <input id="levelStep" type="number" step="0.1" value="1"></label>
+            <label class="field">个数 <input id="levelCount" type="number" min="1" step="1" value="2"></label>
+            <button id="applyRange" type="button" class="primary">生成</button>
+          </div>
+          <div class="row">
+            <label class="field">多个值 <input id="levelList" type="text" class="wide" placeholder="如 4,5,6,7"></label>
+            <button id="applyList" type="button">应用</button>
+          </div>
+          <div class="row">
+            <button id="fixture" type="button" title="切回人工高程格">载入人工示例</button>
+            <button id="reload" type="button" title="用当前输入重新计算">重算</button>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="editTitle">
+          <h2 id="editTitle">高程格参数</h2>
+          <div class="row">
+            <label class="field">列 <input id="columns" type="number" min="2" step="1"></label>
+            <label class="field">行 <input id="rows" type="number" min="2" step="1"></label>
+          </div>
+          <div class="row">
+            <label class="field">x 间距 <input id="spacingX" type="number" min="0.001" step="0.1"></label>
+            <label class="field">y 间距 <input id="spacingY" type="number" min="0.001" step="0.1"></label>
+          </div>
+          <div class="row">
+            <label class="field">原点 x <input id="originX" type="number" step="0.1"></label>
+            <label class="field">原点 y <input id="originY" type="number" step="0.1"></label>
+          </div>
+          <div class="row">
+            <label class="field">缺数据标记 <input id="missingMarker" type="text" value="-9999"></label>
+            <span class="export-note">缺数据节点在图上画成斜纹方块。</span>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="infoTitle">
+          <h2 id="infoTitle">选中格信息</h2>
+          <div id="cellInfo" class="cellinfo muted">点击图中任意一格。</div>
+        </section>
+
+        <section class="card" aria-labelledby="linesTitle">
+          <h2 id="linesTitle">等高线清单 <span id="lineCount" class="muted"></span></h2>
+          <div id="lineList" class="lines" aria-live="polite"></div>
+        </section>
+
+        <section class="card" aria-labelledby="summaryTitle">
+          <h2 id="summaryTitle">统计与诊断</h2>
+          <div id="summary" class="summary"></div>
+        </section>
+
+        <section class="card" aria-labelledby="exportTitle">
+          <h2 id="exportTitle">导出</h2>
+          <div class="export-grid">
+            <button id="exportSvg" type="button">导出 SVG</button>
+            <button id="exportCsv" type="button">导出坐标清单 (CSV)</button>
+            <button id="exportJson" type="button">导出完整分析 (JSON)</button>
+            <button id="exportJob" type="button">导出当前输入 (JSON)</button>
+          </div>
+          <p class="export-note" style="margin:8px 0 0">导出坐标均为地面坐标，x 向东、y 向南，与预览完全一致。同一输入重复导出，内容逐字节相同。</p>
+        </section>
+      </aside>
+    </main>
+    <footer>本地工具：跨格交点使用同一边键计算，相邻格不会出现双线；只有真正闭合的线记为闭环。</footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

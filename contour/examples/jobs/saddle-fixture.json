@@ -1,0 +1,24 @@
+{
+  "name": "saddle-fixture",
+  "description": "Two bumps separated by a saddle cell. Switch between the adjacent levels 5 and 6: at 5 the high side is joined through the saddle and the rings merge into one loop; at 6 they split into two closed rings. Also contains a flat edge at level 6 (nodes (5,4) and (6,4)) and a 2x2 no-data block.",
+  "grid": {
+    "columns": 8,
+    "rows": 8,
+    "spacingX": 1,
+    "spacingY": 1,
+    "originX": 0,
+    "originY": 0,
+    "missingMarker": -9999,
+    "values": [
+      [1, 1, 2, 1, 1, 1, 2, 1],
+      [1, 3, 6, 3, 2, 2, 3, 2],
+      [2, 6, 9, 6, 3, 3, 4, 3],
+      [2, 4, 6, 7, 4, 2, 3, 2],
+      [1, 3, 4, 4, 7, 6, 6, 2],
+      [-9999, -9999, 3, 3, 6, 9, 6, 3],
+      [-9999, -9999, 2, 2, 3, 6, 5, 3],
+      [0, 0, 1, 1, 2, 3, 4, 2]
+    ]
+  },
+  "levels": [5, 6]
+}

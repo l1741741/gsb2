@@ -1,0 +1,3433 @@
+{
+  "format": "gsb2-contour-analysis",
+  "version": 1,
+  "coordinateSystem": {
+    "place": "ground",
+    "xAxis": "east",
+    "yAxis": "south",
+    "columns": 8,
+    "rows": 8,
+    "spacingX": 1,
+    "spacingY": 1,
+    "originX": 0,
+    "originY": 0,
+    "extent": {
+      "minX": 0,
+      "minY": 0,
+      "maxX": 7,
+      "maxY": 7
+    }
+  },
+  "grid": {
+    "spec": {
+      "columns": 8,
+      "rows": 8,
+      "spacingX": 1,
+      "spacingY": 1,
+      "originX": 0,
+      "originY": 0
+    },
+    "missingMarker": "-9999",
+    "missingNodes": [
+      {
+        "column": 0,
+        "row": 5,
+        "x": 0,
+        "y": 5
+      },
+      {
+        "column": 1,
+        "row": 5,
+        "x": 1,
+        "y": 5
+      },
+      {
+        "column": 0,
+        "row": 6,
+        "x": 0,
+        "y": 6
+      },
+      {
+        "column": 1,
+        "row": 6,
+        "x": 1,
+        "y": 6
+      }
+    ],
+    "values": [
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      3,
+      6,
+      3,
+      2,
+      2,
+      3,
+      2,
+      2,
+      6,
+      9,
+      6,
+      3,
+      3,
+      4,
+      3,
+      2,
+      4,
+      6,
+      7,
+      4,
+      2,
+      3,
+      2,
+      1,
+      3,
+      4,
+      4,
+      7,
+      6,
+      6,
+      2,
+      null,
+      null,
+      3,
+      3,
+      6,
+      9,
+      6,
+      3,
+      null,
+      null,
+      2,
+      2,
+      3,
+      6,
+      5,
+      3,
+      0,
+      0,
+      1,
+      1,
+      2,
+      3,
+      4,
+      2
+    ]
+  },
+  "levels": [
+    5,
+    6
+  ],
+  "warnings": [
+    "等值 5 恰好落在节点 (6,6) 上：按“等于即高侧”归属，交点被挤到相邻边内。",
+    "等值 5：格 (3,3) 是鞍形格，中心均值 5.5，按“高角连通”解歧。",
+    "等值 6 恰好落在节点 (2,1) 上：按“等于即高侧”归属，交点被挤到相邻边内。",
+    "等值 6 恰好落在节点 (1,2) 上：按“等于即高侧”归属，交点被挤到相邻边内。",
+    "等值 6 恰好落在节点 (3,2) 上：按“等于即高侧”归属，交点被挤到相邻边内。",
+    "等值 6 恰好落在节点 (2,3) 上：按“等于即高侧”归属，交点被挤到相邻边内。",
+    "等值 6 恰好落在节点 (5,4) 上：按“等于即高侧”归属，交点被挤到相邻边内。",
+    "等值 6 恰好落在节点 (6,4) 上：按“等于即高侧”归属，交点被挤到相邻边内。",
+    "等值 6 恰好落在节点 (4,5) 上：按“等于即高侧”归属，交点被挤到相邻边内。",
+    "等值 6 恰好落在节点 (6,5) 上：按“等于即高侧”归属，交点被挤到相邻边内。",
+    "等值 6 恰好落在节点 (5,6) 上：按“等于即高侧”归属，交点被挤到相邻边内。",
+    "等值 6：格 (3,3) 是鞍形格，中心均值 5.5，按“低角连通”解歧。",
+    "等值 6：格 (5,3) 的 bottom 为平边，两端等于等值，整边按高侧归属。",
+    "等值 6：格 (5,4) 的 top、right 为平边，两端等于等值，整边按高侧归属。",
+    "等值 6：格 (6,4) 的 left 为平边，两端等于等值，整边按高侧归属。",
+    "有 6 个含缺数据的格：穿过这些格的等高线保持开口。"
+  ],
+  "summary": {
+    "levels": 2,
+    "cells": 49,
+    "contourLines": 3,
+    "closedLines": 3,
+    "openLines": 0,
+    "missingCells": 6,
+    "segments": 48,
+    "borderEnds": 0,
+    "holeEnds": 0,
+    "pointLines": 0
+  },
+  "lines": [
+    {
+      "id": 1,
+      "level": 5,
+      "closed": true,
+      "status": {
+        "kind": "closed"
+      },
+      "statusText": "闭环",
+      "start": {
+        "x": 0.75,
+        "y": 2
+      },
+      "end": {
+        "x": 0.75,
+        "y": 2
+      },
+      "bounds": {
+        "minX": 0.75,
+        "minY": 0.75,
+        "maxX": 6.333333333333333,
+        "maxY": 6.333333333333333
+      },
+      "length": 17.145777,
+      "vertexCount": 24,
+      "edgeKeys": [
+        "H(0,2)",
+        "V(1,1)",
+        "H(1,1)",
+        "V(2,0)",
+        "H(2,1)",
+        "V(3,1)",
+        "H(3,2)",
+        "H(3,3)",
+        "V(4,3)",
+        "V(5,3)",
+        "V(6,3)",
+        "H(6,4)",
+        "H(6,5)",
+        "H(6,6)",
+        "V(6,6)",
+        "V(5,6)",
+        "H(4,6)",
+        "V(4,5)",
+        "H(3,5)",
+        "H(3,4)",
+        "V(3,3)",
+        "V(2,3)",
+        "H(1,3)",
+        "V(1,2)"
+      ],
+      "vertices": [
+        {
+          "x": 0.75,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 1.666667
+        },
+        {
+          "x": 1.666667,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0.75
+        },
+        {
+          "x": 2.333333,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 1.666667
+        },
+        {
+          "x": 3.333333,
+          "y": 2
+        },
+        {
+          "x": 3.666667,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 3.333333
+        },
+        {
+          "x": 5,
+          "y": 3.75
+        },
+        {
+          "x": 6,
+          "y": 3.666667
+        },
+        {
+          "x": 6.25,
+          "y": 4
+        },
+        {
+          "x": 6.333333,
+          "y": 5
+        },
+        {
+          "x": 6.000001,
+          "y": 6
+        },
+        {
+          "x": 6,
+          "y": 6.000001
+        },
+        {
+          "x": 5,
+          "y": 6.333333
+        },
+        {
+          "x": 4.666667,
+          "y": 6
+        },
+        {
+          "x": 4,
+          "y": 5.333333
+        },
+        {
+          "x": 3.666667,
+          "y": 5
+        },
+        {
+          "x": 3.333333,
+          "y": 4
+        },
+        {
+          "x": 3,
+          "y": 3.666667
+        },
+        {
+          "x": 2,
+          "y": 3.5
+        },
+        {
+          "x": 1.5,
+          "y": 3
+        },
+        {
+          "x": 1,
+          "y": 2.5
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "level": 6,
+      "closed": true,
+      "status": {
+        "kind": "closed"
+      },
+      "statusText": "闭环",
+      "start": {
+        "x": 0.999999,
+        "y": 2
+      },
+      "end": {
+        "x": 0.999999,
+        "y": 2
+      },
+      "bounds": {
+        "minX": 0.999999,
+        "minY": 0.999999,
+        "maxX": 3.3333333333333335,
+        "maxY": 3.3333333333333335
+      },
+      "length": 6.822234,
+      "vertexCount": 12,
+      "edgeKeys": [
+        "H(0,2)",
+        "V(1,1)",
+        "H(1,1)",
+        "V(2,0)",
+        "H(2,1)",
+        "V(3,1)",
+        "H(3,2)",
+        "H(3,3)",
+        "V(3,3)",
+        "V(2,3)",
+        "H(1,3)",
+        "V(1,2)"
+      ],
+      "vertices": [
+        {
+          "x": 0.999999,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 1.999999
+        },
+        {
+          "x": 1.999999,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0.999999
+        },
+        {
+          "x": 2.000001,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 1.999999
+        },
+        {
+          "x": 3.000001,
+          "y": 2
+        },
+        {
+          "x": 3.333333,
+          "y": 3
+        },
+        {
+          "x": 3,
+          "y": 3.333333
+        },
+        {
+          "x": 2,
+          "y": 3.000001
+        },
+        {
+          "x": 1.999999,
+          "y": 3
+        },
+        {
+          "x": 1,
+          "y": 2.000001
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "level": 6,
+      "closed": true,
+      "status": {
+        "kind": "closed"
+      },
+      "statusText": "闭环",
+      "start": {
+        "x": 3.6666666666666665,
+        "y": 4
+      },
+      "end": {
+        "x": 3.6666666666666665,
+        "y": 4
+      },
+      "bounds": {
+        "minX": 3.6666666666666665,
+        "minY": 3.6666666666666665,
+        "maxX": 6.000001,
+        "maxY": 6.000001
+      },
+      "length": 7.40802,
+      "vertexCount": 12,
+      "edgeKeys": [
+        "H(3,4)",
+        "H(3,5)",
+        "V(4,5)",
+        "H(4,6)",
+        "V(5,6)",
+        "H(5,6)",
+        "V(6,5)",
+        "H(6,5)",
+        "H(6,4)",
+        "V(6,3)",
+        "V(5,3)",
+        "V(4,3)"
+      ],
+      "vertices": [
+        {
+          "x": 3.666667,
+          "y": 4
+        },
+        {
+          "x": 3.999999,
+          "y": 5
+        },
+        {
+          "x": 4,
+          "y": 5.000001
+        },
+        {
+          "x": 4.999999,
+          "y": 6
+        },
+        {
+          "x": 5,
+          "y": 6.000001
+        },
+        {
+          "x": 5.000001,
+          "y": 6
+        },
+        {
+          "x": 6,
+          "y": 5.000001
+        },
+        {
+          "x": 6.000001,
+          "y": 5
+        },
+        {
+          "x": 6.000001,
+          "y": 4
+        },
+        {
+          "x": 6,
+          "y": 3.999999
+        },
+        {
+          "x": 5,
+          "y": 3.999999
+        },
+        {
+          "x": 4,
+          "y": 3.666667
+        }
+      ]
+    }
+  ],
+  "levelSummaries": [
+    {
+      "level": 5,
+      "crossings": 24,
+      "segments": [
+        {
+          "a": "V(2,0)",
+          "b": "H(1,1)",
+          "column": 1,
+          "row": 0
+        },
+        {
+          "a": "H(2,1)",
+          "b": "V(2,0)",
+          "column": 2,
+          "row": 0
+        },
+        {
+          "a": "V(1,1)",
+          "b": "H(0,2)",
+          "column": 0,
+          "row": 1
+        },
+        {
+          "a": "H(1,1)",
+          "b": "V(1,1)",
+          "column": 1,
+          "row": 1
+        },
+        {
+          "a": "H(2,1)",
+          "b": "V(3,1)",
+          "column": 2,
+          "row": 1
+        },
+        {
+          "a": "H(3,2)",
+          "b": "V(3,1)",
+          "column": 3,
+          "row": 1
+        },
+        {
+          "a": "H(0,2)",
+          "b": "V(1,2)",
+          "column": 0,
+          "row": 2
+        },
+        {
+          "a": "H(1,3)",
+          "b": "V(1,2)",
+          "column": 1,
+          "row": 2
+        },
+        {
+          "a": "H(3,2)",
+          "b": "H(3,3)",
+          "column": 3,
+          "row": 2
+        },
+        {
+          "a": "H(1,3)",
+          "b": "V(2,3)",
+          "column": 1,
+          "row": 3
+        },
+        {
+          "a": "V(3,3)",
+          "b": "V(2,3)",
+          "column": 2,
+          "row": 3
+        },
+        {
+          "a": "H(3,3)",
+          "b": "V(4,3)",
+          "column": 3,
+          "row": 3
+        },
+        {
+          "a": "H(3,4)",
+          "b": "V(3,3)",
+          "column": 3,
+          "row": 3
+        },
+        {
+          "a": "V(5,3)",
+          "b": "V(4,3)",
+          "column": 4,
+          "row": 3
+        },
+        {
+          "a": "V(6,3)",
+          "b": "V(5,3)",
+          "column": 5,
+          "row": 3
+        },
+        {
+          "a": "H(6,4)",
+          "b": "V(6,3)",
+          "column": 6,
+          "row": 3
+        },
+        {
+          "a": "H(3,4)",
+          "b": "H(3,5)",
+          "column": 3,
+          "row": 4
+        },
+        {
+          "a": "H(6,4)",
+          "b": "H(6,5)",
+          "column": 6,
+          "row": 4
+        },
+        {
+          "a": "H(3,5)",
+          "b": "V(4,5)",
+          "column": 3,
+          "row": 5
+        },
+        {
+          "a": "H(4,6)",
+          "b": "V(4,5)",
+          "column": 4,
+          "row": 5
+        },
+        {
+          "a": "H(6,5)",
+          "b": "H(6,6)",
+          "column": 6,
+          "row": 5
+        },
+        {
+          "a": "H(4,6)",
+          "b": "V(5,6)",
+          "column": 4,
+          "row": 6
+        },
+        {
+          "a": "V(6,6)",
+          "b": "V(5,6)",
+          "column": 5,
+          "row": 6
+        },
+        {
+          "a": "H(6,6)",
+          "b": "V(6,6)",
+          "column": 6,
+          "row": 6
+        }
+      ],
+      "cells": [
+        {
+          "column": 0,
+          "row": 0,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            1,
+            1,
+            3,
+            1
+          ],
+          "centre": 1.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=1 TR=1 BR=3 BL=1，中心均值 1.5，等值 5。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 1,
+          "row": 0,
+          "mask": 4,
+          "missing": false,
+          "corners": [
+            1,
+            2,
+            6,
+            3
+          ],
+          "centre": 3,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "right",
+              "key": "V(2,0)",
+              "x": 2,
+              "y": 0.75
+            },
+            {
+              "edge": "bottom",
+              "key": "H(1,1)",
+              "x": 1.666667,
+              "y": 1
+            }
+          ],
+          "segments": [
+            [
+              "right",
+              "bottom"
+            ]
+          ],
+          "explanation": "TL=1 TR=2 BR=6 BL=3，中心均值 3，等值 5。格内连线：right–bottom。"
+        },
+        {
+          "column": 2,
+          "row": 0,
+          "mask": 8,
+          "missing": false,
+          "corners": [
+            2,
+            1,
+            3,
+            6
+          ],
+          "centre": 3,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "bottom",
+              "key": "H(2,1)",
+              "x": 2.333333,
+              "y": 1
+            },
+            {
+              "edge": "left",
+              "key": "V(2,0)",
+              "x": 2,
+              "y": 0.75
+            }
+          ],
+          "segments": [
+            [
+              "bottom",
+              "left"
+            ]
+          ],
+          "explanation": "TL=2 TR=1 BR=3 BL=6，中心均值 3，等值 5。格内连线：bottom–left。"
+        },
+        {
+          "column": 3,
+          "row": 0,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            1,
+            1,
+            2,
+            3
+          ],
+          "centre": 1.75,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=1 TR=1 BR=2 BL=3，中心均值 1.75，等值 5。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 4,
+          "row": 0,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "centre": 1.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=1 TR=1 BR=2 BL=2，中心均值 1.5，等值 5。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 5,
+          "row": 0,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            1,
+            2,
+            3,
+            2
+          ],
+          "centre": 2,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=1 TR=2 BR=3 BL=2，中心均值 2，等值 5。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 6,
+          "row": 0,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            2,
+            1,
+            2,
+            3
+          ],
+          "centre": 2,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=2 TR=1 BR=2 BL=3，中心均值 2，等值 5。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 0,
+          "row": 1,
+          "mask": 4,
+          "missing": false,
+          "corners": [
+            1,
+            3,
+            6,
+            2
+          ],
+          "centre": 3,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "right",
+              "key": "V(1,1)",
+              "x": 1,
+              "y": 1.666667
+            },
+            {
+              "edge": "bottom",
+              "key": "H(0,2)",
+              "x": 0.75,
+              "y": 2
+            }
+          ],
+          "segments": [
+            [
+              "right",
+              "bottom"
+            ]
+          ],
+          "explanation": "TL=1 TR=3 BR=6 BL=2，中心均值 3，等值 5。格内连线：right–bottom。"
+        },
+        {
+          "column": 1,
+          "row": 1,
+          "mask": 14,
+          "missing": false,
+          "corners": [
+            3,
+            6,
+            9,
+            6
+          ],
+          "centre": 6,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(1,1)",
+              "x": 1.666667,
+              "y": 1
+            },
+            {
+              "edge": "left",
+              "key": "V(1,1)",
+              "x": 1,
+              "y": 1.666667
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "left"
+            ]
+          ],
+          "explanation": "TL=3 TR=6 BR=9 BL=6，中心均值 6，等值 5。格内连线：top–left。"
+        },
+        {
+          "column": 2,
+          "row": 1,
+          "mask": 13,
+          "missing": false,
+          "corners": [
+            6,
+            3,
+            6,
+            9
+          ],
+          "centre": 6,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(2,1)",
+              "x": 2.333333,
+              "y": 1
+            },
+            {
+              "edge": "right",
+              "key": "V(3,1)",
+              "x": 3,
+              "y": 1.666667
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "right"
+            ]
+          ],
+          "explanation": "TL=6 TR=3 BR=6 BL=9，中心均值 6，等值 5。格内连线：top–right。"
+        },
+        {
+          "column": 3,
+          "row": 1,
+          "mask": 8,
+          "missing": false,
+          "corners": [
+            3,
+            2,
+            3,
+            6
+          ],
+          "centre": 3.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "bottom",
+              "key": "H(3,2)",
+              "x": 3.333333,
+              "y": 2
+            },
+            {
+              "edge": "left",
+              "key": "V(3,1)",
+              "x": 3,
+              "y": 1.666667
+            }
+          ],
+          "segments": [
+            [
+              "bottom",
+              "left"
+            ]
+          ],
+          "explanation": "TL=3 TR=2 BR=3 BL=6，中心均值 3.5，等值 5。格内连线：bottom–left。"
+        },
+        {
+          "column": 4,
+          "row": 1,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "centre": 2.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=2 TR=2 BR=3 BL=3，中心均值 2.5，等值 5。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 5,
+          "row": 1,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            2,
+            3,
+            4,
+            3
+          ],
+          "centre": 3,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=2 TR=3 BR=4 BL=3，中心均值 3，等值 5。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 6,
+          "row": 1,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            3,
+            2,
+            3,
+            4
+          ],
+          "centre": 3,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=3 TR=2 BR=3 BL=4，中心均值 3，等值 5。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 0,
+          "row": 2,
+          "mask": 2,
+          "missing": false,
+          "corners": [
+            2,
+            6,
+            4,
+            2
+          ],
+          "centre": 3.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(0,2)",
+              "x": 0.75,
+              "y": 2
+            },
+            {
+              "edge": "right",
+              "key": "V(1,2)",
+              "x": 1,
+              "y": 2.5
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "right"
+            ]
+          ],
+          "explanation": "TL=2 TR=6 BR=4 BL=2，中心均值 3.5，等值 5。格内连线：top–right。"
+        },
+        {
+          "column": 1,
+          "row": 2,
+          "mask": 7,
+          "missing": false,
+          "corners": [
+            6,
+            9,
+            6,
+            4
+          ],
+          "centre": 6.25,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "bottom",
+              "key": "H(1,3)",
+              "x": 1.5,
+              "y": 3
+            },
+            {
+              "edge": "left",
+              "key": "V(1,2)",
+              "x": 1,
+              "y": 2.5
+            }
+          ],
+          "segments": [
+            [
+              "bottom",
+              "left"
+            ]
+          ],
+          "explanation": "TL=6 TR=9 BR=6 BL=4，中心均值 6.25，等值 5。格内连线：bottom–left。"
+        },
+        {
+          "column": 2,
+          "row": 2,
+          "mask": 15,
+          "missing": false,
+          "corners": [
+            9,
+            6,
+            7,
+            6
+          ],
+          "centre": 7,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=9 TR=6 BR=7 BL=6，中心均值 7，等值 5。四角都不低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 3,
+          "row": 2,
+          "mask": 9,
+          "missing": false,
+          "corners": [
+            6,
+            3,
+            4,
+            7
+          ],
+          "centre": 5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(3,2)",
+              "x": 3.333333,
+              "y": 2
+            },
+            {
+              "edge": "bottom",
+              "key": "H(3,3)",
+              "x": 3.666667,
+              "y": 3
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "bottom"
+            ]
+          ],
+          "explanation": "TL=6 TR=3 BR=4 BL=7，中心均值 5，等值 5。格内连线：top–bottom。"
+        },
+        {
+          "column": 4,
+          "row": 2,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            3,
+            3,
+            2,
+            4
+          ],
+          "centre": 3,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=3 TR=3 BR=2 BL=4，中心均值 3，等值 5。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 5,
+          "row": 2,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            3,
+            4,
+            3,
+            2
+          ],
+          "centre": 3,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=3 TR=4 BR=3 BL=2，中心均值 3，等值 5。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 6,
+          "row": 2,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            4,
+            3,
+            2,
+            3
+          ],
+          "centre": 3,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=4 TR=3 BR=2 BL=3，中心均值 3，等值 5。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 0,
+          "row": 3,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            2,
+            4,
+            3,
+            1
+          ],
+          "centre": 2.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=2 TR=4 BR=3 BL=1，中心均值 2.5，等值 5。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 1,
+          "row": 3,
+          "mask": 2,
+          "missing": false,
+          "corners": [
+            4,
+            6,
+            4,
+            3
+          ],
+          "centre": 4.25,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(1,3)",
+              "x": 1.5,
+              "y": 3
+            },
+            {
+              "edge": "right",
+              "key": "V(2,3)",
+              "x": 2,
+              "y": 3.5
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "right"
+            ]
+          ],
+          "explanation": "TL=4 TR=6 BR=4 BL=3，中心均值 4.25，等值 5。格内连线：top–right。"
+        },
+        {
+          "column": 2,
+          "row": 3,
+          "mask": 3,
+          "missing": false,
+          "corners": [
+            6,
+            7,
+            4,
+            4
+          ],
+          "centre": 5.25,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "right",
+              "key": "V(3,3)",
+              "x": 3,
+              "y": 3.666667
+            },
+            {
+              "edge": "left",
+              "key": "V(2,3)",
+              "x": 2,
+              "y": 3.5
+            }
+          ],
+          "segments": [
+            [
+              "right",
+              "left"
+            ]
+          ],
+          "explanation": "TL=6 TR=7 BR=4 BL=4，中心均值 5.25，等值 5。格内连线：right–left。"
+        },
+        {
+          "column": 3,
+          "row": 3,
+          "mask": 5,
+          "missing": false,
+          "corners": [
+            7,
+            4,
+            7,
+            4
+          ],
+          "centre": 5.5,
+          "saddle": "high-joined",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(3,3)",
+              "x": 3.666667,
+              "y": 3
+            },
+            {
+              "edge": "right",
+              "key": "V(4,3)",
+              "x": 4,
+              "y": 3.333333
+            },
+            {
+              "edge": "bottom",
+              "key": "H(3,4)",
+              "x": 3.333333,
+              "y": 4
+            },
+            {
+              "edge": "left",
+              "key": "V(3,3)",
+              "x": 3,
+              "y": 3.666667
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "right"
+            ],
+            [
+              "bottom",
+              "left"
+            ]
+          ],
+          "explanation": "TL=7 TR=4 BR=7 BL=4，中心均值 5.5，等值 5。鞍形格：对角 TL 与 BR 不低于等值。中心均值 ≥ 等值，高角经中心连通，线绕低角分成两段。格内连线：top–right，bottom–left。"
+        },
+        {
+          "column": 4,
+          "row": 3,
+          "mask": 12,
+          "missing": false,
+          "corners": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "centre": 4.75,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "right",
+              "key": "V(5,3)",
+              "x": 5,
+              "y": 3.75
+            },
+            {
+              "edge": "left",
+              "key": "V(4,3)",
+              "x": 4,
+              "y": 3.333333
+            }
+          ],
+          "segments": [
+            [
+              "right",
+              "left"
+            ]
+          ],
+          "explanation": "TL=4 TR=2 BR=6 BL=7，中心均值 4.75，等值 5。格内连线：right–left。"
+        },
+        {
+          "column": 5,
+          "row": 3,
+          "mask": 12,
+          "missing": false,
+          "corners": [
+            2,
+            3,
+            6,
+            6
+          ],
+          "centre": 4.25,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "right",
+              "key": "V(6,3)",
+              "x": 6,
+              "y": 3.666667
+            },
+            {
+              "edge": "left",
+              "key": "V(5,3)",
+              "x": 5,
+              "y": 3.75
+            }
+          ],
+          "segments": [
+            [
+              "right",
+              "left"
+            ]
+          ],
+          "explanation": "TL=2 TR=3 BR=6 BL=6，中心均值 4.25，等值 5。格内连线：right–left。"
+        },
+        {
+          "column": 6,
+          "row": 3,
+          "mask": 8,
+          "missing": false,
+          "corners": [
+            3,
+            2,
+            2,
+            6
+          ],
+          "centre": 3.25,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "bottom",
+              "key": "H(6,4)",
+              "x": 6.25,
+              "y": 4
+            },
+            {
+              "edge": "left",
+              "key": "V(6,3)",
+              "x": 6,
+              "y": 3.666667
+            }
+          ],
+          "segments": [
+            [
+              "bottom",
+              "left"
+            ]
+          ],
+          "explanation": "TL=3 TR=2 BR=2 BL=6，中心均值 3.25，等值 5。格内连线：bottom–left。"
+        },
+        {
+          "column": 0,
+          "row": 4,
+          "mask": -1,
+          "missing": true,
+          "corners": [
+            1,
+            3,
+            null,
+            null
+          ],
+          "centre": null,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "缺数据格：不产生线段，等高线在此开口。"
+        },
+        {
+          "column": 1,
+          "row": 4,
+          "mask": -1,
+          "missing": true,
+          "corners": [
+            3,
+            4,
+            3,
+            null
+          ],
+          "centre": null,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "缺数据格：不产生线段，等高线在此开口。"
+        },
+        {
+          "column": 2,
+          "row": 4,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            4,
+            4,
+            3,
+            3
+          ],
+          "centre": 3.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=4 TR=4 BR=3 BL=3，中心均值 3.5，等值 5。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 3,
+          "row": 4,
+          "mask": 6,
+          "missing": false,
+          "corners": [
+            4,
+            7,
+            6,
+            3
+          ],
+          "centre": 5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(3,4)",
+              "x": 3.333333,
+              "y": 4
+            },
+            {
+              "edge": "bottom",
+              "key": "H(3,5)",
+              "x": 3.666667,
+              "y": 5
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "bottom"
+            ]
+          ],
+          "explanation": "TL=4 TR=7 BR=6 BL=3，中心均值 5，等值 5。格内连线：top–bottom。"
+        },
+        {
+          "column": 4,
+          "row": 4,
+          "mask": 15,
+          "missing": false,
+          "corners": [
+            7,
+            6,
+            9,
+            6
+          ],
+          "centre": 7,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=7 TR=6 BR=9 BL=6，中心均值 7，等值 5。四角都不低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 5,
+          "row": 4,
+          "mask": 15,
+          "missing": false,
+          "corners": [
+            6,
+            6,
+            6,
+            9
+          ],
+          "centre": 6.75,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=6 TR=6 BR=6 BL=9，中心均值 6.75，等值 5。四角都不低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 6,
+          "row": 4,
+          "mask": 9,
+          "missing": false,
+          "corners": [
+            6,
+            2,
+            3,
+            6
+          ],
+          "centre": 4.25,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(6,4)",
+              "x": 6.25,
+              "y": 4
+            },
+            {
+              "edge": "bottom",
+              "key": "H(6,5)",
+              "x": 6.333333,
+              "y": 5
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "bottom"
+            ]
+          ],
+          "explanation": "TL=6 TR=2 BR=3 BL=6，中心均值 4.25，等值 5。格内连线：top–bottom。"
+        },
+        {
+          "column": 0,
+          "row": 5,
+          "mask": -1,
+          "missing": true,
+          "corners": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "centre": null,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "缺数据格：不产生线段，等高线在此开口。"
+        },
+        {
+          "column": 1,
+          "row": 5,
+          "mask": -1,
+          "missing": true,
+          "corners": [
+            null,
+            3,
+            2,
+            null
+          ],
+          "centre": null,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "缺数据格：不产生线段，等高线在此开口。"
+        },
+        {
+          "column": 2,
+          "row": 5,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            3,
+            3,
+            2,
+            2
+          ],
+          "centre": 2.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=3 TR=3 BR=2 BL=2，中心均值 2.5，等值 5。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 3,
+          "row": 5,
+          "mask": 2,
+          "missing": false,
+          "corners": [
+            3,
+            6,
+            3,
+            2
+          ],
+          "centre": 3.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(3,5)",
+              "x": 3.666667,
+              "y": 5
+            },
+            {
+              "edge": "right",
+              "key": "V(4,5)",
+              "x": 4,
+              "y": 5.333333
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "right"
+            ]
+          ],
+          "explanation": "TL=3 TR=6 BR=3 BL=2，中心均值 3.5，等值 5。格内连线：top–right。"
+        },
+        {
+          "column": 4,
+          "row": 5,
+          "mask": 7,
+          "missing": false,
+          "corners": [
+            6,
+            9,
+            6,
+            3
+          ],
+          "centre": 6,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "bottom",
+              "key": "H(4,6)",
+              "x": 4.666667,
+              "y": 6
+            },
+            {
+              "edge": "left",
+              "key": "V(4,5)",
+              "x": 4,
+              "y": 5.333333
+            }
+          ],
+          "segments": [
+            [
+              "bottom",
+              "left"
+            ]
+          ],
+          "explanation": "TL=6 TR=9 BR=6 BL=3，中心均值 6，等值 5。格内连线：bottom–left。"
+        },
+        {
+          "column": 5,
+          "row": 5,
+          "mask": 15,
+          "missing": false,
+          "corners": [
+            9,
+            6,
+            5,
+            6
+          ],
+          "centre": 6.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=9 TR=6 BR=5 BL=6，中心均值 6.5，等值 5。四角都不低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 6,
+          "row": 5,
+          "mask": 9,
+          "missing": false,
+          "corners": [
+            6,
+            3,
+            3,
+            5
+          ],
+          "centre": 4.25,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(6,5)",
+              "x": 6.333333,
+              "y": 5
+            },
+            {
+              "edge": "bottom",
+              "key": "H(6,6)",
+              "x": 6.000001,
+              "y": 6
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "bottom"
+            ]
+          ],
+          "explanation": "TL=6 TR=3 BR=3 BL=5，中心均值 4.25，等值 5。格内连线：top–bottom。"
+        },
+        {
+          "column": 0,
+          "row": 6,
+          "mask": -1,
+          "missing": true,
+          "corners": [
+            null,
+            null,
+            0,
+            0
+          ],
+          "centre": null,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "缺数据格：不产生线段，等高线在此开口。"
+        },
+        {
+          "column": 1,
+          "row": 6,
+          "mask": -1,
+          "missing": true,
+          "corners": [
+            null,
+            2,
+            1,
+            0
+          ],
+          "centre": null,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "缺数据格：不产生线段，等高线在此开口。"
+        },
+        {
+          "column": 2,
+          "row": 6,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "centre": 1.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=2 TR=2 BR=1 BL=1，中心均值 1.5，等值 5。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 3,
+          "row": 6,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            2,
+            3,
+            2,
+            1
+          ],
+          "centre": 2,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=2 TR=3 BR=2 BL=1，中心均值 2，等值 5。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 4,
+          "row": 6,
+          "mask": 2,
+          "missing": false,
+          "corners": [
+            3,
+            6,
+            3,
+            2
+          ],
+          "centre": 3.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(4,6)",
+              "x": 4.666667,
+              "y": 6
+            },
+            {
+              "edge": "right",
+              "key": "V(5,6)",
+              "x": 5,
+              "y": 6.333333
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "right"
+            ]
+          ],
+          "explanation": "TL=3 TR=6 BR=3 BL=2，中心均值 3.5，等值 5。格内连线：top–right。"
+        },
+        {
+          "column": 5,
+          "row": 6,
+          "mask": 3,
+          "missing": false,
+          "corners": [
+            6,
+            5,
+            4,
+            3
+          ],
+          "centre": 4.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "right",
+              "key": "V(6,6)",
+              "x": 6,
+              "y": 6.000001
+            },
+            {
+              "edge": "left",
+              "key": "V(5,6)",
+              "x": 5,
+              "y": 6.333333
+            }
+          ],
+          "segments": [
+            [
+              "right",
+              "left"
+            ]
+          ],
+          "explanation": "TL=6 TR=5 BR=4 BL=3，中心均值 4.5，等值 5。格内连线：right–left。"
+        },
+        {
+          "column": 6,
+          "row": 6,
+          "mask": 1,
+          "missing": false,
+          "corners": [
+            5,
+            3,
+            2,
+            4
+          ],
+          "centre": 3.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(6,6)",
+              "x": 6.000001,
+              "y": 6
+            },
+            {
+              "edge": "left",
+              "key": "V(6,6)",
+              "x": 6,
+              "y": 6.000001
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "left"
+            ]
+          ],
+          "explanation": "TL=5 TR=3 BR=2 BL=4，中心均值 3.5，等值 5。格内连线：top–left。"
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "crossings": 24,
+      "segments": [
+        {
+          "a": "V(2,0)",
+          "b": "H(1,1)",
+          "column": 1,
+          "row": 0
+        },
+        {
+          "a": "H(2,1)",
+          "b": "V(2,0)",
+          "column": 2,
+          "row": 0
+        },
+        {
+          "a": "V(1,1)",
+          "b": "H(0,2)",
+          "column": 0,
+          "row": 1
+        },
+        {
+          "a": "H(1,1)",
+          "b": "V(1,1)",
+          "column": 1,
+          "row": 1
+        },
+        {
+          "a": "H(2,1)",
+          "b": "V(3,1)",
+          "column": 2,
+          "row": 1
+        },
+        {
+          "a": "H(3,2)",
+          "b": "V(3,1)",
+          "column": 3,
+          "row": 1
+        },
+        {
+          "a": "H(0,2)",
+          "b": "V(1,2)",
+          "column": 0,
+          "row": 2
+        },
+        {
+          "a": "H(1,3)",
+          "b": "V(1,2)",
+          "column": 1,
+          "row": 2
+        },
+        {
+          "a": "H(3,2)",
+          "b": "H(3,3)",
+          "column": 3,
+          "row": 2
+        },
+        {
+          "a": "H(1,3)",
+          "b": "V(2,3)",
+          "column": 1,
+          "row": 3
+        },
+        {
+          "a": "V(3,3)",
+          "b": "V(2,3)",
+          "column": 2,
+          "row": 3
+        },
+        {
+          "a": "H(3,3)",
+          "b": "V(3,3)",
+          "column": 3,
+          "row": 3
+        },
+        {
+          "a": "V(4,3)",
+          "b": "H(3,4)",
+          "column": 3,
+          "row": 3
+        },
+        {
+          "a": "V(5,3)",
+          "b": "V(4,3)",
+          "column": 4,
+          "row": 3
+        },
+        {
+          "a": "V(6,3)",
+          "b": "V(5,3)",
+          "column": 5,
+          "row": 3
+        },
+        {
+          "a": "H(6,4)",
+          "b": "V(6,3)",
+          "column": 6,
+          "row": 3
+        },
+        {
+          "a": "H(3,4)",
+          "b": "H(3,5)",
+          "column": 3,
+          "row": 4
+        },
+        {
+          "a": "H(6,4)",
+          "b": "H(6,5)",
+          "column": 6,
+          "row": 4
+        },
+        {
+          "a": "H(3,5)",
+          "b": "V(4,5)",
+          "column": 3,
+          "row": 5
+        },
+        {
+          "a": "H(4,6)",
+          "b": "V(4,5)",
+          "column": 4,
+          "row": 5
+        },
+        {
+          "a": "V(6,5)",
+          "b": "H(5,6)",
+          "column": 5,
+          "row": 5
+        },
+        {
+          "a": "H(6,5)",
+          "b": "V(6,5)",
+          "column": 6,
+          "row": 5
+        },
+        {
+          "a": "H(4,6)",
+          "b": "V(5,6)",
+          "column": 4,
+          "row": 6
+        },
+        {
+          "a": "H(5,6)",
+          "b": "V(5,6)",
+          "column": 5,
+          "row": 6
+        }
+      ],
+      "cells": [
+        {
+          "column": 0,
+          "row": 0,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            1,
+            1,
+            3,
+            1
+          ],
+          "centre": 1.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=1 TR=1 BR=3 BL=1，中心均值 1.5，等值 6。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 1,
+          "row": 0,
+          "mask": 4,
+          "missing": false,
+          "corners": [
+            1,
+            2,
+            6,
+            3
+          ],
+          "centre": 3,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "right",
+              "key": "V(2,0)",
+              "x": 2,
+              "y": 0.999999
+            },
+            {
+              "edge": "bottom",
+              "key": "H(1,1)",
+              "x": 1.999999,
+              "y": 1
+            }
+          ],
+          "segments": [
+            [
+              "right",
+              "bottom"
+            ]
+          ],
+          "explanation": "TL=1 TR=2 BR=6 BL=3，中心均值 3，等值 6。格内连线：right–bottom。"
+        },
+        {
+          "column": 2,
+          "row": 0,
+          "mask": 8,
+          "missing": false,
+          "corners": [
+            2,
+            1,
+            3,
+            6
+          ],
+          "centre": 3,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "bottom",
+              "key": "H(2,1)",
+              "x": 2.000001,
+              "y": 1
+            },
+            {
+              "edge": "left",
+              "key": "V(2,0)",
+              "x": 2,
+              "y": 0.999999
+            }
+          ],
+          "segments": [
+            [
+              "bottom",
+              "left"
+            ]
+          ],
+          "explanation": "TL=2 TR=1 BR=3 BL=6，中心均值 3，等值 6。格内连线：bottom–left。"
+        },
+        {
+          "column": 3,
+          "row": 0,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            1,
+            1,
+            2,
+            3
+          ],
+          "centre": 1.75,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=1 TR=1 BR=2 BL=3，中心均值 1.75，等值 6。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 4,
+          "row": 0,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "centre": 1.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=1 TR=1 BR=2 BL=2，中心均值 1.5，等值 6。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 5,
+          "row": 0,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            1,
+            2,
+            3,
+            2
+          ],
+          "centre": 2,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=1 TR=2 BR=3 BL=2，中心均值 2，等值 6。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 6,
+          "row": 0,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            2,
+            1,
+            2,
+            3
+          ],
+          "centre": 2,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=2 TR=1 BR=2 BL=3，中心均值 2，等值 6。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 0,
+          "row": 1,
+          "mask": 4,
+          "missing": false,
+          "corners": [
+            1,
+            3,
+            6,
+            2
+          ],
+          "centre": 3,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "right",
+              "key": "V(1,1)",
+              "x": 1,
+              "y": 1.999999
+            },
+            {
+              "edge": "bottom",
+              "key": "H(0,2)",
+              "x": 0.999999,
+              "y": 2
+            }
+          ],
+          "segments": [
+            [
+              "right",
+              "bottom"
+            ]
+          ],
+          "explanation": "TL=1 TR=3 BR=6 BL=2，中心均值 3，等值 6。格内连线：right–bottom。"
+        },
+        {
+          "column": 1,
+          "row": 1,
+          "mask": 14,
+          "missing": false,
+          "corners": [
+            3,
+            6,
+            9,
+            6
+          ],
+          "centre": 6,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(1,1)",
+              "x": 1.999999,
+              "y": 1
+            },
+            {
+              "edge": "left",
+              "key": "V(1,1)",
+              "x": 1,
+              "y": 1.999999
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "left"
+            ]
+          ],
+          "explanation": "TL=3 TR=6 BR=9 BL=6，中心均值 6，等值 6。格内连线：top–left。"
+        },
+        {
+          "column": 2,
+          "row": 1,
+          "mask": 13,
+          "missing": false,
+          "corners": [
+            6,
+            3,
+            6,
+            9
+          ],
+          "centre": 6,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(2,1)",
+              "x": 2.000001,
+              "y": 1
+            },
+            {
+              "edge": "right",
+              "key": "V(3,1)",
+              "x": 3,
+              "y": 1.999999
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "right"
+            ]
+          ],
+          "explanation": "TL=6 TR=3 BR=6 BL=9，中心均值 6，等值 6。格内连线：top–right。"
+        },
+        {
+          "column": 3,
+          "row": 1,
+          "mask": 8,
+          "missing": false,
+          "corners": [
+            3,
+            2,
+            3,
+            6
+          ],
+          "centre": 3.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "bottom",
+              "key": "H(3,2)",
+              "x": 3.000001,
+              "y": 2
+            },
+            {
+              "edge": "left",
+              "key": "V(3,1)",
+              "x": 3,
+              "y": 1.999999
+            }
+          ],
+          "segments": [
+            [
+              "bottom",
+              "left"
+            ]
+          ],
+          "explanation": "TL=3 TR=2 BR=3 BL=6，中心均值 3.5，等值 6。格内连线：bottom–left。"
+        },
+        {
+          "column": 4,
+          "row": 1,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "centre": 2.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=2 TR=2 BR=3 BL=3，中心均值 2.5，等值 6。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 5,
+          "row": 1,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            2,
+            3,
+            4,
+            3
+          ],
+          "centre": 3,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=2 TR=3 BR=4 BL=3，中心均值 3，等值 6。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 6,
+          "row": 1,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            3,
+            2,
+            3,
+            4
+          ],
+          "centre": 3,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=3 TR=2 BR=3 BL=4，中心均值 3，等值 6。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 0,
+          "row": 2,
+          "mask": 2,
+          "missing": false,
+          "corners": [
+            2,
+            6,
+            4,
+            2
+          ],
+          "centre": 3.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(0,2)",
+              "x": 0.999999,
+              "y": 2
+            },
+            {
+              "edge": "right",
+              "key": "V(1,2)",
+              "x": 1,
+              "y": 2.000001
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "right"
+            ]
+          ],
+          "explanation": "TL=2 TR=6 BR=4 BL=2，中心均值 3.5，等值 6。格内连线：top–right。"
+        },
+        {
+          "column": 1,
+          "row": 2,
+          "mask": 7,
+          "missing": false,
+          "corners": [
+            6,
+            9,
+            6,
+            4
+          ],
+          "centre": 6.25,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "bottom",
+              "key": "H(1,3)",
+              "x": 1.999999,
+              "y": 3
+            },
+            {
+              "edge": "left",
+              "key": "V(1,2)",
+              "x": 1,
+              "y": 2.000001
+            }
+          ],
+          "segments": [
+            [
+              "bottom",
+              "left"
+            ]
+          ],
+          "explanation": "TL=6 TR=9 BR=6 BL=4，中心均值 6.25，等值 6。格内连线：bottom–left。"
+        },
+        {
+          "column": 2,
+          "row": 2,
+          "mask": 15,
+          "missing": false,
+          "corners": [
+            9,
+            6,
+            7,
+            6
+          ],
+          "centre": 7,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=9 TR=6 BR=7 BL=6，中心均值 7，等值 6。四角都不低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 3,
+          "row": 2,
+          "mask": 9,
+          "missing": false,
+          "corners": [
+            6,
+            3,
+            4,
+            7
+          ],
+          "centre": 5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(3,2)",
+              "x": 3.000001,
+              "y": 2
+            },
+            {
+              "edge": "bottom",
+              "key": "H(3,3)",
+              "x": 3.333333,
+              "y": 3
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "bottom"
+            ]
+          ],
+          "explanation": "TL=6 TR=3 BR=4 BL=7，中心均值 5，等值 6。格内连线：top–bottom。"
+        },
+        {
+          "column": 4,
+          "row": 2,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            3,
+            3,
+            2,
+            4
+          ],
+          "centre": 3,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=3 TR=3 BR=2 BL=4，中心均值 3，等值 6。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 5,
+          "row": 2,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            3,
+            4,
+            3,
+            2
+          ],
+          "centre": 3,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=3 TR=4 BR=3 BL=2，中心均值 3，等值 6。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 6,
+          "row": 2,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            4,
+            3,
+            2,
+            3
+          ],
+          "centre": 3,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=4 TR=3 BR=2 BL=3，中心均值 3，等值 6。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 0,
+          "row": 3,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            2,
+            4,
+            3,
+            1
+          ],
+          "centre": 2.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=2 TR=4 BR=3 BL=1，中心均值 2.5，等值 6。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 1,
+          "row": 3,
+          "mask": 2,
+          "missing": false,
+          "corners": [
+            4,
+            6,
+            4,
+            3
+          ],
+          "centre": 4.25,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(1,3)",
+              "x": 1.999999,
+              "y": 3
+            },
+            {
+              "edge": "right",
+              "key": "V(2,3)",
+              "x": 2,
+              "y": 3.000001
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "right"
+            ]
+          ],
+          "explanation": "TL=4 TR=6 BR=4 BL=3，中心均值 4.25，等值 6。格内连线：top–right。"
+        },
+        {
+          "column": 2,
+          "row": 3,
+          "mask": 3,
+          "missing": false,
+          "corners": [
+            6,
+            7,
+            4,
+            4
+          ],
+          "centre": 5.25,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "right",
+              "key": "V(3,3)",
+              "x": 3,
+              "y": 3.333333
+            },
+            {
+              "edge": "left",
+              "key": "V(2,3)",
+              "x": 2,
+              "y": 3.000001
+            }
+          ],
+          "segments": [
+            [
+              "right",
+              "left"
+            ]
+          ],
+          "explanation": "TL=6 TR=7 BR=4 BL=4，中心均值 5.25，等值 6。格内连线：right–left。"
+        },
+        {
+          "column": 3,
+          "row": 3,
+          "mask": 5,
+          "missing": false,
+          "corners": [
+            7,
+            4,
+            7,
+            4
+          ],
+          "centre": 5.5,
+          "saddle": "low-joined",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(3,3)",
+              "x": 3.333333,
+              "y": 3
+            },
+            {
+              "edge": "right",
+              "key": "V(4,3)",
+              "x": 4,
+              "y": 3.666667
+            },
+            {
+              "edge": "bottom",
+              "key": "H(3,4)",
+              "x": 3.666667,
+              "y": 4
+            },
+            {
+              "edge": "left",
+              "key": "V(3,3)",
+              "x": 3,
+              "y": 3.333333
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "left"
+            ],
+            [
+              "right",
+              "bottom"
+            ]
+          ],
+          "explanation": "TL=7 TR=4 BR=7 BL=4，中心均值 5.5，等值 6。鞍形格：对角 TL 与 BR 不低于等值。中心均值 < 等值，高角被中心分开，线绕高角各走一段。格内连线：top–left，right–bottom。"
+        },
+        {
+          "column": 4,
+          "row": 3,
+          "mask": 12,
+          "missing": false,
+          "corners": [
+            4,
+            2,
+            6,
+            7
+          ],
+          "centre": 4.75,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "right",
+              "key": "V(5,3)",
+              "x": 5,
+              "y": 3.999999
+            },
+            {
+              "edge": "left",
+              "key": "V(4,3)",
+              "x": 4,
+              "y": 3.666667
+            }
+          ],
+          "segments": [
+            [
+              "right",
+              "left"
+            ]
+          ],
+          "explanation": "TL=4 TR=2 BR=6 BL=7，中心均值 4.75，等值 6。格内连线：right–left。"
+        },
+        {
+          "column": 5,
+          "row": 3,
+          "mask": 12,
+          "missing": false,
+          "corners": [
+            2,
+            3,
+            6,
+            6
+          ],
+          "centre": 4.25,
+          "saddle": "none",
+          "flatEdges": [
+            "bottom"
+          ],
+          "cuts": [
+            {
+              "edge": "right",
+              "key": "V(6,3)",
+              "x": 6,
+              "y": 3.999999
+            },
+            {
+              "edge": "left",
+              "key": "V(5,3)",
+              "x": 5,
+              "y": 3.999999
+            }
+          ],
+          "segments": [
+            [
+              "right",
+              "left"
+            ]
+          ],
+          "explanation": "TL=2 TR=3 BR=6 BL=6，中心均值 4.25，等值 6。平边 bottom 两端都等于等值，按“等于即高侧”归属，不产生交点。格内连线：right–left。"
+        },
+        {
+          "column": 6,
+          "row": 3,
+          "mask": 8,
+          "missing": false,
+          "corners": [
+            3,
+            2,
+            2,
+            6
+          ],
+          "centre": 3.25,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "bottom",
+              "key": "H(6,4)",
+              "x": 6.000001,
+              "y": 4
+            },
+            {
+              "edge": "left",
+              "key": "V(6,3)",
+              "x": 6,
+              "y": 3.999999
+            }
+          ],
+          "segments": [
+            [
+              "bottom",
+              "left"
+            ]
+          ],
+          "explanation": "TL=3 TR=2 BR=2 BL=6，中心均值 3.25，等值 6。格内连线：bottom–left。"
+        },
+        {
+          "column": 0,
+          "row": 4,
+          "mask": -1,
+          "missing": true,
+          "corners": [
+            1,
+            3,
+            null,
+            null
+          ],
+          "centre": null,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "缺数据格：不产生线段，等高线在此开口。"
+        },
+        {
+          "column": 1,
+          "row": 4,
+          "mask": -1,
+          "missing": true,
+          "corners": [
+            3,
+            4,
+            3,
+            null
+          ],
+          "centre": null,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "缺数据格：不产生线段，等高线在此开口。"
+        },
+        {
+          "column": 2,
+          "row": 4,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            4,
+            4,
+            3,
+            3
+          ],
+          "centre": 3.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=4 TR=4 BR=3 BL=3，中心均值 3.5，等值 6。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 3,
+          "row": 4,
+          "mask": 6,
+          "missing": false,
+          "corners": [
+            4,
+            7,
+            6,
+            3
+          ],
+          "centre": 5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(3,4)",
+              "x": 3.666667,
+              "y": 4
+            },
+            {
+              "edge": "bottom",
+              "key": "H(3,5)",
+              "x": 3.999999,
+              "y": 5
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "bottom"
+            ]
+          ],
+          "explanation": "TL=4 TR=7 BR=6 BL=3，中心均值 5，等值 6。格内连线：top–bottom。"
+        },
+        {
+          "column": 4,
+          "row": 4,
+          "mask": 15,
+          "missing": false,
+          "corners": [
+            7,
+            6,
+            9,
+            6
+          ],
+          "centre": 7,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=7 TR=6 BR=9 BL=6，中心均值 7，等值 6。四角都不低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 5,
+          "row": 4,
+          "mask": 15,
+          "missing": false,
+          "corners": [
+            6,
+            6,
+            6,
+            9
+          ],
+          "centre": 6.75,
+          "saddle": "none",
+          "flatEdges": [
+            "top",
+            "right"
+          ],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=6 TR=6 BR=6 BL=9，中心均值 6.75，等值 6。四角都不低于等值，无线段。平边 top、right 两端都等于等值，按“等于即高侧”归属，不产生交点。格内无连线。"
+        },
+        {
+          "column": 6,
+          "row": 4,
+          "mask": 9,
+          "missing": false,
+          "corners": [
+            6,
+            2,
+            3,
+            6
+          ],
+          "centre": 4.25,
+          "saddle": "none",
+          "flatEdges": [
+            "left"
+          ],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(6,4)",
+              "x": 6.000001,
+              "y": 4
+            },
+            {
+              "edge": "bottom",
+              "key": "H(6,5)",
+              "x": 6.000001,
+              "y": 5
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "bottom"
+            ]
+          ],
+          "explanation": "TL=6 TR=2 BR=3 BL=6，中心均值 4.25，等值 6。平边 left 两端都等于等值，按“等于即高侧”归属，不产生交点。格内连线：top–bottom。"
+        },
+        {
+          "column": 0,
+          "row": 5,
+          "mask": -1,
+          "missing": true,
+          "corners": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "centre": null,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "缺数据格：不产生线段，等高线在此开口。"
+        },
+        {
+          "column": 1,
+          "row": 5,
+          "mask": -1,
+          "missing": true,
+          "corners": [
+            null,
+            3,
+            2,
+            null
+          ],
+          "centre": null,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "缺数据格：不产生线段，等高线在此开口。"
+        },
+        {
+          "column": 2,
+          "row": 5,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            3,
+            3,
+            2,
+            2
+          ],
+          "centre": 2.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=3 TR=3 BR=2 BL=2，中心均值 2.5，等值 6。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 3,
+          "row": 5,
+          "mask": 2,
+          "missing": false,
+          "corners": [
+            3,
+            6,
+            3,
+            2
+          ],
+          "centre": 3.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(3,5)",
+              "x": 3.999999,
+              "y": 5
+            },
+            {
+              "edge": "right",
+              "key": "V(4,5)",
+              "x": 4,
+              "y": 5.000001
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "right"
+            ]
+          ],
+          "explanation": "TL=3 TR=6 BR=3 BL=2，中心均值 3.5，等值 6。格内连线：top–right。"
+        },
+        {
+          "column": 4,
+          "row": 5,
+          "mask": 7,
+          "missing": false,
+          "corners": [
+            6,
+            9,
+            6,
+            3
+          ],
+          "centre": 6,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "bottom",
+              "key": "H(4,6)",
+              "x": 4.999999,
+              "y": 6
+            },
+            {
+              "edge": "left",
+              "key": "V(4,5)",
+              "x": 4,
+              "y": 5.000001
+            }
+          ],
+          "segments": [
+            [
+              "bottom",
+              "left"
+            ]
+          ],
+          "explanation": "TL=6 TR=9 BR=6 BL=3，中心均值 6，等值 6。格内连线：bottom–left。"
+        },
+        {
+          "column": 5,
+          "row": 5,
+          "mask": 11,
+          "missing": false,
+          "corners": [
+            9,
+            6,
+            5,
+            6
+          ],
+          "centre": 6.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "right",
+              "key": "V(6,5)",
+              "x": 6,
+              "y": 5.000001
+            },
+            {
+              "edge": "bottom",
+              "key": "H(5,6)",
+              "x": 5.000001,
+              "y": 6
+            }
+          ],
+          "segments": [
+            [
+              "right",
+              "bottom"
+            ]
+          ],
+          "explanation": "TL=9 TR=6 BR=5 BL=6，中心均值 6.5，等值 6。格内连线：right–bottom。"
+        },
+        {
+          "column": 6,
+          "row": 5,
+          "mask": 1,
+          "missing": false,
+          "corners": [
+            6,
+            3,
+            3,
+            5
+          ],
+          "centre": 4.25,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(6,5)",
+              "x": 6.000001,
+              "y": 5
+            },
+            {
+              "edge": "left",
+              "key": "V(6,5)",
+              "x": 6,
+              "y": 5.000001
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "left"
+            ]
+          ],
+          "explanation": "TL=6 TR=3 BR=3 BL=5，中心均值 4.25，等值 6。格内连线：top–left。"
+        },
+        {
+          "column": 0,
+          "row": 6,
+          "mask": -1,
+          "missing": true,
+          "corners": [
+            null,
+            null,
+            0,
+            0
+          ],
+          "centre": null,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "缺数据格：不产生线段，等高线在此开口。"
+        },
+        {
+          "column": 1,
+          "row": 6,
+          "mask": -1,
+          "missing": true,
+          "corners": [
+            null,
+            2,
+            1,
+            0
+          ],
+          "centre": null,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "缺数据格：不产生线段，等高线在此开口。"
+        },
+        {
+          "column": 2,
+          "row": 6,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "centre": 1.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=2 TR=2 BR=1 BL=1，中心均值 1.5，等值 6。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 3,
+          "row": 6,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            2,
+            3,
+            2,
+            1
+          ],
+          "centre": 2,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=2 TR=3 BR=2 BL=1，中心均值 2，等值 6。四角都低于等值，无线段。格内无连线。"
+        },
+        {
+          "column": 4,
+          "row": 6,
+          "mask": 2,
+          "missing": false,
+          "corners": [
+            3,
+            6,
+            3,
+            2
+          ],
+          "centre": 3.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(4,6)",
+              "x": 4.999999,
+              "y": 6
+            },
+            {
+              "edge": "right",
+              "key": "V(5,6)",
+              "x": 5,
+              "y": 6.000001
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "right"
+            ]
+          ],
+          "explanation": "TL=3 TR=6 BR=3 BL=2，中心均值 3.5，等值 6。格内连线：top–right。"
+        },
+        {
+          "column": 5,
+          "row": 6,
+          "mask": 1,
+          "missing": false,
+          "corners": [
+            6,
+            5,
+            4,
+            3
+          ],
+          "centre": 4.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [
+            {
+              "edge": "top",
+              "key": "H(5,6)",
+              "x": 5.000001,
+              "y": 6
+            },
+            {
+              "edge": "left",
+              "key": "V(5,6)",
+              "x": 5,
+              "y": 6.000001
+            }
+          ],
+          "segments": [
+            [
+              "top",
+              "left"
+            ]
+          ],
+          "explanation": "TL=6 TR=5 BR=4 BL=3，中心均值 4.5，等值 6。格内连线：top–left。"
+        },
+        {
+          "column": 6,
+          "row": 6,
+          "mask": 0,
+          "missing": false,
+          "corners": [
+            5,
+            3,
+            2,
+            4
+          ],
+          "centre": 3.5,
+          "saddle": "none",
+          "flatEdges": [],
+          "cuts": [],
+          "segments": [],
+          "explanation": "TL=5 TR=3 BR=2 BL=4，中心均值 3.5，等值 6。四角都低于等值，无线段。格内无连线。"
+        }
+      ]
+    }
+  ],
+  "linesByLevel": {
+    "5": [
+      1
+    ],
+    "6": [
+      2,
+      3
+    ]
+  }
+}
