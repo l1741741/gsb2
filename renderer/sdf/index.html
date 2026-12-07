@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SDF 形体校样 — 球 / 圆角盒 CSG</title>
+    <style>
+      :root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; background: #101923; color: #e7eef4; }
+      main { padding: 16px; max-width: 1440px; margin: 0 auto; }
+      h1 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
+      h2 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #9fc3dd; text-transform: uppercase; letter-spacing: 0.04em; }
+      .hint { margin: 0 0 12px; color: #a9bac8; font-size: 13px; }
+      .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
+      @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+      .viewport { position: relative; }
+      canvas#view {
+        display: block; width: 100%; height: min(72vh, 760px);
+        border: 1px solid #405462; border-radius: 10px; background: #132638;
+        cursor: crosshair; touch-action: none;
+      }
+      .probe {
+        margin-top: 8px; padding: 8px 12px; border-radius: 8px; font-size: 13px;
+        background: #182634; border: 1px solid #405462; color: #c9d8e4; min-height: 36px;
+      }
+      .probe.hit { border-color: #4f8f5f; }
+      .probe.miss { border-color: #8f7a4f; }
+      .probe.bad { border-color: #d94fd9; color: #f0c0f0; }
+      .swatch {
+        display: inline-block; width: 11px; height: 11px; border-radius: 3px;
+        vertical-align: -1px; margin: 0 2px;
+      }
+      .panel { display: flex; flex-direction: column; gap: 14px; }
+      .panel section {
+        background: #182634; border: 1px solid #33485a; border-radius: 10px; padding: 12px;
+      }
+      .row { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 13px; }
+      .row label { flex: 0 0 96px; color: #a9bac8; }
+      .row input[type="range"] { flex: 1; }
+      .row input[type="number"] { width: 80px; }
+      .row output { width: 36px; text-align: right; font-variant-numeric: tabular-nums; }
+      button {
+        background: #27435c; color: #e7eef4; border: 1px solid #3d5a76; border-radius: 7px;
+        padding: 6px 10px; font-size: 13px; cursor: pointer; margin: 2px 4px 2px 0;
+      }
+      button:hover { background: #315272; }
+      textarea {
+        width: 100%; min-height: 180px; resize: vertical; margin-top: 6px;
+        background: #0f1b27; color: #cfe0ee; border: 1px solid #33485a; border-radius: 8px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; padding: 8px;
+      }
+      #settingsIO { min-height: 90px; }
+      .error { color: #ff9a9a; font-size: 12px; margin-top: 6px; white-space: pre-wrap; }
+      details { margin-top: 6px; font-size: 13px; }
+      summary { cursor: pointer; color: #9fc3dd; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>SDF 形体校样</h1>
+      <p class="hint">拖拽旋转 · 滚轮推近 · 点击画布取样。场景为本地 JSON：球与圆角盒，支持并 / 交 / 差 / 圆滑并集，组合按树的次序求值。</p>
+      <div class="layout">
+        <div class="viewport">
+          <canvas id="view" aria-label="SDF 场景视图"></canvas>
+          <div id="probe" class="probe">点击画布任意位置取样。</div>
+        </div>
+        <div class="panel">
+          <section>
+            <h2>场景</h2>
+            <div id="exampleButtons"></div>
+            <textarea id="sceneJson" spellcheck="false" aria-label="场景 JSON"></textarea>
+            <button id="applyScene">应用场景</button>
+            <div id="sceneError" class="error"></div>
+          </section>
+          <section>
+            <h2>视图</h2>
+            <div class="row">
+              <label for="smoothK">圆角 k</label>
+              <input id="smoothK" type="range" min="0" max="0.6" step="0.01" value="0.2">
+              <output id="smoothKValue">0.20</output>
+            </div>
+            <div class="row">
+              <label for="carveColor">挖除面颜色</label>
+              <input id="carveColor" type="color" value="#d94f4f">
+            </div>
+            <div class="row">
+              <label for="maxDist">最大观察距离</label>
+              <input id="maxDist" type="number" min="1" max="500" step="1" value="60">
+            </div>
+            <div class="row">
+              <label for="maxIter">迭代预算</label>
+              <input id="maxIter" type="number" min="16" max="512" step="16" value="256">
+            </div>
+            <div class="row">
+              <button id="insideView">内部视点</button>
+              <button id="resetCamera">重置相机</button>
+            </div>
+          </section>
+          <section>
+            <h2>设置</h2>
+            <div class="row">
+              <button id="saveSettings">保存设置</button>
+              <button id="loadSettings">恢复保存</button>
+              <button id="reprobe">复测取样点</button>
+            </div>
+            <details>
+              <summary>导出 / 导入</summary>
+              <textarea id="settingsIO" spellcheck="false" aria-label="设置 JSON"></textarea>
+              <button id="exportSettings">导出到文本框</button>
+              <button id="importSettings">从文本框导入</button>
+            </details>
+          </section>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
