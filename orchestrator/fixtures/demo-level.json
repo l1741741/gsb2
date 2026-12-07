@@ -1,0 +1,159 @@
+{
+  "configVersion": 1,
+  "id": "demo-two-branches-level",
+  "title": "双岔路汇合小图（两条岔路、重新汇合、含固定事件位）",
+  "seed": 20261208,
+  "graph": {
+    "name": "two-branches-rejoin",
+    "startId": "start",
+    "exitId": "exit",
+    "rooms": [
+      {
+        "id": "start",
+        "name": "营地入口",
+        "role": "start",
+        "allowedEvents": ["rest", "supply", "combat", "trap"],
+        "note": "旅程起点，所有路线的公共首房"
+      },
+      {
+        "id": "L1",
+        "name": "左岔·林径",
+        "role": "branch",
+        "allowedEvents": ["rest", "supply", "combat", "trap"]
+      },
+      {
+        "id": "L2",
+        "name": "左岔·旧祠",
+        "role": "branch",
+        "allowedEvents": ["supply", "trap", "elite", "treasure"],
+        "note": "旧祠区域，事件池偏危险"
+      },
+      {
+        "id": "L3",
+        "name": "左岔·断崖",
+        "role": "branch",
+        "allowedEvents": ["combat", "trap", "elite"],
+        "note": "断崖段的候选事件表里没有任何补给类事件"
+      },
+      {
+        "id": "R1",
+        "name": "右岔·商道",
+        "role": "branch",
+        "allowedEvents": ["supply", "rest", "shop", "combat"]
+      },
+      {
+        "id": "R2",
+        "name": "右岔·市集",
+        "role": "branch",
+        "allowedEvents": ["shop", "supply", "treasure", "rest"],
+        "note": "可锁定的固定事件位：流动商店"
+      },
+      {
+        "id": "R3",
+        "name": "右岔·河谷",
+        "role": "branch",
+        "allowedEvents": ["rest", "supply", "combat", "trap"]
+      },
+      {
+        "id": "merge",
+        "name": "汇合·石桥",
+        "role": "merge",
+        "allowedEvents": ["rest", "supply", "combat", "trap", "elite"],
+        "note": "两条岔路在此合回主路，所有路线都经过"
+      },
+      {
+        "id": "M1",
+        "name": "主路·古道",
+        "role": "main",
+        "allowedEvents": ["combat", "trap", "supply", "rest"]
+      },
+      {
+        "id": "M2",
+        "name": "主路·陡坡",
+        "role": "main",
+        "allowedEvents": ["combat", "trap", "elite"],
+        "note": "陡坡段候选事件表同样没有补给类事件"
+      },
+      {
+        "id": "exit",
+        "name": "出口·山门",
+        "role": "exit",
+        "allowedEvents": ["rest", "supply", "treasure", "trap"],
+        "note": "旅程终点；山门可设机关"
+      }
+    ],
+    "edges": [
+      { "from": "start", "to": "L1" },
+      { "from": "start", "to": "R1" },
+      { "from": "L1", "to": "L2" },
+      { "from": "L2", "to": "L3" },
+      { "from": "L3", "to": "merge" },
+      { "from": "R1", "to": "R2" },
+      { "from": "R2", "to": "R3" },
+      { "from": "R3", "to": "merge" },
+      { "from": "merge", "to": "M1" },
+      { "from": "M1", "to": "M2" },
+      { "from": "M2", "to": "exit" }
+    ]
+  },
+  "events": [
+    {
+      "id": "rest",
+      "name": "休整营地",
+      "cost": 0,
+      "cooldownDistance": 2,
+      "providesSupply": true,
+      "note": "恢复补给与体力"
+    },
+    {
+      "id": "supply",
+      "name": "补给箱",
+      "cost": 1,
+      "cooldownDistance": 2,
+      "providesSupply": true
+    },
+    {
+      "id": "treasure",
+      "name": "藏宝箱",
+      "cost": 2,
+      "cooldownDistance": 3,
+      "providesSupply": true,
+      "note": "箱内附有补给"
+    },
+    {
+      "id": "shop",
+      "name": "流动商店",
+      "cost": 3,
+      "cooldownDistance": 3,
+      "providesSupply": true
+    },
+    {
+      "id": "combat",
+      "name": "遭遇战",
+      "cost": 5,
+      "cooldownDistance": 2,
+      "providesSupply": false
+    },
+    {
+      "id": "trap",
+      "name": "机关陷阱",
+      "cost": 4,
+      "cooldownDistance": 2,
+      "providesSupply": false
+    },
+    {
+      "id": "elite",
+      "name": "精英守卫",
+      "cost": 7,
+      "cooldownDistance": 4,
+      "providesSupply": false
+    }
+  ],
+  "constraints": [
+    { "type": "supply-window", "windowSize": 4, "minSupply": 1 },
+    { "type": "no-adjacent-repeat" },
+    { "type": "event-cooldown" },
+    { "type": "cost-range", "min": 12, "max": 30 }
+  ],
+  "solver": { "maxNodes": 300000 }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "room-event-orchestrator-checker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "本地 TypeScript 关卡房间事件编排检查器：有向房间图校验、逐路线约束检查、种子复现、CSP 求解与无解诊断",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "cli": "node --experimental-strip-types src/cli.ts",
+    "demo": "bash scripts/run-demo.sh"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "~5.9.0"
+  }
+}

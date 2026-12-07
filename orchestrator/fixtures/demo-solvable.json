@@ -1,0 +1,14 @@
+{
+  "base": "./demo-level.json",
+  "configVersion": 1,
+  "id": "demo-solvable",
+  "title": "演示一 · 双岔路可解配置（4 个固定事件 + 验证种子 seed=64）",
+  "seed": 64,
+  "locks": {
+    "start": "rest",
+    "R2": "shop",
+    "merge": "supply",
+    "exit": "rest"
+  },
+  "note": "锁定营地入口=休整、右岔市集=商店、汇合石桥=补给箱、出口山门=休整。四个锁定点本身覆盖了两条路线所有四房补给窗口；seed=64 经 find-seed 验证，其种子生成安排（L1=trap,L2=treasure,L3=trap,R1=supply,R3=trap,M1=trap,M2=elite）直接通过全部约束，可与报告逐步核对。"
+}

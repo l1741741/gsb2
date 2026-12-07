@@ -1,0 +1,20 @@
+{
+  "base": "./demo-level.json",
+  "configVersion": 1,
+  "id": "demo-violations",
+  "title": "演示三 · 一份故意违规的安排（用于核对违规路线序列与触发条件）",
+  "assignment": {
+    "start": "rest",
+    "L1": "combat",
+    "L2": "trap",
+    "L3": "combat",
+    "R1": "supply",
+    "R2": "shop",
+    "R3": "combat",
+    "merge": "combat",
+    "M1": "combat",
+    "M2": "trap",
+    "exit": "trap"
+  },
+  "note": "刻意构造：汇合段连续 combat（相邻重复+冷却不足）、M2/exit 连续 trap；共享尾部四个房间全非补给导致两条路线的尾部补给窗口同时失败（右岔的 supply/shop 只能覆盖右支路前段，补不到汇合后的空缺）；左路线总成本 32 超过上限 30，右路线 27 合规。"
+}

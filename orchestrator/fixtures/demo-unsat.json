@@ -1,0 +1,15 @@
+{
+  "base": "./demo-level.json",
+  "configVersion": 1,
+  "id": "demo-unsat-locked",
+  "title": "演示二 · 锁定后无解配置（左岔与主路连续锁定非补给事件）",
+  "seed": 1,
+  "locks": {
+    "L2": "trap",
+    "L3": "combat",
+    "merge": "elite",
+    "M1": "trap",
+    "M2": "combat"
+  },
+  "note": "把左岔旧祠/断崖、汇合石桥、主路古道/陡坡共 5 个房间锁成 trap/combat/elite/trap/combat，全部 providesSupply=false。左路线窗口 [L2,L3,merge,M1] 与 [L3,merge,M1,M2] 四个房间全是锁定的非补给事件，补给窗口约束必然失败；L3/M2 的事件白名单本身也没有补给类事件。报告的静态冲突与放松探针可逐步核对。"
+}
