@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>红蓝笔迹分离校样</title>
+<style>
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+         margin: 18px; color: #222; background: #fafafa; }
+  .wrap { display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap; }
+  canvas { border: 1px solid #999; image-rendering: pixelated; cursor: crosshair;
+           max-width: 100%; height: auto; background: #fff; }
+  .panel { min-width: 280px; font-size: 13px; line-height: 1.7; }
+  table { border-collapse: collapse; margin-top: 8px; }
+  td, th { border: 1px solid #ccc; padding: 3px 9px; text-align: right; }
+  th { background: #eee; }
+  .swatch { display: inline-block; width: 14px; height: 14px; border: 1px solid #666;
+            vertical-align: middle; margin-right: 5px; }
+  .legend span { margin-right: 14px; white-space: nowrap; }
+  code { background: #eee; padding: 1px 5px; border-radius: 3px; }
+  .note { color: #666; font-size: 12px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<h2>红蓝笔迹分离 · 双色叠加校样</h2>
+<div class="wrap">
+  <canvas id="proof" width="$WIDTH" height="$HEIGHT"></canvas>
+  <div class="panel">
+    <div id="coord">移动鼠标查看任意像素（坐标与原图一致）</div>
+    <table id="info">
+      <tr><th>项目</th><th>值</th></tr>
+      <tr><td>原始 RGB</td><td id="rgb">—</td></tr>
+      <tr><td>红墨强度</td><td id="sr">—</td></tr>
+      <tr><td>蓝墨强度</td><td id="sb">—</td></tr>
+      <tr><td>解混残差</td><td id="res">—</td></tr>
+      <tr><td>分类</td><td id="label">—</td></tr>
+      <tr><td>存疑</td><td id="suspect">—</td></tr>
+    </table>
+    <h3>图例</h3>
+    <div class="legend">
+      <span><span class="swatch" style="background:#dc2626"></span>仅红墨</span>
+      <span><span class="swatch" style="background:#2548dc"></span>仅蓝墨</span>
+      <span><span class="swatch" style="background:#9428b4"></span>红蓝交叉</span>
+      <span><span class="swatch" style="background:#ffaa00"></span>存疑</span>
+    </div>
+    <p class="note">
+      笔迹遮罩强度阈值 = <code>$MASK_THRESHOLD</code>。<br>
+      存疑位含义: 1=反光过曝, 2=压成黑块, 4=与两种参考色都不吻合（可叠加）。<br>
+      存疑像素不会出现在任何单色遮罩里。本文件完全离线自包含,
+      也可用 <code>python -m inksep inspect ...</code> 在命令行查询。
+    </p>
+  </div>
+</div>
+<script>
+const W = $WIDTH, H = $HEIGHT;
+const LABELS = ["纸面", "仅红墨", "仅蓝墨", "红蓝交叉", "存疑"];
+const SUSPECT_NAMES = {1: "反光过曝", 2: "压成黑块", 4: "参考色不吻合(残差)"};
+
+async function loadPixels() {
+  const b64 = "$BLOB_B64";
+  const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const raw = zlibSync(bin.buffer);
+  return new Uint8Array(raw);
+}
+// 极简 zlib 解压器: 优先用浏览器 DecompressionStream, 不支持时给出明确提示。
+async function zlibSync(buf) {
+  if (typeof DecompressionStream !== "undefined") {
+    const ds = new DecompressionStream("deflate");
+    const stream = new Blob([buf]).stream().pipeThrough(ds);
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+  document.getElementById("coord").textContent =
+    "当前浏览器不支持 DecompressionStream, 请改用 python -m inksep inspect 查询";
+  throw new Error("unsupported");
+}
+
+function unpack(px, x, y) {
+  const i = (y * W + x) * 7;
+  const flags = px[i + 6];
+  return {
+    rgb: [px[i], px[i + 1], px[i + 2]],
+    sr: px[i + 3], sb: px[i + 4], res: px[i + 5],
+    label: flags >> 3, suspect: flags & 7
+  };
+}
+
+function suspectText(flags) {
+  if (flags === 0) return "否";
+  const parts = [];
+  for (const bit of [1, 2, 4]) if (flags & bit) parts.push(SUSPECT_NAMES[bit]);
+  return parts.join(" + ") + " (标志=" + flags + ")";
+}
+
+(async function () {
+  let px;
+  try { px = await loadPixels(); } catch (e) { return; }
+  const canvas = document.getElementById("proof");
+  const ctx = canvas.getContext("2d");
+  const img = ctx.createImageData(W, H);
+  const LABEL_RGB = [[255,255,255],[220,38,38],[37,72,220],[148,40,180],[255,170,0]];
+  for (let p = 0; p < W * H; p++) {
+    const i = p * 7, o = p * 4;
+    const d = unpack(px, p % W, Math.floor(p / W));
+    // 校样: 纸面显示原始色; 笔迹按分类染色并保留明暗; 存疑染琥珀
+    let rgb;
+    if (d.label === 0) rgb = d.rgb;
+    else if (d.label === 4) rgb = [0.45*d.rgb[0]+140, 0.45*d.rgb[1]+94, 0.45*d.rgb[2]];
+    else {
+      const tint = LABEL_RGB[d.label];
+      const bright = (d.rgb[0]+d.rgb[1]+d.rgb[2]) / (3*255);
+      rgb = tint.map(t => 0.5*t + 0.5*bright*t);
+    }
+    img.data[o] = rgb[0]; img.data[o+1] = rgb[1]; img.data[o+2] = rgb[2];
+    img.data[o+3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+
+  canvas.addEventListener("mousemove", ev => {
+    const rect = canvas.getBoundingClientRect();
+    const x = Math.floor((ev.clientX - rect.left) * W / rect.width);
+    const y = Math.floor((ev.clientY - rect.top) * H / rect.height);
+    if (x < 0 || y < 0 || x >= W || y >= H) return;
+    const d = unpack(px, x, y);
+    document.getElementById("coord").textContent =
+      "像素坐标 (x, y) = (" + x + ", " + y + ")";
+    document.getElementById("rgb").textContent =
+      "(" + d.rgb.join(", ") + ")";
+    document.getElementById("sr").textContent =
+      (d.sr / 255).toFixed(3) + " (" + d.sr + "/255)";
+    document.getElementById("sb").textContent =
+      (d.sb / 255).toFixed(3) + " (" + d.sb + "/255)";
+    document.getElementById("res").textContent =
+      (d.res / 255 * 0.5).toFixed(3);
+    document.getElementById("label").textContent = LABELS[d.label];
+    document.getElementById("suspect").textContent = suspectText(d.suspect);
+  });
+})();
+</script>
+</body>
+</html>
