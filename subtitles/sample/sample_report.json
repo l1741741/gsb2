@@ -1,0 +1,160 @@
+{
+  "config": {
+    "fps": "24000/1001",
+    "min_frames": 10,
+    "cps": 18.0,
+    "min_gap_frames": 2,
+    "max_shift_frames": 12,
+    "char_metric": "non_ws",
+    "cut_window_frames": 3,
+    "cut_action": "snap",
+    "cut_avoid_frames": 6
+  },
+  "cuts_ms": [
+    2250,
+    6000
+  ],
+  "subtitles": [
+    {
+      "index": 1,
+      "status": "adjusted",
+      "chars": 11,
+      "char_metric": "non_ws",
+      "need_frames": 15,
+      "old": {
+        "start_ms": 1000,
+        "end_ms": 1400,
+        "start_frame": 24,
+        "end_frame": 34,
+        "duration_frames": 10
+      },
+      "new": {
+        "start_ms": 1001,
+        "end_ms": 1627,
+        "start_frame": 24,
+        "end_frame": 39,
+        "duration_frames": 15
+      },
+      "deficit_frames": 0,
+      "manual": false,
+      "notes": [
+        "调整: 结尾 +5 帧"
+      ],
+      "infos": []
+    },
+    {
+      "index": 2,
+      "status": "adjusted",
+      "chars": 12,
+      "char_metric": "non_ws",
+      "need_frames": 16,
+      "old": {
+        "start_ms": 2200,
+        "end_ms": 3200,
+        "start_frame": 53,
+        "end_frame": 77,
+        "duration_frames": 24
+      },
+      "new": {
+        "start_ms": 2252,
+        "end_ms": 3212,
+        "start_frame": 54,
+        "end_frame": 77,
+        "duration_frames": 23
+      },
+      "deficit_frames": 0,
+      "manual": false,
+      "notes": [
+        "开头贴到切点(帧 54)"
+      ],
+      "infos": []
+    },
+    {
+      "index": 3,
+      "status": "locked",
+      "chars": 11,
+      "char_metric": "non_ws",
+      "need_frames": 15,
+      "old": {
+        "start_ms": 3600,
+        "end_ms": 4400,
+        "start_frame": 86,
+        "end_frame": 105,
+        "duration_frames": 19
+      },
+      "new": {
+        "start_ms": 3600,
+        "end_ms": 4400,
+        "start_frame": 86,
+        "end_frame": 105,
+        "duration_frames": 19
+      },
+      "deficit_frames": 0,
+      "manual": false,
+      "notes": [],
+      "infos": [
+        "锁定边界不在帧界上, 按原样导出"
+      ]
+    },
+    {
+      "index": 4,
+      "status": "failed",
+      "chars": 27,
+      "char_metric": "non_ws",
+      "need_frames": 36,
+      "old": {
+        "start_ms": 4500,
+        "end_ms": 4900,
+        "start_frame": 108,
+        "end_frame": 117,
+        "duration_frames": 9
+      },
+      "new": {
+        "start_ms": 4500,
+        "end_ms": 4900,
+        "start_frame": 108,
+        "end_frame": 117,
+        "duration_frames": 9
+      },
+      "deficit_frames": 27,
+      "manual": true,
+      "notes": [
+        "空间不足, 保留原始受约束位置, 缺 27 帧"
+      ],
+      "infos": []
+    },
+    {
+      "index": 5,
+      "status": "locked_conflict",
+      "chars": 14,
+      "char_metric": "non_ws",
+      "need_frames": 19,
+      "old": {
+        "start_ms": 5000,
+        "end_ms": 5600,
+        "start_frame": 120,
+        "end_frame": 134,
+        "duration_frames": 14
+      },
+      "new": {
+        "start_ms": 5000,
+        "end_ms": 5600,
+        "start_frame": 120,
+        "end_frame": 134,
+        "duration_frames": 14
+      },
+      "deficit_frames": 0,
+      "manual": true,
+      "notes": [
+        "锁定句时长不足: 现有 14 帧, 需要 19 帧"
+      ],
+      "infos": [
+        "锁定边界不在帧界上, 按原样导出"
+      ]
+    }
+  ],
+  "manual_review": [
+    4,
+    5
+  ]
+}
