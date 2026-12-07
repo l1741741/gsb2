@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "materialmap"
+version = "1.0.0"
+description = "Repair scaled material marker maps against a project color table (zero dependencies)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary" }
+authors = [{ name = "gsb2" }]
+dependencies = []
+
+[project.scripts]
+materialmap = "materialmap.cli:main"
+
+[tool.setuptools]
+packages = ["materialmap"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
