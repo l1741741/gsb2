@@ -1,0 +1,10 @@
+# 本目录运行期产物（由 demo-data / export-frames 重新生成）
+data/*
+!data/.gitkeep
+
+# 预览 bundle（由 bundle-preview 重新生成）
+preview/app.bundle.js
+preview/app.bundle.js.map
+
+# 本地 npm 缓存
+.npm-cache/

@@ -20,6 +20,9 @@ data.json
 *.sqlite3
 tmp/
 
+# 沙箱环境下 npm 的本地缓存变通目录
+.npm-cache/
+
 # ---- 依赖与构建产物 ----
 node_modules/
 __pycache__/

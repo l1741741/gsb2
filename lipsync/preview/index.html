@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>口型轨道本地预览</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "PingFang SC", sans-serif; margin: 18px; color: #222; background: #f2efe9; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    h3 { font-size: 14px; margin: 12px 0 6px; }
+    .layout { display: grid; grid-template-columns: 620px 1fr; gap: 18px; }
+    .panel { background: #fff; border: 1px solid #d8d2c6; border-radius: 8px; padding: 14px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    button, select, input { font-size: 13px; padding: 4px 10px; }
+    canvas { background: #fff; border: 1px solid #ddd; border-radius: 4px; display: block; }
+    dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; margin: 0; font-size: 13px; }
+    dt { color: #777; }
+    dd { margin: 0; }
+    table { border-collapse: collapse; font-size: 12px; }
+    th, td { border: 1px solid #ddd; padding: 3px 8px; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    tr.ok td { color: #27795b; }
+    tr.bad td { color: #c0392b; font-weight: 700; }
+    .entry-links a { display: inline-block; margin-right: 12px; padding: 6px 14px; background: #2e86c1; color: #fff; border-radius: 6px; text-decoration: none; }
+    .hint { color: #777; font-size: 12px; }
+    ul { font-size: 13px; margin: 6px 0; padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <h1 id="fps-title">口型轨道本地预览</h1>
+  <p class="entry-links">
+    <a href="index.html?fps=24">24 fps 预览入口</a>
+    <a href="index.html?fps=60">60 fps 预览入口</a>
+  </p>
+
+  <div class="controls">
+    <label>时间轴
+      <select id="scope-select"></select>
+    </label>
+    <label>帧率
+      <select id="fps-select"></select>
+    </label>
+    <button id="first-frame">⏮ 首帧</button>
+    <button id="prev-frame">◀ 上一帧</button>
+    <button id="play">播放/暂停</button>
+    <button id="next-frame">下一帧 ▶</button>
+    <button id="last-frame">末帧 ⏭</button>
+    <label>跳转到本地时间(ms)
+      <input id="jump-ms" type="number" step="1" style="width: 100px" />
+    </label>
+    <span class="hint">键盘：← → 逐帧，空格 播放/暂停</span>
+  </div>
+
+  <div class="layout">
+    <div class="panel">
+      <canvas id="face" width="600" height="300"></canvas>
+      <canvas id="timeline" width="600" height="110" style="margin-top: 12px"></canvas>
+    </div>
+    <div class="panel">
+      <div id="info"></div>
+      <div id="diff"></div>
+      <h3>构建标记</h3>
+      <div id="report"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.bundle.js"></script>
+</body>
+</html>

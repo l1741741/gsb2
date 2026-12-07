@@ -1,0 +1,23 @@
+{
+  "name": "gsb2-lipsync-track",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local lip-sync track conversion, frame export and Canvas 2D preview (single character).",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.json && node --test 'dist/test/**/*.test.js'",
+    "demo-data": "tsc -p tsconfig.json && node dist/src/cli.js build-demo --out-dir data",
+    "export-frames": "tsc -p tsconfig.json && node dist/src/cli.js export-frames --data-dir data --out-dir data/frames",
+    "bundle-preview": "node tools/bundle-preview.mjs",
+    "preview-smoke": "node tools/bundle-preview.mjs && node tools/preview-smoke.mjs",
+    "preview": "python3 -m http.server 4190",
+    "all": "npm run build && npm test && npm run demo-data && npm run export-frames && npm run bundle-preview && npm run preview-smoke"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "esbuild": "^0.25.0",
+    "jsdom": "^31.0.1",
+    "typescript": "^5.9.0"
+  }
+}
