@@ -42,3 +42,7 @@ coverage/
 .idea/
 .vscode/
 *.swp
+
+# ---- 视差校样工具运行产物 ----
+renderer/out/
+out/

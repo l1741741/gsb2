@@ -1,10 +1,15 @@
 {
   "name": "gsb2-canvas-scene-renderer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
+    "pretest": "node tools/generate-sample.mjs",
     "test": "node --test",
-    "demo": "python3 -m http.server 4173"
+    "sample": "node tools/generate-sample.mjs",
+    "proof": "node tools/proof-cli.mjs analyze --project samples/parallax/project.json --out out/proof",
+    "proof:render": "node tools/proof-cli.mjs render",
+    "demo": "python3 -m http.server 4173",
+    "serve": "python3 -m http.server 4173"
   }
 }

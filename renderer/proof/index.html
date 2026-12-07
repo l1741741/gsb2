@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>视差展签 · 三层校样台</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="2" y="6" width="28" height="20" rx="3" fill="none" stroke="#38e1ff" stroke-width="2"/>
+          <path d="M4 22 L11 13 L16 19 L20 14 L28 23" fill="none" stroke="#b48cff" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="22" cy="11" r="2.4" fill="#ffd23f"/>
+        </svg>
+        <div>
+          <h1>视差展签 · 三层校样台</h1>
+          <p id="projectMeta" class="project-meta">正在加载内置样片…</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btnSample" type="button" class="btn">加载内置样片</button>
+        <button id="btnFolder" type="button" class="btn">打开本地工程文件夹</button>
+        <input type="file" id="folderInput" webkitdirectory directory multiple hidden>
+        <span class="action-sep" aria-hidden="true"></span>
+        <button id="btnExportComposite" type="button" class="btn btn-primary" disabled>导出当前合成 PNG</button>
+        <button id="btnExportDiagnostic" type="button" class="btn btn-warn" disabled>导出当前诊断 PNG</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- 左：预览舞台 -->
+      <section class="stage-col" aria-label="预览舞台">
+        <div class="stage-toolbar">
+          <div class="seg" role="tablist" aria-label="预览模式">
+            <button type="button" class="seg-btn active" data-mode="composite" role="tab" aria-selected="true">合成预览</button>
+            <button type="button" class="seg-btn" data-mode="diagnostic" role="tab" aria-selected="false">露空诊断</button>
+          </div>
+          <div class="zoom-group" role="group" aria-label="缩放">
+            <button type="button" class="zoom-btn active" data-zoom="fit">适应</button>
+            <button type="button" class="zoom-btn" data-zoom="1">1:1</button>
+            <button type="button" class="zoom-btn" data-zoom="2">2×</button>
+            <button type="button" class="zoom-btn" data-zoom="4">4×</button>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" id="showGuides" checked> 画布框 / 偏移标注
+          </label>
+        </div>
+
+        <div class="stage-wrap" id="stageWrap">
+          <div class="stage" id="stage" tabindex="0" aria-label="视差预览画布，可拖动移动视点">
+            <canvas id="viewCanvas" width="1280" height="720"></canvas>
+            <canvas id="guideCanvas" width="1280" height="720"></canvas>
+          </div>
+        </div>
+        <p class="stage-hint" id="stageHint">
+          拖动画面 = 移动视点（右/下为正，图层按视差系数反向位移）；悬停查看像素坐标；
+          方向键微调 1px，Shift+方向键 10px。红=露出底层画布外，橙=落在底层透明空像素。
+        </p>
+
+        <div class="stats-bar" id="statsBar" aria-live="polite">
+          <span class="stat">视点 <b id="statView">—</b></span>
+          <span class="stat">露空 <b id="statGap" class="gap-zero">—</b> px</span>
+          <span class="stat stat-red">出底层画布 <b id="statOutside">—</b></span>
+          <span class="stat stat-orange">底层空像素 <b id="statEmpty">—</b></span>
+          <span class="stat">露空范围 <b id="statBounds">—</b></span>
+        </div>
+
+        <div class="inspector" id="inspector" aria-label="像素检查器">
+          <div class="inspector-empty" id="inspectorEmpty">把指针移到画面上，可查看该像素的框内坐标、设计坐标、露空分类，以及三层各自采样到的源像素与 alpha。</div>
+          <div class="inspector-body" id="inspectorBody" hidden></div>
+        </div>
+      </section>
+
+      <!-- 右：控制栏 -->
+      <aside class="side-col">
+        <section class="card">
+          <h2>① 视点移动（水平 + 竖直）</h2>
+          <div class="axis-control">
+            <div class="axis-head">
+              <label for="vxRange">水平 vx</label>
+              <input type="number" id="vxNumber" class="num-input" step="any" value="0" aria-label="水平视点数值">
+            </div>
+            <input type="range" id="vxRange" class="range" step="any" min="-260" max="340" value="0" aria-label="水平视点滑块">
+            <div class="range-ends"><span id="vxMin">-260</span><span id="vxMax">340</span></div>
+          </div>
+          <div class="axis-control">
+            <div class="axis-head">
+              <label for="vyRange">竖直 vy</label>
+              <input type="number" id="vyNumber" class="num-input" step="any" value="0" aria-label="竖直视点数值">
+            </div>
+            <input type="range" id="vyRange" class="range" step="any" min="-200" max="240" value="0" aria-label="竖直视点滑块">
+            <div class="range-ends"><span id="vyMin">-200</span><span id="vyMax">240</span></div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" id="btnResetView">归零 (0,0)</button>
+            <button type="button" class="btn btn-primary" id="btnFreeze">📌 冻结当前位置</button>
+          </div>
+          <div class="freeze-panel" id="freezePanel" hidden>
+            <div class="freeze-head">
+              <strong>冻结对照：任意位置 vs 静止 (0,0)</strong>
+              <button type="button" class="link-btn" id="btnClearFreeze">清除</button>
+            </div>
+            <p class="freeze-view" id="freezeView"></p>
+            <div class="freeze-thumbs">
+              <figure>
+                <canvas id="restThumb" width="320" height="180"></canvas>
+                <figcaption>静止状态 (0,0) · <span id="restGap">—</span></figcaption>
+              </figure>
+              <figure>
+                <canvas id="frozenThumb" width="320" height="180"></canvas>
+                <figcaption>冻结位置 · <span id="frozenGap">—</span></figcaption>
+              </figure>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" id="btnLocateFreeze">把主预览定位到冻结点</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>② 图层与每层偏移</h2>
+          <p class="card-note">按远景→前景排序。偏移 = −视差系数 × 视点；缩略图为该层在当前视点下的真实像素。</p>
+          <div id="layerList" class="layer-list"></div>
+        </section>
+
+        <section class="card">
+          <h2>③ 视点路径 · 首个露空采样</h2>
+          <div class="path-controls">
+            <label class="inline-field">采样步长 (px)
+              <input type="number" id="pathStep" class="num-input" min="0.1" step="1" value="2">
+            </label>
+            <button type="button" class="btn btn-primary" id="btnRunPath">运行路径检测</button>
+          </div>
+          <details class="path-edit">
+            <summary>编辑路径 waypoint（JSON）</summary>
+            <textarea id="pathJson" class="json-area" spellcheck="false"></textarea>
+            <button type="button" class="btn" id="btnApplyPath">应用路径</button>
+          </details>
+          <div class="path-progress" id="pathProgress" hidden>检测中… <span id="pathProgressText"></span></div>
+          <div class="path-result" id="pathResult" hidden>
+            <div class="result-grid">
+              <div><span>首漏采样</span><b id="prIndex">—</b></div>
+              <div><span>视点 (x,y)</span><b id="prView">—</b></div>
+              <div><span>路径弧长</span><b id="prDistance">—</b></div>
+              <div><span>露空像素</span><b id="prCount">—</b></div>
+            </div>
+            <p class="result-class" id="prClass"></p>
+            <p class="result-bounds" id="prBounds"></p>
+            <div class="path-thumbs">
+              <figure>
+                <canvas id="pathCompositeThumb" width="480" height="270"></canvas>
+                <figcaption>首漏合成（导出源）</figcaption>
+              </figure>
+              <figure>
+                <canvas id="pathDiagnosticThumb" width="480" height="270"></canvas>
+                <figcaption>首漏诊断（导出源）</figcaption>
+              </figure>
+            </div>
+            <canvas id="trajectoryCanvas" width="420" height="200" class="trajectory"></canvas>
+            <div class="btn-row wrap">
+              <button type="button" class="btn" id="btnLocateFirst">主预览定位首漏点</button>
+              <button type="button" class="btn btn-warn" id="btnExportPathDiag">导出首漏诊断 PNG</button>
+              <button type="button" class="btn" id="btnExportPathComposite">导出首漏合成 PNG</button>
+              <button type="button" class="btn" id="btnExportTraceCsv">导出轨迹 CSV</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>④ 移动范围安全图</h2>
+          <p class="card-note">在清单给定的 viewRange 内按网格扫描露空数；绿色=无露空，红色越深露空越多。点击格子可跳转到该视点。</p>
+          <div class="path-controls">
+            <label class="inline-field">网格步长 (px)
+              <input type="number" id="scanStep" class="num-input" min="2" step="2" value="16">
+            </label>
+            <button type="button" class="btn" id="btnScanRange">扫描范围</button>
+          </div>
+          <canvas id="rangeCanvas" width="420" height="220" class="range-canvas" hidden></canvas>
+          <p class="scan-status" id="scanStatus"></p>
+        </section>
+
+        <section class="card card-help">
+          <h2>坐标与文件约定</h2>
+          <ul class="help-list">
+            <li>工程 JSON 描述 <code>frame</code> 取景框、每层 <code>position / canvas / parallax / src</code> 与 <code>path</code>。</li>
+            <li>所有预览、路径检测、PNG 导出走同一套坐标映射；导出的两张 PNG 就是面板里的缩略图同源缓冲。</li>
+            <li>推荐用 <code>npm run demo</code> 后打开 <code>http://localhost:4173/proof/</code>；也可点「打开本地工程文件夹」直接选含 project.json 与 images/ 的目录。</li>
+            <li>命令行无头检测：<code>npm run proof</code>（产物在 <code>out/proof/</code>）。</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
