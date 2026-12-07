@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>单向踏板物理校验 · 训练场</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        --bg: #0e1620;
+        --panel: #14202c;
+        --line: #2b3f50;
+        --text: #dfe9f2;
+        --muted: #8ea4b6;
+        --accent: #4fd2a0;
+        --accent-2: #6db6ff;
+        --warn: #f0b45c;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); }
+      main { width: min(1240px, calc(100vw - 32px)); margin: 0 auto; padding: 20px 0 40px; }
+      header h1 { margin: 0 0 4px; font-size: 20px; }
+      header p { margin: 0; color: var(--muted); font-size: 13px; }
+      .layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; margin-top: 16px; }
+      .stage { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+      canvas { display: block; width: 100%; height: auto; border-radius: 8px; background: #0b1a26; }
+      .controls { display: grid; gap: 10px; }
+      .scenario-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+      button {
+        font: inherit; font-size: 13px; color: var(--text); background: #1c2c3a;
+        border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer;
+      }
+      button:hover { border-color: var(--accent-2); }
+      button[aria-pressed="true"] { background: #23405a; border-color: var(--accent-2); color: #fff; }
+      button:disabled { opacity: 0.4; cursor: default; }
+      .transport { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      input[type="range"] { flex: 1; min-width: 120px; }
+      .time { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
+      .readouts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .readout { background: #101b25; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+      .readout .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+      .readout .value { font-size: 14px; font-variant-numeric: tabular-nums; margin-top: 2px; }
+      .readout.wide { grid-column: span 2; }
+      .events { background: #101b25; border: 1px solid var(--line); border-radius: 8px; max-height: 260px; overflow: auto; }
+      .events table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+      .events th, .events td { text-align: left; padding: 5px 8px; border-bottom: 1px solid #1b2a37; white-space: nowrap; }
+      .events thead th { position: sticky; top: 0; background: #16232f; color: var(--muted); font-weight: 500; }
+      .events tr.active td { background: #1d3345; }
+      .platforms { background: #101b25; border: 1px solid var(--line); border-radius: 8px; max-height: 150px; overflow: auto; }
+      .platforms-title { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; padding: 7px 10px 3px; }
+      .platforms table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+      .platforms th, .platforms td { text-align: left; padding: 4px 10px; border-bottom: 1px solid #1b2a37; white-space: nowrap; }
+      .platforms thead th { color: var(--muted); font-weight: 500; }
+      .platforms tr.carrying td { background: #17322e; }
+      .platforms tr.dropped td { background: #33201e; }
+      .event-type { font-weight: 600; }
+      .type-land { color: var(--accent); }
+      .type-pass-up { color: var(--warn); }
+      .type-leave, .type-drop, .type-drop-end { color: var(--accent-2); }
+      .type-drop { color: #ff9b8a; }
+      .replay-row { display: flex; gap: 8px; align-items: center; }
+      .replay-row label { font-size: 12px; color: var(--muted); }
+      .replay-row input[type="number"] { width: 72px; font: inherit; font-size: 13px; padding: 6px; background: #101b25; color: var(--text); border: 1px solid var(--line); border-radius: 6px; }
+      .note { font-size: 12px; color: var(--muted); line-height: 1.5; }
+      .badge { display: inline-block; padding: 1px 6px; border-radius: 4px; background: #1c2c3a; border: 1px solid var(--line); font-size: 11px; margin-right: 4px; }
+      @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>横版训练场 · 单向踏板物理校验</h1>
+        <p>固定步长 <span id="dt-label">1/60 s</span>，矩形角色；逐帧查看位置、速度、平台编号与接触时刻，按事件轨迹核对碰撞先后。</p>
+      </header>
+
+      <div class="layout">
+        <section class="stage">
+          <canvas id="scene" width="960" height="560" aria-label="单向踏板训练场预览"></canvas>
+        </section>
+
+        <section class="controls">
+          <div class="scenario-buttons" id="scenario-buttons"></div>
+
+          <div class="transport">
+            <button id="rewind" title="退 10 步">◀◀</button>
+            <button id="prev" title="上一步">◀</button>
+            <button id="play">▶ 播放</button>
+            <button id="next" title="下一步">▶</button>
+            <button id="advance" title="进 10 步">▶▶</button>
+          </div>
+
+          <div class="transport">
+            <input id="scrub" type="range" min="0" max="1" step="1" value="0" aria-label="步进">
+            <span class="time" id="step-label">step 0 / 0 · t 0.0000 s</span>
+          </div>
+
+          <div class="readouts">
+            <div class="readout"><div class="label">位置 x, y</div><div class="value" id="read-pos">—</div></div>
+            <div class="readout"><div class="label">速度 vx, vy</div><div class="value" id="read-vel">—</div></div>
+            <div class="readout"><div class="label">当前平台</div><div class="value" id="read-ground">—</div></div>
+            <div class="readout"><div class="label">接触时刻</div><div class="value" id="read-contact">—</div></div>
+            <div class="readout wide"><div class="label">本步输入 / 下穿状态</div><div class="value" id="read-input">—</div></div>
+          </div>
+
+          <div class="platforms">
+            <div class="platforms-title">踏板状态（编号 · 水平跨度 · 分段时间）</div>
+            <table>
+              <thead><tr><th>编号</th><th>跨度 x</th><th>顶面 y</th><th>分段</th><th>vx, vy</th></tr></thead>
+              <tbody id="platform-body"></tbody>
+            </table>
+          </div>
+
+          <div class="replay-row">
+            <label for="replay-index">从步</label>
+            <input id="replay-index" type="number" min="0" value="0">
+            <button id="replay">重新播放</button>
+            <span class="time" id="replay-status"></span>
+          </div>
+
+          <div class="events">
+            <table>
+              <thead>
+                <tr><th>步</th><th>事件</th><th>平台</th><th>时刻 t</th><th>x</th><th>y</th></tr>
+              </thead>
+              <tbody id="event-body"></tbody>
+            </table>
+          </div>
+
+          <p class="note" id="scenario-note"></p>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

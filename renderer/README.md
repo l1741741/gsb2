@@ -1,30 +1,80 @@
-# Canvas Scene Renderer
+# 单向踏板物理校验 · 训练场
 
-A dependency-free JavaScript sample for drawing a small 2D scene graph with the browser's Canvas 2D API. It is intentionally a compact starting codebase, not a full game engine.
+这是一个用于横版动作训练场的本地物理校验小场景。它复用仓库里已有的 Canvas 2D 渲染基线（`src/scene.js`、`src/renderer.js`），另外新增了一套不依赖第三方运行库的 TypeScript 物理模块与浏览器预览。
 
-## Requirements
+场景中角色是一个矩形；踏板是带独立编号和水平跨度的一维单向平台，可以按分段做匀速直线运动。所有逻辑都由固定的时间步驱动，不读取系统时钟、不使用随机数，因此同一份输入总是得到同样的事件序列与位置。
 
-- Node.js 20 or newer for tests.
-- A modern browser for the visual demo.
-- No third-party packages or remote assets.
+## 运行
 
-## Verify
-
-From this directory:
+需要 Node.js 22.6 或更新版本（已使用 Node 22 的原生 TypeScript 支持与 `node --test`）。
 
 ```sh
-npm test
-npm run demo
+cd renderer
+npm install          # 只安装开发期的 typescript 和 @types/node
+npm run verify       # 类型检查 + 全部测试 + 预览构建
+npm run demo         # 构建预览所需模块并启动静态服务器
 ```
 
-Open `http://localhost:4173/demo/` to inspect the static scene. The server runs from the renderer directory so it can serve both `demo/` and `src/` modules. The demo uses only local JavaScript and Canvas primitives.
+打开 `http://localhost:4173/demo/physics/` 查看交互预览；原有的静态场景仍在 `http://localhost:4173/demo/`。
 
-## Current API
+`npm test` 会运行两套检查：
 
-`src/scene.js` exports `group`, `rectangle`, `circle`, and `sprite` factories. Nodes can have local position, rotation, scale, opacity, visibility, and z-index. Groups draw children in ascending z-index order; equal z-index values retain insertion order.
+1. `tests/physics/simulation.test.ts` —— 物理内核、碰撞求解、重放一致性与三段给定轨迹的断言。
+2. `tests/renderer.test.js` —— 原有 Canvas 渲染基线的测试。
+3. `tools/demo-smoke.mjs` —— 用 DOM/Canvas 桩在无头环境里加载预览脚本，验证播放、逐帧、拖动与重放按钮。
 
-`src/renderer.js` exports `CanvasRenderer`. A renderer accepts a Canvas 2D context and draws a root node. It clears the canvas by default; `render(root, { clear: false })` draws without clearing. The renderer does not provide a camera, update loop, input system, animation system, tile map, or asset loader.
+想直接看逐帧轨迹，可以运行：
 
-## Evidence
+```sh
+npm run trace -- rise-meets-jump
+npm run trace -- fast-cart-edge
+npm run trace -- close-boards
+```
 
-The unit tests use a recording Canvas 2D context to verify the renderer's command contract. They do not substitute for browser rendering; use the demo to inspect the actual output.
+它会为选中的场景输出每一步的时间、位置、速度、当前平台编号、下穿状态和该步发生的事件，并附带一张「每步是否被某块板承载」的字符时间线。
+
+## 物理模型
+
+核心代码在 `src/physics/`：
+
+| 文件 | 作用 |
+| --- | --- |
+| `types.ts` | 场景、平台、角色、事件、时间线的数据契约 |
+| `platforms.ts` | 校验平台定义，按时间求分段运动的位置与速度 |
+| `collision.ts` | 单向落地判定、向上穿越检测、同刻多候选的稳定选择 |
+| `simulate.ts` | 固定步长积分、跟随、边缘离开、主动下穿、快照与重放 |
+| `scenarios.ts` | 三段给定轨迹 |
+
+要点如下。
+
+**单向落地。** 每个固定步里，平台顶面与角色底边都会随时间变化。碰撞不只看步末是否重叠，而是检查一步内「相对间隙」是否从「角色在平台上方」变成「角色在平台下方」。平台在一步内切换运动分段时，会被拆成若干线性小区间，在每个区间里用二分求根，得到精确到浮点极限的接触时刻。若角色一开始就在平台顶面之下，这一判定直接不成立——也就是由下往上穿过时不会被锁到板上。
+
+**稳定选择。** 一步内可能有多个候选接触点（例如两块紧邻上板的接缝同时接触角色边角）。`chooseLanding` 依次按「接触更早 → 顶面更高 → 编号字典序更小」选择，结果与平台的声明顺序无关。
+
+**跟随与解除。** 角色站在移动板上时，每一步保持它相对平台的横向偏移量，并同步平台位置与速度。走出水平跨度、起跳、主动下穿都会解除跟随。走出边缘时会求出角色底边离开平台跨度的精确时刻，解除后保留的是离开瞬间的合成速度（平台速度 + 行走速度）。
+
+**主动下穿。** 下穿只把「离开的那块板」记为 `droppedFrom`，碰撞求解时跳过这一块；下一层的板照常可以接住角色。角色完全落到该板下方后会产生 `drop-end` 事件并清除标记。
+
+**空中的正常步进。** 没有碰撞时角色仍然按 `vx`、`vy` 和重力逐步推进，重力和阶跃对每一步都生效。
+
+**快照与重放。** `snapshotAt(index)` 返回第 `index` 步结束时的位置、速度、承载/下穿状态、接触时刻以及所有平台的位姿与分段时间。`replayFrom(index)` 只用该快照和之后的输入重跑；测试会断言重放的事件后缀与状态后缀与首次运行逐字段一致。
+
+## 三段轨迹
+
+`src/physics/scenarios.ts` 里预置了三段用来核对碰撞先后的轨迹，预览中可以直接切换：
+
+1. **上升平台与起跳角色交会**（`rise-meets-jump`）：角色先由下往上穿过静态横杆（只记录 `pass-up`，不锁定），随后被正在上升的升降台在同一步内追上。事件顺序为 `leave:ground → pass-up:bar → land:lift`。
+2. **从快车边缘离开**（`fast-cart-edge`）：角色在 360 px/s 的快车上向右走，离开时刻落在固定步中间（`leave:cart` 的 `time` 不是整步边界），保持离开瞬间速度后落到下方承接台（`land:deck`）。
+3. **上下两块板很近**（`close-boards`）：先从上板主动下穿，只忽略上板并落到 16 px 下方的下板；再从下板起跳穿过上板缝隙，落回时两块上板同刻同高接触，按编号稳定选到 `top-left`。
+
+每段的事件顺序都在测试里写死断言，预览的事件表、画面上的接触点与平台状态表用于人工复核。
+
+## 预览界面
+
+- 场景切换按钮、播放/暂停、单步与十步跳转、拖动滑块逐帧查看。
+- 读数面板显示角色位置、速度、当前平台编号、最近接触时刻与本步输入/下穿状态。
+- 平台状态表按当前步显示每块板的编号、水平跨度、顶面高度、所在运动分段及速度。
+- 事件表列出所有事件；点击「从步 N 重新播放」会用 `replayFrom` 重跑，并先断言事件与原始轨迹一致。
+- 画面中黄色矩形是角色，顶部箭头表示平台运动方向，绿色圆点是最近接触点，虚线表示当前速度。
+
+预览没有使用打包器：`npm run demo` 先用 `tsconfig.demo.json` 把 `src/physics/*.ts` 编译到 `demo/physics/generated/`（相对导入会被改写成 `.js`），浏览器加载的是这份与测试同源的代码。
