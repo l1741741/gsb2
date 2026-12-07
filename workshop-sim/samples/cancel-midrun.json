@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "name": "取消规则小样：生产中取消只影响后续轮次 + 排队预留取消退回",
+    "description": "单工位、配方 R_PART 每轮耗 steel×1、bolt×2、时长 3 秒。C1 共 3 轮、t0 开工第 1 轮（t0→3，料已扣）；t=1 收到取消，第 1 轮照常完工入库，第 2、3 轮不再排产。C2 与 C1 同秒下单（序号 #2），期初材料够两套，t0 即整套预留成功但因唯一工位被 C1 占用而排队；t=2 C2 被取消，等待中的预留 steel×1、bolt×2 全额退回。一个小样同时覆盖两条取消规则。"
+  },
+  "initialStock": {
+    "steel": 3,
+    "bolt": 6
+  },
+  "stations": 1,
+  "recipes": [
+    {
+      "id": "R_PART",
+      "name": "零件",
+      "inputs": { "steel": 1, "bolt": 2 },
+      "output": { "material": "part", "quantity": 1 },
+      "duration": 3
+    }
+  ],
+  "events": [
+    { "t": 0, "type": "order", "orderId": "C1", "recipeId": "R_PART", "quantity": 3, "note": "下单序号 #1：第1轮 t0→3 开工并扣料 steel×1、bolt×2" },
+    { "t": 0, "type": "order", "orderId": "C2", "recipeId": "R_PART", "quantity": 1, "note": "下单序号 #2：期初料够两套，t0 预留整套成功；唯一工位先给 #1 的 C1，C2 持预留排队" },
+    { "t": 1, "type": "cancel", "orderId": "C1", "note": "第1轮在制中取消：本轮 t3 完工入库，后续第2、3轮取消" },
+    { "t": 2, "type": "cancel", "orderId": "C2", "note": "排队中取消：退回预留的 steel×1、bolt×2" }
+  ]
+}

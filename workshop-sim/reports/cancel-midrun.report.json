@@ -1,0 +1,864 @@
+{
+  "tool": "workshop-sim",
+  "version": "1.0.0",
+  "inputName": "取消规则小样：生产中取消只影响后续轮次 + 排队预留取消退回",
+  "inputDescription": "单工位、配方 R_PART 每轮耗 steel×1、bolt×2、时长 3 秒。C1 共 3 轮、t0 开工第 1 轮（t0→3，料已扣）；t=1 收到取消，第 1 轮照常完工入库，第 2、3 轮不再排产。C2 与 C1 同秒下单（序号 #2），期初材料够两套，t0 即整套预留成功但因唯一工位被 C1 占用而排队；t=2 C2 被取消，等待中的预留 steel×1、bolt×2 全额退回。一个小样同时覆盖两条取消规则。",
+  "policy": {
+    "name": "按秒事件驱动 · 同秒三阶段稳定排序",
+    "steps": [
+      "P1 完工结算：end=t 的生产轮次先于一切外部事件结算，成品入实存、工位释放；每结算一条立即触发一次等待订单预留重评。",
+      "P2 外部事件：t 秒的下单/取消/到货按输入 events 数组中的先后顺序逐条处理；每条动作引发余额或等待集合变化后，立即按订单下单序号升序重评所有 waiting 订单的整套预留。",
+      "P3 工位派工：本秒所有余额变化与预留重评完成后，ready 订单按下单序号（先下单先派）升序，逐个分配给编号最小的空闲工位；未分到工位的 ready 订单保持预留排队并记 dispatch-wait。"
+    ],
+    "tieBreaks": [
+      "同一秒多个完工：(开工时间 start 升序, 订单下单序号 seq 升序, 轮次 round 升序, 工位编号 S 升序)。",
+      "同一秒多个外部事件：以输入 events 数组下标为准（数组顺序即策划录入顺序）。",
+      "预留重评与派工的订单顺序：orderSeq 升序（按下单时间秒、再按同秒录入下标分配的唯一序号）。",
+      "工位选择：工位编号 S1..Sn 的下标升序，总是取第一个空闲工位。",
+      "台账序号 seq：按上述处理顺序全局递增，是“先发生哪一步”的最终凭据。"
+    ]
+  },
+  "terminalTime": 3,
+  "stationCount": 1,
+  "materialOrder": [
+    "steel",
+    "bolt",
+    "part"
+  ],
+  "summary": {
+    "ordersTotal": 2,
+    "ordersCompleted": 0,
+    "ordersCancelled": 2,
+    "ordersBlocked": 0,
+    "ledgerEntries": 16,
+    "deadlockedCycleCount": 0
+  },
+  "materials": [
+    {
+      "material": "steel",
+      "initial": 3,
+      "arrivals": 0,
+      "produced": 0,
+      "consumed": 1,
+      "reservedAdded": 2,
+      "reservedConsumed": 1,
+      "reservedReleased": 1,
+      "finalOnHand": 2,
+      "finalReserved": 0,
+      "finalAvailable": 2,
+      "flowBalanced": true
+    },
+    {
+      "material": "bolt",
+      "initial": 6,
+      "arrivals": 0,
+      "produced": 0,
+      "consumed": 2,
+      "reservedAdded": 4,
+      "reservedConsumed": 2,
+      "reservedReleased": 2,
+      "finalOnHand": 4,
+      "finalReserved": 0,
+      "finalAvailable": 4,
+      "flowBalanced": true
+    },
+    {
+      "material": "part",
+      "initial": 0,
+      "arrivals": 0,
+      "produced": 1,
+      "consumed": 0,
+      "reservedAdded": 0,
+      "reservedConsumed": 0,
+      "reservedReleased": 0,
+      "finalOnHand": 1,
+      "finalReserved": 0,
+      "finalAvailable": 1,
+      "flowBalanced": true
+    }
+  ],
+  "stations": [
+    {
+      "id": "S1",
+      "runs": [
+        {
+          "orderId": "C1",
+          "recipeId": "R_PART",
+          "round": 1,
+          "stationId": "S1",
+          "start": 0,
+          "end": 3
+        }
+      ],
+      "busySeconds": 3
+    }
+  ],
+  "orders": [
+    {
+      "id": "C1",
+      "seq": 1,
+      "recipeId": "R_PART",
+      "recipeName": "零件",
+      "quantity": 3,
+      "placedAt": 0,
+      "status": "cancelled",
+      "completedRounds": 1,
+      "cancelRequestedAt": 1,
+      "cancelledAt": 3,
+      "firstStartAt": 0,
+      "lastEndAt": 3,
+      "stations": [
+        "S1"
+      ],
+      "runs": [
+        {
+          "orderId": "C1",
+          "recipeId": "R_PART",
+          "round": 1,
+          "stationId": "S1",
+          "start": 0,
+          "end": 3
+        }
+      ],
+      "reason": "订单已取消：取消请求于 t=1 到达，在制的第 1 轮已按规则扣料完工（最后结束 t=3），其余 2 轮按取消规则不再生产；使用工位 S1。",
+      "missing": [],
+      "timeline": [
+        {
+          "seq": 2,
+          "t": 0,
+          "kind": "order-placed",
+          "title": "订单下达",
+          "message": "P2 外部事件：订单 C1 下达，配方 R_PART（零件），共 3 轮；分配下单序号 #1（同秒按 events 数组下标 0 定先后），进入等待并立即尝试预留第 1 轮整套耗材。 策划备注：下单序号 #1：第1轮 t0→3 开工并扣料 steel×1、bolt×2"
+        },
+        {
+          "seq": 3,
+          "t": 0,
+          "kind": "reservation-created",
+          "title": "整套耗材预留成功",
+          "message": "预留重评（触发：订单进入等待）：订单 C1（#1，配方 R_PART，第 1 轮）的整套耗材 steel×1、bolt×2 全部凑齐，按“整套原子预留”一次性锁定：实存不变、预留增加，可用余额相应冻结。订单进入 ready，等待 P3 派工。"
+        },
+        {
+          "seq": 6,
+          "t": 0,
+          "kind": "production-start",
+          "title": "开工 · 扣料上工位",
+          "message": "P3 派工：工位 S1 按下单先后 FIFO 接单——订单 C1（下单序号 #1）第 1/3 轮于 t=0 在 S1 开工，配方时长 3s，实际起止 0→3。开工扣减该轮耗材 steel×1、bolt×2：实存与预留同额核减，可用余额不变；该轮物料已从“预留”转为“在制消耗”，取消只影响后续轮次。"
+        },
+        {
+          "seq": 8,
+          "t": 1,
+          "kind": "order-cancel-requested",
+          "title": "收到取消请求",
+          "message": "P2 外部事件：收到对订单 C1（配方 R_PART，已完工 0/3 轮，当前状态 producing）的取消。 策划备注：第1轮在制中取消：本轮 t3 完工入库，后续第2、3轮取消"
+        },
+        {
+          "seq": 9,
+          "t": 1,
+          "kind": "warning",
+          "title": "取消将在本轮完工后生效",
+          "message": "订单 C1 有一轮正在工位 S1 生产（0→3），该轮耗材已扣减、不可退回；取消只影响后续轮次，本轮完工入库后订单终止。"
+        },
+        {
+          "seq": 14,
+          "t": 3,
+          "kind": "production-complete",
+          "title": "生产完工 · 成品入库",
+          "message": "P1 完工结算：工位 S1 完成订单 C1 第 1/3 轮（配方 R_PART，实际 0→3，时长 3s）。成品 part×1 计入实存，工位 S1 释放为空。"
+        },
+        {
+          "seq": 15,
+          "t": 3,
+          "kind": "order-cancelled",
+          "title": "取消生效（在制轮已完工）",
+          "message": "订单 C1 于 t=1 收到取消；当时第 1 轮已在制，该轮耗材已在开工时扣减、成品已入库，按规则取消只影响后续轮次。订单于 t=3 终止，未再生产剩余 2 轮。"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "seq": 2,
+      "recipeId": "R_PART",
+      "recipeName": "零件",
+      "quantity": 1,
+      "placedAt": 0,
+      "status": "cancelled",
+      "completedRounds": 0,
+      "cancelRequestedAt": 2,
+      "cancelledAt": 2,
+      "stations": [],
+      "runs": [],
+      "reason": "订单于 t=2 被取消，从未开工、未占用工位；其等待中的整套预留已全额退回物料账。",
+      "missing": [],
+      "timeline": [
+        {
+          "seq": 4,
+          "t": 0,
+          "kind": "order-placed",
+          "title": "订单下达",
+          "message": "P2 外部事件：订单 C2 下达，配方 R_PART（零件），共 1 轮；分配下单序号 #2（同秒按 events 数组下标 1 定先后），进入等待并立即尝试预留第 1 轮整套耗材。 策划备注：下单序号 #2：期初料够两套，t0 预留整套成功；唯一工位先给 #1 的 C1，C2 持预留排队"
+        },
+        {
+          "seq": 5,
+          "t": 0,
+          "kind": "reservation-created",
+          "title": "整套耗材预留成功",
+          "message": "预留重评（触发：订单进入等待）：订单 C2（#2，配方 R_PART，第 1 轮）的整套耗材 steel×1、bolt×2 全部凑齐，按“整套原子预留”一次性锁定：实存不变、预留增加，可用余额相应冻结。订单进入 ready，等待 P3 派工。"
+        },
+        {
+          "seq": 7,
+          "t": 0,
+          "kind": "dispatch-wait",
+          "title": "已预留但暂无空闲工位",
+          "message": "P3 派工：订单 C2（#2，配方 R_PART）已持整套预留，但 t=0 时 1 个工位全部在制；按 FIFO 它在就绪队列中排队，下一个“完工释放工位”的处理时刻会优先（按序号）开工。"
+        },
+        {
+          "seq": 10,
+          "t": 1,
+          "kind": "dispatch-wait",
+          "title": "已预留但暂无空闲工位",
+          "message": "P3 派工：订单 C2（#2，配方 R_PART）已持整套预留，但 t=1 时 1 个工位全部在制；按 FIFO 它在就绪队列中排队，下一个“完工释放工位”的处理时刻会优先（按序号）开工。"
+        },
+        {
+          "seq": 11,
+          "t": 2,
+          "kind": "order-cancel-requested",
+          "title": "收到取消请求",
+          "message": "P2 外部事件：收到对订单 C2（配方 R_PART，已完工 0/1 轮，当前状态 ready）的取消。 策划备注：排队中取消：退回预留的 steel×1、bolt×2"
+        },
+        {
+          "seq": 12,
+          "t": 2,
+          "kind": "reservation-released",
+          "title": "预留取消并退回",
+          "message": "预留退回（触发：取消等待中的预留）：订单 C2 持有的下一轮预留 steel×1、bolt×2 全部释放，reserved 核减、available 恢复，实存不变；退回后立即重评其他等待订单。"
+        },
+        {
+          "seq": 13,
+          "t": 2,
+          "kind": "order-cancelled",
+          "title": "订单已取消 · 预留退回",
+          "message": "订单 C2 取消生效：其第 1 轮尚未开工，持有的整套预留已全额退回可用余额（见上一行预留退回账）；后续轮次全部取消，该单未占用任何工位。"
+        }
+      ]
+    }
+  ],
+  "ledger": [
+    {
+      "seq": 1,
+      "t": 0,
+      "phase": "init",
+      "kind": "sim-start",
+      "title": "推演开始",
+      "message": "输入：取消规则小样：生产中取消只影响后续轮次 + 排队预留取消退回；工位 1 个（S1）；配方 1 种；操作事件 4 条。初始实存：steel×3、bolt×6、part×0。",
+      "balances": {
+        "steel": {
+          "onHand": 3,
+          "reserved": 0,
+          "available": 3
+        },
+        "bolt": {
+          "onHand": 6,
+          "reserved": 0,
+          "available": 6
+        },
+        "part": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "detail": {
+        "stationIds": [
+          "S1"
+        ],
+        "recipes": [
+          "R_PART"
+        ]
+      }
+    },
+    {
+      "seq": 2,
+      "t": 0,
+      "phase": "event",
+      "kind": "order-placed",
+      "title": "订单下达",
+      "message": "P2 外部事件：订单 C1 下达，配方 R_PART（零件），共 3 轮；分配下单序号 #1（同秒按 events 数组下标 0 定先后），进入等待并立即尝试预留第 1 轮整套耗材。 策划备注：下单序号 #1：第1轮 t0→3 开工并扣料 steel×1、bolt×2",
+      "balances": {
+        "steel": {
+          "onHand": 3,
+          "reserved": 0,
+          "available": 3
+        },
+        "bolt": {
+          "onHand": 6,
+          "reserved": 0,
+          "available": 6
+        },
+        "part": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "orderId": "C1",
+      "recipeId": "R_PART",
+      "detail": {
+        "quantity": 3,
+        "orderSeq": 1,
+        "eventIndex": 0,
+        "note": "下单序号 #1：第1轮 t0→3 开工并扣料 steel×1、bolt×2"
+      }
+    },
+    {
+      "seq": 3,
+      "t": 0,
+      "phase": "reserve",
+      "kind": "reservation-created",
+      "title": "整套耗材预留成功",
+      "message": "预留重评（触发：订单进入等待）：订单 C1（#1，配方 R_PART，第 1 轮）的整套耗材 steel×1、bolt×2 全部凑齐，按“整套原子预留”一次性锁定：实存不变、预留增加，可用余额相应冻结。订单进入 ready，等待 P3 派工。",
+      "balances": {
+        "steel": {
+          "onHand": 3,
+          "reserved": 1,
+          "available": 2
+        },
+        "bolt": {
+          "onHand": 6,
+          "reserved": 2,
+          "available": 4
+        },
+        "part": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "orderId": "C1",
+      "recipeId": "R_PART",
+      "round": 1,
+      "deltas": [
+        {
+          "material": "steel",
+          "onHandDelta": 0,
+          "reservedDelta": 1
+        },
+        {
+          "material": "bolt",
+          "onHandDelta": 0,
+          "reservedDelta": 2
+        }
+      ],
+      "detail": {
+        "trigger": "订单进入等待",
+        "need": {
+          "steel": 1,
+          "bolt": 2
+        },
+        "round": 1
+      }
+    },
+    {
+      "seq": 4,
+      "t": 0,
+      "phase": "event",
+      "kind": "order-placed",
+      "title": "订单下达",
+      "message": "P2 外部事件：订单 C2 下达，配方 R_PART（零件），共 1 轮；分配下单序号 #2（同秒按 events 数组下标 1 定先后），进入等待并立即尝试预留第 1 轮整套耗材。 策划备注：下单序号 #2：期初料够两套，t0 预留整套成功；唯一工位先给 #1 的 C1，C2 持预留排队",
+      "balances": {
+        "steel": {
+          "onHand": 3,
+          "reserved": 1,
+          "available": 2
+        },
+        "bolt": {
+          "onHand": 6,
+          "reserved": 2,
+          "available": 4
+        },
+        "part": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "orderId": "C2",
+      "recipeId": "R_PART",
+      "detail": {
+        "quantity": 1,
+        "orderSeq": 2,
+        "eventIndex": 1,
+        "note": "下单序号 #2：期初料够两套，t0 预留整套成功；唯一工位先给 #1 的 C1，C2 持预留排队"
+      }
+    },
+    {
+      "seq": 5,
+      "t": 0,
+      "phase": "reserve",
+      "kind": "reservation-created",
+      "title": "整套耗材预留成功",
+      "message": "预留重评（触发：订单进入等待）：订单 C2（#2，配方 R_PART，第 1 轮）的整套耗材 steel×1、bolt×2 全部凑齐，按“整套原子预留”一次性锁定：实存不变、预留增加，可用余额相应冻结。订单进入 ready，等待 P3 派工。",
+      "balances": {
+        "steel": {
+          "onHand": 3,
+          "reserved": 2,
+          "available": 1
+        },
+        "bolt": {
+          "onHand": 6,
+          "reserved": 4,
+          "available": 2
+        },
+        "part": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "orderId": "C2",
+      "recipeId": "R_PART",
+      "round": 1,
+      "deltas": [
+        {
+          "material": "steel",
+          "onHandDelta": 0,
+          "reservedDelta": 1
+        },
+        {
+          "material": "bolt",
+          "onHandDelta": 0,
+          "reservedDelta": 2
+        }
+      ],
+      "detail": {
+        "trigger": "订单进入等待",
+        "need": {
+          "steel": 1,
+          "bolt": 2
+        },
+        "round": 1
+      }
+    },
+    {
+      "seq": 6,
+      "t": 0,
+      "phase": "dispatch",
+      "kind": "production-start",
+      "title": "开工 · 扣料上工位",
+      "message": "P3 派工：工位 S1 按下单先后 FIFO 接单——订单 C1（下单序号 #1）第 1/3 轮于 t=0 在 S1 开工，配方时长 3s，实际起止 0→3。开工扣减该轮耗材 steel×1、bolt×2：实存与预留同额核减，可用余额不变；该轮物料已从“预留”转为“在制消耗”，取消只影响后续轮次。",
+      "balances": {
+        "steel": {
+          "onHand": 2,
+          "reserved": 1,
+          "available": 1
+        },
+        "bolt": {
+          "onHand": 4,
+          "reserved": 2,
+          "available": 2
+        },
+        "part": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "orderId": "C1",
+      "recipeId": "R_PART",
+      "stationId": "S1",
+      "round": 1,
+      "deltas": [
+        {
+          "material": "steel",
+          "onHandDelta": -1,
+          "reservedDelta": -1
+        },
+        {
+          "material": "bolt",
+          "onHandDelta": -2,
+          "reservedDelta": -2
+        }
+      ],
+      "detail": {
+        "start": 0,
+        "end": 3,
+        "duration": 3,
+        "orderSeq": 1,
+        "round": 1
+      }
+    },
+    {
+      "seq": 7,
+      "t": 0,
+      "phase": "dispatch",
+      "kind": "dispatch-wait",
+      "title": "已预留但暂无空闲工位",
+      "message": "P3 派工：订单 C2（#2，配方 R_PART）已持整套预留，但 t=0 时 1 个工位全部在制；按 FIFO 它在就绪队列中排队，下一个“完工释放工位”的处理时刻会优先（按序号）开工。",
+      "balances": {
+        "steel": {
+          "onHand": 2,
+          "reserved": 1,
+          "available": 1
+        },
+        "bolt": {
+          "onHand": 4,
+          "reserved": 2,
+          "available": 2
+        },
+        "part": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "orderId": "C2",
+      "recipeId": "R_PART",
+      "detail": {
+        "readyOrderSeq": 2,
+        "idleStationCount": 0
+      }
+    },
+    {
+      "seq": 8,
+      "t": 1,
+      "phase": "event",
+      "kind": "order-cancel-requested",
+      "title": "收到取消请求",
+      "message": "P2 外部事件：收到对订单 C1（配方 R_PART，已完工 0/3 轮，当前状态 producing）的取消。 策划备注：第1轮在制中取消：本轮 t3 完工入库，后续第2、3轮取消",
+      "balances": {
+        "steel": {
+          "onHand": 2,
+          "reserved": 1,
+          "available": 1
+        },
+        "bolt": {
+          "onHand": 4,
+          "reserved": 2,
+          "available": 2
+        },
+        "part": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "orderId": "C1",
+      "recipeId": "R_PART",
+      "detail": {
+        "note": "第1轮在制中取消：本轮 t3 完工入库，后续第2、3轮取消",
+        "statusAtCancel": "producing"
+      }
+    },
+    {
+      "seq": 9,
+      "t": 1,
+      "phase": "event",
+      "kind": "warning",
+      "title": "取消将在本轮完工后生效",
+      "message": "订单 C1 有一轮正在工位 S1 生产（0→3），该轮耗材已扣减、不可退回；取消只影响后续轮次，本轮完工入库后订单终止。",
+      "balances": {
+        "steel": {
+          "onHand": 2,
+          "reserved": 1,
+          "available": 1
+        },
+        "bolt": {
+          "onHand": 4,
+          "reserved": 2,
+          "available": 2
+        },
+        "part": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "orderId": "C1",
+      "stationId": "S1",
+      "round": 1
+    },
+    {
+      "seq": 10,
+      "t": 1,
+      "phase": "dispatch",
+      "kind": "dispatch-wait",
+      "title": "已预留但暂无空闲工位",
+      "message": "P3 派工：订单 C2（#2，配方 R_PART）已持整套预留，但 t=1 时 1 个工位全部在制；按 FIFO 它在就绪队列中排队，下一个“完工释放工位”的处理时刻会优先（按序号）开工。",
+      "balances": {
+        "steel": {
+          "onHand": 2,
+          "reserved": 1,
+          "available": 1
+        },
+        "bolt": {
+          "onHand": 4,
+          "reserved": 2,
+          "available": 2
+        },
+        "part": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "orderId": "C2",
+      "recipeId": "R_PART",
+      "detail": {
+        "readyOrderSeq": 2,
+        "idleStationCount": 0
+      }
+    },
+    {
+      "seq": 11,
+      "t": 2,
+      "phase": "event",
+      "kind": "order-cancel-requested",
+      "title": "收到取消请求",
+      "message": "P2 外部事件：收到对订单 C2（配方 R_PART，已完工 0/1 轮，当前状态 ready）的取消。 策划备注：排队中取消：退回预留的 steel×1、bolt×2",
+      "balances": {
+        "steel": {
+          "onHand": 2,
+          "reserved": 1,
+          "available": 1
+        },
+        "bolt": {
+          "onHand": 4,
+          "reserved": 2,
+          "available": 2
+        },
+        "part": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "orderId": "C2",
+      "recipeId": "R_PART",
+      "detail": {
+        "note": "排队中取消：退回预留的 steel×1、bolt×2",
+        "statusAtCancel": "ready"
+      }
+    },
+    {
+      "seq": 12,
+      "t": 2,
+      "phase": "reserve",
+      "kind": "reservation-released",
+      "title": "预留取消并退回",
+      "message": "预留退回（触发：取消等待中的预留）：订单 C2 持有的下一轮预留 steel×1、bolt×2 全部释放，reserved 核减、available 恢复，实存不变；退回后立即重评其他等待订单。",
+      "balances": {
+        "steel": {
+          "onHand": 2,
+          "reserved": 0,
+          "available": 2
+        },
+        "bolt": {
+          "onHand": 4,
+          "reserved": 0,
+          "available": 4
+        },
+        "part": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "orderId": "C2",
+      "recipeId": "R_PART",
+      "deltas": [
+        {
+          "material": "steel",
+          "onHandDelta": 0,
+          "reservedDelta": -1
+        },
+        {
+          "material": "bolt",
+          "onHandDelta": 0,
+          "reservedDelta": -2
+        }
+      ],
+      "detail": {
+        "released": {
+          "steel": 1,
+          "bolt": 2
+        },
+        "trigger": "取消等待中的预留"
+      }
+    },
+    {
+      "seq": 13,
+      "t": 2,
+      "phase": "event",
+      "kind": "order-cancelled",
+      "title": "订单已取消 · 预留退回",
+      "message": "订单 C2 取消生效：其第 1 轮尚未开工，持有的整套预留已全额退回可用余额（见上一行预留退回账）；后续轮次全部取消，该单未占用任何工位。",
+      "balances": {
+        "steel": {
+          "onHand": 2,
+          "reserved": 0,
+          "available": 2
+        },
+        "bolt": {
+          "onHand": 4,
+          "reserved": 0,
+          "available": 4
+        },
+        "part": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "orderId": "C2",
+      "recipeId": "R_PART"
+    },
+    {
+      "seq": 14,
+      "t": 3,
+      "phase": "complete",
+      "kind": "production-complete",
+      "title": "生产完工 · 成品入库",
+      "message": "P1 完工结算：工位 S1 完成订单 C1 第 1/3 轮（配方 R_PART，实际 0→3，时长 3s）。成品 part×1 计入实存，工位 S1 释放为空。",
+      "balances": {
+        "steel": {
+          "onHand": 2,
+          "reserved": 0,
+          "available": 2
+        },
+        "bolt": {
+          "onHand": 4,
+          "reserved": 0,
+          "available": 4
+        },
+        "part": {
+          "onHand": 1,
+          "reserved": 0,
+          "available": 1
+        }
+      },
+      "orderId": "C1",
+      "recipeId": "R_PART",
+      "stationId": "S1",
+      "round": 1,
+      "deltas": [
+        {
+          "material": "part",
+          "onHandDelta": 1,
+          "reservedDelta": 0
+        }
+      ],
+      "detail": {
+        "start": 0,
+        "end": 3,
+        "output": {
+          "material": "part",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "seq": 15,
+      "t": 3,
+      "phase": "complete",
+      "kind": "order-cancelled",
+      "title": "取消生效（在制轮已完工）",
+      "message": "订单 C1 于 t=1 收到取消；当时第 1 轮已在制，该轮耗材已在开工时扣减、成品已入库，按规则取消只影响后续轮次。订单于 t=3 终止，未再生产剩余 2 轮。",
+      "balances": {
+        "steel": {
+          "onHand": 2,
+          "reserved": 0,
+          "available": 2
+        },
+        "bolt": {
+          "onHand": 4,
+          "reserved": 0,
+          "available": 4
+        },
+        "part": {
+          "onHand": 1,
+          "reserved": 0,
+          "available": 1
+        }
+      },
+      "orderId": "C1",
+      "stationId": "S1",
+      "round": 1
+    },
+    {
+      "seq": 16,
+      "t": 3,
+      "phase": "system",
+      "kind": "sim-end",
+      "title": "推演结束",
+      "message": "所有输入事件与已排产轮次均已处理，推演终止于 t=3。终态订单：完成 0、取消 2、等待缺料 0。",
+      "balances": {
+        "steel": {
+          "onHand": 2,
+          "reserved": 0,
+          "available": 2
+        },
+        "bolt": {
+          "onHand": 4,
+          "reserved": 0,
+          "available": 4
+        },
+        "part": {
+          "onHand": 1,
+          "reserved": 0,
+          "available": 1
+        }
+      },
+      "detail": {
+        "terminalTime": 3
+      }
+    }
+  ],
+  "analysis": {
+    "cycles": [],
+    "deadlockedCycles": [],
+    "blockedOrders": [],
+    "notes": [
+      "配方依赖图中未发现循环依赖；未开工订单均为物料不足或工位排队导致。"
+    ]
+  },
+  "invariants": {
+    "ok": true,
+    "errors": [],
+    "checks": [
+      {
+        "name": "余额非负且预留≤实存",
+        "ok": true,
+        "detail": "全部 3 种物料满足 onHand≥reserved≥0"
+      },
+      {
+        "name": "预留账实一致（无重复分配）",
+        "ok": true,
+        "detail": "每个物料的总预留等于持有预留的订单整套预留之和"
+      },
+      {
+        "name": "物料流量对账",
+        "ok": true,
+        "detail": "期初 + 到货 + 完工产出 − 开工扣料 = 期末实存，逐物料成立"
+      },
+      {
+        "name": "预留流水对账",
+        "ok": true,
+        "detail": "预留新增 = 开工核减 + 取消退回 + 期末预留"
+      },
+      {
+        "name": "工位轮次无重叠",
+        "ok": true,
+        "detail": "1 个工位、1 轮生产区间互不重叠"
+      },
+      {
+        "name": "订单状态与轮次一致",
+        "ok": true,
+        "detail": "全部 2 张订单状态机自洽"
+      },
+      {
+        "name": "台账序号连续与快照自洽",
+        "ok": true,
+        "detail": "16 行台账序号 1..16 连续，余额快照全部自洽"
+      }
+    ]
+  }
+}

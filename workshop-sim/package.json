@@ -1,0 +1,24 @@
+{
+  "name": "workshop-sim",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "工坊配方排产本地推演工具：按秒事件驱动的库存预留、工位派工、逐事件账与死锁反查",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "demo": "node src/cli.ts run samples/workshop-two-stations.json",
+    "sample": "node src/cli.ts run samples/workshop-two-stations.json --out reports",
+    "sample-deadlock": "node src/cli.ts run samples/deadlock-cycle.json --out reports",
+    "sample-cancel": "node src/cli.ts run samples/cancel-midrun.json --out reports",
+    "report": "npm run sample && npm run sample-deadlock && npm run sample-cancel",
+    "check:sample": "node src/cli.ts check samples/workshop-two-stations.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.3"
+  }
+}

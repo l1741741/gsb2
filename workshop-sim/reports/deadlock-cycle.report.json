@@ -1,0 +1,1426 @@
+{
+  "tool": "workshop-sim",
+  "version": "1.0.0",
+  "inputName": "配方循环依赖小样：互相依赖且无启动原料",
+  "inputDescription": "R_A 消耗 mat_B（只有 R_B 产出），R_B 消耗 mat_A（只有 R_A 产出），构成环；mat_A/mat_B 初始库存与到货均为 0，D1/D2 两张单永远无法预留。R_X 是不参与环的正常配方（raw_X 有期初 3），D3 可以正常做完两轮，用来对照‘环外订单不受影响’。报告第 7 节会给出输入中的相关配方编号 R_A、R_B。",
+  "policy": {
+    "name": "按秒事件驱动 · 同秒三阶段稳定排序",
+    "steps": [
+      "P1 完工结算：end=t 的生产轮次先于一切外部事件结算，成品入实存、工位释放；每结算一条立即触发一次等待订单预留重评。",
+      "P2 外部事件：t 秒的下单/取消/到货按输入 events 数组中的先后顺序逐条处理；每条动作引发余额或等待集合变化后，立即按订单下单序号升序重评所有 waiting 订单的整套预留。",
+      "P3 工位派工：本秒所有余额变化与预留重评完成后，ready 订单按下单序号（先下单先派）升序，逐个分配给编号最小的空闲工位；未分到工位的 ready 订单保持预留排队并记 dispatch-wait。"
+    ],
+    "tieBreaks": [
+      "同一秒多个完工：(开工时间 start 升序, 订单下单序号 seq 升序, 轮次 round 升序, 工位编号 S 升序)。",
+      "同一秒多个外部事件：以输入 events 数组下标为准（数组顺序即策划录入顺序）。",
+      "预留重评与派工的订单顺序：orderSeq 升序（按下单时间秒、再按同秒录入下标分配的唯一序号）。",
+      "工位选择：工位编号 S1..Sn 的下标升序，总是取第一个空闲工位。",
+      "台账序号 seq：按上述处理顺序全局递增，是“先发生哪一步”的最终凭据。"
+    ]
+  },
+  "terminalTime": 2,
+  "stationCount": 1,
+  "materialOrder": [
+    "mat_A",
+    "mat_B",
+    "raw_X",
+    "mat_X"
+  ],
+  "summary": {
+    "ordersTotal": 3,
+    "ordersCompleted": 1,
+    "ordersCancelled": 0,
+    "ordersBlocked": 2,
+    "ledgerEntries": 21,
+    "deadlockedCycleCount": 1
+  },
+  "materials": [
+    {
+      "material": "mat_A",
+      "initial": 0,
+      "arrivals": 0,
+      "produced": 0,
+      "consumed": 0,
+      "reservedAdded": 0,
+      "reservedConsumed": 0,
+      "reservedReleased": 0,
+      "finalOnHand": 0,
+      "finalReserved": 0,
+      "finalAvailable": 0,
+      "flowBalanced": true
+    },
+    {
+      "material": "mat_B",
+      "initial": 0,
+      "arrivals": 0,
+      "produced": 0,
+      "consumed": 0,
+      "reservedAdded": 0,
+      "reservedConsumed": 0,
+      "reservedReleased": 0,
+      "finalOnHand": 0,
+      "finalReserved": 0,
+      "finalAvailable": 0,
+      "flowBalanced": true
+    },
+    {
+      "material": "raw_X",
+      "initial": 3,
+      "arrivals": 0,
+      "produced": 0,
+      "consumed": 2,
+      "reservedAdded": 2,
+      "reservedConsumed": 2,
+      "reservedReleased": 0,
+      "finalOnHand": 1,
+      "finalReserved": 0,
+      "finalAvailable": 1,
+      "flowBalanced": true
+    },
+    {
+      "material": "mat_X",
+      "initial": 0,
+      "arrivals": 0,
+      "produced": 2,
+      "consumed": 0,
+      "reservedAdded": 0,
+      "reservedConsumed": 0,
+      "reservedReleased": 0,
+      "finalOnHand": 2,
+      "finalReserved": 0,
+      "finalAvailable": 2,
+      "flowBalanced": true
+    }
+  ],
+  "stations": [
+    {
+      "id": "S1",
+      "runs": [
+        {
+          "orderId": "D3",
+          "recipeId": "R_X",
+          "round": 1,
+          "stationId": "S1",
+          "start": 0,
+          "end": 1
+        },
+        {
+          "orderId": "D3",
+          "recipeId": "R_X",
+          "round": 2,
+          "stationId": "S1",
+          "start": 1,
+          "end": 2
+        }
+      ],
+      "busySeconds": 2
+    }
+  ],
+  "orders": [
+    {
+      "id": "D1",
+      "seq": 1,
+      "recipeId": "R_A",
+      "recipeName": "甲件",
+      "quantity": 1,
+      "placedAt": 0,
+      "status": "waiting",
+      "completedRounds": 0,
+      "stations": [],
+      "runs": [],
+      "reason": "订单从未开始（t=0 下单，下单序号 #1）：mat_B 需 1、可用 0（实存 0/预留 0），缺 1。 最近一次评估 t=2（触发：完工产出后重评）。",
+      "missing": [
+        {
+          "material": "mat_B",
+          "need": 1,
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0,
+          "short": 1
+        }
+      ],
+      "timeline": [
+        {
+          "seq": 2,
+          "t": 0,
+          "kind": "order-placed",
+          "title": "订单下达",
+          "message": "P2 外部事件：订单 D1 下达，配方 R_A（甲件），共 1 轮；分配下单序号 #1（同秒按 events 数组下标 0 定先后），进入等待并立即尝试预留第 1 轮整套耗材。 策划备注：需要 mat_B，而 mat_B 要靠 R_B 生产"
+        },
+        {
+          "seq": 3,
+          "t": 0,
+          "kind": "reservation-blocked",
+          "title": "预留评估：材料未凑齐",
+          "message": "预留重评（触发：订单进入等待）：订单 D1（#1，配方 R_A，第 1 轮）不能预留——第 1 轮整套耗材未齐：mat_B 需1/可用0（缺1）。订单不占工位，继续等待余额变化。"
+        },
+        {
+          "seq": 5,
+          "t": 0,
+          "kind": "reservation-blocked",
+          "title": "预留评估：材料未凑齐",
+          "message": "预留重评（触发：订单进入等待）：订单 D1（#1，配方 R_A，第 1 轮）不能预留——第 1 轮整套耗材未齐：mat_B 需1/可用0（缺1）。订单不占工位，继续等待余额变化。"
+        },
+        {
+          "seq": 8,
+          "t": 0,
+          "kind": "reservation-blocked",
+          "title": "预留评估：材料未凑齐",
+          "message": "预留重评（触发：订单进入等待）：订单 D1（#1，配方 R_A，第 1 轮）不能预留——第 1 轮整套耗材未齐：mat_B 需1/可用0（缺1）。订单不占工位，继续等待余额变化。"
+        },
+        {
+          "seq": 13,
+          "t": 1,
+          "kind": "reservation-blocked",
+          "title": "预留评估：材料未凑齐",
+          "message": "预留重评（触发：完工产出后重评）：订单 D1（#1，配方 R_A，第 1 轮）不能预留——第 1 轮整套耗材未齐：mat_B 需1/可用0（缺1）。订单不占工位，继续等待余额变化。"
+        },
+        {
+          "seq": 19,
+          "t": 2,
+          "kind": "reservation-blocked",
+          "title": "预留评估：材料未凑齐",
+          "message": "预留重评（触发：完工产出后重评）：订单 D1（#1，配方 R_A，第 1 轮）不能预留——第 1 轮整套耗材未齐：mat_B 需1/可用0（缺1）。订单不占工位，继续等待余额变化。"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "seq": 2,
+      "recipeId": "R_B",
+      "recipeName": "乙件",
+      "quantity": 1,
+      "placedAt": 0,
+      "status": "waiting",
+      "completedRounds": 0,
+      "stations": [],
+      "runs": [],
+      "reason": "订单从未开始（t=0 下单，下单序号 #2）：mat_A 需 1、可用 0（实存 0/预留 0），缺 1。 最近一次评估 t=2（触发：完工产出后重评）。",
+      "missing": [
+        {
+          "material": "mat_A",
+          "need": 1,
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0,
+          "short": 1
+        }
+      ],
+      "timeline": [
+        {
+          "seq": 4,
+          "t": 0,
+          "kind": "order-placed",
+          "title": "订单下达",
+          "message": "P2 外部事件：订单 D2 下达，配方 R_B（乙件），共 1 轮；分配下单序号 #2（同秒按 events 数组下标 1 定先后），进入等待并立即尝试预留第 1 轮整套耗材。 策划备注：需要 mat_A，而 mat_A 要靠 R_A 生产"
+        },
+        {
+          "seq": 6,
+          "t": 0,
+          "kind": "reservation-blocked",
+          "title": "预留评估：材料未凑齐",
+          "message": "预留重评（触发：订单进入等待）：订单 D2（#2，配方 R_B，第 1 轮）不能预留——第 1 轮整套耗材未齐：mat_A 需1/可用0（缺1）。订单不占工位，继续等待余额变化。"
+        },
+        {
+          "seq": 9,
+          "t": 0,
+          "kind": "reservation-blocked",
+          "title": "预留评估：材料未凑齐",
+          "message": "预留重评（触发：订单进入等待）：订单 D2（#2，配方 R_B，第 1 轮）不能预留——第 1 轮整套耗材未齐：mat_A 需1/可用0（缺1）。订单不占工位，继续等待余额变化。"
+        },
+        {
+          "seq": 14,
+          "t": 1,
+          "kind": "reservation-blocked",
+          "title": "预留评估：材料未凑齐",
+          "message": "预留重评（触发：完工产出后重评）：订单 D2（#2，配方 R_B，第 1 轮）不能预留——第 1 轮整套耗材未齐：mat_A 需1/可用0（缺1）。订单不占工位，继续等待余额变化。"
+        },
+        {
+          "seq": 20,
+          "t": 2,
+          "kind": "reservation-blocked",
+          "title": "预留评估：材料未凑齐",
+          "message": "预留重评（触发：完工产出后重评）：订单 D2（#2，配方 R_B，第 1 轮）不能预留——第 1 轮整套耗材未齐：mat_A 需1/可用0（缺1）。订单不占工位，继续等待余额变化。"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "seq": 3,
+      "recipeId": "R_X",
+      "recipeName": "X 件",
+      "quantity": 2,
+      "placedAt": 0,
+      "status": "completed",
+      "completedRounds": 2,
+      "firstStartAt": 0,
+      "lastEndAt": 2,
+      "stations": [
+        "S1"
+      ],
+      "runs": [
+        {
+          "orderId": "D3",
+          "recipeId": "R_X",
+          "round": 1,
+          "stationId": "S1",
+          "start": 0,
+          "end": 1
+        },
+        {
+          "orderId": "D3",
+          "recipeId": "R_X",
+          "round": 2,
+          "stationId": "S1",
+          "start": 1,
+          "end": 2
+        }
+      ],
+      "reason": "订单已完成：2 轮全部生产入库，实际起止 0→2，使用工位 S1。",
+      "missing": [],
+      "timeline": [
+        {
+          "seq": 7,
+          "t": 0,
+          "kind": "order-placed",
+          "title": "订单下达",
+          "message": "P2 外部事件：订单 D3 下达，配方 R_X（X 件），共 2 轮；分配下单序号 #3（同秒按 events 数组下标 2 定先后），进入等待并立即尝试预留第 1 轮整套耗材。 策划备注：环外正常单：raw_X 期初 3，两轮依次开工"
+        },
+        {
+          "seq": 10,
+          "t": 0,
+          "kind": "reservation-created",
+          "title": "整套耗材预留成功",
+          "message": "预留重评（触发：订单进入等待）：订单 D3（#3，配方 R_X，第 1 轮）的整套耗材 raw_X×1 全部凑齐，按“整套原子预留”一次性锁定：实存不变、预留增加，可用余额相应冻结。订单进入 ready，等待 P3 派工。"
+        },
+        {
+          "seq": 11,
+          "t": 0,
+          "kind": "production-start",
+          "title": "开工 · 扣料上工位",
+          "message": "P3 派工：工位 S1 按下单先后 FIFO 接单——订单 D3（下单序号 #3）第 1/2 轮于 t=0 在 S1 开工，配方时长 1s，实际起止 0→1。开工扣减该轮耗材 raw_X×1：实存与预留同额核减，可用余额不变；该轮物料已从“预留”转为“在制消耗”，取消只影响后续轮次。"
+        },
+        {
+          "seq": 12,
+          "t": 1,
+          "kind": "production-complete",
+          "title": "生产完工 · 成品入库",
+          "message": "P1 完工结算：工位 S1 完成订单 D3 第 1/2 轮（配方 R_X，实际 0→1，时长 1s）。成品 mat_X×1 计入实存，工位 S1 释放为空。"
+        },
+        {
+          "seq": 15,
+          "t": 1,
+          "kind": "reservation-created",
+          "title": "整套耗材预留成功",
+          "message": "预留重评（触发：完工产出后重评）：订单 D3（#3，配方 R_X，第 2 轮）的整套耗材 raw_X×1 全部凑齐，按“整套原子预留”一次性锁定：实存不变、预留增加，可用余额相应冻结。订单进入 ready，等待 P3 派工。"
+        },
+        {
+          "seq": 16,
+          "t": 1,
+          "kind": "production-start",
+          "title": "开工 · 扣料上工位",
+          "message": "P3 派工：工位 S1 按下单先后 FIFO 接单——订单 D3（下单序号 #3）第 2/2 轮于 t=1 在 S1 开工，配方时长 1s，实际起止 1→2。开工扣减该轮耗材 raw_X×1：实存与预留同额核减，可用余额不变；该轮物料已从“预留”转为“在制消耗”，取消只影响后续轮次。"
+        },
+        {
+          "seq": 17,
+          "t": 2,
+          "kind": "production-complete",
+          "title": "生产完工 · 成品入库",
+          "message": "P1 完工结算：工位 S1 完成订单 D3 第 2/2 轮（配方 R_X，实际 1→2，时长 1s）。成品 mat_X×1 计入实存，工位 S1 释放为空。"
+        },
+        {
+          "seq": 18,
+          "t": 2,
+          "kind": "order-completed",
+          "title": "订单全部完成",
+          "message": "订单 D3 的 2 轮生产全部完工（最后一轮在工位 S1 于 t=2 结束）。"
+        }
+      ]
+    }
+  ],
+  "ledger": [
+    {
+      "seq": 1,
+      "t": 0,
+      "phase": "init",
+      "kind": "sim-start",
+      "title": "推演开始",
+      "message": "输入：配方循环依赖小样：互相依赖且无启动原料；工位 1 个（S1）；配方 3 种；操作事件 3 条。初始实存：mat_A×0、mat_B×0、raw_X×3、mat_X×0。",
+      "balances": {
+        "mat_A": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "mat_B": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "raw_X": {
+          "onHand": 3,
+          "reserved": 0,
+          "available": 3
+        },
+        "mat_X": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "detail": {
+        "stationIds": [
+          "S1"
+        ],
+        "recipes": [
+          "R_A",
+          "R_B",
+          "R_X"
+        ]
+      }
+    },
+    {
+      "seq": 2,
+      "t": 0,
+      "phase": "event",
+      "kind": "order-placed",
+      "title": "订单下达",
+      "message": "P2 外部事件：订单 D1 下达，配方 R_A（甲件），共 1 轮；分配下单序号 #1（同秒按 events 数组下标 0 定先后），进入等待并立即尝试预留第 1 轮整套耗材。 策划备注：需要 mat_B，而 mat_B 要靠 R_B 生产",
+      "balances": {
+        "mat_A": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "mat_B": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "raw_X": {
+          "onHand": 3,
+          "reserved": 0,
+          "available": 3
+        },
+        "mat_X": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "orderId": "D1",
+      "recipeId": "R_A",
+      "detail": {
+        "quantity": 1,
+        "orderSeq": 1,
+        "eventIndex": 0,
+        "note": "需要 mat_B，而 mat_B 要靠 R_B 生产"
+      }
+    },
+    {
+      "seq": 3,
+      "t": 0,
+      "phase": "reserve",
+      "kind": "reservation-blocked",
+      "title": "预留评估：材料未凑齐",
+      "message": "预留重评（触发：订单进入等待）：订单 D1（#1，配方 R_A，第 1 轮）不能预留——第 1 轮整套耗材未齐：mat_B 需1/可用0（缺1）。订单不占工位，继续等待余额变化。",
+      "balances": {
+        "mat_A": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "mat_B": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "raw_X": {
+          "onHand": 3,
+          "reserved": 0,
+          "available": 3
+        },
+        "mat_X": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "orderId": "D1",
+      "recipeId": "R_A",
+      "round": 1,
+      "detail": {
+        "trigger": "订单进入等待",
+        "missing": [
+          {
+            "material": "mat_B",
+            "need": 1,
+            "onHand": 0,
+            "reserved": 0,
+            "available": 0,
+            "short": 1
+          }
+        ]
+      }
+    },
+    {
+      "seq": 4,
+      "t": 0,
+      "phase": "event",
+      "kind": "order-placed",
+      "title": "订单下达",
+      "message": "P2 外部事件：订单 D2 下达，配方 R_B（乙件），共 1 轮；分配下单序号 #2（同秒按 events 数组下标 1 定先后），进入等待并立即尝试预留第 1 轮整套耗材。 策划备注：需要 mat_A，而 mat_A 要靠 R_A 生产",
+      "balances": {
+        "mat_A": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "mat_B": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "raw_X": {
+          "onHand": 3,
+          "reserved": 0,
+          "available": 3
+        },
+        "mat_X": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "orderId": "D2",
+      "recipeId": "R_B",
+      "detail": {
+        "quantity": 1,
+        "orderSeq": 2,
+        "eventIndex": 1,
+        "note": "需要 mat_A，而 mat_A 要靠 R_A 生产"
+      }
+    },
+    {
+      "seq": 5,
+      "t": 0,
+      "phase": "reserve",
+      "kind": "reservation-blocked",
+      "title": "预留评估：材料未凑齐",
+      "message": "预留重评（触发：订单进入等待）：订单 D1（#1，配方 R_A，第 1 轮）不能预留——第 1 轮整套耗材未齐：mat_B 需1/可用0（缺1）。订单不占工位，继续等待余额变化。",
+      "balances": {
+        "mat_A": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "mat_B": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "raw_X": {
+          "onHand": 3,
+          "reserved": 0,
+          "available": 3
+        },
+        "mat_X": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "orderId": "D1",
+      "recipeId": "R_A",
+      "round": 1,
+      "detail": {
+        "trigger": "订单进入等待",
+        "missing": [
+          {
+            "material": "mat_B",
+            "need": 1,
+            "onHand": 0,
+            "reserved": 0,
+            "available": 0,
+            "short": 1
+          }
+        ]
+      }
+    },
+    {
+      "seq": 6,
+      "t": 0,
+      "phase": "reserve",
+      "kind": "reservation-blocked",
+      "title": "预留评估：材料未凑齐",
+      "message": "预留重评（触发：订单进入等待）：订单 D2（#2，配方 R_B，第 1 轮）不能预留——第 1 轮整套耗材未齐：mat_A 需1/可用0（缺1）。订单不占工位，继续等待余额变化。",
+      "balances": {
+        "mat_A": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "mat_B": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "raw_X": {
+          "onHand": 3,
+          "reserved": 0,
+          "available": 3
+        },
+        "mat_X": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "orderId": "D2",
+      "recipeId": "R_B",
+      "round": 1,
+      "detail": {
+        "trigger": "订单进入等待",
+        "missing": [
+          {
+            "material": "mat_A",
+            "need": 1,
+            "onHand": 0,
+            "reserved": 0,
+            "available": 0,
+            "short": 1
+          }
+        ]
+      }
+    },
+    {
+      "seq": 7,
+      "t": 0,
+      "phase": "event",
+      "kind": "order-placed",
+      "title": "订单下达",
+      "message": "P2 外部事件：订单 D3 下达，配方 R_X（X 件），共 2 轮；分配下单序号 #3（同秒按 events 数组下标 2 定先后），进入等待并立即尝试预留第 1 轮整套耗材。 策划备注：环外正常单：raw_X 期初 3，两轮依次开工",
+      "balances": {
+        "mat_A": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "mat_B": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "raw_X": {
+          "onHand": 3,
+          "reserved": 0,
+          "available": 3
+        },
+        "mat_X": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "orderId": "D3",
+      "recipeId": "R_X",
+      "detail": {
+        "quantity": 2,
+        "orderSeq": 3,
+        "eventIndex": 2,
+        "note": "环外正常单：raw_X 期初 3，两轮依次开工"
+      }
+    },
+    {
+      "seq": 8,
+      "t": 0,
+      "phase": "reserve",
+      "kind": "reservation-blocked",
+      "title": "预留评估：材料未凑齐",
+      "message": "预留重评（触发：订单进入等待）：订单 D1（#1，配方 R_A，第 1 轮）不能预留——第 1 轮整套耗材未齐：mat_B 需1/可用0（缺1）。订单不占工位，继续等待余额变化。",
+      "balances": {
+        "mat_A": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "mat_B": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "raw_X": {
+          "onHand": 3,
+          "reserved": 0,
+          "available": 3
+        },
+        "mat_X": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "orderId": "D1",
+      "recipeId": "R_A",
+      "round": 1,
+      "detail": {
+        "trigger": "订单进入等待",
+        "missing": [
+          {
+            "material": "mat_B",
+            "need": 1,
+            "onHand": 0,
+            "reserved": 0,
+            "available": 0,
+            "short": 1
+          }
+        ]
+      }
+    },
+    {
+      "seq": 9,
+      "t": 0,
+      "phase": "reserve",
+      "kind": "reservation-blocked",
+      "title": "预留评估：材料未凑齐",
+      "message": "预留重评（触发：订单进入等待）：订单 D2（#2，配方 R_B，第 1 轮）不能预留——第 1 轮整套耗材未齐：mat_A 需1/可用0（缺1）。订单不占工位，继续等待余额变化。",
+      "balances": {
+        "mat_A": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "mat_B": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "raw_X": {
+          "onHand": 3,
+          "reserved": 0,
+          "available": 3
+        },
+        "mat_X": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "orderId": "D2",
+      "recipeId": "R_B",
+      "round": 1,
+      "detail": {
+        "trigger": "订单进入等待",
+        "missing": [
+          {
+            "material": "mat_A",
+            "need": 1,
+            "onHand": 0,
+            "reserved": 0,
+            "available": 0,
+            "short": 1
+          }
+        ]
+      }
+    },
+    {
+      "seq": 10,
+      "t": 0,
+      "phase": "reserve",
+      "kind": "reservation-created",
+      "title": "整套耗材预留成功",
+      "message": "预留重评（触发：订单进入等待）：订单 D3（#3，配方 R_X，第 1 轮）的整套耗材 raw_X×1 全部凑齐，按“整套原子预留”一次性锁定：实存不变、预留增加，可用余额相应冻结。订单进入 ready，等待 P3 派工。",
+      "balances": {
+        "mat_A": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "mat_B": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "raw_X": {
+          "onHand": 3,
+          "reserved": 1,
+          "available": 2
+        },
+        "mat_X": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "orderId": "D3",
+      "recipeId": "R_X",
+      "round": 1,
+      "deltas": [
+        {
+          "material": "raw_X",
+          "onHandDelta": 0,
+          "reservedDelta": 1
+        }
+      ],
+      "detail": {
+        "trigger": "订单进入等待",
+        "need": {
+          "raw_X": 1
+        },
+        "round": 1
+      }
+    },
+    {
+      "seq": 11,
+      "t": 0,
+      "phase": "dispatch",
+      "kind": "production-start",
+      "title": "开工 · 扣料上工位",
+      "message": "P3 派工：工位 S1 按下单先后 FIFO 接单——订单 D3（下单序号 #3）第 1/2 轮于 t=0 在 S1 开工，配方时长 1s，实际起止 0→1。开工扣减该轮耗材 raw_X×1：实存与预留同额核减，可用余额不变；该轮物料已从“预留”转为“在制消耗”，取消只影响后续轮次。",
+      "balances": {
+        "mat_A": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "mat_B": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "raw_X": {
+          "onHand": 2,
+          "reserved": 0,
+          "available": 2
+        },
+        "mat_X": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        }
+      },
+      "orderId": "D3",
+      "recipeId": "R_X",
+      "stationId": "S1",
+      "round": 1,
+      "deltas": [
+        {
+          "material": "raw_X",
+          "onHandDelta": -1,
+          "reservedDelta": -1
+        }
+      ],
+      "detail": {
+        "start": 0,
+        "end": 1,
+        "duration": 1,
+        "orderSeq": 3,
+        "round": 1
+      }
+    },
+    {
+      "seq": 12,
+      "t": 1,
+      "phase": "complete",
+      "kind": "production-complete",
+      "title": "生产完工 · 成品入库",
+      "message": "P1 完工结算：工位 S1 完成订单 D3 第 1/2 轮（配方 R_X，实际 0→1，时长 1s）。成品 mat_X×1 计入实存，工位 S1 释放为空。",
+      "balances": {
+        "mat_A": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "mat_B": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "raw_X": {
+          "onHand": 2,
+          "reserved": 0,
+          "available": 2
+        },
+        "mat_X": {
+          "onHand": 1,
+          "reserved": 0,
+          "available": 1
+        }
+      },
+      "orderId": "D3",
+      "recipeId": "R_X",
+      "stationId": "S1",
+      "round": 1,
+      "deltas": [
+        {
+          "material": "mat_X",
+          "onHandDelta": 1,
+          "reservedDelta": 0
+        }
+      ],
+      "detail": {
+        "start": 0,
+        "end": 1,
+        "output": {
+          "material": "mat_X",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "seq": 13,
+      "t": 1,
+      "phase": "reserve",
+      "kind": "reservation-blocked",
+      "title": "预留评估：材料未凑齐",
+      "message": "预留重评（触发：完工产出后重评）：订单 D1（#1，配方 R_A，第 1 轮）不能预留——第 1 轮整套耗材未齐：mat_B 需1/可用0（缺1）。订单不占工位，继续等待余额变化。",
+      "balances": {
+        "mat_A": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "mat_B": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "raw_X": {
+          "onHand": 2,
+          "reserved": 0,
+          "available": 2
+        },
+        "mat_X": {
+          "onHand": 1,
+          "reserved": 0,
+          "available": 1
+        }
+      },
+      "orderId": "D1",
+      "recipeId": "R_A",
+      "round": 1,
+      "detail": {
+        "trigger": "完工产出后重评",
+        "missing": [
+          {
+            "material": "mat_B",
+            "need": 1,
+            "onHand": 0,
+            "reserved": 0,
+            "available": 0,
+            "short": 1
+          }
+        ]
+      }
+    },
+    {
+      "seq": 14,
+      "t": 1,
+      "phase": "reserve",
+      "kind": "reservation-blocked",
+      "title": "预留评估：材料未凑齐",
+      "message": "预留重评（触发：完工产出后重评）：订单 D2（#2，配方 R_B，第 1 轮）不能预留——第 1 轮整套耗材未齐：mat_A 需1/可用0（缺1）。订单不占工位，继续等待余额变化。",
+      "balances": {
+        "mat_A": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "mat_B": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "raw_X": {
+          "onHand": 2,
+          "reserved": 0,
+          "available": 2
+        },
+        "mat_X": {
+          "onHand": 1,
+          "reserved": 0,
+          "available": 1
+        }
+      },
+      "orderId": "D2",
+      "recipeId": "R_B",
+      "round": 1,
+      "detail": {
+        "trigger": "完工产出后重评",
+        "missing": [
+          {
+            "material": "mat_A",
+            "need": 1,
+            "onHand": 0,
+            "reserved": 0,
+            "available": 0,
+            "short": 1
+          }
+        ]
+      }
+    },
+    {
+      "seq": 15,
+      "t": 1,
+      "phase": "reserve",
+      "kind": "reservation-created",
+      "title": "整套耗材预留成功",
+      "message": "预留重评（触发：完工产出后重评）：订单 D3（#3，配方 R_X，第 2 轮）的整套耗材 raw_X×1 全部凑齐，按“整套原子预留”一次性锁定：实存不变、预留增加，可用余额相应冻结。订单进入 ready，等待 P3 派工。",
+      "balances": {
+        "mat_A": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "mat_B": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "raw_X": {
+          "onHand": 2,
+          "reserved": 1,
+          "available": 1
+        },
+        "mat_X": {
+          "onHand": 1,
+          "reserved": 0,
+          "available": 1
+        }
+      },
+      "orderId": "D3",
+      "recipeId": "R_X",
+      "round": 2,
+      "deltas": [
+        {
+          "material": "raw_X",
+          "onHandDelta": 0,
+          "reservedDelta": 1
+        }
+      ],
+      "detail": {
+        "trigger": "完工产出后重评",
+        "need": {
+          "raw_X": 1
+        },
+        "round": 2
+      }
+    },
+    {
+      "seq": 16,
+      "t": 1,
+      "phase": "dispatch",
+      "kind": "production-start",
+      "title": "开工 · 扣料上工位",
+      "message": "P3 派工：工位 S1 按下单先后 FIFO 接单——订单 D3（下单序号 #3）第 2/2 轮于 t=1 在 S1 开工，配方时长 1s，实际起止 1→2。开工扣减该轮耗材 raw_X×1：实存与预留同额核减，可用余额不变；该轮物料已从“预留”转为“在制消耗”，取消只影响后续轮次。",
+      "balances": {
+        "mat_A": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "mat_B": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "raw_X": {
+          "onHand": 1,
+          "reserved": 0,
+          "available": 1
+        },
+        "mat_X": {
+          "onHand": 1,
+          "reserved": 0,
+          "available": 1
+        }
+      },
+      "orderId": "D3",
+      "recipeId": "R_X",
+      "stationId": "S1",
+      "round": 2,
+      "deltas": [
+        {
+          "material": "raw_X",
+          "onHandDelta": -1,
+          "reservedDelta": -1
+        }
+      ],
+      "detail": {
+        "start": 1,
+        "end": 2,
+        "duration": 1,
+        "orderSeq": 3,
+        "round": 2
+      }
+    },
+    {
+      "seq": 17,
+      "t": 2,
+      "phase": "complete",
+      "kind": "production-complete",
+      "title": "生产完工 · 成品入库",
+      "message": "P1 完工结算：工位 S1 完成订单 D3 第 2/2 轮（配方 R_X，实际 1→2，时长 1s）。成品 mat_X×1 计入实存，工位 S1 释放为空。",
+      "balances": {
+        "mat_A": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "mat_B": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "raw_X": {
+          "onHand": 1,
+          "reserved": 0,
+          "available": 1
+        },
+        "mat_X": {
+          "onHand": 2,
+          "reserved": 0,
+          "available": 2
+        }
+      },
+      "orderId": "D3",
+      "recipeId": "R_X",
+      "stationId": "S1",
+      "round": 2,
+      "deltas": [
+        {
+          "material": "mat_X",
+          "onHandDelta": 1,
+          "reservedDelta": 0
+        }
+      ],
+      "detail": {
+        "start": 1,
+        "end": 2,
+        "output": {
+          "material": "mat_X",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "seq": 18,
+      "t": 2,
+      "phase": "complete",
+      "kind": "order-completed",
+      "title": "订单全部完成",
+      "message": "订单 D3 的 2 轮生产全部完工（最后一轮在工位 S1 于 t=2 结束）。",
+      "balances": {
+        "mat_A": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "mat_B": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "raw_X": {
+          "onHand": 1,
+          "reserved": 0,
+          "available": 1
+        },
+        "mat_X": {
+          "onHand": 2,
+          "reserved": 0,
+          "available": 2
+        }
+      },
+      "orderId": "D3",
+      "stationId": "S1",
+      "round": 2
+    },
+    {
+      "seq": 19,
+      "t": 2,
+      "phase": "reserve",
+      "kind": "reservation-blocked",
+      "title": "预留评估：材料未凑齐",
+      "message": "预留重评（触发：完工产出后重评）：订单 D1（#1，配方 R_A，第 1 轮）不能预留——第 1 轮整套耗材未齐：mat_B 需1/可用0（缺1）。订单不占工位，继续等待余额变化。",
+      "balances": {
+        "mat_A": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "mat_B": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "raw_X": {
+          "onHand": 1,
+          "reserved": 0,
+          "available": 1
+        },
+        "mat_X": {
+          "onHand": 2,
+          "reserved": 0,
+          "available": 2
+        }
+      },
+      "orderId": "D1",
+      "recipeId": "R_A",
+      "round": 1,
+      "detail": {
+        "trigger": "完工产出后重评",
+        "missing": [
+          {
+            "material": "mat_B",
+            "need": 1,
+            "onHand": 0,
+            "reserved": 0,
+            "available": 0,
+            "short": 1
+          }
+        ]
+      }
+    },
+    {
+      "seq": 20,
+      "t": 2,
+      "phase": "reserve",
+      "kind": "reservation-blocked",
+      "title": "预留评估：材料未凑齐",
+      "message": "预留重评（触发：完工产出后重评）：订单 D2（#2，配方 R_B，第 1 轮）不能预留——第 1 轮整套耗材未齐：mat_A 需1/可用0（缺1）。订单不占工位，继续等待余额变化。",
+      "balances": {
+        "mat_A": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "mat_B": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "raw_X": {
+          "onHand": 1,
+          "reserved": 0,
+          "available": 1
+        },
+        "mat_X": {
+          "onHand": 2,
+          "reserved": 0,
+          "available": 2
+        }
+      },
+      "orderId": "D2",
+      "recipeId": "R_B",
+      "round": 1,
+      "detail": {
+        "trigger": "完工产出后重评",
+        "missing": [
+          {
+            "material": "mat_A",
+            "need": 1,
+            "onHand": 0,
+            "reserved": 0,
+            "available": 0,
+            "short": 1
+          }
+        ]
+      }
+    },
+    {
+      "seq": 21,
+      "t": 2,
+      "phase": "system",
+      "kind": "sim-end",
+      "title": "推演结束",
+      "message": "所有输入事件与已排产轮次均已处理，推演终止于 t=2。终态订单：完成 1、取消 0、等待缺料 2。",
+      "balances": {
+        "mat_A": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "mat_B": {
+          "onHand": 0,
+          "reserved": 0,
+          "available": 0
+        },
+        "raw_X": {
+          "onHand": 1,
+          "reserved": 0,
+          "available": 1
+        },
+        "mat_X": {
+          "onHand": 2,
+          "reserved": 0,
+          "available": 2
+        }
+      },
+      "detail": {
+        "terminalTime": 2
+      }
+    }
+  ],
+  "analysis": {
+    "cycles": [
+      {
+        "recipeIds": [
+          "R_A",
+          "R_B"
+        ],
+        "edges": [
+          {
+            "fromRecipeId": "R_A",
+            "consumesMaterial": "mat_B",
+            "producerRecipeId": "R_B"
+          },
+          {
+            "fromRecipeId": "R_B",
+            "consumesMaterial": "mat_A",
+            "producerRecipeId": "R_A"
+          }
+        ],
+        "cycleMaterials": [
+          "mat_A",
+          "mat_B"
+        ],
+        "externalSeedSupply": {
+          "mat_A": 0,
+          "mat_B": 0
+        },
+        "finalCycleStock": {
+          "mat_A": 0,
+          "mat_B": 0
+        },
+        "outsideProducers": {},
+        "deadlocked": true,
+        "affectedOrderIds": [
+          "D1",
+          "D2"
+        ],
+        "summary": "配方环 R_A（甲件） ↔ R_B（乙件） 互相依赖：环内物料 mat_A、mat_B 在输入中没有任何期初库存或到货注入（期初+到货均为 0），推演期末库存也为 0，环上没有任何一轮被启动，因此没有可用原料打破循环。相关配方编号：R_A、R_B。受影响订单：D1、D2。"
+      }
+    ],
+    "deadlockedCycles": [
+      {
+        "recipeIds": [
+          "R_A",
+          "R_B"
+        ],
+        "edges": [
+          {
+            "fromRecipeId": "R_A",
+            "consumesMaterial": "mat_B",
+            "producerRecipeId": "R_B"
+          },
+          {
+            "fromRecipeId": "R_B",
+            "consumesMaterial": "mat_A",
+            "producerRecipeId": "R_A"
+          }
+        ],
+        "cycleMaterials": [
+          "mat_A",
+          "mat_B"
+        ],
+        "externalSeedSupply": {
+          "mat_A": 0,
+          "mat_B": 0
+        },
+        "finalCycleStock": {
+          "mat_A": 0,
+          "mat_B": 0
+        },
+        "outsideProducers": {},
+        "deadlocked": true,
+        "affectedOrderIds": [
+          "D1",
+          "D2"
+        ],
+        "summary": "配方环 R_A（甲件） ↔ R_B（乙件） 互相依赖：环内物料 mat_A、mat_B 在输入中没有任何期初库存或到货注入（期初+到货均为 0），推演期末库存也为 0，环上没有任何一轮被启动，因此没有可用原料打破循环。相关配方编号：R_A、R_B。受影响订单：D1、D2。"
+      }
+    ],
+    "blockedOrders": [
+      {
+        "orderId": "D1",
+        "seq": 1,
+        "recipeId": "R_A",
+        "placedAt": 0,
+        "reason": "订单从未开始（t=0 下单，下单序号 #1）：mat_B 需 1、可用 0（实存 0/预留 0），缺 1。 最近一次评估 t=2（触发：完工产出后重评）。",
+        "missing": [
+          {
+            "material": "mat_B",
+            "need": 1,
+            "onHand": 0,
+            "reserved": 0,
+            "available": 0,
+            "short": 1
+          }
+        ]
+      },
+      {
+        "orderId": "D2",
+        "seq": 2,
+        "recipeId": "R_B",
+        "placedAt": 0,
+        "reason": "订单从未开始（t=0 下单，下单序号 #2）：mat_A 需 1、可用 0（实存 0/预留 0），缺 1。 最近一次评估 t=2（触发：完工产出后重评）。",
+        "missing": [
+          {
+            "material": "mat_A",
+            "need": 1,
+            "onHand": 0,
+            "reserved": 0,
+            "available": 0,
+            "short": 1
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "发现 1 个配方依赖环，其中 1 个在当前输入下无启动原料（死锁）。",
+      "终态有 2 张订单未完成：D1、D2，逐单原因见订单反查。"
+    ]
+  },
+  "invariants": {
+    "ok": true,
+    "errors": [],
+    "checks": [
+      {
+        "name": "余额非负且预留≤实存",
+        "ok": true,
+        "detail": "全部 4 种物料满足 onHand≥reserved≥0"
+      },
+      {
+        "name": "预留账实一致（无重复分配）",
+        "ok": true,
+        "detail": "每个物料的总预留等于持有预留的订单整套预留之和"
+      },
+      {
+        "name": "物料流量对账",
+        "ok": true,
+        "detail": "期初 + 到货 + 完工产出 − 开工扣料 = 期末实存，逐物料成立"
+      },
+      {
+        "name": "预留流水对账",
+        "ok": true,
+        "detail": "预留新增 = 开工核减 + 取消退回 + 期末预留"
+      },
+      {
+        "name": "工位轮次无重叠",
+        "ok": true,
+        "detail": "1 个工位、2 轮生产区间互不重叠"
+      },
+      {
+        "name": "订单状态与轮次一致",
+        "ok": true,
+        "detail": "全部 3 张订单状态机自洽"
+      },
+      {
+        "name": "台账序号连续与快照自洽",
+        "ok": true,
+        "detail": "21 行台账序号 1..21 连续，余额快照全部自洽"
+      }
+    ]
+  }
+}

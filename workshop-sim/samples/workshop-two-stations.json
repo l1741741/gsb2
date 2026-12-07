@@ -1,0 +1,113 @@
+{
+  "meta": {
+    "name": "两台工位小样：同一到货秒里的取消、上游完工与争料",
+    "description": "t=8 这一秒同时发生：上游齿轮单 O2 完工（产出 gear 并释放 S1）、取消包装箱单 O4（退回其预留的 plank×2）、钉子到货 nail×2；随后工作台单 O5 与 O6 争夺同一套 R_BENCH 耗材，下单更早的 O5 整套预留成功并立刻在刚空出的 S1 开工，O6 争料落败、始终未开始。S2 被长工期铁架单 O8 独占 0→10 秒。策划可对照 reports/workshop-two-stations.ledger.md 第 3 节台账逐行核对。"
+  },
+  "initialStock": {
+    "wood": 10,
+    "iron": 5,
+    "plank": 0,
+    "gear": 0,
+    "nail": 0
+  },
+  "stations": 2,
+  "recipes": [
+    {
+      "id": "R_PLANK",
+      "name": "木板",
+      "inputs": { "wood": 2 },
+      "output": { "material": "plank", "quantity": 2 },
+      "duration": 2
+    },
+    {
+      "id": "R_GEAR",
+      "name": "齿轮",
+      "inputs": { "iron": 1, "plank": 1 },
+      "output": { "material": "gear", "quantity": 1 },
+      "duration": 4
+    },
+    {
+      "id": "R_CRATE",
+      "name": "包装箱",
+      "inputs": { "plank": 2 },
+      "output": { "material": "crate", "quantity": 1 },
+      "duration": 3
+    },
+    {
+      "id": "R_BENCH",
+      "name": "工作台",
+      "inputs": { "plank": 2, "gear": 1, "nail": 2 },
+      "output": { "material": "bench", "quantity": 1 },
+      "duration": 4
+    },
+    {
+      "id": "R_FRAME",
+      "name": "铁架",
+      "inputs": { "iron": 2 },
+      "output": { "material": "frame", "quantity": 1 },
+      "duration": 10
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "type": "order",
+      "orderId": "O1",
+      "recipeId": "R_PLANK",
+      "quantity": 2,
+      "note": "下单序号 #1：两张木板轮次，t0→2 与 t2→4 连续占 S1，共产出 plank×4"
+    },
+    {
+      "t": 0,
+      "type": "order",
+      "orderId": "O8",
+      "recipeId": "R_FRAME",
+      "quantity": 1,
+      "note": "下单序号 #2：长工期铁架，t0→10 独占 S2，保证 t=8 只有 S1 能派工"
+    },
+    {
+      "t": 0,
+      "type": "order",
+      "orderId": "O2",
+      "recipeId": "R_GEAR",
+      "quantity": 1,
+      "note": "下单序号 #3：齿轮是工作台的上游；开局没有 plank，t0 预留失败，t2 凑齐预留，t4 才排上 S1，t4→8 生产"
+    },
+    {
+      "t": 4,
+      "type": "order",
+      "orderId": "O4",
+      "recipeId": "R_CRATE",
+      "quantity": 1,
+      "note": "下单序号 #4：t4 预留 plank×2 成功，但 S1 被更早的 O2 占用、S2 被 O8 占用，一直持预留排队；t8 被取消并退回 plank×2"
+    },
+    {
+      "t": 5,
+      "type": "order",
+      "orderId": "O5",
+      "recipeId": "R_BENCH",
+      "quantity": 1,
+      "note": "下单序号 #5：下游工作台（争料胜出方）；t5/t6 因缺 plank 余量、gear、nail 等待"
+    },
+    {
+      "t": 6,
+      "type": "order",
+      "orderId": "O6",
+      "recipeId": "R_BENCH",
+      "quantity": 1,
+      "note": "下单序号 #6：与 O5 同配方争同一套料；t8 重评时 O5 先预留，O6 永久缺料，是‘反查某张单为什么没开始’的主样本"
+    },
+    {
+      "t": 8,
+      "type": "cancel",
+      "orderId": "O4",
+      "note": "同一秒事件①：取消 O4，等待中的 plank×2 预留全额退回"
+    },
+    {
+      "t": 8,
+      "type": "arrival",
+      "materials": { "nail": 2 },
+      "note": "同一秒事件②：原料钉子到货 nail×2，补齐 R_BENCH 最后一项耗材"
+    }
+  ]
+}

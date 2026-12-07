@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "name": "配方循环依赖小样：互相依赖且无启动原料",
+    "description": "R_A 消耗 mat_B（只有 R_B 产出），R_B 消耗 mat_A（只有 R_A 产出），构成环；mat_A/mat_B 初始库存与到货均为 0，D1/D2 两张单永远无法预留。R_X 是不参与环的正常配方（raw_X 有期初 3），D3 可以正常做完两轮，用来对照‘环外订单不受影响’。报告第 7 节会给出输入中的相关配方编号 R_A、R_B。"
+  },
+  "initialStock": {
+    "mat_A": 0,
+    "mat_B": 0,
+    "raw_X": 3
+  },
+  "stations": 1,
+  "recipes": [
+    {
+      "id": "R_A",
+      "name": "甲件",
+      "inputs": { "mat_B": 1 },
+      "output": { "material": "mat_A", "quantity": 1 },
+      "duration": 2
+    },
+    {
+      "id": "R_B",
+      "name": "乙件",
+      "inputs": { "mat_A": 1 },
+      "output": { "material": "mat_B", "quantity": 1 },
+      "duration": 2
+    },
+    {
+      "id": "R_X",
+      "name": "X 件",
+      "inputs": { "raw_X": 1 },
+      "output": { "material": "mat_X", "quantity": 1 },
+      "duration": 1
+    }
+  ],
+  "events": [
+    { "t": 0, "type": "order", "orderId": "D1", "recipeId": "R_A", "quantity": 1, "note": "需要 mat_B，而 mat_B 要靠 R_B 生产" },
+    { "t": 0, "type": "order", "orderId": "D2", "recipeId": "R_B", "quantity": 1, "note": "需要 mat_A，而 mat_A 要靠 R_A 生产" },
+    { "t": 0, "type": "order", "orderId": "D3", "recipeId": "R_X", "quantity": 2, "note": "环外正常单：raw_X 期初 3，两轮依次开工" }
+  ]
+}
