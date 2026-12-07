@@ -1,0 +1,44 @@
+{
+  "name": "Override target disabled — fallback selection",
+  "description": "A right override on the item points at a disabled neighbor. The engine reports the override as unusable, then falls back to relative position and picks a different item. Also shows a group-level override that is disabled, and a page fallback when the previous group has nothing left.",
+  "layout": {
+    "id": "inventory-b",
+    "viewport": { "width": 960, "height": 540 },
+    "initialFocusId": "b-sword",
+    "groups": [
+      {
+        "id": "row",
+        "role": "items",
+        "rect": { "x": 24, "y": 96, "width": 912, "height": 120 },
+        "overrides": { "down": "b-disabled-target" }
+      },
+      {
+        "id": "grid",
+        "role": "items",
+        "rect": { "x": 24, "y": 236, "width": 912, "height": 260 }
+      }
+    ],
+    "focusables": [
+      { "id": "b-arrow", "groupId": "row", "label": "木箭", "rect": { "x": 24, "y": 20, "width": 136, "height": 80 } },
+      { "id": "b-sword", "groupId": "row", "label": "铁剑", "rect": { "x": 168, "y": 20, "width": 136, "height": 80 }, "overrides": { "right": "b-disabled-target" } },
+      { "id": "b-disabled-target", "groupId": "row", "label": "破损的枪（已禁用）", "rect": { "x": 312, "y": 20, "width": 136, "height": 80 }, "disabled": true },
+      { "id": "b-blade", "groupId": "row", "label": "弯刀", "rect": { "x": 456, "y": 20, "width": 136, "height": 80 } },
+      { "id": "b-lance", "groupId": "row", "label": "骑枪", "rect": { "x": 600, "y": 20, "width": 136, "height": 80 } },
+      { "id": "b-hidden", "groupId": "row", "label": "隐藏的符纸", "rect": { "x": 744, "y": 20, "width": 136, "height": 80 }, "visible": false },
+
+      { "id": "b-g1", "groupId": "grid", "label": "白蜡木", "rect": { "x": 24, "y": 20, "width": 136, "height": 80 } },
+      { "id": "b-g2", "groupId": "grid", "label": "黑曜石", "rect": { "x": 168, "y": 20, "width": 136, "height": 80 } }
+    ],
+    "restoreFallback": { "kind": "item", "id": "b-g1" }
+  },
+  "events": [
+    { "at": 0, "type": "key", "key": "right", "note": "override points at a disabled item; fall back to relative position" },
+    { "at": 10, "type": "key", "key": "down", "note": "group override points at the same disabled item; fall back again" },
+    { "at": 20, "type": "key", "key": "left", "note": "plain relative move back across the row" },
+    { "at": 30, "type": "key", "key": "right", "note": "plain relative move" },
+    { "at": 40, "type": "key", "key": "right", "note": "plain relative move; the hidden item never wins" },
+    { "at": 50, "type": "layout", "ops": [{ "op": "setItemDisabled", "itemId": "b-blade", "disabled": true }], "note": "disable the restored item's neighbor" },
+    { "at": 60, "type": "layout", "ops": [{ "op": "setGroupVisible", "groupId": "row", "visible": false }], "note": "hide the whole row while focus is in it" },
+    { "at": 70, "type": "layout", "ops": [{ "op": "setGroupVisible", "groupId": "row", "visible": true }], "note": "the row is visible again; focus picks a candidate" }
+  ]
+}

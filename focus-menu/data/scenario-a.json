@@ -1,0 +1,77 @@
+{
+  "name": "Gamepad inventory — last row, confirm layer, delete, return, then move sideways",
+  "description": "The item grid is taller than its window, so row 3 is off-screen at offset 0. Focus starts on the last row's last cell. Accept opens the confirm layer on its own last row; the item that was focused before opening is deleted while the layer is open; Back restores the nearest remaining item in the same category; then vertical and horizontal moves follow. The strip keeps an item that is off-screen reachable, and the preview scrolls it into view.",
+  "layout": {
+    "id": "inventory-a",
+    "viewport": { "width": 960, "height": 540 },
+    "initialFocusId": "item-shield",
+    "groups": [
+      {
+        "id": "tabs",
+        "role": "category",
+        "rect": { "x": 24, "y": 24, "width": 912, "height": 56 },
+        "scroll": { "axis": "x", "contentWidth": 1288, "contentHeight": 56, "margin": 12 }
+      },
+      {
+        "id": "grid",
+        "role": "items",
+        "rect": { "x": 24, "y": 96, "width": 912, "height": 330 },
+        "scroll": { "axis": "y", "contentWidth": 912, "contentHeight": 470, "margin": 8 }
+      },
+      {
+        "id": "confirm",
+        "role": "overlay",
+        "rect": { "x": 248, "y": 150, "width": 464, "height": 216 },
+        "overrides": { "up": null, "left": null }
+      }
+    ],
+    "focusables": [
+      { "id": "tab-consumable", "groupId": "tabs", "label": "消耗品", "rect": { "x": 24, "y": 18, "width": 168, "height": 28 } },
+      { "id": "tab-material", "groupId": "tabs", "label": "素材", "rect": { "x": 208, "y": 18, "width": 168, "height": 28 } },
+      { "id": "tab-equipment", "groupId": "tabs", "label": "装备", "rect": { "x": 392, "y": 18, "width": 168, "height": 28 } },
+      { "id": "tab-key-item", "groupId": "tabs", "label": "关键道具", "rect": { "x": 576, "y": 18, "width": 168, "height": 28 } },
+      { "id": "tab-quest", "groupId": "tabs", "label": "任务", "rect": { "x": 760, "y": 18, "width": 168, "height": 28 } },
+      { "id": "tab-consumable-end", "groupId": "tabs", "label": "消耗品·补", "rect": { "x": 944, "y": 18, "width": 168, "height": 28 } },
+      { "id": "tab-material-end", "groupId": "tabs", "label": "素材·补", "rect": { "x": 1128, "y": 18, "width": 160, "height": 28 } },
+
+      { "id": "r1c1", "groupId": "grid", "label": "短弓", "rect": { "x": 24, "y": 24, "width": 136, "height": 80 } },
+      { "id": "r1c2", "groupId": "grid", "label": "匕首", "rect": { "x": 168, "y": 24, "width": 136, "height": 80 } },
+      { "id": "r1c3", "groupId": "grid", "label": "长枪", "rect": { "x": 312, "y": 24, "width": 136, "height": 80 } },
+      { "id": "r1c4", "groupId": "grid", "label": "战锤", "rect": { "x": 456, "y": 24, "width": 136, "height": 80 } },
+      { "id": "r1c5", "groupId": "grid", "label": "轻甲", "rect": { "x": 600, "y": 24, "width": 136, "height": 80 } },
+      { "id": "r1c6", "groupId": "grid", "label": "斗篷", "rect": { "x": 744, "y": 24, "width": 136, "height": 80 } },
+
+      { "id": "r2c1", "groupId": "grid", "label": "火把", "rect": { "x": 24, "y": 184, "width": 136, "height": 80 } },
+      { "id": "r2c2", "groupId": "grid", "label": "铁镐", "rect": { "x": 168, "y": 184, "width": 136, "height": 80 } },
+      { "id": "r2c3", "groupId": "grid", "label": "绳梯", "rect": { "x": 312, "y": 184, "width": 136, "height": 80 } },
+      { "id": "r2c4", "groupId": "grid", "label": "手套", "rect": { "x": 456, "y": 184, "width": 136, "height": 80 } },
+      { "id": "r2c5", "groupId": "grid", "label": "护腕", "rect": { "x": 600, "y": 184, "width": 136, "height": 80 } },
+      { "id": "r2c6", "groupId": "grid", "label": "腰带", "rect": { "x": 744, "y": 184, "width": 136, "height": 80 } },
+
+      { "id": "item-arrow", "groupId": "grid", "label": "木箭 ×24", "rect": { "x": 24, "y": 344, "width": 136, "height": 80 } },
+      { "id": "item-sword", "groupId": "grid", "label": "铁剑", "rect": { "x": 168, "y": 344, "width": 136, "height": 80 } },
+      { "id": "item-potion", "groupId": "grid", "label": "小药水", "rect": { "x": 312, "y": 344, "width": 136, "height": 80 } },
+      { "id": "item-herb", "groupId": "grid", "label": "草药", "rect": { "x": 456, "y": 344, "width": 136, "height": 80 } },
+      { "id": "item-scroll", "groupId": "grid", "label": "卷轴", "rect": { "x": 600, "y": 344, "width": 136, "height": 80 } },
+      { "id": "item-shield", "groupId": "grid", "label": "小盾", "rect": { "x": 744, "y": 344, "width": 136, "height": 80 } },
+
+      { "id": "dlg-title", "groupId": "confirm", "label": "丢弃 小盾", "rect": { "x": 32, "y": 24, "width": 400, "height": 32 }, "disabled": true },
+      { "id": "dlg-cancel", "groupId": "confirm", "label": "取消", "rect": { "x": 32, "y": 132, "width": 184, "height": 48 } },
+      { "id": "dlg-confirm", "groupId": "confirm", "label": "确认丢弃", "rect": { "x": 248, "y": 132, "width": 184, "height": 48 } }
+    ],
+    "restoreFallback": { "kind": "firstAvailable", "groupId": "grid" },
+    "overlay": { "id": "confirm-delete", "groupId": "confirm", "initialFocusId": "dlg-confirm" }
+  },
+  "events": [
+    { "at": 0, "type": "key", "key": "accept", "note": "open the confirm layer while focused on the last row" },
+    { "at": 10, "type": "layout", "ops": [{ "op": "removeItem", "itemId": "item-shield" }], "note": "the item being confirmed is deleted while the layer is open" },
+    { "at": 20, "type": "key", "key": "back", "note": "return: the deleted item cannot be restored, so a same-group candidate is chosen" },
+    { "at": 30, "type": "key", "key": "left", "note": "horizontal move from the restored item" },
+    { "at": 40, "type": "key", "key": "up", "note": "row 3 -> row 2" },
+    { "at": 50, "type": "key", "key": "up", "note": "row 2 -> row 1" },
+    { "at": 60, "type": "key", "key": "up", "note": "row 1 -> category strip" },
+    { "at": 70, "type": "key", "key": "right", "note": "move right along the strip" },
+    { "at": 80, "type": "key", "key": "right", "note": "move right along the strip" },
+    { "at": 90, "type": "key", "key": "right", "note": "target lies beyond the strip window; the preview scrolls it into view" }
+  ]
+}
