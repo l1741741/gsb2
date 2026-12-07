@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>各向异性高光校样 — 拉丝方向 90° 旋转核对</title>
+    <style>
+      :root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #14181d; color: #dfe6ec; font-size: 13px; }
+      main { display: flex; gap: 12px; padding: 12px; align-items: flex-start; }
+      #view { position: relative; flex: 0 0 auto; }
+      #gl, #overlay { display: block; border: 1px solid #3a4650; border-radius: 8px; }
+      #overlay { position: absolute; inset: 0; pointer-events: none; }
+      #gl { cursor: crosshair; background: #10151a; }
+      #panel { flex: 1 1 320px; max-width: 400px; display: flex; flex-direction: column; gap: 10px; }
+      fieldset { border: 1px solid #333f49; border-radius: 8px; margin: 0; padding: 8px 10px 10px; }
+      legend { padding: 0 6px; color: #9fb2c0; font-size: 12px; }
+      label.row { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+      label.row > span:first-child { flex: 0 0 7.5em; color: #b8c6d2; }
+      input[type="range"] { flex: 1; }
+      output { flex: 0 0 4.5em; text-align: right; font-variant-numeric: tabular-nums; color: #e8f0f6; }
+      select, button, input[type="file"] { background: #1e262e; color: #dfe6ec; border: 1px solid #3a4650; border-radius: 6px; padding: 4px 8px; font: inherit; }
+      button { cursor: pointer; }
+      button:hover { background: #27313b; }
+      .btnrow { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
+      .note { color: #8fa3b3; font-size: 12px; line-height: 1.5; white-space: pre-line; }
+      #notice { color: #f0c674; min-height: 1.2em; white-space: pre-line; }
+      #inspect { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.55; white-space: pre-wrap; color: #c8d6e0; }
+      #inspect b { color: #fff; }
+      h1 { font-size: 15px; margin: 0; padding: 12px 12px 0; }
+      h1 small { color: #8fa3b3; font-weight: normal; }
+    </style>
+  </head>
+  <body>
+    <h1>各向异性高光校样 <small>— 拉丝面板方向旋转 90° 对高光的影响 · 单盏定向灯</small></h1>
+    <main>
+      <div id="view">
+        <canvas id="gl" width="720" height="720"></canvas>
+        <canvas id="overlay" width="720" height="720"></canvas>
+      </div>
+      <div id="panel">
+        <fieldset>
+          <legend>形体（三者共用全部参数）</legend>
+          <div class="btnrow" id="shapeRow">
+            <button data-shape="plane">平板</button>
+            <button data-shape="cylinder">圆柱</button>
+            <button data-shape="box">方盒</button>
+          </div>
+          <div class="note" id="shapeNote"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>纹理方向来源</legend>
+          <label class="row"><span>来源</span>
+            <select id="dirSource">
+              <option value="straight">内置 · 直纹</option>
+              <option value="zones">内置 · 方向分区</option>
+              <option value="uniform">内置 · 均匀（0°）</option>
+              <option value="fixed">固定角度（无图）</option>
+              <option value="upload">上传方向图…</option>
+            </select>
+          </label>
+          <label class="row" id="straightRow"><span>直纹角度</span><input type="range" id="straightAngle" min="-180" max="180" step="1" value="0"><output>0°</output></label>
+          <label class="row" id="fixedRow" hidden><span>固定角度</span><input type="range" id="fixedAngle" min="-180" max="180" step="1" value="0"><output>0°</output></label>
+          <input type="file" id="upload" accept="image/*" hidden>
+          <div class="note">方向图约定：R/G 通道 = UV 空间方向（R→U，G→V，0.5 为 0），B 忽略。</div>
+          <div id="notice"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>纹理旋转（交付前要核对的就是它）</legend>
+          <label class="row"><span>旋转角度</span><input type="range" id="rot" min="-180" max="180" step="1" value="0"><output>0°</output></label>
+          <div class="btnrow">
+            <button id="rot0">预设A · 0°</button>
+            <button id="rot90">预设B · 90°</button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>粗糙度（各向异性）</legend>
+          <label class="row"><span>沿纹理</span><input type="range" id="roughU" min="0.05" max="1" step="0.01" value="0.15"><output>0.15</output></label>
+          <label class="row"><span>垂直纹理</span><input type="range" id="roughV" min="0.05" max="1" step="0.01" value="0.55"><output>0.55</output></label>
+          <div class="btnrow"><button id="isoBtn">两值拉平（各向同性）</button></div>
+          <div class="note">两值相等时高光退化为各向同性，旋转纹理方向不应再改变高光（有数值测试保证）。</div>
+        </fieldset>
+
+        <fieldset>
+          <legend>灯光（定向灯）与视点 — 分别可调</legend>
+          <label class="row"><span>灯 · 方位角</span><input type="range" id="lightAz" min="-180" max="180" step="1" value="40"><output>40°</output></label>
+          <label class="row"><span>灯 · 仰角</span><input type="range" id="lightEl" min="0" max="90" step="1" value="55"><output>55°</output></label>
+          <label class="row"><span>高光强度</span><input type="range" id="specScale" min="0" max="4" step="0.05" value="1.5"><output>1.50</output></label>
+          <label class="row"><span>相机 · 方位角</span><input type="range" id="camAz" min="-180" max="180" step="1" value="0"><output>0°</output></label>
+          <label class="row"><span>相机 · 仰角</span><input type="range" id="camEl" min="-10" max="85" step="1" value="12"><output>12°</output></label>
+          <label class="row"><span>相机 · 距离</span><input type="range" id="camDist" min="1.5" max="6" step="0.05" value="3"><output>3.00</output></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>固定机位 / 光位（核对用）</legend>
+          <div class="btnrow" id="presetRow">
+            <button data-preset="front">① 正面顶光 · 旋转方向</button>
+            <button data-preset="graze">② 掠射侧光 · 高光伸展</button>
+            <button data-preset="seam">③ 圆柱接缝特写</button>
+            <button data-preset="iso">④ 均匀极限</button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>采样点（在左侧画面点击拾取）</legend>
+          <div id="inspect">尚未拾取。点击画面任意位置查看该点的局部纹理方向、法线与高光强度。</div>
+          <div class="btnrow">
+            <button id="clearPick">清除采样点</button>
+            <button id="saveCompare">保存对照图（当前 + 预设A/B）</button>
+          </div>
+        </fieldset>
+      </div>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
