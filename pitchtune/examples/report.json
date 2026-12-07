@@ -1,0 +1,63 @@
+{
+  "input": "pitchtune/examples/demo.wav",
+  "labels": "pitchtune/examples/labels.csv",
+  "n_samples": 192000,
+  "sample_rate": 48000,
+  "frame_size": 1920,
+  "hop": 480,
+  "f_min_hz": 80.0,
+  "f_max_hz": 600.0,
+  "clarity_threshold": 0.6,
+  "silence_rms": 0.0017782794100389228,
+  "strength": 1.0,
+  "max_shift_cents": 100.0,
+  "onset_ms": 60.0,
+  "frame_state_counts": {
+    "excluded": 86,
+    "voiced": 240,
+    "silence": 45,
+    "unvoiced": 25
+  },
+  "segments": [
+    {
+      "index": 0,
+      "name": "长音A",
+      "start": 19200,
+      "end": 134400,
+      "target_f0_hz": 220.0,
+      "center_before_hz": 216.5073,
+      "center_after_hz": 220.0,
+      "center_delta_cents": 27.705,
+      "max_shift_cents": 50.212,
+      "max_shift_sample": 77760,
+      "max_shift_time_s": 1.62,
+      "voiced_frames": 240,
+      "total_frames": 240,
+      "unmodified_samples": 2,
+      "onset_protection_until_sample": 22080,
+      "unmodified_onset_samples": 1,
+      "unmodified_unvoiced_samples": 0,
+      "unmodified_edge_fade_samples": 1
+    },
+    {
+      "index": 1,
+      "name": "噪声对照",
+      "start": 148800,
+      "end": 182400,
+      "target_f0_hz": 220.0,
+      "center_before_hz": 0.0,
+      "center_after_hz": 0.0,
+      "center_delta_cents": 0.0,
+      "max_shift_cents": 0.0,
+      "max_shift_sample": 148800,
+      "max_shift_time_s": 3.1,
+      "voiced_frames": 0,
+      "total_frames": 70,
+      "unmodified_samples": 33600,
+      "onset_protection_until_sample": 148800,
+      "unmodified_onset_samples": 0,
+      "unmodified_unvoiced_samples": 33600,
+      "unmodified_edge_fade_samples": 0
+    }
+  ]
+}
