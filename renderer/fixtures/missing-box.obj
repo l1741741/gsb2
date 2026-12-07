@@ -1,0 +1,26 @@
+# Wall thickness review fixture / mesh export
+# unit: mm
+o 缺面版本（等厚盒去掉_+Z_面）
+v 5 -4 -3
+v 5 4 -3
+v 5 4 3
+v 5 -4 3
+v -5 -4 -3
+v -5 -4 3
+v -5 4 3
+v -5 4 -3
+g +X_侧面
+f 1 2 3
+f 1 3 4
+g -X_侧面
+f 5 6 7
+f 5 7 8
+g +Y_侧面
+f 8 7 3
+f 8 3 2
+g -Y_侧面
+f 5 1 4
+f 5 4 6
+g -Z_底面
+f 5 8 2
+f 5 2 1

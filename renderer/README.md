@@ -1,30 +1,134 @@
-# Canvas Scene Renderer
+# 展具打样前 · 三角网格壁厚测量台
 
-A dependency-free JavaScript sample for drawing a small 2D scene graph with the browser's Canvas 2D API. It is intentionally a compact starting codebase, not a full game engine.
+一个**零第三方依赖、纯离线**的浏览器工具：在三角网格上选择表面采样点，沿面向实体内部的法向
+测量“第一次离开实体”的距离，用于展具模型交样前检查挖槽/内腔附近是否只剩很薄一层。
 
-## Requirements
+- 前端：原生 ES Module + Canvas 2D 自写软件 3D 投影/画家算法（无 Three.js、无构建步骤、无远程资源）。
+- 内核：`src/` 下的纯数学/几何模块，全部可在 Node 下用 `node --test` 回归。
+- 基线 `src/scene.js` / `src/renderer.js` 的 2D 场景树示例保持不变（见文末）。
 
-- Node.js 20 or newer for tests.
-- A modern browser for the visual demo.
-- No third-party packages or remote assets.
+## 快速开始
 
-## Verify
+```sh
+cd renderer
+npm test                 # 34 个 Node 测试（测量内核、夹具答案、解析、视图数学、UI 接线冒烟）
+npm run build:fixtures   # 由 src/fixtures.js 重新生成 fixtures/*.json 与 *.obj
+npm run demo             # 在 renderer 目录启动 python3 -m http.server 4173
+```
 
-From this directory:
+浏览器打开 <http://localhost:4173/tool/> 即进入测量台；旧的 Canvas 2D 基线演示仍在
+<http://localhost:4173/demo/>。
+
+> 若 4173 端口被占用（`OSError: Address already in use`），可换端口：
+> `python3 -m http.server 4180`，然后打开 <http://localhost:4180/tool/>。
+> 直接用 `file://` 打开 `tool/index.html` 时，浏览器会因 ES Module 安全策略阻止模块加载，
+> 请使用上面的本地静态服务器；“读取本地网格”按钮与拖放不依赖网络。
+
+## 功能对照
+
+| 需求 | 实现 |
+| --- | --- |
+| 读带面编号及单位的本地三角网格；支持分离/嵌套、闭合且朝向一致的网格 | 主格式为带 `unit` 与逐面 `id`/`group` 的 JSON（schema 见下）；另可导入 OBJ（面按记录顺序编号，读 `# unit:` 注释与 `g/usemtl` 组）、ASCII/二进制 STL（按坐标焊接顶点，单位在顶栏选择）。文件可按钮选择或拖入；`fixtures/` 下另有同名 JSON/OBJ 可经 HTTP 载入。嵌套壳体（外壳+反向绕向内腔）按两个连通分量处理，方向判定用有向绕数 + 拓扑校验约定。 |
+| 报告开放边、朝向不一致、退化面 | `src/validate.js` 建边表：仅 1 面使用的边=开放边；两边共享但同向绕经=朝向冲突；重复顶点/面积近零=退化面；>2 面共用=非流形边。左栏列出计数与每条问题（含面编号/边顶点），结果随报告导出。 |
+| 选表面点，沿内法向测第一次离开实体的距离；处理原面自交、交边、多面共点 | 3D 视图左键点击表面（射线反投影拾取最近三角形）。测量射线跳过起始面编号，并用随网格尺度的近距阈值过滤 t≈0 的自交/共起点噪声；首击容差内收集全部共点面，按重心坐标区分面内/交边/顶点，记录全部结束面编号。 |
+| 面组多点 + 可配置阈值显示薄/厚/无可靠结果 | 左栏选面组（含“全部面”与每个 `group`）、点数、面积加权随机（固定种子可复现）或三角形重心布点；薄阈值 `≤`、厚阈值 `≥` 可配。行/线段/徽标按 薄(红)/中等(琥珀)/厚(蓝)/无可靠结果(灰) 着色，汇总区给计数与 min/max/均值。 |
+| 镂空模型第一壁之后即空气，后续壁不得计入 | 只取首个距离；首击之后的交点仅计数（`laterHitCount`）并在可信提示中说明“已按第一次离开实体截断”。偏心壳体测试断言 1.5 mm 首击后还有 ≥2 个交点且结果不使用它们。 |
+| 可转动预览，同画起点/退出点/线段 | Canvas 2D 轨道相机：左键拖拽旋转、滚轮缩放、Shift/右键拖拽平移；绘制网格面片（透视/实体/线框三模式、边/网格/标签开关、自动旋转）、绿色起点、彩色退出菱形、沿线线段、共边金色环、选中脉冲与方向箭头、XYZ  gizmo 与模型单位比例尺。 |
+| 导出逐点明细（坐标、单位、起止面编号、可信提示），可从明细选回同一点 | 导出 UTF-8 BOM 的 CSV（Excel 直接打开）与 JSON 完整报告；字段含模型名/单位、起点与方向坐标、厚度、分类、可信级别、起始面编号/组、全部结束面编号/组、退出点坐标、命中类型、共点面数、后续交点数、逐条中文提示。点击明细表行即在 3D 中高亮同一测点并显示标签；行末 ◎ 按钮把相机定位到该点。 |
+| 附等厚盒、偏心内腔壳体、缺面版本，并可对照两边壁厚/共边/开放边读数 | 六个程序化夹具（见下表），每个都带“已知答案探针”，页面载入夹具时自动跑批量 + 探针（表格中带 ★），Node 测试对全部已知答案做断言。 |
+
+## 可信级别（trust）
+
+- `high 可信`：网格校验干净，首击落在三角形内部，方向由绕数/约定确定。
+- `edge 共边/顶点命中`：首击在交边或多面共用顶点；距离仍是到该交点的真实距离，提示建议面内补点复核（楔块/四面体夹具专门覆盖）。
+- `pending 待确认`：网格存在开放边/朝向冲突/退化等问题，或起止面卷入缺陷、方向只能按绕向约定假定、首击落在开放边上。数值仍显示但带琥珀标记与原因。
+- `unavailable 不可用`：起始面退化/编号无效，或射线在近距阈值外没有任何首击（典型：从缺面/破洞逸出）。
+- 左栏“严格模式：缺陷关联读数判不可用”开启后，所有 `pending` 读数升级为 `unavailable`（数值仍保留在明细中供追溯）。
+
+## 内置夹具与已知答案（单位均为 mm）
+
+| key | 场景 | 已知对照值 |
+| --- | --- | --- |
+| `equal-box` | 等厚校准盒 10×8×6 闭合实心盒 | 三对相对面读数两两一致：X=10、Y=8、Z=6 |
+| `eccentric-shell` | 外壳 12×10×8 + 偏心内腔 6×5×4（中心偏移 1.5,0,0，内腔反向绕向） | X 向壁厚 4.5 / 1.5（薄），Y 向各 2.5，Z 向各 2.0；含内腔壁反向选面探针；验证首击截断 |
+| `pocket-block` | 12×10×6 块体开 4×3 深槽，槽底余厚 1.2 | 槽底→底面 1.2（薄）、顶面环→底面 6.0、槽东/北壁→外侧 4.0 / 3.5 |
+| `missing-box` | 等厚盒删除 +Z 顶面 | 校验报告 4 条开放边；底面采样射线逸出=不可用；+X 顶开放边中点→对侧顶开放边=10.0 且 `pending`；侧面内点=10/8 |
+| `wedge-prism` | 直角边 4、3 的三角棱柱（Z 向拉伸 4） | 斜边垂足到对向纵棱高 12/5=2.40（共边 2 面）；z=+2 端同射线命中顶点 A1（vertex）；AB 面内点命中斜边面 1.875 |
+| `tetra-vertex` | 正四面体（顶点 (±1,±1,±1) 奇偶组合） | ABC 面重心→对顶点 D = 4√3/3 ≈ 2.309，3 个三角形共用该顶点 |
+
+`fixtures/` 目录中的 JSON/OBJ 由 `npm run build:fixtures` 从同一套
+`src/fixtures.js` 生成；`tests/fixture-files.test.js` 会读取磁盘文件并复跑全部探针答案，
+保证交付的样例文件与测试同源、可重建。
+
+## 主网格 JSON 格式
+
+```json
+{
+  "format": "wall-thickness-mesh/1",
+  "name": "等厚校准盒（10×8×6 mm）",
+  "unit": "mm",
+  "vertices": [[0, 0, 0], [1, 0, 0]],
+  "faces": [
+    { "id": "EB-PZ-008", "v": [0, 1, 2], "group": "+Z 面" }
+  ]
+}
+```
+
+- `unit` 为任意单位字符串（mm/cm/m/inch…），坐标与厚度均按该单位解释，导出原样携带，不做换算。
+- `id` 必须在网格内唯一；缺省时按 `F00001` 顺序编号。`group` 用于面组采样与视图着色。
+- 面必须是三角形（OBJ 多边形会扇形三角化）；索引为 0-based。
+
+## 模块结构
+
+```
+renderer/
+├── tool/
+│   ├── index.html        # 测量台页面结构
+│   ├── styles.css         # 暗色工程风 UI
+│   └── app.js             # 状态、事件、面板/表格/导出接线（浏览器入口）
+├── src/
+│   ├── math3d.js          # 向量/三角形/格式化
+│   ├── mesh.js            # Mesh 模型、Builder、JSON/OBJ/STL 解析与序列化
+│   ├── validate.js        # 边表拓扑校验（开放边/冲突/非流形/退化/分量）
+│   ├── raycast.js         # Möller–Trumbore、全网格交点、绕数实体侧判定、拾取
+│   ├── thickness.js       # 首击测厚、共点判定、可信分级、阈值分类、面组采样
+│   ├── report.js          # CSV/JSON 明细报告与下载
+│   ├── fixtures.js        # 六个可重建夹具 + 已知答案探针
+│   ├── view3d.js          # 轨道相机/投影/反投影 + Canvas2D 三维绘制
+│   ├── scene.js / renderer.js  # 原有 2D 场景基线（未改动语义）
+├── fixtures/              # 生成的样例 JSON/OBJ + README
+├── scripts/build-fixtures.mjs
+└── tests/                 # node:test：thickness / view3d / report / fixtures 文件 / app 接线冒烟 / 原 renderer
+```
+
+测量复杂度为 O(采样点数 × 面数)（每点一次测量求交 + 两次绕数探测），对数万面的评审网格
+足够流畅；超大网格可后续加 BVH（接口已集中在 `raycast.js`）。
+
+## 测试与验证
 
 ```sh
 npm test
-npm run demo
 ```
 
-Open `http://localhost:4173/demo/` to inspect the static scene. The server runs from the renderer directory so it can serve both `demo/` and `src/` modules. The demo uses only local JavaScript and Canvas primitives.
+- `tests/thickness.test.js`：全部夹具已知答案、第一击截断、共边/顶点 tie、缺面盒策略、
+  确定性采样、阈值边界、严格模式、格式往返、校验器构造用例。
+- `tests/view3d.test.js`：相机投影↔屏幕射线往返、Z-up 基向量、组色。
+- `tests/report.test.js`：CSV 表头/字段/转义与 JSON 报告结构。
+- `tests/fixture-files.test.js`：磁盘 `fixtures/*` 文件解析后复跑探针。
+- `tests/app-smoke.test.js`：HTML↔app.js 的 id 契约；DOM/Canvas 桩中导入真实 `tool/app.js`，
+  跑启动、夹具切换、选行、三种视图模式与批量入口（该冒烟曾抓到叠加层 `cam` 传参错误）。
+- `tests/renderer.test.js`：原有 Canvas 2D 场景渲染器契约。
 
-## Current API
+像素级渲染曾用 `@napi-rs/canvas`（仅临时装在系统临时目录，不属于本项目依赖）驱动真实
+`renderView` 输出 PNG 人工核对：等厚盒/偏心壳体/挖槽块/缺面盒/楔块/四面体的标记、配色、
+标签与相机均正确。当前沙箱环境禁止 Chromium 所需的 Unix socket / Mach 注册，无法在此自动
+截图；请在本机浏览器打开 `/tool/` 做最终目视确认（沙箱限制与本工具代码无关）。
 
-`src/scene.js` exports `group`, `rectangle`, `circle`, and `sprite` factories. Nodes can have local position, rotation, scale, opacity, visibility, and z-index. Groups draw children in ascending z-index order; equal z-index values retain insertion order.
+---
 
-`src/renderer.js` exports `CanvasRenderer`. A renderer accepts a Canvas 2D context and draws a root node. It clears the canvas by default; `render(root, { clear: false })` draws without clearing. The renderer does not provide a camera, update loop, input system, animation system, tile map, or asset loader.
+## 附：原有 Canvas Scene Renderer 基线
 
-## Evidence
-
-The unit tests use a recording Canvas 2D context to verify the renderer's command contract. They do not substitute for browser rendering; use the demo to inspect the actual output.
+`src/scene.js` 导出 `group`/`rectangle`/`circle`/`sprite` 场景节点工厂；
+`src/renderer.js` 的 `CanvasRenderer` 按 z-index 升序绘制场景树，支持变换、透明度与
+录制式 Canvas 上下文测试。演示页 `demo/index.html`（<http://localhost:4173/demo/>）
+绘制静态夜色海湾场景。该基线无第三方包、无远程资源，要求 Node 20+（当前开发环境为 Node 22）。

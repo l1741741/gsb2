@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>壁厚测量台 · 三角网格打样前复核</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">◈</span>
+        <div>
+          <h1>壁厚测量台</h1>
+          <p>三角网格 · 内法向首击测厚 · 离线浏览器工具</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <label class="btn btn-primary" for="file-input">📂 读取本地网格
+          <input id="file-input" type="file" accept=".json,.obj,.stl,application/json,model/obj" hidden>
+        </label>
+        <select id="unit-select" class="select" title="单位（STL 无单位声明时使用；JSON/OBJ 以文件声明为准）">
+          <option value="mm">mm 毫米</option>
+          <option value="cm">cm 厘米</option>
+          <option value="m">m 米</option>
+          <option value="inch">inch 英寸</option>
+        </select>
+        <div class="fixture-group" id="fixture-buttons" role="group" aria-label="内置夹具"></div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- 左栏：校验 + 采样设置 + 视图 + 导出 -->
+      <aside class="panel panel-left">
+        <section class="card" id="model-card">
+          <h2>当前模型</h2>
+          <div class="model-name" id="model-name">—</div>
+          <div class="model-meta" id="model-meta"></div>
+          <div class="model-desc" id="model-desc"></div>
+          <details class="sample-files">
+            <summary>从 fixtures/ 样例文件载入（HTTP）</summary>
+            <div id="sample-file-links" class="sample-links"></div>
+          </details>
+        </section>
+
+        <section class="card">
+          <h2>网格校验 <span class="chip" id="validation-chip">—</span></h2>
+          <div class="stat-grid" id="validation-stats"></div>
+          <ul class="issue-list" id="issue-list"></ul>
+        </section>
+
+        <section class="card">
+          <h2>面组多点采样</h2>
+          <label class="field">
+            <span>面组（带编号的面集合）</span>
+            <select id="group-select" class="select"></select>
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>点数</span>
+              <input id="count-input" type="number" min="1" max="500" value="16" class="input">
+            </label>
+            <label class="field">
+              <span>布点方式</span>
+              <select id="strategy-select" class="select">
+                <option value="area-random">面积加权随机（固定种子）</option>
+                <option value="face-center">每个三角形重心</option>
+              </select>
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field">
+              <span>薄阈值 ≤</span>
+              <input id="thin-input" type="number" step="0.1" value="2" class="input">
+            </label>
+            <label class="field">
+              <span>厚阈值 ≥</span>
+              <input id="thick-input" type="number" step="0.1" value="4" class="input">
+            </label>
+          </div>
+          <label class="check"><input id="strict-input" type="checkbox"> 严格模式：缺陷关联读数判不可用</label>
+          <div class="btn-row">
+            <button class="btn btn-primary grow" id="btn-batch">▶ 在所选面组采样</button>
+            <button class="btn" id="btn-clear" title="清空全部结果">清空</button>
+          </div>
+          <p class="hint">也可以直接在右侧 3D 视图中<span class="kbd">左键点击</span>任意表面取单点。阈值按模型单位解释。</p>
+        </section>
+
+        <section class="card">
+          <h2>视图与导出</h2>
+          <div class="seg" role="group" id="mode-seg">
+            <button data-mode="xray" class="seg-btn active">透视</button>
+            <button data-mode="solid" class="seg-btn">实体</button>
+            <button data-mode="wire" class="seg-btn">线框</button>
+          </div>
+          <label class="check"><input id="edges-input" type="checkbox" checked> 绘制三角边</label>
+          <label class="check"><input id="grid-input" type="checkbox" checked> 参考网格</label>
+          <label class="check"><input id="labels-input" type="checkbox"> 显示全部测点文字标签（默认仅选中行）</label>
+          <label class="check"><input id="rotate-input" type="checkbox"> 自动旋转</label>
+          <div class="btn-row">
+            <button class="btn grow" id="btn-reset-view">重置视角</button>
+            <button class="btn" id="btn-frame-all">全景</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-accent grow" id="btn-export-csv">⬇ 导出 CSV 明细</button>
+            <button class="btn btn-accent grow" id="btn-export-json">⬇ 导出 JSON 报告</button>
+          </div>
+        </section>
+      </aside>
+
+      <!-- 中央：3D 画布 -->
+      <main class="stage">
+        <canvas id="view" aria-label="可旋转的三角网格壁厚三维预览"></canvas>
+        <div class="legend">
+          <span><i class="dot" style="background:#34d399"></i>采样起点</span>
+          <span><i class="dot" style="background:#ff6b6b"></i>薄</span>
+          <span><i class="dot" style="background:#f5b544"></i>中等</span>
+          <span><i class="dot" style="background:#4da3ff"></i>厚</span>
+          <span><i class="diamond" style="background:#ffd166"></i>共边/顶点命中</span>
+          <span><i class="dot" style="background:#94a3b8"></i>无可靠结果</span>
+        </div>
+        <div class="hud" id="hud">拖拽旋转 · 滚轮缩放 · Shift/右键拖拽平移 · 左键点击表面取点</div>
+        <div class="pick-hint" id="pick-hint"></div>
+      </main>
+
+      <!-- 右栏：汇总 + 明细表 + 选中详情 -->
+      <aside class="panel panel-right">
+        <section class="card summary-card">
+          <h2>测量汇总</h2>
+          <div class="summary-chips" id="summary-chips"></div>
+          <div class="summary-range" id="summary-range"></div>
+        </section>
+        <section class="card table-card">
+          <h2>逐点明细 <span class="table-hint">点击行选中并在视图高亮；◎ 定位</span></h2>
+          <div class="table-wrap">
+            <table id="results-table">
+              <thead>
+                <tr>
+                  <th>编号</th><th>起始 → 退出面</th><th class="num">厚度</th><th>分类</th><th>可信</th><th></th>
+                </tr>
+              </thead>
+              <tbody id="results-body"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="card detail-card" id="detail-card">
+          <h2>选中点详情</h2>
+          <div id="detail-empty" class="empty">从明细表选择一行，或在 3D 视图点击表面取点。</div>
+          <dl class="detail-list" id="detail-list" hidden></dl>
+          <ul class="message-list" id="message-list"></ul>
+        </section>
+      </aside>
+    </div>
+
+    <div class="drop-overlay" id="drop-overlay" hidden>
+      <div class="drop-box">松开以载入网格文件<br><small>支持 .json（带面编号/单位）、.obj、.stl</small></div>
+    </div>
+    <div class="toast" id="toast" hidden></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
