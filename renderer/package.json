@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "demo": "python3 -m http.server 4173"
+    "demo": "python3 -m http.server 4173",
+    "fixtures": "node tools/generate-fixtures.mjs",
+    "preview": "node tools/preview-page.mjs",
+    "smoke": "node tools/smoke.mjs"
   }
 }

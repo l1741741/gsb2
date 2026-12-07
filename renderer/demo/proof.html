@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>远景替身校样台 — 转台贴片</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0d141b;
+        --panel: #141e27;
+        --panel-2: #1b2732;
+        --line: #2d3d49;
+        --text: #e8f0f4;
+        --muted: #93a8b6;
+        --accent: #67d3c3;
+        --warn: #f0b35c;
+        --bad: #ff7373;
+        --good: #8bd88f;
+        font-family: ui-sans-serif, system-ui, -apple-system, "PingFang SC", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--text); }
+      main { max-width: 1360px; margin: 0 auto; padding: 16px 18px 48px; }
+      h1 { font-size: 20px; margin: 0 0 4px; letter-spacing: .02em; }
+      .lede { margin: 0 0 18px; color: var(--muted); font-size: 13.5px; line-height: 1.6; max-width: 920px; }
+      .layout { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 16px; align-items: start; }
+
+      .stage { position: relative; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #0a1118; }
+      .stage canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: grab; }
+      .stage canvas.dragging { cursor: grabbing; }
+      .stage-hud { position: absolute; left: 12px; top: 12px; background: rgba(8, 14, 20, .8); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 12px; line-height: 1.7; min-width: 230px; }
+      .stage-hud .row { display: flex; justify-content: space-between; gap: 18px; }
+      .stage-hud .k { color: var(--muted); }
+      .stage-hud .num { font-variant-numeric: tabular-nums; }
+      .stage-tag { position: absolute; right: 12px; top: 12px; background: rgba(8, 14, 20, .8); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; font-size: 11.5px; color: var(--muted); }
+      .stage-tag b { color: var(--accent); font-weight: 600; }
+      .stage-foot { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); font-size: 11.5px; color: var(--muted); background: rgba(8, 14, 20, .74); padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+
+      .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+      .panel + .panel { margin-top: 12px; }
+      .panel h2 { font-size: 13px; margin: 0 0 10px; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); font-weight: 600; }
+      .controls { display: grid; gap: 12px; }
+      .control { display: grid; gap: 6px; }
+      .control label { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+      .control .value { color: var(--text); font-variant-numeric: tabular-nums; font-weight: 600; }
+      input[type=range] { width: 100%; accent-color: var(--accent); height: 26px; }
+      input[type=number], select { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; font: inherit; font-size: 13px; width: 100%; }
+      .segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+      .segmented button { font: inherit; font-size: 13px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); cursor: pointer; }
+      .segmented button[aria-pressed=true] { border-color: var(--accent); color: var(--text); background: color-mix(in srgb, var(--accent) 16%, var(--panel-2)); }
+      .toggle { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); cursor: pointer; }
+      .toggle input { accent-color: var(--accent); width: 16px; height: 16px; }
+      .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+      .buttons button { font: inherit; font-size: 13px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); cursor: pointer; }
+      .buttons button.primary { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 20%, var(--panel-2)); }
+      .buttons button:disabled { opacity: .45; cursor: not-allowed; }
+
+      .status { font-size: 12.5px; line-height: 1.65; }
+      .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; border: 1px solid var(--line); }
+      .pill.good { color: var(--good); border-color: color-mix(in srgb, var(--good) 45%, var(--line)); }
+      .pill.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
+      .pill.bad { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
+      .issue-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; max-height: 190px; overflow: auto; }
+      .issue-list li { font-size: 12px; line-height: 1.5; padding: 6px 8px; border-radius: 7px; background: var(--panel-2); border-left: 3px solid var(--line); }
+      .issue-list li.error { border-left-color: var(--bad); }
+      .issue-list li.warning { border-left-color: var(--warn); }
+      .issue-list li code { color: var(--muted); font-size: 11px; }
+
+      .layers { display: grid; gap: 8px; }
+      .layer { background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; padding: 8px 9px; font-size: 12px; display: grid; gap: 3px; }
+      .layer.active { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); }
+      .layer .head { display: flex; justify-content: space-between; align-items: center; }
+      .layer .head b { font-size: 12.5px; }
+      .layer .bar { height: 4px; border-radius: 2px; background: var(--panel); overflow: hidden; }
+      .layer .bar i { display: block; height: 100%; background: var(--accent); }
+      .layer-body { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 8px; align-items: start; }
+      .thumb { width: 72px; height: 72px; border: 1px solid var(--line); border-radius: 6px; background: #101a22; }
+      .kv { display: grid; grid-template-columns: 76px 1fr; gap: 1px 6px; color: var(--muted); }
+      .kv span:last-child { color: var(--text); font-variant-numeric: tabular-nums; }
+
+      .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .compare figure { margin: 0; }
+      .compare canvas { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: #1a2731; image-rendering: pixelated; }
+      .compare figcaption { font-size: 11px; color: var(--muted); margin-top: 5px; text-align: center; }
+
+      .scroll-note { font-size: 11.5px; color: var(--muted); line-height: 1.6; margin-top: 4px; }
+      .footer { margin-top: 22px; color: var(--muted); font-size: 11.5px; line-height: 1.7; }
+      .footer code { color: var(--text); background: var(--panel-2); padding: 1px 5px; border-radius: 4px; }
+
+      @media (max-width: 1120px) {
+        .layout { grid-template-columns: 1fr; }
+        .side { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+        .side .panel { margin-top: 0; }
+      }
+      @media (max-width: 760px) { .side { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>远景替身校样台</h1>
+      <p class="lede">
+        离线单页：把一组各角度拍好的透明图拼成远处展品的替身。拖动画面或输入角度即可绕视点；
+        左侧是主场景，右侧读本地素材表、比较两种采样模式、核对层参数并导出。
+        两条地面标线一前一后、再加一块不透明前景，用来检查透明区是否漏出黑边、落脚点是否稳。
+      </p>
+
+      <div class="layout">
+        <section class="stage" aria-label="替身场景">
+          <canvas id="stage" width="900" height="560" tabindex="0" aria-label="远景替身与地面标线，左右方向键微调视角"></canvas>
+          <div class="stage-hud">
+            <div class="row"><span class="k">视角</span><span class="num" id="hud-angle">—</span></div>
+            <div class="row"><span class="k">模式</span><span class="num" id="hud-mode">—</span></div>
+            <div class="row"><span class="k">采样</span><span class="num" id="hud-sample">—</span></div>
+            <div class="row"><span class="k">脚点</span><span class="num" id="hud-foot">—</span></div>
+            <div class="row"><span class="k">区间</span><span class="num" id="hud-sweep">—</span></div>
+          </div>
+          <div class="stage-tag">贴片高 <b>260</b> px · 画布 900×560</div>
+          <div class="stage-foot">拖动画面转视角（Shift+拖动微调）· 也可在右侧输入角度</div>
+        </section>
+
+        <aside class="side">
+          <div class="panel">
+            <h2>视角与采样</h2>
+            <div class="controls">
+              <div class="control">
+                <label for="angle-range">视角（沿一圈，0–360°）<span class="value" id="angle-value">350.0°</span></label>
+                <input type="range" id="angle-range" min="0" max="359.9" step="0.1" value="350">
+              </div>
+              <div class="control">
+                <label for="angle-input">直接输入角度（°）</label>
+                <input type="number" id="angle-input" min="0" max="360" step="0.1" value="350.0">
+              </div>
+              <div class="control">
+                <label>采样模式</label>
+                <div class="segmented" role="group" aria-label="采样模式">
+                  <button type="button" id="mode-nearest" aria-pressed="false">最近角度</button>
+                  <button type="button" id="mode-blend" aria-pressed="true">相邻过渡</button>
+                </div>
+              </div>
+              <div class="control">
+                <label class="toggle"><input type="checkbox" id="guide-toggle" checked> 地面标线与不透明几何</label>
+                <label class="toggle"><input type="checkbox" id="anchors-toggle" checked> 画出两层的幕上锚点</label>
+              </div>
+              <div class="buttons">
+                <button type="button" class="primary" id="export-png">导出一帧 PNG</button>
+                <button type="button" id="sweep-toggle">自动来回 350↔10</button>
+                <button type="button" id="reset">回到 350°</button>
+              </div>
+              <div class="scroll-note" id="export-note">导出会同时下载参数 JSON，记录脚点、朝向与每层权重。</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>素材表校验</h2>
+            <div class="status" id="manifest-status">读取中…</div>
+            <div class="buttons" style="margin-top:10px">
+              <button type="button" id="load-good">载入正常表</button>
+              <button type="button" id="load-broken">载入含错表</button>
+            </div>
+            <ul class="issue-list" id="issue-list" aria-live="polite"></ul>
+          </div>
+
+          <div class="panel">
+            <h2>幕上图层</h2>
+            <div class="layers" id="layers"></div>
+          </div>
+
+          <div class="panel">
+            <h2>两种采样模式并排</h2>
+            <div class="compare">
+              <figure>
+                <canvas id="mode-nearest-canvas" width="150" height="150"></canvas>
+                <figcaption>最近角度</figcaption>
+              </figure>
+              <figure>
+                <canvas id="mode-blend-canvas" width="150" height="150"></canvas>
+                <figcaption>相邻过渡</figcaption>
+              </figure>
+            </div>
+            <div class="scroll-note" id="modes-note">同一视角下两种采样结果；差异在照片交界处最明显。</div>
+          </div>
+
+          <div class="panel">
+            <h2>透明区拼接对比</h2>
+            <div class="compare">
+              <figure>
+                <canvas id="compare-naive" width="200" height="150"></canvas>
+                <figcaption>直混：黑边混进物体</figcaption>
+              </figure>
+              <figure>
+                <canvas id="compare-pre" width="200" height="150"></canvas>
+                <figcaption>预乘：透明区不参与</figcaption>
+              </figure>
+            </div>
+            <div class="scroll-note" id="compare-note">把两张相邻照片按相同权重叠在棋盘格上放大。</div>
+            <div class="scroll-note" id="compare-metric">—</div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="footer">
+        素材在 <code>demo/assets/turntable/</code>，由 <code>tools/generate-fixtures.mjs</code> 程序生成；
+        页面不联网、无第三方依赖。脚点与朝向核对请用「导出一帧 PNG」，会同时得到同名参数 JSON。
+        原有的静态场景示例仍在 <a href="./index.html" style="color:var(--accent)">demo/index.html</a>。
+      </div>
+    </main>
+
+    <script type="module" src="./proof.js"></script>
+  </body>
+</html>
