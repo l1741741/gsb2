@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WebGL 选中描边校样</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+        --panel: #16222e;
+        --panel-border: #2c3e4d;
+        --text: #e7eef4;
+        --muted: #93a6b5;
+        --accent: #4cc9f0;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; background: #0e161e; color: var(--text);
+        display: grid; grid-template-columns: minmax(0, 1fr) 320px;
+      }
+      .stage { padding: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+      h1 { margin: 0; font-size: 18px; font-weight: 600; }
+      .hint { margin: 0; color: var(--muted); font-size: 13px; }
+      #view {
+        width: 100%; flex: 1; min-height: 480px; border: 1px solid var(--panel-border);
+        border-radius: 10px; background: #131f2b; cursor: grab; touch-action: none;
+      }
+      #view:active { cursor: grabbing; }
+      aside {
+        background: var(--panel); border-left: 1px solid var(--panel-border);
+        padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px;
+      }
+      section { display: flex; flex-direction: column; gap: 8px; }
+      h2 { margin: 0 0 2px; font-size: 13px; color: var(--accent); letter-spacing: .04em; }
+      label { font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+      .row { display: flex; align-items: center; gap: 8px; }
+      .row label { flex: 1; flex-direction: row; align-items: center; color: var(--text); }
+      input[type="range"] { width: 100%; }
+      input[type="color"] { width: 42px; height: 28px; padding: 0; border: none; background: none; }
+      .value { font-variant-numeric: tabular-nums; color: var(--text); min-width: 34px; text-align: right; }
+      .scenario-buttons { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+      button {
+        background: #1d2d3b; color: var(--text); border: 1px solid var(--panel-border);
+        border-radius: 7px; padding: 8px 6px; font-size: 13px; cursor: pointer;
+      }
+      button:hover { border-color: var(--accent); }
+      button.active { background: #174152; border-color: var(--accent); color: #d8f3ff; }
+      .primary { background: #15405a; border-color: #24698c; }
+      #selection-list { font-size: 14px; font-variant-numeric: tabular-nums; }
+      #scenario-description { font-size: 12px; color: var(--muted); line-height: 1.5; }
+      .badge {
+        display: inline-block; min-width: 22px; padding: 1px 7px; border-radius: 999px;
+        background: #24435a; color: #d8f3ff; text-align: center; font-weight: 600;
+      }
+      hr { border: none; border-top: 1px solid var(--panel-border); margin: 0; }
+      @media (max-width: 900px) {
+        body { grid-template-columns: 1fr; }
+        aside { border-left: none; border-top: 1px solid var(--panel-border); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <h1>WebGL 选中描边校样</h1>
+      <p class="hint">拖动旋转 · 滚轮推拉 · 单击点选 · Shift+单击加选。同色物件可独立选择。</p>
+      <canvas id="view" aria-label="三维场景校样视图"></canvas>
+    </div>
+
+    <aside>
+      <section>
+        <h2>几何体场景</h2>
+        <div class="scenario-buttons" id="scenario-buttons">
+          <button data-scenario="partial">部分遮挡</button>
+          <button data-scenario="full">完全遮挡</button>
+          <button data-scenario="contact">相邻接触</button>
+        </div>
+        <p id="scenario-description"></p>
+      </section>
+
+      <hr>
+
+      <section>
+        <h2>当前选择 <span class="badge" id="selection-count">0</span></h2>
+        <div id="selection-list">（未选择）</div>
+        <button id="clear-selection">清空选择</button>
+      </section>
+
+      <hr>
+
+      <section>
+        <h2>可见描边</h2>
+        <label>
+          线宽 <span class="value" id="line-width-value">3.0</span> px
+          <input type="range" id="line-width" min="1" max="12" step="0.5" value="3">
+        </label>
+        <div class="row">
+          <label>描边颜色 <input type="color" id="visible-color" value="#4cc9f0"></label>
+          <label><input type="checkbox" id="multi-color" checked> 相邻件自动异色</label>
+        </div>
+      </section>
+
+      <hr>
+
+      <section>
+        <h2>遮挡提示</h2>
+        <div class="row">
+          <label><input type="checkbox" id="show-hidden" checked> 显示被遮挡的边</label>
+        </div>
+        <div class="row">
+          <label>遮挡色 <input type="color" id="hidden-color" value="#ff5d5d"></label>
+          <label><input type="checkbox" id="dashed" checked> 虚线样式</label>
+        </div>
+        <label>
+          虚线密度 <span class="value" id="dash-length-value">8</span> px
+          <input type="range" id="dash-length" min="2" max="24" step="1" value="8">
+        </label>
+      </section>
+
+      <hr>
+
+      <section>
+        <h2>逐像素对照</h2>
+        <p class="hint">同一机位、同一选择与线宽，连续保存「提示开 / 提示关」两张 PNG。</p>
+        <button class="primary" id="screenshot-pair">保存对照图片对</button>
+      </section>
+    </aside>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
