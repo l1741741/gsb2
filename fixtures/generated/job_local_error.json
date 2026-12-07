@@ -1,0 +1,59 @@
+{
+  "name": "fixture_local_error",
+  "threshold": 40,
+  "policy": "downweight",
+  "profiles": [
+    {
+      "name": "through_vbar",
+      "axis": "col",
+      "index": 6
+    },
+    {
+      "name": "through_hbar",
+      "axis": "row",
+      "index": 5
+    }
+  ],
+  "images": [
+    {
+      "name": "p00",
+      "path": "local_error_p00.png",
+      "dx": 0.0,
+      "dy": 0.0
+    },
+    {
+      "name": "p10",
+      "path": "local_error_p10.png",
+      "dx": 0.5,
+      "dy": 0.0
+    },
+    {
+      "name": "p01",
+      "path": "local_error_p01.png",
+      "dx": 0.0,
+      "dy": 0.5
+    },
+    {
+      "name": "p11",
+      "path": "local_error_p11.png",
+      "dx": 0.5,
+      "dy": 0.5
+    },
+    {
+      "name": "p00_dup",
+      "path": "local_error_p00_dup.png",
+      "dx": 0.0,
+      "dy": 0.0
+    }
+  ],
+  "fixture_note": {
+    "error_patch_output_cells": {
+      "r0": 9,
+      "r1": 12,
+      "c0": 9,
+      "c1": 13
+    },
+    "error_delta": 120,
+    "corrupt_image": "p00_dup"
+  }
+}

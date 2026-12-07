@@ -19,6 +19,8 @@ data.json
 *.sqlite
 *.sqlite3
 tmp/
+# micro_synth 本地合成产物（夹具源文件 fixtures/generated 入库，运行产物不入库）
+out/
 
 # ---- 依赖与构建产物 ----
 node_modules/

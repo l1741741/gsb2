@@ -1,0 +1,43 @@
+{
+  "name": "fixture_missing_v",
+  "threshold": 40,
+  "policy": "downweight",
+  "profiles": [
+    {
+      "name": "through_vbar",
+      "axis": "col",
+      "index": 6
+    },
+    {
+      "name": "through_hbar",
+      "axis": "row",
+      "index": 5
+    }
+  ],
+  "images": [
+    {
+      "name": "p00",
+      "path": "missing_v_p00.png",
+      "dx": 0.0,
+      "dy": 0.0,
+      "roi": {
+        "r0": 1,
+        "r1": 12,
+        "c0": 1,
+        "c1": 16
+      }
+    },
+    {
+      "name": "p10",
+      "path": "missing_v_p10.png",
+      "dx": 0.5,
+      "dy": 0.0,
+      "roi": {
+        "r0": 1,
+        "r1": 12,
+        "c0": 1,
+        "c1": 16
+      }
+    }
+  ]
+}
