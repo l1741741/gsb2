@@ -64,13 +64,27 @@ class Store:
         recent = read_json(self.leases)
         del recent[name]
         atomic_json(self.leases, recent)
+        # The released view no longer holds anything: collect value files that
+        # no remaining view references, keeping the current ones intact.
+        self.collect(read_json(self.leases), read_json(self.manifest))
 
-    def recover(self):
-        current = read_json(self.manifest)
-        retained = set(current.values())
+    def retained(self, leases, current):
+        names = set(current.values())
+        for refs in leases.values():
+            names.update(refs.values())
+        return names
+
+    def collect(self, leases, current):
+        retained = self.retained(leases, current)
         for file in self.root.glob("*.blob"):
             if file.name not in retained:
                 file.unlink()
+
+    def recover(self):
+        # Value files stay alive for as long as any read lease's view names
+        # them, so an interrupted merge cannot invalidate an open read handle.
+        current = read_json(self.manifest)
+        self.collect(read_json(self.leases), current)
         return current
 
     def merge(self, prefix, checkpoint):
