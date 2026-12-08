@@ -105,14 +105,11 @@ class Runs:
     def __init__(self, root):
         self.root = root
         self.path = root / "catalog.json"
+        # Only the manifest (catalog.json) publishes live runs. An ordered file
+        # left behind by a backup tool or an interrupted flush is not visible
+        # until a checkpoint explicitly publishes it; publish() reaps it once
+        # a new catalog is durably on disk.
         self.manifest = self.load_manifest()
-        known = {entry["file"] for entry in self.manifest["runs"]}
-        for path in sorted(root.glob("run-*.sst")):
-            if path.name not in known:
-                keys = [json.loads(line)[0] for line in path.read_bytes().splitlines()]
-                if keys:
-                    self.manifest["runs"].append({"file": path.name, "lo": min(keys), "hi": max(keys),
-                                                  "number": int(path.stem.split("-")[1])})
         self.read_count = 0
 
     def load_manifest(self):
