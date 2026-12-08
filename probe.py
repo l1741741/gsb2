@@ -1,53 +1,51 @@
-
 import json
-import os
 from pathlib import Path
-import struct
-import subprocess
 import sys
 import tempfile
 import tracemalloc
-from engine import CorruptStore, HEADER, Journal, Store, atomic_file, frame, records
 
-def setv(db, tx, key, value):
-    return db.commit(tx, [("set", key, value)])
-
-def addv(db, tx, key, n):
-    return db.commit(tx, [("add", key, n)])
-
-def delete(db, tx, key):
-    return db.commit(tx, [("delete", key, None)])
-
-def batch(db, tx, prefix, count):
-    return db.commit(tx, [("set", f"{prefix}{i:04}", i) for i in range(count)])
-
-def journal_files(root):
-    return sorted(path.name for path in root.glob("*.wal"))
-
-def crash_flush(root, phase):
-    command = (
-        "import os,sys; from engine import Store; "
-        "Store(sys.argv[1]).flush(lambda p: os._exit(97) if p == sys.argv[2] else None)"
-    )
-    return subprocess.run([sys.executable, "-B", "-c", command, str(root), phase],
-                          timeout=10, capture_output=True).returncode
+from engine import Store
+from reader import BatchReader
 
 def observe(root, profile):
+    outside = {"normal": 0, "incident": 24, "control": 40}[profile]
     db = Store(root)
-    count = {"normal": 1, "incident": 24, "control": 40}[profile]
-    for group in range(count):
-        batch(db, f"group-{group}", f"{group:02}/", 24)
+    for idx in range(outside):
+        db.commit(f"shard-{idx}", [("set", f"z/{idx:02}/{i:02}", i) for i in range(32)])
         db.flush()
-    read_before = db.disk.read_count
-    found = db.get("00/0018")
-    miss = db.get("00/9999") if profile != "normal" else None
-    return {"hit": found, "missing": miss, "opened": db.disk.read_count - read_before}
+    db.commit("initial", [("set", "k/main", 10), ("set", "k/second", 20)])
+    db.flush()
+    view = db.pin()
+    reader = BatchReader(db)
+    reader.read(["k/main", "k/second", "k/missing"])
+
+    if profile != "normal":
+        db.commit("update", [("set", "k/main", 90), ("delete", "k/second", None)])
+        db.flush()
+    if profile == "control":
+        db.commit("late", [("set", "k/missing", 33)])
+        db.flush()
+
+    keys = ["k/main", "k/second", "k/main", "k/missing"] * (48 if profile == "control" else 12)
+    before = db.disk.read_count
+    start = tracemalloc.get_traced_memory()[0]
+    tracemalloc.reset_peak()
+    old = reader.read(keys, snapshot=view)
+    live = reader.read(keys)
+    before_cold = db.disk.read_count
+    cold = BatchReader(db).read(keys)
+    after = db.disk.read_count
+    _, peak = tracemalloc.get_traced_memory()
+    return {"view": old[:4], "current": live[:4],
+            "position_preserved": old == old[:4] * (len(keys)//4) and live == live[:4] * (len(keys)//4),
+            "cold_current": cold[:4], "cold_files": after-before_cold,
+            "read_count": after-before, "batch_peak": peak-start}
 
 if __name__ == "__main__":
     profile = sys.argv[1] if len(sys.argv) == 2 else ""
     if profile not in ("normal", "incident", "control"):
         raise SystemExit("python3 probe.py normal|incident|control")
-    with tempfile.TemporaryDirectory(prefix="pebble-log-") as directory:
+    with tempfile.TemporaryDirectory(prefix="segment-reader-") as directory:
         tracemalloc.start()
         result = observe(Path(directory), profile)
         _, peak = tracemalloc.get_traced_memory()
