@@ -178,7 +178,11 @@ class Store:
 
     def recover(self, entry):
         sequence, txid, operations = entry
-        if sequence <= self.durable_floor:
+        # A timeout-driven retry re-appends the same transaction, possibly in
+        # another journal volume with a fresh sequence number. A transaction
+        # takes effect exactly once: catalog txids cover flushed history and
+        # self.txids covers duplicates seen earlier in this replay.
+        if sequence <= self.durable_floor or txid in self.txids:
             return
         self.apply(sequence, txid, operations)
 
