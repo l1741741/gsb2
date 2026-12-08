@@ -1,4 +1,13 @@
-"""Replay storage changes into the cache served to lookup clients."""
+"""Replay storage changes into the cache served to lookup clients.
+
+A published checkpoint always corresponds to one fully applied upstream
+version: changes are replayed into a private working copy and the
+immutable snapshot is swapped in atomically, so a query never observes a
+half-applied refresh. Views pin the snapshot they were opened on; a
+refresh never mutates data an existing reader can still see. At most one
+retired snapshot is retained by the cache, and it is reclaimed as soon as
+its last reader closes.
+"""
 from contextlib import closing
 import sqlite3
 from threading import Lock
@@ -36,46 +45,99 @@ class Feed:
                     yield checkpoint, key, value
 
 
-class View:
-    def __init__(self, checkpoint, data, on_close):
+class _Snapshot:
+    """An immutable version of the cache at one committed checkpoint."""
+
+    def __init__(self, checkpoint, data):
         self.checkpoint = checkpoint
-        self._data = data
+        self.data = data
+        self.readers = 0
+
+
+class View:
+    def __init__(self, snapshot, on_close):
+        self._snapshot = snapshot
         self._on_close = on_close
 
+    @property
+    def checkpoint(self):
+        return self._snapshot.checkpoint
+
     def read(self):
-        if self._data is None:
+        snapshot = self._snapshot
+        if snapshot is None:
             raise RuntimeError("view is closed")
-        return {"checkpoint": self.checkpoint, "items": dict(self._data)}
+        return {"checkpoint": snapshot.checkpoint,
+                "items": dict(snapshot.data)}
 
     def close(self):
-        if self._data is not None:
-            self._data = None
-            self._on_close()
+        if self._snapshot is not None:
+            on_close, self._on_close = self._on_close, None
+            self._snapshot = None
+            on_close()
 
 
 class Cache:
     def __init__(self, feed):
         self.feed = feed
-        self._active = {}
-        self._checkpoint = 0
+        # Empty version at checkpoint 0; every published version replaces it.
+        self._current = _Snapshot(0, {})
+        # At most one retired snapshot retained while old readers hold it.
+        self._retired = None
+        # Guards snapshot publication and pin/close bookkeeping. Held only
+        # briefly, so queries never wait on a refresh in progress.
+        self._state_lock = Lock()
+        # Serializes refreshes; never held while waiting on upstream I/O
+        # together with _state_lock, so commits and queries stay unblocked.
         self._refresh_lock = Lock()
 
     def pin(self):
-        return View(self._checkpoint, self._active, lambda: None)
+        with self._state_lock:
+            snapshot = self._current
+            snapshot.readers += 1
+
+            def on_close():
+                self._release(snapshot)
+
+            return View(snapshot, on_close)
 
     def stats(self):
-        return {"checkpoint": self._checkpoint, "retired_views": 0}
+        with self._state_lock:
+            return {"checkpoint": self._current.checkpoint,
+                    "retired_views": 1 if self._retired is not None else 0}
+
+    def _release(self, snapshot):
+        with self._state_lock:
+            snapshot.readers -= 1
+            # A retained snapshot is reclaimed as soon as its last reader
+            # closes; from that point it no longer counts toward stats.
+            if self._retired is snapshot and snapshot.readers == 0:
+                self._retired = None
 
     def refresh(self, after_chunk=lambda position: None):
         with self._refresh_lock:
             cut = self.feed.latest()
-            start = self._checkpoint
-            self._checkpoint = cut
+            start = self._current.checkpoint
+            if cut <= start:
+                # Nothing committed since the published version; leave the
+                # boundary (and any retired view) untouched.
+                return start
+            # Replay into a private working copy. Other queries keep reading
+            # the previous complete snapshot until the new one is published.
+            working = dict(self._current.data)
             for index, (_, key, value) in enumerate(self.feed.scan(start, cut)):
                 if value is None:
-                    self._active.pop(key, None)
+                    working.pop(key, None)
                 else:
-                    self._active[key] = value
+                    working[key] = value
                 if index % 3 == 2:
                     after_chunk(index + 1)
+            snapshot = _Snapshot(cut, working)
+            with self._state_lock:
+                previous = self._current
+                self._current = snapshot
+                # Keep at most one retired snapshot: the immediately
+                # preceding version. A displaced retired snapshot stays alive
+                # only through its open Views and stops counting immediately.
+                self._retired = previous
             return cut
