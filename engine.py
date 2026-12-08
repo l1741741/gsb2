@@ -187,7 +187,9 @@ class Store:
             if kind == "delete":
                 value = None
             elif kind == "add":
-                value = (self.get(key) or 0) + value
+                pending = self.mem[key]
+                base = pending[-1][1] if pending else self.get(key)
+                value = (base or 0) + value
             self.mem[key].append((sequence, value))
         self.seq = max(sequence, self.seq)
         self.txids.add(txid)
@@ -227,7 +229,7 @@ class Store:
         source = {key: self.mem.get(key, ())} if key is not None else self.mem
         for item_key, versions in source.items():
             for sequence, value in versions:
-                if sequence <= at and (item_key not in latest or sequence > latest[item_key][0]):
+                if sequence <= at and (item_key not in latest or sequence >= latest[item_key][0]):
                     latest[item_key] = (sequence, value)
         return latest
 
