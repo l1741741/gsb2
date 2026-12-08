@@ -58,8 +58,6 @@ def records(path, *, active=False):
             if len(payload) != length:
                 break
             if zlib.crc32(payload) != checksum:
-                if not active:
-                    return
                 raise CorruptStore("journal checksum")
             yield json.loads(payload)
             last_good = stream.tell()
