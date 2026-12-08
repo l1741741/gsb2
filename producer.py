@@ -28,7 +28,7 @@ class Producer:
                         self.apply(frame)
 
     def request_key(self, epoch, request):
-        return str(request)
+        return f"{epoch}:{request}"
 
     def apply(self, frame):
         self.sequence = frame["sequence"]
@@ -68,6 +68,8 @@ class Producer:
             stream.flush()
             os.fsync(stream.fileno())
         os.replace(stage, self.save)
+        for volume in self.directory.glob("*.wal"):
+            volume.unlink()
 
     def handoff(self, epoch, interrupt):
         if epoch <= self.epoch:
