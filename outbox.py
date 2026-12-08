@@ -41,19 +41,36 @@ class Outbox:
     def applied(self):
         return load(self.results, [])
 
+    def compact(self, last):
+        staged = self.log.with_suffix(".tmp")
+        with staged.open("w") as stream:
+            for event in self.events():
+                if event[0] > last:
+                    stream.write(json.dumps(event, separators=(",", ":")) + "\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(staged, self.log)
+
     def consume(self, limit, interrupt):
         last = load(self.cursor, 0)
+        applied = self.applied()
+        done = {entry[0] for entry in applied}
         count = 0
         for number, account, credit, body in self.events():
             if number <= last:
                 continue
-            persist(self.cursor, number)
+            if number not in done:
+                applied.append([number, account, credit])
+                persist(self.results, applied)
+                done.add(number)
             if interrupt:
                 os._exit(97)
-            persist(self.results, [*self.applied(), [number, account, credit]])
+            persist(self.cursor, number)
+            last = number
             count += 1
             if count >= limit:
                 break
+        self.compact(last)
         return count
 
 
