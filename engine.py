@@ -98,6 +98,19 @@ class Journal:
             path.unlink()
         sync_dir(self.root)
 
+    def collect_stale(self, floor):
+        """Remove sealed journals whose records are all published (seq <= floor)."""
+        removed = False
+        for path in self.root.glob("log-*.wal"):
+            highest = 0
+            for entry in records(path):
+                highest = max(highest, entry[0])
+            if highest <= floor:
+                path.unlink()
+                removed = True
+        if removed:
+            sync_dir(self.root)
+
 
 class Runs:
     """An immutable-run inventory. Only the manifest publishes live files."""
@@ -169,13 +182,13 @@ class Store:
         self.disk = Runs(self.root)
         self.seq = self.disk.manifest["seq"]
         self.durable_floor = self.seq
-        self.txids = set()
-        self.durable_floor = 0
+        self.txids = set(self.disk.manifest["txids"])
         self.mem = defaultdict(list)
         self.readers = {}
         self.next_reader = 1
         for entry in self.journal.replay():
             self.recover(entry)
+        self.journal.collect_stale(self.durable_floor)
 
     def recover(self, entry):
         sequence, txid, operations = entry
