@@ -272,6 +272,8 @@ class Store:
                 needed = {max((seq for seq in items if seq <= at), default=None) for at in horizons}
                 for seq in sorted(items):
                     value = items[seq]
+                    if seq not in needed:
+                        continue
                     if value is None and not kept and len(needed) == 1:
                         continue
                     compacted.append((key, seq, value))
