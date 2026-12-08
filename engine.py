@@ -44,6 +44,22 @@ def atomic_file(path, content):
     sync_dir(path.parent)
 
 
+def staged_path(path):
+    return path.with_name(path.name + ".pending")
+
+
+def discard_staged(paths):
+    """Drop unwritten next-version staging files; they never publish anything."""
+    removed = False
+    for path in paths:
+        pending = staged_path(path)
+        if pending.exists():
+            pending.unlink()
+            removed = True
+    if removed:
+        sync_dir(paths[0].parent)
+
+
 def records(path, *, active=False):
     mode = "r+b" if active else "rb"
     with path.open(mode) as stream:
@@ -109,10 +125,13 @@ class Runs:
         self.read_count = 0
 
     def load_manifest(self):
-        stage = self.path.with_name(self.path.name + ".pending")
-        source = stage if stage.exists() else self.path
-        if source.exists():
-            return json.loads(source.read_bytes())
+        # Only catalog.json is published state. A *.pending file is the next
+        # version still being written; it must never be read or trusted, so
+        # drop it and recover from whatever was last atomically replaced.
+        staged = [self.path] + sorted(self.root.glob("run-*.sst.pending"))
+        discard_staged(staged)
+        if self.path.exists():
+            return json.loads(self.path.read_bytes())
         return {"seq": 0, "next": 1, "runs": [], "txids": []}
 
     def save(self, manifest):
