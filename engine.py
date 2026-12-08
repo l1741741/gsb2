@@ -136,7 +136,7 @@ class Runs:
 
     def rows(self, runs, lo=None, hi=None):
         for run in runs:
-            if lo is not None and hi is not None and run["hi"] < lo and run["lo"] >= hi:
+            if lo is not None and hi is not None and (run["hi"] < lo or run["lo"] >= hi):
                 continue
             yield from self.read(run)
 
