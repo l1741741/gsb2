@@ -7,10 +7,13 @@ import json
 import os
 from pathlib import Path
 import time
-import tempfile
 
 
 EMPTY = {"revision": 0, "values": {}}
+
+# Single, reused staging file. Failed attempts overwrite it instead of
+# leaving a new candidate-*.tmp behind on every retry.
+STAGE_NAME = "candidate.tmp"
 
 
 def read_checkpoint(path):
@@ -24,6 +27,7 @@ class Kv:
         self.base = directory / "snapshot.json"
         self.wal = directory / "revision.wal"
         self.guard_file = directory / "append.lock"
+        self.stage = directory / STAGE_NAME
 
     def data(self):
         snapshot = read_checkpoint(self.base)
@@ -51,30 +55,89 @@ class Kv:
                 stream.flush()
                 os.fsync(stream.fileno())
 
+    def _wait_while_paused(self, ready, resume):
+        if ready is None:
+            return
+        ready.touch()
+        deadline = time.monotonic() + 10
+        while not resume.exists():
+            if time.monotonic() >= deadline:
+                raise TimeoutError("checkpoint did not resume")
+            time.sleep(0.01)
+
     def checkpoint(self, budget, ready=None, resume=None):
+        # First guarded section: pin the revisions already covered by an
+        # existing checkpoint plus the current WAL. The lock is released
+        # afterwards so other processes can still complete writes while the
+        # checkpoint is paused.
         with self.guard():
             snapshot = self.data()
-        payload = json.dumps(snapshot, sort_keys=True).encode()
-        if ready is not None:
-            ready.touch()
-            deadline = time.monotonic() + 10
-            while not resume.exists():
-                if time.monotonic() >= deadline:
-                    raise TimeoutError("checkpoint did not resume")
-                time.sleep(0.01)
-        with tempfile.NamedTemporaryFile(dir=self.directory, prefix="candidate-", suffix=".tmp",
-                                         delete=False) as handle:
-            stage = Path(handle.name)
-            incomplete = budget is not None and len(payload) > budget
-            handle.write(payload[:budget] if incomplete else payload)
-            handle.flush()
-            os.fsync(handle.fileno())
-        if incomplete:
-            self.base.write_bytes(stage.read_bytes())
-            raise OSError(errno.ENOSPC, os.strerror(errno.ENOSPC))
+        self._wait_while_paused(ready, resume)
+
+        # Second guarded section: no put can interleave from here on. Merge
+        # every write that was acknowledged while the lock was free (during
+        # the pause or the staging work) into the snapshot, so confirmed
+        # writes are never discarded by the publish.
         with self.guard():
-            os.replace(stage, self.base)
-            self.wal.unlink(missing_ok=True)
+            snapshot = self._merge_recent_wal(snapshot)
+            payload = json.dumps(snapshot, sort_keys=True).encode()
+
+            incomplete = budget is not None and len(payload) > budget
+            # Always truncate the reused staging file first: a leftover from
+            # a previous failed attempt must not survive below the new bytes.
+            with self.stage.open("wb") as handle:
+                handle.write(payload[:budget] if incomplete else payload)
+                handle.flush()
+                os.fsync(handle.fileno())
+
+            if incomplete:
+                # Keep the previous snapshot.json untouched: it remains the
+                # last valid checkpoint and can still be read on reopen.
+                raise OSError(errno.ENOSPC, os.strerror(errno.ENOSPC))
+
+            os.replace(self.stage, self.base)
+            self._truncate_wal(snapshot["revision"])
+
+    def _merge_recent_wal(self, snapshot):
+        """Fold WAL entries newer than the snapshot into the snapshot."""
+        merged = {"revision": snapshot["revision"],
+                  "values": dict(snapshot["values"])}
+        if self.wal.exists():
+            with self.wal.open() as stream:
+                for line in stream:
+                    if not line.strip():
+                        continue
+                    revision, key, value = json.loads(line)
+                    if revision > merged["revision"]:
+                        merged["revision"] = revision
+                        merged["values"][key] = value
+        return merged
+
+    def _truncate_wal(self, checkpointed_revision):
+        """Drop only WAL entries already covered by the snapshot.
+
+        Entries with a higher revision (e.g. writes acknowledged while the
+        checkpoint was paused) are kept, so confirmed writes survive the
+        checkpoint publish.
+        """
+        if not self.wal.exists():
+            return
+        kept = []
+        with self.wal.open() as stream:
+            for line in stream:
+                if not line.strip():
+                    continue
+                revision, key, value = json.loads(line)
+                if revision > checkpointed_revision:
+                    kept.append(line)
+        if kept:
+            with self.stage.open("w") as handle:
+                handle.writelines(kept)
+                handle.flush()
+                os.fsync(handle.fileno())
+            os.replace(self.stage, self.wal)
+        else:
+            self.wal.unlink()
 
 
 def main():
