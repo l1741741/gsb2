@@ -4,6 +4,7 @@ import os
 import struct
 import threading
 import zlib
+from bisect import bisect_right
 from collections import defaultdict
 from pathlib import Path
 
@@ -218,17 +219,26 @@ class Store:
             del self.readers[handle]
 
     def visible(self, key, lo, hi, at):
+        def prefer(current, candidate):
+            # Tie-break on equal sequence deterministically: a delete must win
+            # regardless of run/manifest traversal order, otherwise reordered or
+            # partially compacted runs can resurrect a deleted key.
+            if current is None or candidate[0] > current[0]:
+                return candidate
+            if candidate[0] == current[0] and candidate[1] is None and current[1] is not None:
+                return candidate
+            return current
+
         latest = {}
         for item_key, sequence, value in self.disk.rows(self.disk.manifest["runs"], lo, hi):
             if (key is not None and item_key != key) or sequence > at:
                 continue
-            if item_key not in latest or sequence >= latest[item_key][0]:
-                latest[item_key] = (sequence, value)
+            latest[item_key] = prefer(latest.get(item_key), (sequence, value))
         source = {key: self.mem.get(key, ())} if key is not None else self.mem
         for item_key, versions in source.items():
             for sequence, value in versions:
-                if sequence <= at and (item_key not in latest or sequence >= latest[item_key][0]):
-                    latest[item_key] = (sequence, value)
+                if sequence <= at:
+                    latest[item_key] = prefer(latest.get(item_key), (sequence, value))
         return latest
 
     def get(self, key, snapshot=None):
@@ -263,17 +273,57 @@ class Store:
             if len(chosen) < 2:
                 return
             kept = live[len(chosen):]
-            versions = defaultdict(dict)
+            # Per-key version lists in a single dict: one nested mapping per key
+            # (defaultdict(dict)) multiplies dict/object overhead and pushes peak
+            # memory past the store budget on large compactions. Lists are
+            # appended in scan order and sorted once per key afterwards.
+            versions = {}
             for key, seq, value in self.disk.rows(chosen):
-                versions[key][seq] = value
+                versions.setdefault(key, []).append((seq, value))
+            # A tombstone can only be dropped when no retained run holds any
+            # row for the same key. Run ordering in the manifest is not a
+            # sequence guarantee (the inventory may be reordered or partially
+            # compacted), so a retained file can still expose an older value
+            # the tombstone must shadow, or a newer row that shadows it; in
+            # either case dropping the tombstone corrupts visibility. Full
+            # compaction retains nothing, so tombstones elide as before.
+            retained_keys = set()
+            for key, _, _ in self.disk.rows(kept):
+                retained_keys.add(key)
             horizons = set(self.readers.values()) | {self.seq}
             compacted = []
-            for key, items in versions.items():
-                needed = {max((seq for seq in items if seq <= at), default=None) for at in horizons}
-                for seq in sorted(needed - {None}):
-                    value = items[seq]
-                    if value is None and len(needed) == 1:
+            # Pop each key as it is finalized so its input buffer is released
+            # while the output list grows, instead of holding both at peak.
+            while versions:
+                key, pairs = versions.popitem()
+                pairs.sort(key=lambda pair: pair[0])
+                # Fold rows sharing a sequence (multiple ops in one batch or
+                # rows meeting across runs) in place with the same deterministic
+                # rule visible() uses: a delete always wins, otherwise the later
+                # row wins, so the result never depends on physical row order.
+                write = 0
+                for read in range(len(pairs)):
+                    seq, value = pairs[read]
+                    if write > 0 and pairs[write - 1][0] == seq:
+                        # Same sequence as the previous kept row: fold in place.
+                        if value is None or pairs[write - 1][1] is not None:
+                            pairs[write - 1] = (seq, value)
+                    else:
+                        if read != write:
+                            pairs[write] = (seq, value)
+                        write += 1
+                del pairs[write:]
+                seqs = [seq for seq, _ in pairs]
+                needed = set()
+                for at in horizons:
+                    idx = bisect_right(seqs, at) - 1
+                    if idx >= 0:
+                        needed.add(idx)
+                for idx in sorted(needed):
+                    value = pairs[idx][1]
+                    if value is None and len(needed) == 1 and key not in retained_keys:
                         continue
-                    compacted.append((key, seq, value))
+                    compacted.append((key, seqs[idx], value))
+                del pairs, seqs, needed
             self.disk.publish(compacted, self.disk.manifest["seq"], self.disk.manifest["txids"],
                               keep=kept, hook=hook)
