@@ -178,7 +178,10 @@ class Store:
 
     def recover(self, entry):
         sequence, txid, operations = entry
-        if sequence < self.durable_floor or txid in self.txids:
+        # durable_floor is the last sequence the checkpoint already covers:
+        # records at or below it must not be replayed, even when a legacy
+        # journal carries them under a txid the checkpoint does not know.
+        if sequence <= self.durable_floor or txid in self.txids:
             return
         self.apply(sequence, txid, operations)
 
