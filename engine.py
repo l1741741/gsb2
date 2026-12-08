@@ -67,15 +67,20 @@ def records(path, *, active=False):
             stream.truncate(last_good)
 
 
+def generation_key(path):
+    """Order sealed journals by numeric generation, not filename text."""
+    return int(path.stem.split("-", 1)[1])
+
+
 class Journal:
     def __init__(self, root):
         self.root = root
         self.active = root / "active.wal"
 
     def replay(self):
-        sealed = sorted(self.root.glob("log-*.wal"))
-        replay = [entry for path in sealed for entry in records(path)]
-        yield from replay
+        sealed = sorted(self.root.glob("log-*.wal"), key=generation_key)
+        for path in sealed:
+            yield from records(path)
         if self.active.exists():
             yield from records(self.active, active=True)
 
