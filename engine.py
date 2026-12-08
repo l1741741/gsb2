@@ -46,10 +46,7 @@ def atomic_file(path, content):
 
 def records(path, *, active=False):
     mode = "r+b" if active else "rb"
-    import io
-
-    source = path.open(mode) if active else io.BytesIO(path.read_bytes())
-    with source as stream:
+    with path.open(mode) as stream:
         last_good = 0
         while header := stream.read(HEADER.size):
             if len(header) < HEADER.size:
