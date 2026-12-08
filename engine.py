@@ -254,8 +254,11 @@ class Store:
             rows = [(key, seq, val) for key, versions in self.mem.items() for seq, val in versions]
             self.disk.publish(rows, self.seq, self.txids, hook=hook)
             self.mem.clear()
-            if not self.disk.manifest["runs"]:
-                self.journal.discard_sealed()
+            # The catalog now covers every record the sealed journals hold, so
+            # replaying them on restart would skip every entry. Reclaim them once
+            # the catalog is durable instead of letting the journal volume grow
+            # with the number of completed checkpoints.
+            self.journal.discard_sealed()
 
     def compact(self, *, max_runs=None, hook=lambda phase: None):
         with self.lock:
