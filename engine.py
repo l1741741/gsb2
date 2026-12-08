@@ -219,7 +219,7 @@ class Store:
 
     def visible(self, key, lo, hi, at):
         latest = {}
-        for item_key, sequence, value in self.disk.rows(self.disk.manifest["runs"]):
+        for item_key, sequence, value in self.disk.rows(self.disk.manifest["runs"], lo, hi):
             if (key is not None and item_key != key) or sequence > at:
                 continue
             if item_key not in latest or sequence >= latest[item_key][0]:
@@ -243,7 +243,7 @@ class Store:
             latest = self.visible(None, lo, hi, at)
             ordered = sorted(latest, reverse=reverse)
             rows = [(key, latest[key][1]) for key in ordered
-                    if lo <= key <= hi and latest[key][1] is not None
+                    if lo <= key < hi and latest[key][1] is not None
                     and (after is None or (key < after if reverse else key > after))]
             return rows if limit is None else rows[:limit]
 
