@@ -199,6 +199,8 @@ class Store:
                for kind, key, _ in operations):
             raise ValueError("invalid batch")
         with self.lock:
+            if txid in self.txids:
+                return self.seq
             sequence = self.seq + 1
             self.journal.append([sequence, txid, operations])
             self.apply(sequence, txid, operations)
